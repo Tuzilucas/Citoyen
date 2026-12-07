@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-24.04 # Playwright 1.56 ne fournit pas Chromium pour Ubuntu 26.04 (ubuntu-latest depuis novembre 2026)
+    runs-on: ubuntu-24.04 # Image figée (ubuntu-latest = 26.04 depuis novembre 2026, non essayée ici) ; Playwright 1.63 fournit Chromium pour les deux
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

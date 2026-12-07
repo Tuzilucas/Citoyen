@@ -24,10 +24,12 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
 | `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
+| `ERROR_LOG.md` | Journal des incidents (une ligne par incident, skill `incident-triage`) ; aucune donnée personnelle. |
 | `LICENSE` | Licence<!--a--> |
 | `README.md` | Information citoyenne — site public<!--a--> |
 | `carte.json` | Données JSON<!--a--> |
 | `index.html` | Page « Information citoyenne — Finances publiques, sources à l’appui »<!--a--> |
+| `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
 
 ## Contenu décrit ici
@@ -36,10 +38,20 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 
 | Élément | Description |
 |---|---|
-| `.claude/` | Configuration Claude Code du projet : socle suivi et configuration de la porte de qualité livraison-coordonnee. |
+| `.claude/` | Configuration Claude Code du projet : socle suivi, outils du socle (skills, agent, protocole qualité) et configuration de la porte de qualité livraison-coordonnee. |
+| `.claude/PROTOCOLE-QUALITE.md` | Protocole de qualité et de clôture du socle (v1.0, normatif, copié tel quel) : anomalies P0 à P3, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ. |
 | `.claude/livraison.json` | Configuration stable de la porte livraison-coordonnee : règles de CLAUDE.md classées en revue humaine (écrite à la main). |
 | `.claude/regles-livraison.json` | Règles de CLAUDE.md et leur couverture, générées par `livraison-coordonnee/scripts/regles.mjs` (ne pas modifier à la main). |
 | `.claude/socle.json` | Version et modèle du socle STRUCTURE-PROJET suivis (modèle `plateforme-info`). |
+| `.claude/agents/` | Sous-agents Claude Code : un fichier par rôle spécialisé.<!--a--> |
+| `.claude/agents/security-reviewer.md` | Relecture de sécurité et de confidentialité d'un diff ou d'un projet avant fusion ou mise en ligne — secrets, injections et XSS, entrées non validées, autorisa…<!--a--> |
+| `.claude/skills/` | Skills Claude Code : une fiche (SKILL.md) par geste, chargée au moment où elle sert.<!--a--> |
+| `.claude/skills/cartographier/` | Skill : Tenir à jour la carte (CARTE.md) de chaque dossier du dépôt — rôle du dossier, sous-dossiers, fichiers décrits d'une ligne, liens parent et racine, arb…<!--a--> |
+| `.claude/skills/cartographier/SKILL.md` | Tenir à jour la carte (CARTE.md) de chaque dossier du dépôt — rôle du dossier, sous-dossiers, fichiers décrits d'une ligne, liens parent et racine, arborescenc…<!--a--> |
+| `.claude/skills/feed-structure/` | Skill : Reporter automatiquement dans le dépôt STRUCTURE-PROJET chaque nouvelle fonctionnalité, correction, contrôle, outil ou leçon réutilisable développé dan…<!--a--> |
+| `.claude/skills/feed-structure/SKILL.md` | Reporter automatiquement dans le dépôt STRUCTURE-PROJET chaque nouvelle fonctionnalité, correction, contrôle, outil ou leçon réutilisable développé dans ce pro…<!--a--> |
+| `.claude/skills/incident-triage/` | Skill : Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploi…<!--a--> |
+| `.claude/skills/incident-triage/SKILL.md` | Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploiement en…<!--a--> |
 
 ## Arborescence
 

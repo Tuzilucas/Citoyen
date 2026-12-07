@@ -67,8 +67,11 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 
 ## Socle commun (STRUCTURE-PROJET)
 
-- Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement. `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).
+- Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement (skill `cartographier`). `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).
 - Assistants (Claude, ChatGPT ou autre), décisions de Lucas du 25/11/2026 : jamais de commit direct sur `main`, toujours une branche puis une Pull Request ; chaque commit d'un assistant porte une ligne `Co-Authored-By:` à son nom (ex. `Co-Authored-By: ChatGPT <noreply@openai.com>`) ; GitHub Actions limité à des contrôles légers sur les PR (quota de minutes limité). Consignes pour les autres assistants : `AGENTS.md`.
 - Ce projet suit le socle de `Tuzilucas/STRUCTURE-PROJET` : version et modèle dans `.claude/socle.json` (modèle : `plateforme-info`, dossier du moule : `plateforme info/`).
 - Vérifier : `npm run check` (rapide) puis `npm test` avant chaque poussée ; ce dépôt n'a pas de crochet pre-push : la vérification se lance à la main. Tout projet se valide aussi par `livraison-coordonnee` (`node scripts/valider.mjs <dossier>`).
-- Les skills `cartographier`, `incident-triage` et `feed-structure`, l'agent `security-reviewer` et `.claude/PROTOCOLE-QUALITE.md` du socle ne sont pas encore copiés dans ce dépôt (pas de `ERROR_LOG.md` non plus) : les utiliser depuis STRUCTURE-PROJET.
+- Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).
+- Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).
+- Relecture de sécurité : agent `security-reviewer`.
+- Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.
