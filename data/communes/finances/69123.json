@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "dataset_id": "commune-69123-finances",
   "title": "Repères budgétaires de Lyon — série 2018-2025",
   "entity": {
@@ -44,7 +44,18 @@
       "source_aggregate": "Recettes de fonctionnement",
       "value_eur": 784956911.89,
       "value_per_capita_eur": 1489.730565806055,
-      "definition": "Ressources courantes de l'exercice : impôts et taxes, dotations, participations, produits des services."
+      "definition": "Ressources courantes de l'exercice : impôts et taxes, dotations, participations, produits des services.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Total de l'année : il ne dit pas si une hausse vient des impôts, des dotations, des tarifs ou d'autres causes.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "operating_expenses",
@@ -52,7 +63,18 @@
       "source_aggregate": "Dépenses de fonctionnement",
       "value_eur": 698814545.69,
       "value_per_capita_eur": 1326.2452661734787,
-      "definition": "Coût courant des services : personnel, achats, charges financières, subventions versées."
+      "definition": "Coût courant des services : personnel, achats, charges financières, subventions versées.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Total sans le détail des postes : il ne mesure ni le niveau ni la qualité des services.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "gross_savings",
@@ -60,7 +82,19 @@
       "source_aggregate": "Epargne brute",
       "value_eur": 86142366.1999999,
       "value_per_capita_eur": 163.48529963257602,
-      "definition": "Ressource dégagée par le fonctionnement, avant remboursement du capital de la dette."
+      "definition": "Ressource dégagée par le fonctionnement, avant remboursement du capital de la dette.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Ce n'est pas une somme libre : elle sert d'abord à rembourser le capital des emprunts.",
+        "Elle peut différer de la simple différence recettes − dépenses : la définition de l'OFGL prévaut.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "net_savings",
@@ -68,7 +102,18 @@
       "source_aggregate": "Epargne nette",
       "value_eur": 50777605.3599999,
       "value_per_capita_eur": 96.3682841916675,
-      "definition": "Épargne brute après remboursement du capital de la dette."
+      "definition": "Épargne brute après remboursement du capital de la dette.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Ce n'est pas l'argent disponible sur le compte bancaire de la commune.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "investment_expenses",
@@ -76,7 +121,18 @@
       "source_aggregate": "Dépenses d'investissement",
       "value_eur": 214330763.51,
       "value_per_capita_eur": 406.7676642589275,
-      "definition": "Dépenses d'investissement de l'exercice (équipement, subventions d'équipement, autres)."
+      "definition": "Dépenses d'investissement de l'exercice (équipement, subventions d'équipement, autres).",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Total d'une seule année : il ne dit ni l'utilité des projets ni l'état du patrimoine.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "equipment_expenses",
@@ -84,7 +140,18 @@
       "source_aggregate": "Dépenses d'équipement",
       "value_eur": 160804764.42,
       "value_per_capita_eur": 305.1833407096441,
-      "definition": "Acquisitions et travaux sur le patrimoine de la commune ; une partie de l'investissement."
+      "definition": "Acquisitions et travaux sur le patrimoine de la commune ; une partie de l'investissement.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Une partie de l'investissement seulement, pas son total.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "investment_revenue",
@@ -92,7 +159,18 @@
       "source_aggregate": "Recettes d'investissement",
       "value_eur": 131303791.27,
       "value_per_capita_eur": 249.19491541282034,
-      "definition": "Ressources d'investissement de l'exercice, emprunts compris."
+      "definition": "Ressources d'investissement de l'exercice, emprunts compris.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Peut comprendre des emprunts : un emprunt finance l'investissement mais augmente la dette.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "debt_outstanding",
@@ -100,7 +178,19 @@
       "source_aggregate": "Encours de dette",
       "value_eur": 383977251.9,
       "value_per_capita_eur": 728.7312718252763,
-      "definition": "Capital restant dû à la fin de l'exercice."
+      "definition": "Capital restant dû à la fin de l'exercice.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Stock à la fin de l'exercice (capital restant dû), et non dépense de l'année : ne pas le comparer directement aux dépenses annuelles.",
+        "Il ne dit ni le taux ni la durée des emprunts.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "debt_repayment",
@@ -108,7 +198,19 @@
       "source_aggregate": "Remboursements d'emprunts hors GAD",
       "value_eur": 35364760.84,
       "value_per_capita_eur": 67.11701544090855,
-      "definition": "Capital des emprunts remboursé dans l'année (hors gestion active de la dette)."
+      "definition": "Capital des emprunts remboursé dans l'année (hors gestion active de la dette).",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Capital seulement : les intérêts ne sont pas compris.",
+        "Hors gestion active de la dette (renégociations, refinancements).",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "debt_service",
@@ -116,7 +218,19 @@
       "source_aggregate": "Annuité de la dette",
       "value_eur": 40646110.17,
       "value_per_capita_eur": 77.14022487626018,
-      "definition": "Montant payé dans l'année au titre de la dette."
+      "definition": "Montant payé dans l'année au titre de la dette.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Somme payée dans l'année, et non dette restante.",
+        "Vérifiez dans la documentation de l'OFGL ce que ce total comprend (capital, intérêts).",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "working_capital",
@@ -124,7 +238,18 @@
       "source_aggregate": "Fonds de roulement",
       "value_eur": 36736685.43,
       "value_per_capita_eur": 69.72072268234544,
-      "definition": "Indicateur du financement à moyen terme, distinct de la trésorerie mobilisable."
+      "definition": "Indicateur du financement à moyen terme, distinct de la trésorerie mobilisable.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Il ne donne pas la trésorerie mobilisable à une date donnée.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "local_taxes",
@@ -132,7 +257,19 @@
       "source_aggregate": "Impôts locaux",
       "value_eur": 517576678,
       "value_per_capita_eur": 982.2829580651038,
-      "definition": "Produit des impôts locaux perçus par la commune."
+      "definition": "Produit des impôts locaux perçus par la commune.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Produit perçu par la commune seulement : les impôts perçus par l'intercommunalité ou d'autres organismes n'y sont pas.",
+        "Il ne donne pas les taux votés (voir la fiche DGFiP).",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "dgf",
@@ -140,7 +277,18 @@
       "source_aggregate": "Dotation globale de fonctionnement",
       "value_eur": 65950350,
       "value_per_capita_eur": 125.16387935746387,
-      "definition": "Principale dotation de l'État aux collectivités."
+      "definition": "Principale dotation de l'État aux collectivités.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Dotation globale de fonctionnement seulement : les autres dotations et participations n'y sont pas.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "staff_costs",
@@ -148,7 +296,18 @@
       "source_aggregate": "Frais de personnel",
       "value_eur": 406895124.91,
       "value_per_capita_eur": 772.225959761782,
-      "definition": "Rémunérations et charges du personnel."
+      "definition": "Rémunérations et charges du personnel.",
+      "status": "repris_source_officielle_non_verifie",
+      "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
+      "limits": [
+        "Dépend des compétences exercées et des services gérés en direct : il ne mesure ni l'efficacité ni la qualité des services.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     }
   ],
   "calculated_indicators": [
@@ -156,25 +315,67 @@
       "id": "gross_savings_rate",
       "label": "Taux d'épargne brute",
       "value_percent": 10.974152198059944,
-      "formula": "Épargne brute / recettes de fonctionnement × 100"
+      "formula": "Épargne brute / recettes de fonctionnement × 100",
+      "status": "calcule_par_le_site_non_verifie",
+      "status_label": "Calculé par le site à partir des totaux publiés par l'OFGL, non vérifié à la main",
+      "limits": [
+        "Il ne dit pas si les services sont suffisants ni si les investissements sont utiles.",
+        "Calcul du site à partir de totaux publiés : ce n'est pas un chiffre publié par l'OFGL.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "debt_to_gross_savings",
       "label": "Capacité de désendettement",
       "value_years": 4.457472772555445,
-      "formula": "Encours de dette / épargne brute"
+      "formula": "Encours de dette / épargne brute",
+      "status": "calcule_par_le_site_non_verifie",
+      "status_label": "Calculé par le site à partir des totaux publiés par l'OFGL, non vérifié à la main",
+      "limits": [
+        "Durée théorique : elle suppose que toute l'épargne brute rembourse la dette, ce qui n'arrive jamais en pratique.",
+        "Non calculable si l'épargne brute est nulle ou négative.",
+        "Calcul du site à partir de totaux publiés : ce n'est pas un chiffre publié par l'OFGL.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "staff_to_operating_expenses",
       "label": "Frais de personnel / dépenses de fonctionnement",
       "value_percent": 58.22648189273697,
-      "formula": "Frais de personnel / dépenses de fonctionnement × 100"
+      "formula": "Frais de personnel / dépenses de fonctionnement × 100",
+      "status": "calcule_par_le_site_non_verifie",
+      "status_label": "Calculé par le site à partir des totaux publiés par l'OFGL, non vérifié à la main",
+      "limits": [
+        "Il ne mesure, à lui seul, ni la productivité ni la qualité du service.",
+        "Calcul du site à partir de totaux publiés : ce n'est pas un chiffre publié par l'OFGL.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     },
     {
       "id": "debt_per_capita",
       "label": "Dette par habitant",
       "value_eur": 728.7312718252763,
-      "formula": "Encours de dette / population de l'exercice (OFGL)"
+      "formula": "Encours de dette / population de l'exercice (OFGL)",
+      "status": "calcule_par_le_site_non_verifie",
+      "status_label": "Calculé par le site à partir des totaux publiés par l'OFGL, non vérifié à la main",
+      "limits": [
+        "Stock rapporté à la population de l'exercice retenue par l'OFGL : ce n'est pas une dette personnelle des habitants.",
+        "Euros courants, non corrigés de l'inflation.",
+        "Calcul du site à partir de totaux publiés : ce n'est pas un chiffre publié par l'OFGL.",
+        "Budget principal seulement : les budgets annexes ne sont pas inclus."
+      ],
+      "retrieved_at": "2026-10-23T05:48:42.418Z",
+      "verification_date": null,
+      "verification_date_label": "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre."
     }
   ],
   "annual_series": [

@@ -311,7 +311,77 @@
     ["dgf", "Dotation globale de fonctionnement", "Dotation globale de fonctionnement", "dgf", "Principale dotation de l'État aux collectivités."],
     ["staff_costs", "Frais de personnel", "Frais de personnel", "staff_costs", "Rémunérations et charges du personnel."]
   ];
-  const COMMUNE_DATASET_VERSION = "2.0.0";
+  // 2.1.0 : ajout du statut, des limites et des dates de chaque indicateur (aucun montant modifié).
+  const COMMUNE_DATASET_VERSION = "2.1.0";
+
+  // Statut, limites et dates de chaque indicateur de la fiche communale. Toutes les communes sont servies de
+  // la même façon (lecture de l'API de l'OFGL au moment de l'affichage) : ces métadonnées ne dépendent que de
+  // l'identifiant de l'indicateur et de la date de récupération, elles valent donc pour les 34 875 communes.
+  // Seul ce que les sources permettent d'affirmer est écrit : aucune vérification à la main n'est consignée
+  // (data/sources.json : « validation_method : À réaliser »), la date de vérification reste donc null.
+  const INDICATOR_STATUS = {
+    source: {
+      code: "repris_source_officielle_non_verifie",
+      label: "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main"
+    },
+    calcul: {
+      code: "calcule_par_le_site_non_verifie",
+      label: "Calculé par le site à partir des totaux publiés par l'OFGL, non vérifié à la main"
+    }
+  };
+  const VERIFICATION_DATE_ABSENTE = "Non consignée : aucune vérification à la main n'est enregistrée pour ce chiffre.";
+  const LIMIT_BUDGET = "Budget principal seulement : les budgets annexes ne sont pas inclus.";
+  const LIMIT_EUROS = "Euros courants, non corrigés de l'inflation.";
+  const LIMIT_AGREGAT = "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée.";
+  const LIMIT_CALCUL = "Calcul du site à partir de totaux publiés : ce n'est pas un chiffre publié par l'OFGL.";
+  // [type, limites propres à l'indicateur] ; les limites communes (périmètre, unité, nature) sont ajoutées ensuite.
+  const INDICATOR_QUALITY = {
+    operating_revenue: ["source", ["Total de l'année : il ne dit pas si une hausse vient des impôts, des dotations, des tarifs ou d'autres causes."]],
+    operating_expenses: ["source", ["Total sans le détail des postes : il ne mesure ni le niveau ni la qualité des services."]],
+    gross_savings: ["source", ["Ce n'est pas une somme libre : elle sert d'abord à rembourser le capital des emprunts.", "Elle peut différer de la simple différence recettes − dépenses : la définition de l'OFGL prévaut."]],
+    net_savings: ["source", ["Ce n'est pas l'argent disponible sur le compte bancaire de la commune."]],
+    investment_expenses: ["source", ["Total d'une seule année : il ne dit ni l'utilité des projets ni l'état du patrimoine."]],
+    equipment_expenses: ["source", ["Une partie de l'investissement seulement, pas son total."]],
+    investment_revenue: ["source", ["Peut comprendre des emprunts : un emprunt finance l'investissement mais augmente la dette."]],
+    debt_outstanding: ["source", ["Stock à la fin de l'exercice (capital restant dû), et non dépense de l'année : ne pas le comparer directement aux dépenses annuelles.", "Il ne dit ni le taux ni la durée des emprunts."]],
+    debt_repayment: ["source", ["Capital seulement : les intérêts ne sont pas compris.", "Hors gestion active de la dette (renégociations, refinancements)."]],
+    debt_service: ["source", ["Somme payée dans l'année, et non dette restante.", "Vérifiez dans la documentation de l'OFGL ce que ce total comprend (capital, intérêts)."]],
+    working_capital: ["source", ["Il ne donne pas la trésorerie mobilisable à une date donnée."]],
+    local_taxes: ["source", ["Produit perçu par la commune seulement : les impôts perçus par l'intercommunalité ou d'autres organismes n'y sont pas.", "Il ne donne pas les taux votés (voir la fiche DGFiP)."]],
+    dgf: ["source", ["Dotation globale de fonctionnement seulement : les autres dotations et participations n'y sont pas."]],
+    staff_costs: ["source", ["Dépend des compétences exercées et des services gérés en direct : il ne mesure ni l'efficacité ni la qualité des services."]],
+    gross_savings_rate: ["calcul", ["Il ne dit pas si les services sont suffisants ni si les investissements sont utiles."]],
+    debt_to_gross_savings: ["calcul", ["Durée théorique : elle suppose que toute l'épargne brute rembourse la dette, ce qui n'arrive jamais en pratique.", "Non calculable si l'épargne brute est nulle ou négative."]],
+    staff_to_operating_expenses: ["calcul", ["Il ne mesure, à lui seul, ni la productivité ni la qualité du service."]],
+    debt_per_capita: ["calcul", ["Stock rapporté à la population de l'exercice retenue par l'OFGL : ce n'est pas une dette personnelle des habitants.", LIMIT_EUROS]],
+    operating_gap: ["calcul", ["Simple soustraction des deux totaux : elle peut différer de l'épargne brute officielle, dont la définition comptable est plus précise.", LIMIT_EUROS]]
+  };
+
+  // Métadonnées d'un indicateur : statut, limites, date de récupération de la source et date de vérification
+  // à la main (null tant qu'aucune n'est consignée). Renvoie null pour un identifiant inconnu.
+  function indicatorQuality(id, retrievedAt) {
+    const entry = INDICATOR_QUALITY[id];
+    if (!entry) return null;
+    const [kind, own] = entry;
+    const status = INDICATOR_STATUS[kind];
+    const common = kind === "source" ? [LIMIT_BUDGET, LIMIT_EUROS, LIMIT_AGREGAT] : [LIMIT_CALCUL, LIMIT_BUDGET];
+    return {
+      status: status.code,
+      status_label: status.label,
+      limits: own.concat(common.filter((l) => !own.includes(l))),
+      retrieved_at: typeof retrievedAt === "string" && retrievedAt ? retrievedAt : null,
+      verification_date: null,
+      verification_date_label: VERIFICATION_DATE_ABSENTE
+    };
+  }
+
+  // Date lisible (« 7 décembre 2026 », heure de Paris) ; « non consignée » si absente ou illisible.
+  function formatQualityDate(iso) {
+    const date = typeof iso === "string" && iso ? new Date(iso) : null;
+    if (!date || Number.isNaN(date.getTime())) return "non consignée";
+    // « 1er » : usage typographique français pour le premier jour du mois.
+    return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(date).replace(/^1 /, "1er ");
+  }
 
   // Ratio calculé seulement si le numérateur et un dénominateur strictement positif sont publiés.
   const cents = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null);
@@ -360,14 +430,14 @@
       currency: "EUR",
       indicators: COMMUNE_INDICATORS.map(([id, aggregate, label, key, definition]) => {
         const r = row(latest, aggregate);
-        return { id, label, source_aggregate: aggregate, value_eur: r ? cents(pickAmount(r)) : null, value_per_capita_eur: r ? cents(pickPerCapita(r)) : null, definition };
+        return { id, label, source_aggregate: aggregate, value_eur: r ? cents(pickAmount(r)) : null, value_per_capita_eur: r ? cents(pickPerCapita(r)) : null, definition, ...indicatorQuality(id, retrievedAt) };
       }),
       calculated_indicators: [
         { id: "gross_savings_rate", label: "Taux d'épargne brute", value_percent: last.savings_rate, formula: "Épargne brute / recettes de fonctionnement × 100" },
         { id: "debt_to_gross_savings", label: "Capacité de désendettement", value_years: last.debt_years, formula: "Encours de dette / épargne brute" },
         { id: "staff_to_operating_expenses", label: "Frais de personnel / dépenses de fonctionnement", value_percent: ratioOf(last.staff_costs, last.expense, 100), formula: "Frais de personnel / dépenses de fonctionnement × 100" },
         { id: "debt_per_capita", label: "Dette par habitant", value_eur: last.debt_per_capita, formula: "Encours de dette / population de l'exercice (OFGL)" }
-      ],
+      ].map((c) => ({ ...c, ...indicatorQuality(c.id, retrievedAt) })),
       annual_series: series,
       provenance: {
         source_publisher: "OFGL — Observatoire des finances et de la gestion publique locales",
@@ -457,5 +527,5 @@
     return "unknown";
   }
 
-  return { OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
+  return { OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
 });

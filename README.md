@@ -55,6 +55,16 @@ Les sources officielles et les limites de chaque série sont répertoriées dans
 
 La recherche communale pilote désormais la section d’analyse locale : le titre, les indicateurs, les explications, les ratios et le tableau historique se mettent à jour après sélection de la commune. Les explications distinguent flux annuels et stocks, détaillent les formules et signalent les limites des comparaisons. La fiche de Fameck a servi de modèle : sa structure (indicateurs, ratios, série annuelle, provenance) est désormais produite pour **chacune des 34 875 communes** par une seule fonction, `buildCommuneDataset` (`assets/js/citoyen-lib.js`), à partir de l'API officielle de l'OFGL. La même fonction alimente l'écran, le bouton « Télécharger la fiche standard (JSON) » et le script `scripts/socle/fiche-commune.cjs <code INSEE>` (fiches de référence dans `data/communes/finances/`).
 
+**Statut, limites et dates de chaque indicateur** (depuis le 7 décembre 2026, fiche standard en schéma 2.1.0) : chaque
+indicateur de la fiche d’une commune (cartes, ratios calculés, colonnes du tableau annuel) affiche son statut de
+vérification, la date à laquelle la source a été consultée, la date de vérification à la main et « ce que ce chiffre
+ne dit pas ». Toutes les communes étant lues en direct dans l’API de l’OFGL, ces métadonnées viennent d’une seule
+fonction, `indicatorQuality` (`assets/js/citoyen-lib.js`), et valent pour les 34 875 communes. Seul ce que les données
+permettent d’affirmer est écrit : statut « Repris de la source officielle (OFGL) par lecture automatique, non vérifié à
+la main » (ou « Calculé par le site… » pour un ratio), date de consultation = date réelle de lecture de l’API (ou
+`provenance.retrieved_at` des fiches de référence), date de vérification à la main « Non consignée » (`null` dans le
+JSON) tant qu’aucune vérification n’est enregistrée. Aucun montant ni texte existant n’a été modifié.
+
 ## Socle commun des territoires
 
 `data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py` (nécessite `openpyxl`). Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
