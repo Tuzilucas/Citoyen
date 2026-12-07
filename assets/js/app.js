@@ -12,6 +12,9 @@
   const money = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
   const ratio = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   let debtData = null;
+  // Commune choisie, conservée d’une page à l’autre (voir rememberCommune).
+  const COMMUNE_KEY = "citoyen:commune";
+  let currentCommune = null;
 
   function formatDebt(value) {
     return money.format(value) + " Md€";
@@ -162,7 +165,7 @@
         title: "Sujet identifié : finances communales",
         links: [{ label: "Ouvrir les comptes des communes — OFGL", href: "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/" }, { label: "Ouvrir les comptes individuels DGFiP 2025", href: "https://www.data.gouv.fr/datasets/comptes-individuels-des-communes-fichier-global-2025" }],
         paragraphs: [
-          "Recherchez la commune en haut de page : ses comptes publiés par l'OFGL et la DGFiP s'affichent avec leurs définitions.",
+          "Recherchez la commune dans la page « Ma commune » : ses comptes publiés par l'OFGL et la DGFiP s'affichent avec leurs définitions.",
           "Pour comparer, distinguez le budget principal, les budgets annexes et les comptes consolidés. Distinguez aussi les prévisions et les comptes exécutés.",
           "Aucun verdict n'est produit sans donnée correspondant exactement à la question."
         ]
@@ -185,6 +188,8 @@
         ]
       }
     };
+    // Finances communales : la recherche de commune est sur la page « Ma commune » (lien interne en tête).
+    if (!document.getElementById("commune-form")) guidance.commune.links.unshift({ label: "Ma commune : rechercher une commune", href: pageHref("commune.html") });
     const result = guidance[topic] || guidance.unknown;
     const periodLabel = /^\d{4}-T[1-4]$/.test(period) ? lib.formatQuarter(period) : period;
     const paragraphs = period ? ["Période demandée : " + periodLabel + ".", ...result.paragraphs] : result.paragraphs;
@@ -415,11 +420,12 @@
     const meaning = paragraph(definition.definition, "municipal-metric-definition");
     const formula = paragraph("Calcul : " + definition.formula, "municipal-metric-definition");
     card.append(label, amount, context, meaning, formula);
-    if (definition.glossary && document.getElementById(definition.glossary)) {
+    if (definition.glossary) {
       const more = document.createElement("p");
       more.className = "municipal-metric-definition";
       const link = document.createElement("a");
-      link.href = "#" + definition.glossary;
+      // Le glossaire est sur la page « En savoir plus » (ancre locale s’il est dans la page).
+      link.href = document.getElementById(definition.glossary) ? "#" + definition.glossary : pageHref("en-savoir-plus.html", definition.glossary);
       link.textContent = "Définition complète dans le glossaire";
       more.appendChild(link);
       card.appendChild(more);
@@ -472,7 +478,8 @@
     const analysis = document.getElementById("commune-analysis");
     const historyWrap = document.getElementById("municipal-history-wrap");
     const history = document.getElementById("commune-history-body");
-    if (!metrics || !analysis) return;
+    // Page sans analyse détaillée (accueil) : seul le bandeau de chiffres clés reprend la commune.
+    if (!metrics || !analysis) { updateRibbonFromData(commune, data); return; }
 
     const summary = lib.summarizeOfglRecords(data.rows, data.total, commune.code);
     if (title) title.textContent = "Les finances de " + commune.nom + " (" + commune.code + ")";
@@ -524,7 +531,7 @@
       appendIndicatorQuality(article, id, retrievedAt);
       calculations.appendChild(article);
     };
-    const savingsRate = revenue !== null && revenue > 0 && savings !== null ? savings / revenue * 100 : null;
+    const savingsRate = grossSavingsRate(revenue, savings);
     const staffRate = expense !== null && expense > 0 && staff !== null ? staff / expense * 100 : null;
     const debtYears = savings !== null && savings > 0 && debt !== null ? debt / savings : null;
     addCalculation("Taux d’épargne brute", savingsRate, "Épargne brute ÷ recettes de fonctionnement × 100. C’est la part des recettes courantes mise de côté. Il ne dit pas si les services sont suffisants ni si les investissements sont utiles.", "gross_savings_rate");
@@ -615,6 +622,23 @@
     renderHistoryQuality(historyWrap, retrievedAt);
     renderDatasetTools(commune, dataset);
     updateRibbon(commune, latestYear, savings, debt, savingsRate);
+  }
+
+  // Taux d’épargne brute = épargne brute ÷ recettes de fonctionnement × 100 (recettes positives seulement).
+  function grossSavingsRate(revenue, savings) {
+    return revenue !== null && revenue > 0 && savings !== null ? savings / revenue * 100 : null;
+  }
+
+  // Accueil : mêmes valeurs que l’analyse détaillée (dernier exercice complet), reprises dans le bandeau.
+  function updateRibbonFromData(commune, data) {
+    if (!document.getElementById("ribbon-commune-savings")) return;
+    const summary = lib.summarizeOfglRecords(data.rows, data.total, commune.code);
+    if (!summary.complete || summary.latestYear === null) return;
+    const latestYear = summary.latestYear;
+    const revenue = municipalValue(data.rows, MUNICIPAL_DEFINITIONS[0], latestYear);
+    const savings = municipalValue(data.rows, MUNICIPAL_DEFINITIONS[2], latestYear);
+    const debt = municipalValue(data.rows, MUNICIPAL_DEFINITIONS[4], latestYear);
+    updateRibbon(commune, latestYear, savings, debt, grossSavingsRate(revenue, savings));
   }
 
   // Colonnes du tableau annuel sans carte au-dessus : même bloc statut, dates et limites, replié par défaut.
@@ -779,6 +803,7 @@
       }
       const fiche = lib.readDgfip(payload.results[0]);
       renderStrata(container, commune, fiche);
+      requestAnimationFrame(restoreAnchor);
       if (badge) {
         badge.textContent = "Données officielles DGFiP" + (fiche && fiche.year ? " · exercice " + fiche.year : "");
         badge.hidden = false;
@@ -819,6 +844,7 @@
         return;
       }
       renderTaux(container, commune, lib.readTaux(payload.results[0]));
+      requestAnimationFrame(restoreAnchor);
     } catch (error) {
       if (signal && signal.aborted) return;
       window.dispatchEvent(new CustomEvent("citoyen:tax-rates-loaded", { detail: { commune, rates: null } }));
@@ -830,6 +856,17 @@
     // Fiche DGFiP chargée en parallèle : sa disponibilité ne dépend pas de celle de l'OFGL.
     loadStrataComparison(commune, signal);
     loadTaux(commune, signal);
+    // Page « Ma taxe foncière » : seul le choix de la commune compte ici ; ses comptes restent sur « Ma commune »,
+    // pour que l’outil de l’avis ne soit pas repoussé loin sous la carte des comptes.
+    if (document.body && document.body.dataset.page === "taxe-fonciere") {
+      card.appendChild(paragraph("Commune choisie : ses taux de taxe foncière se chargent ci-dessous.", "commune-meta"));
+      const accounts = document.createElement("a");
+      accounts.className = "button button-secondary";
+      accounts.href = pageHref("commune.html", "analyse-communale", commune.code);
+      accounts.textContent = "Voir les comptes de " + commune.nom;
+      card.appendChild(accounts);
+      return;
+    }
     const loading = paragraph("Comptes de l’OFGL pour " + commune.nom + " : chargement…", "commune-loading");
     card.appendChild(loading);
     const selectedStatus = document.getElementById("municipal-status");
@@ -847,9 +884,11 @@
       loading.remove();
       renderCommuneFinances(card, commune, data);
       renderSelectedTerritory(commune, data);
+      requestAnimationFrame(restoreAnchor);
       const link = document.createElement("a");
       link.className = "button button-secondary";
-      link.href = "#analyse-communale";
+      // L’analyse détaillée est sur la page « Ma commune » (ancre locale si elle est dans la page).
+      link.href = document.getElementById("analyse-communale") ? "#analyse-communale" : pageHref("commune.html", "analyse-communale", commune.code);
       link.textContent = "Lire l’analyse détaillée de " + commune.nom;
       card.appendChild(link);
     } catch (error) {
@@ -1020,6 +1059,34 @@
     window.history[replace ? "replaceState" : "pushState"]({ commune: code }, "", url.toString());
   }
 
+  // Commune choisie conservée d’une page à l’autre : paramètre ?commune= (prioritaire), rappel dans
+  // sessionStorage (onglet en cours seulement) et liens entre les pages complétés. Rien n’est envoyé à un tiers.
+  const PAGE_HREF = /^(?:\.\/|index\.html|commune\.html|taxe-fonciere\.html|dette\.html|verifier\.html|en-savoir-plus\.html)(?:#.*)?$/;
+  function pageHref(file, hash, code) {
+    const commune = code || currentCommune;
+    return file + (commune ? "?commune=" + encodeURIComponent(commune) : "") + (hash ? "#" + hash : "");
+  }
+  function storedCommune() {
+    try {
+      const code = (window.sessionStorage.getItem(COMMUNE_KEY) || "").trim().toUpperCase();
+      return lib.isInseeCode(code) ? code : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  function rememberCommune(code) {
+    if (!lib.isInseeCode(code)) return;
+    currentCommune = code;
+    try { window.sessionStorage.setItem(COMMUNE_KEY, code); } catch (error) { /* stockage refusé : l’adresse suffit */ }
+    document.querySelectorAll("a[href]").forEach((a) => {
+      const original = a.dataset.pageHref || a.getAttribute("href");
+      if (!PAGE_HREF.test(original)) return;
+      a.dataset.pageHref = original;
+      const [file, hash] = original.split("#");
+      a.setAttribute("href", pageHref(file, hash, code));
+    });
+  }
+
   async function initMunicipalitySearch() {
     const form = document.getElementById("commune-form");
     const input = document.getElementById("commune-query");
@@ -1085,6 +1152,7 @@
         const loads = [];
         const open = (card, commune) => {
           writeCommuneToUrl(commune.code, fromUrl);
+          rememberCommune(commune.code);
           window.dispatchEvent(new CustomEvent("citoyen:commune-selected", { detail: { commune } }));
           return loadCommuneCard(card, commune, controller.signal);
         };
@@ -1124,14 +1192,14 @@
       search(lib.classifyCommuneQuery(input.value), false);
     });
 
-    const fromUrl = () => {
-      const code = communeFromUrl();
+    // Adresse d’abord, puis commune choisie sur une autre page du site (même onglet).
+    const fromUrl = (code) => {
       if (!code) return;
       input.value = code;
       search({ type: "insee", value: code }, true);
     };
-    window.addEventListener("popstate", fromUrl);
-    fromUrl();
+    window.addEventListener("popstate", () => fromUrl(communeFromUrl()));
+    fromUrl(communeFromUrl() || storedCommune());
   }
 
   function initGlossary() {
@@ -1244,6 +1312,8 @@
   }
 
   async function init() {
+    const knownCommune = communeFromUrl() || storedCommune();
+    if (knownCommune) rememberCommune(knownCommune);
     initMunicipalitySearch();
     initGlossary();
     initCurrentSection();
@@ -1256,33 +1326,39 @@
       // Liste des communes préchargée dès la saisie (reconnaissance de toutes les communes).
       form.addEventListener("focusin", () => { loadSearchIndex().catch(() => null); }, { once: true });
     }
-    try {
-      const response = await fetch(DATA_URL);
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      debtData = await response.json();
-      renderDebt(debtData);
-      const latest = debtData.records && debtData.records[0];
-      const ribbonDebt = document.getElementById("ribbon-debt");
-      const ribbonDebtContext = document.getElementById("ribbon-debt-context");
-      if (latest && ribbonDebt) {
-        const unit = document.createElement("abbr");
-        unit.title = "milliards d’euros";
-        unit.textContent = "Md€";
-        ribbonDebt.replaceChildren(typo(money.format(latest.debt_eur_billion)) + "\u00a0", unit);
+    // Série de dette chargée seulement sur les pages qui l’affichent ou s’en servent (accueil, dette, vérification).
+    const needsDebt = ["latest-debt", "ribbon-debt", "claim-form"].some((id) => document.getElementById(id));
+    if (needsDebt) {
+      try {
+        const response = await fetch(DATA_URL);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        debtData = await response.json();
+        renderDebt(debtData);
+        const latest = debtData.records && debtData.records[0];
+        const ribbonDebt = document.getElementById("ribbon-debt");
+        const ribbonDebtContext = document.getElementById("ribbon-debt-context");
+        if (latest && ribbonDebt) {
+          const unit = document.createElement("abbr");
+          unit.title = "milliards d’euros";
+          unit.textContent = "Md€";
+          ribbonDebt.replaceChildren(typo(money.format(latest.debt_eur_billion)) + "\u00a0", unit);
+        }
+        if (latest && ribbonDebtContext) ribbonDebtContext.textContent = typo(ratio.format(latest.debt_gdp_percent) + " % du PIB · " + lib.formatQuarter(latest.period).replace(/ /g, "\u00a0"));
+      } catch (error) {
+        const value = document.getElementById("latest-debt");
+        if (value) value.textContent = "Données indisponibles";
+        const period = document.getElementById("latest-period");
+        if (period) period.textContent = "Ouvrez le fichier source officiel pour consulter la dernière publication.";
+        const body = document.getElementById("debt-table-body");
+        if (body) body.textContent = "Impossible de charger les données. Consultez directement la source de l’INSEE.";
       }
-      if (latest && ribbonDebtContext) ribbonDebtContext.textContent = typo(ratio.format(latest.debt_gdp_percent) + " % du PIB · " + lib.formatQuarter(latest.period).replace(/ /g, "\u00a0"));
-    } catch (error) {
-      const value = document.getElementById("latest-debt");
-      if (value) value.textContent = "Données indisponibles";
-      const period = document.getElementById("latest-period");
-      if (period) period.textContent = "Ouvrez le fichier source officiel pour consulter la dernière publication.";
-      const body = document.getElementById("debt-table-body");
-      if (body) body.textContent = "Impossible de charger les données. Consultez directement la source de l’INSEE.";
     }
     await Promise.allSettled(pending);
     requestAnimationFrame(restoreAnchor);
   }
 
+  // Pages courtes, sans données à attendre : l’ancre est aussi rétablie une fois polices et images chargées.
+  window.addEventListener("load", () => requestAnimationFrame(restoreAnchor), { once: true });
   document.addEventListener("DOMContentLoaded", initMobileNavigation);
   document.addEventListener("DOMContentLoaded", init);
 })();

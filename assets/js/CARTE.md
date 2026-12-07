@@ -10,6 +10,7 @@ Scripts exécutés dans le navigateur.<!--a-->
 
 | Fichier | Description |
 |---|---|
+| `anciennes-ancres.js` | Redirige les anciennes adresses de la page unique (index.html#glossaire, #taxe-personnelle…) vers la page et l’ancre qui portent la section ; chargé par l’accueil. |
 | `app.js` | Interface du site : recherche d'une commune, affichage des indicateurs et des sources. |
 | `citoyen-lib.js` | Fonctions pures partagées par app.js (navigateur) et par les tests unitaires (Node). Aucune dépendance, aucun accès au DOM ni au réseau.<!--a--> |
 | `taxe-fonciere.js` | Outil « Comprendre ma taxe foncière » : répartition « Où va votre argent ? » et contrôle base × taux voté (calculs purs testés, affichage) ; rien n’est envoyé. |

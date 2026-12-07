@@ -202,26 +202,31 @@ test("Recherche de secours dans le socle et reconnaissance de toute commune", ()
   assert.equal(lib.detectTopic("la dette de la France est de 3 000 milliards", "auto", isCommune), "dette");
 });
 
+// Une page par porte (7 décembre 2026) : chaque contrôle lit la page qui porte le contenu.
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const lirePage = (f) => fs.readFileSync(path.join(__dirname, "../..", f), "utf8");
+
 test("Analyse communale dynamique : aucune commune n'est imposée par défaut", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
   const debt = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/indicators/dette-publique-france.json"), "utf8"));
-  const text = html.replace(/[\u00a0\u202f]/g, " ");
-  assert.ok(text.includes('id="municipal-title">Les finances de la commune recherchée'));
-  assert.ok(text.includes('id="municipal-status">En attente d’une commune'));
+  // Analyse détaillée : page « Ma commune » ; bandeau de chiffres clés : accueil.
+  const commune = lirePage("commune.html").replace(/[\u00a0\u202f]/g, " ");
+  const text = lirePage("index.html").replace(/[\u00a0\u202f]/g, " ");
+  assert.ok(commune.includes('id="municipal-title">Les finances de la commune recherchée'));
+  assert.ok(commune.includes('id="municipal-status">En attente d’une commune'));
   // Donnée absente = « Non disponible » (jamais un tiret ni un zéro), tuiles communales masquées avant la recherche.
   assert.ok(text.includes('id="ribbon-commune-savings">Non disponible'));
   assert.ok(text.includes('id="ribbon-commune-debt">Non disponible'));
   assert.ok(text.includes('id="ribbon-commune-rate">Non disponible'));
   assert.equal((text.match(/class="headline-metric headline-commune" hidden/g) || []).length, 3);
-  assert.ok(!/fameck/.test(text.replace(/Ex\. : Fameck/, "")), "aucun identifiant propre à Fameck");
-  assert.ok(text.includes('id="municipal-history-wrap" hidden'));
-  assert.ok(!/Épargne brute · Fameck|Encours de dette · Fameck|Taux d’épargne brute · Fameck/.test(text));
+  for (const f of PAGES) assert.ok(!/fameck/.test(lirePage(f).replace(/Ex\. : Fameck/, "")), f + " : aucun identifiant propre à Fameck");
+  assert.ok(commune.includes('id="municipal-history-wrap" hidden'));
+  for (const f of PAGES) assert.ok(!/Épargne brute · Fameck|Encours de dette · Fameck|Taux d’épargne brute · Fameck/.test(lirePage(f)), f);
   const d = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(debt.records[0].debt_eur_billion).replace(/[\u00a0\u202f]/g, " ");
   assert.ok(text.includes('id="ribbon-debt">' + d + ' <abbr title="milliards d’euros">Md€</abbr>'));
 });
 
 test("Glossaire : les définitions partagées reprennent mot pour mot celles de Pièces à l’appui quand elles sont disponibles", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  const html = lirePage("en-savoir-plus.html");
   const palFile = path.join(__dirname, "../../../france_2027-code-source/data/pages/pratique.json");
   if (!fs.existsSync(palFile)) return; // dépôt voisin absent : contrôle ignoré
   const norm = (t) => t.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/[\u00a0\u202f]/g, " ").replace(/\u2019/g, "'").replace(/\s+/g, " ").trim();
@@ -237,7 +242,8 @@ test("Glossaire : les définitions partagées reprennent mot pour mot celles de 
 });
 
 test("Glossaire : toutes les définitions sont dans la liste filtrable, triées", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  const html = lirePage("en-savoir-plus.html");
+  for (const f of PAGES.filter((p) => p !== "en-savoir-plus.html")) assert.ok(!/class="glossary-entry"/.test(lirePage(f)), f + " : glossaire sur une seule page");
   const list = html.slice(html.indexOf('id="glossary-list"'), html.indexOf('class="glossary-disclaimer"'));
   const all = (html.match(/class="glossary-entry"/g) || []).length;
   const inList = (list.match(/class="glossary-entry"/g) || []).length;
@@ -310,12 +316,17 @@ test("formatQuarter écrit les trimestres en toutes lettres", () => {
 });
 
 test("Formulaires : pas de bulle native (attribut required retiré), préconnexion aux trois services publics", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
-  assert.ok(!/\brequired\b/.test(html), "aucun champ required : les messages du site (aria-live) s’affichent");
-  assert.ok(/id="commune-result"[^>]*aria-live="polite"/.test(html));
-  for (const host of ["https://geo.api.gouv.fr", "https://data.ofgl.fr", "https://data.economie.gouv.fr"]) {
-    assert.ok(html.includes('<link rel="preconnect" href="' + host + '" crossorigin>'), host);
+  for (const f of PAGES) {
+    const html = lirePage(f);
+    assert.ok(!/\brequired\b/.test(html), f + " : aucun champ required : les messages du site (aria-live) s’affichent");
+    // Pages avec la recherche de commune : accueil, « Ma commune », « Ma taxe foncière ».
+    if (!/id="commune-form"/.test(html)) continue;
+    assert.ok(/id="commune-result"[^>]*aria-live="polite"/.test(html), f);
+    for (const host of ["https://geo.api.gouv.fr", "https://data.ofgl.fr", "https://data.economie.gouv.fr"]) {
+      assert.ok(html.includes('<link rel="preconnect" href="' + host + '" crossorigin>'), f + " : " + host);
+    }
   }
+  assert.deepEqual(PAGES.filter((f) => /id="commune-form"/.test(lirePage(f))), ["index.html", "commune.html", "taxe-fonciere.html"]);
 });
 
 test("Mode sombre : jetons redéfinis sous prefers-color-scheme, aucune couleur en dur hors des blocs de jetons", () => {

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La dette publique française au sens de Maastricht, trimestre par trimestre : montant, part du PIB, répartition par administration, avec les fichiers officiels de l’INSEE.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>La dette publique de la France — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/dette.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="La dette publique de la France — Information citoyenne">
+  <meta property="og:description" content="La dette publique française au sens de Maastricht, trimestre par trimestre : montant, part du PIB, répartition par administration, avec les fichiers officiels de l’INSEE.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/dette.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La dette publique de la France — Information citoyenne">
+  <meta name="twitter:description" content="La dette publique française au sens de Maastricht, trimestre par trimestre : montant, part du PIB, répartition par administration, avec les fichiers officiels de l’INSEE.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="dette.html" aria-current="page">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Échelle nationale</p>
+      <h1 id="page-title">La dette publique de la France</h1>
+      <p class="hero-copy">La dette publique trimestrielle, ce qu’elle mesure, qui la porte, et les publications de l’INSEE.</p>
+    </section>
+
+    <section id="indicateur-dette" class="section debt-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Indicateur national</p><h2>La dette publique en un coup d’œil</h2></div>
+        <span class="status status-source">Source : INSEE · valeurs relues le 22 octobre 2026</span>
+      </div>
+      <div class="debt-card">
+        <div class="debt-main">
+          <p class="metric-label">Dette publique (au sens de Maastricht)</p>
+          <p class="metric-value" id="latest-debt">Chargement…</p>
+          <p class="metric-context" id="latest-period">Chargement des données…</p>
+        </div>
+        <div class="debt-ratio">
+          <p class="metric-label">En proportion du PIB</p>
+          <p class="ratio-value" id="latest-ratio">Chargement…</p>
+          <p class="metric-context">Valeur publiée par l’INSEE pour la même période</p>
+        </div>
+      </div>
+      <div class="plain-language">
+        <span class="plain-icon" aria-hidden="true">?</span>
+        <div><strong>En clair, qu’est-ce que ça signifie ?</strong><p>C’est un stock de dette, mesuré à la fin du trimestre. Ce n’est pas le total des dépenses de l’année. La dette de Maastricht est brute : les actifs financiers ne sont pas déduits. Elle est consolidée : les dettes entre administrations publiques sont neutralisées.</p><a href="https://www.insee.fr/fr/metadonnees/definition/c1091" target="_blank" rel="noopener noreferrer">Lire la définition officielle de l’INSEE ↗<span class="visually-hidden"> (nouvel onglet)</span></a></div>
+      </div>
+      <div class="data-actions">
+        <a id="raw-debt-link" class="button button-primary" href="https://www.insee.fr/fr/statistiques/fichier/2830301/econ-gen-dette-trim-adm-pub-2.xlsx" target="_blank" rel="noopener noreferrer">Ouvrir les données brutes officielles (XLSX) ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="https://www.insee.fr/fr/statistiques/2830301" target="_blank" rel="noopener noreferrer">Consulter la page de l’INSEE ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="data/indicators/dette-publique-france.json">Voir les données utilisées par ce site (JSON)</a>
+      </div>
+      <p class="data-disclaimer">Source : Insee, données mises à jour le 29 septembre 2026. Transparence : ces valeurs sont transcrites du tableau publié par l’INSEE le 29 septembre 2026. Elles ont été relues contre cette publication le 22 octobre 2026, comme sur Pièces à l’appui, puis rapprochées automatiquement du fichier XLSX officiel le 7 décembre 2026 : les 12 trimestres sont identiques.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Série trimestrielle publiée par l’INSEE (Md€ : milliards d’euros)</caption>
+          <thead><tr><th scope="col">Période</th><th scope="col" class="numeric-cell">Dette (Md€)</th><th scope="col" class="numeric-cell">Dette (% du PIB)</th></tr></thead>
+          <tbody id="debt-table-body"><tr><td colspan="3">Chargement des observations…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="composition-dette" class="section composition-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Décryptage · 2e trimestre 2026</p><h2>Qui porte la dette publique ?</h2></div>
+        <p class="muted">Répartition de l’encours et variation sur le trimestre, d’après la publication de l’INSEE du 29 septembre 2026.</p>
+      </div>
+      <div class="composition-lead">
+        <p class="composition-number" id="net-debt-value">Chargement…</p>
+        <div><strong>Dette publique nette</strong><p id="net-debt-context">Après prise en compte de certains actifs financiers.</p></div>
+      </div>
+      <div class="composition-table-wrap">
+        <table>
+          <caption>Dette brute consolidée par sous-secteur, fin du 2e trimestre 2026 (Md€)</caption>
+          <thead><tr><th scope="col">Administration</th><th scope="col" class="numeric-cell">Encours</th><th scope="col" class="numeric-cell">Variation sur le trimestre</th><th scope="col" class="numeric-cell">Part de la dette brute</th></tr></thead>
+          <tbody id="composition-table-body"><tr><td colspan="4">Chargement des données…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="composition-notes">
+        <article><span class="composition-tag">Plus forte hausse</span><strong>État</strong><p>La contribution de l’État augmente de <b>53,0 Md€</b>, sur une hausse totale de dette brute de 59,6 Md€.</p></article>
+        <article><span class="composition-tag">En baisse</span><strong>Administrations locales</strong><p>Leur contribution à la dette publique diminue de <b>1,7 Md€</b> au 2e trimestre.</p></article>
+        <article><span class="composition-tag">À ne pas confondre</span><strong>Dette nette ≠ dette brute</strong><p>La dette nette atteint 3 366,8 Md€ et augmente de 68,2 Md€, notamment avec la baisse de trésorerie publique.</p></article>
+      </div>
+      <p class="composition-source">Note de calcul : les montants par sous-secteur sont publiés arrondis au dixième. Leur somme (3 595,6 Md€) diffère donc de 0,1 Md€ du total publié (3 595,5 Md€). C’est un écart d’arrondi, pas un montant ajouté. Source : Insee, <a href="https://www.insee.fr/fr/statistiques/9053525" target="_blank" rel="noopener noreferrer">Informations rapides n° 239, 29 septembre 2026 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>. Encours et variations par sous-secteur relus contre cette publication le 22 octobre 2026. Le rapprochement automatique avec le fichier XLSX reste à faire. <a href="data/indicators/dette-publique-composition-2026-T2.json">Données utilisées (JSON)</a>.</p>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="dette.html" aria-current="page">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+  </footer>
+</body>
+</html>

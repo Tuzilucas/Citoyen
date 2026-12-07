@@ -434,7 +434,8 @@ td {
   font-weight: 600;
   text-decoration: none;
 }
-/* Section en cours : pastille lilas, texte indigo (6,7:1). */
+/* Page ou section en cours : pastille lilas, texte indigo (6,7:1). */
+.site-header nav a[aria-current="page"],
 .site-header nav a[aria-current="location"] {
   background: var(--color-lilac);
   color: var(--color-accent);
@@ -577,7 +578,6 @@ td {
 .headline-metric:active,
 .headline-call:active,
 .site-header nav a:active,
-.hero-guide a:active,
 .glossary-entry summary:active {
   opacity: 0.8;
 }
@@ -675,9 +675,6 @@ dd {
   padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
   background: var(--color-paper);
 }
-.hero-guide {
-  display: none;
-}
 @media (min-width: 1024px) {
   .hero {
     display: grid;
@@ -688,75 +685,16 @@ dd {
   .hero > * {
     grid-column: 1;
   }
-  .hero > .hero-guide {
-    display: block;
+  /* Accueil : l’illustration occupe la colonne de droite, à côté du titre et de la recherche. */
+  .hero > .hero-visual {
     grid-column: 2;
     grid-row: 1 / span 6;
     align-self: start;
     margin-top: var(--space-2);
   }
-  .hero-link-debt {
-    display: none;
-  }
-}
-/* « Ce que vous trouverez » : carte blanche. */
-.hero-guide {
-  padding: var(--space-5) var(--space-5) var(--space-2);
-  border: var(--rule);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-.hero-guide h2 {
-  margin: 0 0 var(--space-2);
-  font-size: 1.375rem;
-  line-height: 1.15;
-}
-.hero-guide ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: guide;
-}
-.hero-guide li {
-  counter-increment: guide;
-  border-top: var(--rule);
-}
-.hero-guide a {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  column-gap: var(--space-2);
-  padding: var(--space-3) 0;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-.hero-guide a::before {
-  content: counter(guide, decimal-leading-zero);
-  grid-row: 1 / span 2;
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-lead);
-  font-weight: 850;
-  font-stretch: var(--stretch-figure);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.35;
-}
-.hero-guide strong {
-  color: var(--color-link);
-  font-size: var(--text-body-sm);
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.hero-guide span {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-}
-@media (hover: hover) {
-  .hero-guide a:hover strong {
-    text-decoration-thickness: 2px;
+  /* Autres pages : en-tête de page sur une colonne (titre, phrase d’introduction, recherche éventuelle). */
+  .hero.page-hero {
+    display: block;
   }
 }
 .hero h1 {
@@ -1811,7 +1749,7 @@ select,
 .site-footer a {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: var(--control-h);
   color: var(--color-link);
   font-size: var(--text-body-sm);
   font-weight: 600;
@@ -2078,7 +2016,7 @@ select,
   .brand { min-width: 0; flex: 1 1 auto; }
   .brand strong { font-size: .98rem; }
   .brand-logo { width: 34px; height: 34px; }
-  .nav-toggle { min-height: 2.6rem; }
+  .nav-toggle { min-height: var(--control-h); }
   .hero { padding: 1.5rem .85rem 1.2rem; }
   .hero h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.08; }
   .hero-copy { font-size: 1rem; }
@@ -2197,9 +2135,6 @@ button:disabled,
 @media (min-width: 1024px) {
   .hero-visual {
     max-width: 44rem;
-  }
-  .hero-guide {
-    padding-top: var(--space-4);
   }
   .territory-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2353,4 +2288,61 @@ button:disabled,
   .tax-legend-item .tax-legend-label { grid-row: 1 / span 2; align-self: center; overflow-wrap: normal; }
   .tax-legend-amount { grid-column: 3; grid-row: 1; }
   .tax-legend-share { grid-column: 3; grid-row: 2; font-size: var(--text-sm); }
+}
+
+/* ---------- Une page par porte (7 décembre 2026) ---------- */
+/* Liens secondaires de l’en-tête de page : cible de 44 px au moins. */
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+/* En-tête des pages intérieures : un peu moins haut que l’accueil. */
+.page-hero {
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: var(--rule);
+}
+.page-hero .hero-copy {
+  max-width: var(--measure);
+}
+.page-hero .hero-copy:last-child {
+  margin-bottom: 0;
+}
+/* Pied de page : liens vers toutes les pages, sur deux colonnes dès que la largeur le permet. */
+.footer-links {
+  gap: 0;
+}
+@media (min-width: 620px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: start;
+    column-gap: var(--space-6);
+  }
+  /* Le site associé, plus long, occupe toute la largeur. */
+  .footer-links li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+/* « Ma commune » : renvoi vers les taux de la taxe foncière, déplacés sur leur page. */
+.strata-next {
+  margin: var(--space-4) 0 var(--space-5);
+  font-weight: 600;
+}
+.strata-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+/* « Ma taxe foncière » : l’outil n’est plus imbriqué dans la comparaison de strate. */
+.personal-tax-page .personal-tax-section {
+  margin: 0;
+}
+.personal-tax-section h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: var(--stretch-title);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.1;
 }

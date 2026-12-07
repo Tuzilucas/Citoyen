@@ -27,7 +27,7 @@ Depuis le 23 octobre 2026, ce dépôt public est le dépôt vivant du projet ; l
 
 ## Architecture
 Site statique sans étape de construction ni framework, publié par GitHub Pages (https://tuzilucas.github.io/Citoyen/), sans backend ni secret :
-- `index.html` : page unique ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
+- Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
 - `assets/js/citoyen-lib.js` : fonctions pures partagées par le navigateur et les tests (aucun accès au DOM ni au réseau), dont `buildCommuneDataset`, qui produit la fiche standard de chaque commune.
 - `assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » (les montants saisis restent dans le navigateur).
 - `data/entities.json` et `data/entities/` : socle commun de toutes les communes ; `data/communes/finances/` : fiches de référence ; `data/indicators/` : indicateurs nationaux ; `data/sources.json` : registre des sources et de leur statut de vérification.

@@ -28,9 +28,14 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `LICENSE` | Licence<!--a--> |
 | `README.md` | Information citoyenne — site public<!--a--> |
 | `carte.json` | Données JSON<!--a--> |
-| `index.html` | Page « Information citoyenne — Finances publiques, sources à l’appui »<!--a--> |
+| `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
+| `dette.html` | Page « Dette publique » : dette de Maastricht trimestrielle (INSEE) et sa répartition par administration. |
+| `en-savoir-plus.html` | Page « En savoir plus » : données brutes, glossaire (48 définitions), méthode et limites actuelles. |
+| `index.html` | Accueil : titre, recherche de commune, lien « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes ; redirige les anciennes ancres de la page unique. |
 | `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
+| `taxe-fonciere.html` | Page « Ma taxe foncière » : recherche, outil « Comprendre ma taxe foncière » et taux par bénéficiaire (DGFiP). |
+| `verifier.html` | Page « Vérifier un chiffre entendu » : comparaison d’une affirmation à la donnée officielle, sans verdict. |
 
 ## Contenu décrit ici
 

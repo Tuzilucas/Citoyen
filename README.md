@@ -14,6 +14,34 @@ dans la même palette. Les états de validation restent explicites et leurs coul
 L’image d’aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les
 réseaux n’affichant pas d’aperçu SVG.
 
+## Structure du site
+
+Depuis le 7 décembre 2026 (décision du propriétaire), le site n’est plus une page unique de 11 500 px : une page par
+grande porte, au même en-tête, au même pied de page et au même thème clair et sombre.
+
+| Page | Contenu |
+|---|---|
+| `index.html` (accueil) | Titre, recherche de commune, lien secondaire « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes (Ma commune, Ma taxe foncière, la dette de la France). |
+| `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale`), comparaison avec la strate (`#comparaison-strate`). |
+| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle`), taux par bénéficiaire (`#taux-fonciers`). |
+| `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
+| `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
+| `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
+
+- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus ; la page courante porte
+  `aria-current="page"`. Le pied de page mène à toutes les pages.
+- Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
+  titres de page, descriptions et liens internes ont changé.
+- La commune choisie suit le visiteur d’une page à l’autre : paramètre d’adresse `?commune=<code INSEE>` (prioritaire),
+  porté par les liens entre pages, et rappel dans `sessionStorage` (onglet en cours seulement, rien n’est envoyé).
+- Les anciennes adresses (`index.html#glossaire`, `#indicateur-dette`, `#taxe-personnelle`, une définition du
+  glossaire…) sont redirigées vers la bonne page et la bonne ancre par `assets/js/anciennes-ancres.js`.
+- Chaque page a son titre, sa description, son adresse canonique et ses métadonnées Open Graph et Twitter (même image
+  d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ». Pas de `sitemap.xml` ni de `robots.txt` :
+  un `robots.txt` placé sous `/Citoyen/` ne serait pas lu par les moteurs (il doit être à la racine du domaine).
+- Contrôles : `tests/unit/pages.test.cjs` et, dans la recette, `PAGE-LOAD`, `PAGE-H1`, `PAGE-320` (chaque page en
+  clair et en sombre à 320 px), `NAV-PAGES`, `NAV-COMMUNE`, `NAV-REDIRECT`, `DARK-CONTRAST` par page.
+
 ## Chiffres disponibles
 
 La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publique brute atteint **3 595,5 Md€**, soit **119,0 % du PIB**. La dette publique nette s’établit à **3 366,8 Md€** (111,4 % du PIB). La dette brute augmente de **59,6 Md€** sur le trimestre ; la contribution de l’État progresse de 53,0 Md€, tandis que celle des administrations publiques locales baisse de 1,7 Md€. La série trimestrielle (montants et % du PIB) a été rapprochée automatiquement du fichier XLSX de l’INSEE le 7 décembre 2026 (12 trimestres identiques) et sa publication validée par le propriétaire ; la répartition par administration reste transcrite de la publication, sans rapprochement automatique de son fichier XLSX. Les données de détail sont dans `data/indicators/dette-publique-composition-2026-T2.json`.
@@ -41,7 +69,7 @@ L’outil « Comprendre ma taxe foncière » (refait le 7 décembre 2026) répon
 - **Résultat** : une barre empilée (Commune, Intercommunalité, Ordures ménagères, Autres, Frais de gestion de l’État, part non détaillée), doublée d’une liste en euros et en %, puis une phrase sur la méthode et une sur l’écart avec le montant de l’avis.
 - **Règles de calcul, colonne par colonne et dans cet ordre** : 1) cotisation recopiée de l’avis ; 2) sinon « Base » × taux publié par la DGFiP ; 3) sinon part du montant non recopié répartie selon les taux publiés, avec une base estimée = montant ÷ Σ taux × (1 + frais). Frais de gestion de l’État (art. 1641 du CGI) : 3 % commune, intercommunalité, GEMAPI ; 8 % syndicats, ordures ménagères, TASA ; 9 % taxes spéciales. Un taux non publié est signalé et n’est jamais compté comme zéro.
 - **Contrôle** (base et cotisation communale saisies) : « Base » × taux voté publié comparé à la cotisation, à ± 1 € (arrondis de l’avis) : « conforme au taux voté » ou « écart de N €, à vérifier » avec les causes possibles (harmonisation des taux, locaux professionnels, année différente). Si l’année de l’avis diffère de celle des taux, le contrôle n’est pas fait. Aucun verdict sur le niveau de la taxe.
-- Les montants saisis restent dans le navigateur ; le résultat cite la source des taux (DGFiP, « Fiscalité locale des particuliers », exercice et date de consultation). Calculs testés dans `tests/unit/taxe-fonciere.test.cjs`, parcours complet (Fameck, 320 px, clair et sombre) dans la recette (`TAXE-CLAIR`, `TAXE-SOMBRE`).
+- Les montants saisis restent dans le navigateur ; le résultat cite la source des taux (DGFiP, « Fiscalité locale des particuliers », exercice et date de consultation). Calculs testés dans `tests/unit/taxe-fonciere.test.cjs`, parcours complet (Fameck, 320 px, clair et sombre) dans la recette (`TAXE-CLAIR`, `TAXE-SOMBRE`). Page dédiée : `taxe-fonciere.html`.
 
 ## Tests
 

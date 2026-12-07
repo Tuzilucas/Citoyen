@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "3fc67c7027d03a636ea6e9dac6756bd19305324dade5a34cb583105416667f36",
+  "source_sha256": "a26e18b1d38f04ada62feec6719d52a8e5275f1fba8082f6d3b6304266d816a4",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -210,10 +210,10 @@
       "bloquante": false
     },
     {
-      "id": "architecture-index-html-page-unique-assets-css-app-cs",
+      "id": "architecture-six-pages-une-par-porte-index-html-accue",
       "section": "Architecture",
       "ligne": 30,
-      "texte": "`index.html` : page unique ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
+      "texte": "Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
       "controle": null,
       "testee": true,
       "couverte": true,

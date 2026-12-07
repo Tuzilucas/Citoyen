@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>Ma taxe foncière — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/taxe-fonciere.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="Ma taxe foncière — Information citoyenne">
+  <meta property="og:description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/taxe-fonciere.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ma taxe foncière — Information citoyenne">
+  <meta name="twitter:description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Services publics interrogés lors d’une recherche de commune : connexion ouverte à l’avance. -->
+  <link rel="preconnect" href="https://geo.api.gouv.fr" crossorigin>
+  <link rel="preconnect" href="https://data.ofgl.fr" crossorigin>
+  <link rel="preconnect" href="https://data.economie.gouv.fr" crossorigin>
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/taxe-fonciere.js" defer></script>
+</head>
+<body data-page="taxe-fonciere">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html" aria-current="page">Ma taxe foncière</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section id="communes" class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Échelle locale</p>
+      <h1 id="page-title">Ma taxe foncière</h1>
+      <p class="hero-copy">Qui perçoit quoi sur l’avis : commune, intercommunalité, syndicats. Recopiez un ou deux chiffres de votre avis : vous verrez où va votre argent.</p>
+      <form id="commune-form" class="commune-form">
+        <label for="commune-query">Nom, code postal ou code INSEE</label>
+        <div class="commune-search-row">
+          <input id="commune-query" name="commune" type="search" placeholder="Ex. : Fameck, 57290 ou 57206" autocomplete="off" aria-describedby="commune-hint">
+          <button class="button button-primary" type="submit">Rechercher</button>
+        </div>
+        <p class="form-hint" id="commune-hint">Pour chaque commune, le site affiche les comptes publiés par l’<abbr title="Observatoire des finances et de la gestion publique locales">OFGL</abbr> et la <abbr title="Direction générale des finances publiques">DGFiP</abbr> quand ils existent. Sinon, il l’indique.</p>
+      </form>
+      <div id="commune-result" class="commune-result" aria-live="polite" hidden></div>
+    </section>
+
+    <div class="section personal-tax-page">
+      <section id="taxe-personnelle" class="personal-tax-section" aria-labelledby="personal-tax-title">
+        <div class="section-heading personal-tax-heading">
+          <div><p class="eyebrow">Votre avis d’imposition</p><h2 id="personal-tax-title">Comprendre ma taxe foncière</h2></div>
+          <span class="status status-review" id="personal-tax-commune-status">Choisissez une commune</span>
+        </div>
+        <p class="personal-tax-intro">Recopiez un ou deux chiffres de votre avis : vous verrez où va votre argent.</p>
+        <div class="personal-tax-selected" aria-live="polite">
+          <span>Commune sélectionnée</span>
+          <strong id="personal-tax-commune">Aucune commune sélectionnée</strong>
+          <small id="personal-tax-rate-year">Les taux officiels seront chargés après le choix de la commune.</small>
+        </div>
+        <figure class="tax-schema" aria-labelledby="tax-schema-title">
+          <figcaption id="tax-schema-title"><strong>Où lire les chiffres sur l’avis</strong> <span>Schéma simplifié, pas la reproduction d’un avis : la mise en page réelle peut différer.</span></figcaption>
+          <div class="tax-schema-sheet" aria-hidden="true">
+            <div class="tax-schema-grid">
+              <span class="tax-schema-head"></span><span class="tax-schema-head tax-schema-col">Commune</span><span class="tax-schema-head">Autres colonnes</span><span class="tax-schema-head">Total des cotisations</span>
+              <span class="tax-schema-row">Taux 2026</span><span class="tax-schema-cell"><i></i></span><span class="tax-schema-cell"><i></i></span><span class="tax-schema-cell"></span>
+              <span class="tax-schema-row">Base</span><span class="tax-schema-cell tax-schema-mark"><b>2</b></span><span class="tax-schema-cell"><i></i></span><span class="tax-schema-cell"></span>
+              <span class="tax-schema-row">Cotisation</span><span class="tax-schema-cell tax-schema-mark"><b>3</b></span><span class="tax-schema-cell"><i></i></span><span class="tax-schema-cell"><i></i></span>
+            </div>
+            <div class="tax-schema-foot"><span>Frais de gestion de la fiscalité directe locale</span><i></i></div>
+            <div class="tax-schema-foot tax-schema-total tax-schema-mark"><span>Montant de votre impôt</span><b>1</b></div>
+          </div>
+          <ol class="tax-schema-keys">
+            <li><b aria-hidden="true">1</b><span>Case « Montant de votre impôt » : le seul chiffre obligatoire.</span></li>
+            <li><b aria-hidden="true">2</b><span>Ligne « Base », colonne « Commune » (tableau de calcul, en général page 2).</span></li>
+            <li><b aria-hidden="true">3</b><span>Ligne « Cotisation », colonne « Commune » : facultatif, pour le contrôle.</span></li>
+          </ol>
+          <p class="tax-schema-where">Avis en ligne : <a href="https://www.impots.gouv.fr/" target="_blank" rel="noopener noreferrer">impots.gouv.fr<span class="visually-hidden"> (nouvel onglet)</span></a>, espace particulier, rubrique « Documents ».</p>
+        </figure>
+        <form id="personal-tax-form" class="personal-tax-form" novalidate>
+          <div class="personal-tax-fields personal-tax-fields-primary">
+            <div class="personal-tax-field-main">
+              <label for="personal-tax-total"><b class="tax-key" aria-hidden="true">1</b> Montant de votre impôt (€) <span class="tax-mandatory">obligatoire</span></label>
+              <input id="personal-tax-total" name="total" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 1 250">
+            </div>
+            <div class="personal-tax-field-main">
+              <label for="personal-tax-base"><b class="tax-key" aria-hidden="true">2</b> « Base », colonne « Commune » (€) <span class="tax-facultative">facultatif, plus précis</span></label>
+              <input id="personal-tax-base" name="base" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 1 800">
+            </div>
+            <div class="personal-tax-field-year">
+              <label for="personal-tax-year">Année de l’avis</label>
+              <select id="personal-tax-year" name="year">
+                <option value="2026">2026</option><option value="2025" selected>2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option>
+              </select>
+            </div>
+          </div>
+          <details class="personal-tax-details">
+            <summary>Ajouter le détail de mon avis (facultatif)</summary>
+            <p class="personal-tax-details-hint">Ligne « Cotisation » de chaque colonne. Laissez vide une colonne vide sur votre avis.</p>
+            <div class="personal-tax-fields">
+              <div><label for="personal-tax-commune-amount"><b class="tax-key" aria-hidden="true">3</b> Cotisation « Commune » (€)</label><input id="personal-tax-commune-amount" name="communeAmount" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-epci-amount">Cotisation « Intercommunalité » (€)</label><input id="personal-tax-epci-amount" name="epciAmount" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-teom">Cotisation « Taxe ordures ménagères » (€)</label><input id="personal-tax-teom" name="teom" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-syndicat">Cotisation « Syndicat de communes » (€)</label><input id="personal-tax-syndicat" name="syndicatAmount" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-tse">Cotisation « Taxes spéciales » (€)</label><input id="personal-tax-tse" name="tseAmount" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-gemapi">Cotisation « Taxe GEMAPI » (€)</label><input id="personal-tax-gemapi" name="gemapiAmount" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-frais">« Frais de gestion de la fiscalité directe locale » (€)</label><input id="personal-tax-frais" name="frais" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div><label for="personal-tax-previous">Montant de votre impôt l’an dernier (€)</label><input id="personal-tax-previous" name="previous" type="text" inputmode="decimal" autocomplete="off"></div>
+            </div>
+          </details>
+          <button class="button button-primary personal-tax-submit" type="submit">Voir où va mon argent</button>
+          <p class="form-hint">Vos montants restent dans votre navigateur : ils ne sont ni enregistrés ni envoyés.</p>
+        </form>
+        <div id="personal-tax-result" class="personal-tax-result" aria-live="polite" tabindex="-1" hidden></div>
+        <details class="municipal-source-note personal-tax-method">
+          <summary>Comment ce calcul est fait ?</summary>
+          <ul>
+            <li>Sur l’avis, chaque cotisation = « Base » × taux de la colonne ; l’avis arrondit à l’euro, d’où une tolérance de ± 1 €.</li>
+            <li>Ordre de calcul : vos cotisations recopiées ; sinon votre « Base » × taux publiés ; sinon votre montant réparti selon les taux publiés (base estimée = montant ÷ somme des taux majorés des frais).</li>
+            <li>Frais de gestion de l’État, sur les cotisations : 3 % commune, intercommunalité et GEMAPI ; 8 % syndicats et ordures ménagères ; 9 % taxes spéciales (<a href="https://bofip.impots.gouv.fr/bofip/5995-PGP.html/identifiant=BOI-IF-AUT-40-20211220" target="_blank" rel="noopener noreferrer">BOFiP<span class="visually-hidden"> (nouvel onglet)</span></a>).</li>
+            <li>Taux publiés : taux votés (DGFiP). Après une fusion de communes ou d’intercommunalités, le taux de l’avis peut différer un temps ; la taxe ordures ménagères peut avoir plusieurs taux selon la zone.</li>
+            <li>Cet outil ne juge pas le niveau de votre taxe : il ne connaît ni votre bien ni vos exonérations. <a href="https://www.impots.gouv.fr/particulier/questions/je-souhaite-contester-le-montant-de-ma-taxe-fonciere-comment-faire" target="_blank" rel="noopener noreferrer">Contester sa taxe foncière<span class="visually-hidden"> (nouvel onglet)</span></a>.</li>
+          </ul>
+        </details>
+        <details class="municipal-source-note personal-tax-public">
+          <summary>Taux publiés pour votre commune</summary>
+          <div id="personal-tax-public-rates" class="personal-tax-rate-grid" aria-live="polite">
+            <p class="personal-tax-empty">Sélectionnez une commune pour afficher ses taux.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <section id="taux-fonciers" class="section strata-section" aria-labelledby="taux-title">
+      <div class="section-heading">
+        <div><h2 id="taux-title">Sur l’avis de taxe foncière : qui reçoit quoi</h2></div>
+      </div>
+      <div id="taux-content" aria-live="polite"><p>Choisissez une commune pour afficher les taux de chaque bénéficiaire.</p></div>
+      <div class="municipal-source-note">
+        <strong>Sources des taux</strong>
+        <p>Sources : <a href="https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-directe-locale/principes-generaux-de-la-fiscalite-directe-locale" target="_blank" rel="noopener noreferrer">principes de la fiscalité directe locale ↗<span class="visually-hidden"> (nouvel onglet)</span></a> · <a href="https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/" target="_blank" rel="noopener noreferrer">DGFiP — taux de fiscalité locale des particuliers ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+      </div>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html" aria-current="page">Ma taxe foncière</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+  </footer>
+</body>
+</html>

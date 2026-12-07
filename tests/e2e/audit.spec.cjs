@@ -29,6 +29,16 @@ function startServer() {
   });
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
 }
+// Une page par porte (7 décembre 2026) : accueil, Ma commune, Ma taxe foncière, Dette publique, Vérifier, En savoir plus.
+const SITE = "https://tuzilucas.github.io/Citoyen/";
+const PAGES = [
+  { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/ },
+  { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/ },
+  { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/ },
+  { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/ },
+  { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/ },
+  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ }
+];
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -230,17 +240,20 @@ async function overflow(page) {
     await context.close();
   }
 
-  // 2. Ancres de navigation.
-  {
+  // 2. Ancres de navigation (chaque page).
+  const outlines = [];
+  const metas = [];
+  for (const pg of PAGES) {
     const { context, page } = await newPage(browser, { width: 1280, height: 900 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(BASE + pg.file, { waitUntil: "networkidle" });
     const hrefs = await page.$$eval("a[href^='#']", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
     const missing = [];
     for (const h of hrefs) if (!(await page.$(h))) missing.push(h);
-    record("NAV-ANCHORS", "Toutes les ancres internes ont une cible", "1280", missing.length ? "ÉCHOUÉ" : "VALIDÉ", `${hrefs.length} ancres, cibles manquantes=${missing.join(",") || "aucune"}`);
+    record("NAV-ANCHORS", "Toutes les ancres internes ont une cible (" + pg.name + ")", "1280", missing.length ? "ÉCHOUÉ" : "VALIDÉ", `${hrefs.length} ancres, cibles manquantes=${missing.join(",") || "aucune"}`);
+    if (pg.name === "savoir") {
     const fresh = await context.newPage();
     await fresh.route("**/*", (r) => (r.request().url().startsWith(BASE) ? r.continue() : r.abort()));
-    await fresh.goto(BASE + "#glossaire", { waitUntil: "networkidle" });
+    await fresh.goto(BASE + "en-savoir-plus.html#glossaire", { waitUntil: "networkidle" });
     await fresh.waitForTimeout(800);
     const y0 = await fresh.evaluate(() => Math.round(document.getElementById("glossaire").getBoundingClientRect().top));
     record("NAV-DEEPLINK", "Ouverture directe de l'URL #glossaire", "1280", Math.abs(y0) < 120 ? "VALIDÉ" : "ÉCHOUÉ", `haut de #glossaire à ${y0}px après chargement des données`);
@@ -250,41 +263,56 @@ async function overflow(page) {
     await fresh.close();
     record("NAV-RELOAD", "Rechargement sur #glossaire conserve la position", "1280", Math.abs(y) < 120 ? "VALIDÉ" : "ÉCHOUÉ", `haut de #glossaire à ${y}px du haut de fenêtre`);
     // Ancres sur mobile : la cible arrive sous l’en-tête collant, ni cachée dessous ni loin plus bas.
-    for (const anchor of ["#glossaire", "#analyse-communale", "#indicateur-dette"]) {
+    for (const [file, anchor] of [["en-savoir-plus.html", "#glossaire"], ["commune.html", "#analyse-communale"], ["dette.html", "#indicateur-dette"]]) {
       const mob = await browser.newPage({ viewport: { width: 360, height: 640 } });
       await mob.route("**/*", (r) => (r.request().url().startsWith(BASE) ? r.continue() : r.abort()));
-      await mob.goto(BASE + anchor, { waitUntil: "networkidle" });
+      await mob.goto(BASE + file + anchor, { waitUntil: "networkidle" });
       await mob.waitForTimeout(600);
       const pos = await mob.evaluate((sel) => ({ top: Math.round(document.querySelector(sel).getBoundingClientRect().top), header: Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom) }), anchor);
       await mob.close();
-      record("NAV-ANCHOR-MOBILE", "Ancre " + anchor + " visible sous l’en-tête collant", "360", pos.top >= pos.header - 1 && pos.top < pos.header + 60 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(pos));
+      record("NAV-ANCHOR-MOBILE", "Ancre " + file + anchor + " visible sous l’en-tête collant", "360", pos.top >= pos.header - 1 && pos.top < pos.header + 60 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(pos));
+    }
     }
     const locals = await page.$$eval("a[href]:not([href^='#']):not([href^='http'])", (as) => as.map((a) => a.href));
     const broken = [];
     for (const u of locals) { const r = await page.request.get(u); if (r.status() !== 200) broken.push(u + " " + r.status()); }
-    record("NAV-LOCAL-LINKS", "Liens locaux (JSON, accueil) répondent 200", "1280", broken.length ? "ÉCHOUÉ" : "VALIDÉ", `${locals.length} liens, en échec=${broken.join(",") || "aucun"}`);
+    record("NAV-LOCAL-LINKS", "Liens locaux (pages, JSON) répondent 200 (" + pg.name + ")", "1280", broken.length ? "ÉCHOUÉ" : "VALIDÉ", `${locals.length} liens, en échec=${broken.join(",") || "aucun"}`);
     const ext = await page.$$eval("a[href^='http']", (as) => as.map((a) => ({ href: a.href, target: a.target, rel: a.rel })));
     const noTarget = ext.filter((a) => a.target !== "_blank").map((a) => a.href);
     const unsafe = ext.filter((a) => a.target === "_blank" && !/noopener/.test(a.rel));
-    record("SEC-EXTLINKS", "Liens externes target=_blank ont rel=noopener", "1280", unsafe.length ? "ÉCHOUÉ" : "VALIDÉ", `${ext.length} liens externes ; sans nouvel onglet : ${noTarget.join(", ") || "aucun"}`);
+    record("SEC-EXTLINKS", "Liens externes target=_blank ont rel=noopener (" + pg.name + ")", "1280", unsafe.length ? "ÉCHOUÉ" : "VALIDÉ", `${ext.length} liens externes ; sans nouvel onglet : ${noTarget.join(", ") || "aucun"}`);
     // Structure
     const outline = await page.$$eval("h1,h2,h3", (hs) => hs.map((h) => h.tagName + ":" + h.textContent.trim().slice(0, 40)));
-    fs.writeFileSync(path.join(OUT, "titres.txt"), outline.join("\n"));
+    outlines.push("== " + (pg.file || "index.html"), ...outline);
     const h1 = outline.filter((t) => t.startsWith("H1")).length;
-    record("A11Y-H1", "Un seul h1", "1280", h1 === 1 ? "VALIDÉ" : "ÉCHOUÉ", `${h1} h1 ; plan dans titres.txt`);
+    record("A11Y-H1", "Un seul h1 (" + pg.name + ")", "1280", h1 === 1 ? "VALIDÉ" : "ÉCHOUÉ", `${h1} h1 ; plan dans titres.txt`);
     const og = await page.$$eval("meta[property^='og:'],meta[name^='twitter:'],link[rel=canonical]", (m) => m.length);
-    record("SEO-OG", "Métadonnées de partage (Open Graph / canonical)", "1280", og ? "VALIDÉ" : "ÉCHOUÉ", `${og} balise(s)`);
+    const meta = await page.evaluate(() => {
+      const c = (sel) => (document.querySelector(sel) || {}).content || "";
+      return { title: document.title, description: c("meta[name=description]"), canonical: (document.querySelector("link[rel=canonical]") || {}).href || "",
+        ogUrl: c("meta[property='og:url']"), ogTitle: c("meta[property='og:title']"), ogImage: c("meta[property='og:image']"), w: c("meta[property='og:image:width']"),
+        h: c("meta[property='og:image:height']"), alt: c("meta[property='og:image:alt']"), tw: c("meta[name='twitter:image']"), card: c("meta[name='twitter:card']") };
+    });
+    metas.push(meta);
+    const metaOk = og && pg.title.test(meta.title) && meta.description.length > 40 && meta.canonical === SITE + pg.file && meta.ogUrl === meta.canonical && meta.ogTitle === meta.title
+      && meta.ogImage === SITE + "assets/img/apercu-information-citoyenne.png" && meta.tw === meta.ogImage && meta.w === "1200" && meta.h === "630" && meta.alt.length > 20 && meta.card === "summary_large_image";
+    record("SEO-OG", "Métadonnées de partage : titre, description, canonical absolu, Open Graph et Twitter (" + pg.name + ")", "1280", metaOk ? "VALIDÉ" : "ÉCHOUÉ", `${og} balise(s) ; ` + JSON.stringify(meta).slice(0, 240));
     await page.keyboard.press("Tab");
     const first = await page.evaluate(() => document.activeElement.className + " " + document.activeElement.textContent.trim());
     const skipVisible = await page.evaluate(() => document.activeElement.getBoundingClientRect().left >= 0);
-    record("A11Y-SKIP", "Premier Tab = lien d'évitement visible", "1280", /skip-link/.test(first) && skipVisible ? "VALIDÉ" : "ÉCHOUÉ", first);
+    record("A11Y-SKIP", "Premier Tab = lien d'évitement visible (" + pg.name + ")", "1280", /skip-link/.test(first) && skipVisible ? "VALIDÉ" : "ÉCHOUÉ", first);
     await context.close();
   }
+  fs.writeFileSync(path.join(OUT, "titres.txt"), outlines.join("\n"));
+  {
+    const unique = (k) => new Set(metas.map((m) => m[k])).size === metas.length;
+    record("SEO-UNIQUE", "Chaque page a son titre, sa description et son adresse canonique", "1280", unique("title") && unique("description") && unique("canonical") ? "VALIDÉ" : "ÉCHOUÉ", metas.map((m) => m.title).join(" | "));
+  }
 
-  // 3. Glossaire.
+  // 3. Glossaire (page « En savoir plus »).
   {
     const { context, page } = await newPage(browser, { width: 1280, height: 900 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(BASE + "en-savoir-plus.html", { waitUntil: "networkidle" });
     const total = await page.$$eval(".glossary-entry", (e) => e.length);
     const inList = await page.$$eval("#glossary-list .glossary-entry", (e) => e.length);
     const initCount = await page.textContent("#glossary-count");
@@ -304,10 +332,11 @@ async function overflow(page) {
     await context.close();
   }
 
-  // 4. Recherche de communes (réponses simulées).
+  // 4. Recherche de communes (réponses simulées), page « Ma commune ».
+  const COMMUNE = BASE + "commune.html";
   async function communeCase(id, label, query, opts, check) {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, opts);
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", query);
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(400 + (opts.delayMs || 0) * 3);
@@ -343,7 +372,7 @@ async function overflow(page) {
   // geo.api.gouv.fr muet (aucune réponse) : bascule sur data/entities/recherche.json en 4 s environ.
   {
     const { context, page } = await newPage(browser, { width: 390, height: 844 }, { geoHangMs: 15000, ofgl: "fields_euros_par_habitant" });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     const t0 = Date.now();
     await page.click("#commune-form button[type=submit]");
@@ -355,7 +384,7 @@ async function overflow(page) {
   // Commune reflétée dans l’adresse et rechargement qui relance la recherche.
   {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fields_euros_par_habitant" });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(700);
@@ -397,7 +426,7 @@ async function overflow(page) {
   }));
   {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: "homonymes", ofgl: "fields_euros_par_habitant" });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Saint-Martin-de-Test");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(400);
@@ -415,7 +444,7 @@ async function overflow(page) {
   // Recherche vide.
   {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(200);
     const empty = await page.evaluate(() => {
@@ -440,6 +469,8 @@ async function overflow(page) {
     await page.waitForTimeout(300);
     const cleared = await page.$eval("#commune-query", (i) => i.getAttribute("aria-invalid"));
     record("COM-EMPTY-RESET", "Saisie valide après une erreur : état invalide retiré", "390", cleared === null ? "VALIDÉ" : "ÉCHOUÉ", "aria-invalid=" + cleared);
+    // La vérification d’affirmation est sur sa propre page.
+    await page.goto(BASE + "verifier.html", { waitUntil: "networkidle" });
     await page.click("#claim-form button[type=submit]");
     await page.waitForTimeout(200);
     const claimEmpty = await page.evaluate(() => ({ native: document.getElementById("claim-text").validationMessage, text: document.getElementById("claim-result").textContent }));
@@ -450,7 +481,7 @@ async function overflow(page) {
   // Double soumission.
   {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: (u) => (/Lyon/.test(u) ? "lyon" : "fameck"), ofgl: "fields_euros_par_habitant", delayMs: 300 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(100);
@@ -470,7 +501,7 @@ async function overflow(page) {
   // Saisie invalide pendant une recherche lente : la recherche est annulée, le message reste.
   {
     const { context, page } = await newPage(browser, { width: 390, height: 844 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", delayMs: 400 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.press("#commune-query", "Enter");
     await page.waitForTimeout(100);
@@ -486,7 +517,7 @@ async function overflow(page) {
   // 5. Vérification d'affirmation.
   {
     const { context, page } = await newPage(browser, { width: 1280, height: 900 });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(BASE + "verifier.html", { waitUntil: "networkidle" });
     const run = async (text, period) => {
       await page.fill("#claim-text", text);
       await page.selectOption("#claim-period", period);
@@ -507,7 +538,7 @@ async function overflow(page) {
   // 5 bis. Comparaison avec la strate (fiche DGFiP) : valeurs publiées, « Non disponible », « Sans objet ».
   for (const scenario of ["fameck", "error", "empty"]) {
     const { context, page } = await newPage(browser, { width: 375, height: 740 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", dgfip: scenario });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(900);
@@ -518,18 +549,24 @@ async function overflow(page) {
         && text.includes("Sans objet") && text.includes("Non disponible") && /communes de 10 000 à 20 000 hab/.test(text);
       record("STRATA-TABLES", "Fiche DGFiP : 4 tableaux, moyenne de strate, taux, « Sans objet », « Non disponible »", "375", ok ? "VALIDÉ" : "ÉCHOUÉ", `${tables} tableaux ; ` + text.slice(0, 220));
       const sw = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      const strataHints = await page.$$eval("#strata-content .scroll-hint.is-visible", (h) => h.length);
+      const badge = await page.$eval("#strata-status", (b) => ({ hidden: b.hidden, text: b.textContent }));
+      await page.locator("#comparaison-strate").screenshot({ path: path.join(OUT, "strate-375.png") });
+      // Taux par bénéficiaire : page « Ma taxe foncière », même recherche.
+      await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
+      await page.fill("#commune-query", "Fameck");
+      await page.click("#commune-form button[type=submit]");
+      await page.waitForTimeout(900);
       const taux = (await page.textContent("#taux-content")).replace(/\s+/g, " ").replace(/\u202f/g, " ");
       const tauxOk = taux.includes("27,850 %") && taux.includes("5,000 %") && taux.includes("33,400 %") && taux.includes("9,670 %")
         && taux.includes("CA du Val de Fensch") && !/Syndicats de communes/.test(taux);
       record("TAUX-BENEFICIAIRES", "Avis de taxe foncière : taux par bénéficiaire, taux global publié, TEOM à part, lignes nulles masquées", "375", tauxOk ? "VALIDÉ" : "ÉCHOUÉ", taux.slice(0, 260));
       record("STRATA-MOBILE", "Tableaux de strate sans débordement de la page sur mobile", "375", sw <= 0 ? "VALIDÉ" : "ÉCHOUÉ", "débordement=" + sw + "px");
-      const badge = await page.$eval("#strata-status", (b) => ({ hidden: b.hidden, text: b.textContent }));
       record("STRATA-BADGE", "Pastille « Données officielles DGFiP » affichée seulement après réponse de la DGFiP", "375", !badge.hidden && /2025/.test(badge.text) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(badge));
       // Les tableaux de strate s’empilent sous 620 px (aucun défilement) ; les autres tableaux larges gardent l’indice.
+      await page.goto(BASE + "dette.html", { waitUntil: "networkidle" });
       const hints = await page.$$eval("#composition-dette .scroll-hint.is-visible", (h) => h.length);
-      const strataHints = await page.$$eval("#strata-content .scroll-hint.is-visible", (h) => h.length);
       record("TABLE-SCROLL-HINT", "Tableaux larges : indice de défilement affiché sur mobile, inutile pour les tableaux de strate empilés", "375", hints > 0 && strataHints === 0 ? "VALIDÉ" : "ÉCHOUÉ", hints + " indice(s) visible(s) hors strate ; " + strataHints + " dans la strate");
-      await page.locator("#comparaison-strate").screenshot({ path: path.join(OUT, "strate-375.png") });
     } else if (scenario === "error") {
       const badgeHidden = await page.$eval("#strata-status", (b) => b.hidden);
       record("STRATA-ERROR", "Erreur DGFiP distinguée d'une absence de données, sans pastille « Données officielles »", "375", /code 503/.test(text) && /Les données existent peut-être/.test(text) && !/€/.test(text) && badgeHidden ? "VALIDÉ" : "ÉCHOUÉ", text.slice(0, 200) + " ; pastille masquée=" + badgeHidden);
@@ -539,22 +576,26 @@ async function overflow(page) {
     await context.close();
   }
 
-  // 6. Fameck : analyse, tableau, période.
+  // 6. Fameck : bandeau de chiffres clés (accueil), analyse, tableau, période (« Ma commune »).
   {
     const { context, page } = await newPage(browser, { width: 375, height: 740 }, { geo: "fameck", ofgl: "fields_euros_par_habitant" });
     await page.goto(BASE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(700);
-    const analysis = (await page.textContent("#commune-analysis")).replace(/\s+/g, " ");
-    fs.writeFileSync(path.join(OUT, "fameck-analyse.txt"), analysis);
     const ribbon = await page.$$eval(".headline-metric strong", (s) => s.map((x) => x.textContent));
     const tilesShown = await page.$$eval(".headline-commune", (t) => t.every((x) => !x.hidden));
     record("DATA-RIBBON-JS", "Bandeau communal mis à jour après la recherche (donnée absente = « Non disponible »)", "375", ribbon[0].replace(/\u202f/g, " ").includes("3 595,5") && ribbon[1] === "Non disponible" && ribbon[2].replace(/[\u202f\u00a0]/g, " ") === "1 000 €" && !/M€/.test(ribbon.join(" ")) && ribbon[3] === "Non disponible" && tilesShown ? "VALIDÉ" : "ÉCHOUÉ", ribbon.join(" / ") + " ; tuiles visibles=" + tilesShown);
-    const waiting = (await page.textContent("#analyse-communale")).replace(/\s+/g, " ");
-    record("ERGO-WAIT-TEXT", "Textes d’attente retirés après la recherche", "375", !/Choisissez d’abord une commune|Aucune commune choisie/.test(waiting) ? "VALIDÉ" : "ÉCHOUÉ", waiting.slice(0, 160));
     const ribbonDisplay = await page.$eval(".headline-ribbon", (e) => getComputedStyle(e).display);
     record("RESP-RIBBON", "Bandeau de chiffres clés mis en grille", "375", ribbonDisplay === "grid" ? "VALIDÉ" : "ÉCHOUÉ", "display=" + ribbonDisplay);
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForTimeout(700);
+    const analysis = (await page.textContent("#commune-analysis")).replace(/\s+/g, " ");
+    fs.writeFileSync(path.join(OUT, "fameck-analyse.txt"), analysis);
+    const waiting = (await page.textContent("#analyse-communale")).replace(/\s+/g, " ");
+    record("ERGO-WAIT-TEXT", "Textes d’attente retirés après la recherche", "375", !/Choisissez d’abord une commune|Aucune commune choisie/.test(waiting) ? "VALIDÉ" : "ÉCHOUÉ", waiting.slice(0, 160));
     record("TERRITORY-ANALYSIS", "La recherche remplit l’analyse détaillée de la commune", "375", /Recettes de fonctionnement/.test(analysis) && /Limites indispensables/.test(analysis) ? "VALIDÉ" : "ÉCHOUÉ", analysis.slice(0, 260));
     const rows = await page.$$eval("#commune-history-body tr", (r) => r.length);
     await page.locator("#analyse-communale").screenshot({ path: path.join(OUT, "commune-375.png") });
@@ -563,26 +604,39 @@ async function overflow(page) {
     await context.close();
   }
 
-  // 6 bis. Mode sombre (prefers-color-scheme) : contraste ≥ 4,5:1 de tous les textes, analyse, strate et taux remplis.
+  // 6 bis. Mode sombre (prefers-color-scheme) : contraste ≥ 4,5:1 de tous les textes de chaque page, analyse, strate et
+  //        taux remplis (Fameck recherchée sur les pages qui ont la recherche).
+  const DARK_READY = {
+    accueil: () => !document.querySelector(".headline-commune").hidden,
+    commune: () => !document.getElementById("strata-status").hidden && document.querySelectorAll("#commune-history-body tr").length > 2,
+    taxe: () => !!document.querySelector("#taux-content table"),
+    dette: () => document.querySelectorAll("#composition-table-body tr").length > 2 && !/Chargement/.test(document.getElementById("latest-debt").textContent)
+  };
   for (const width of [390, 1440]) {
-    const { context, page, log } = await newPage(browser, { width, height: 900 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck", colorScheme: "dark" });
-    await page.goto(BASE, { waitUntil: "networkidle" });
-    await page.fill("#commune-query", "Fameck");
-    await page.click("#commune-form button[type=submit]");
-    await page.waitForFunction(() => !document.getElementById("strata-status").hidden && document.querySelectorAll("#commune-history-body tr").length > 2 && document.querySelector("#taux-content table"), null, { timeout: 15000 });
-    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const low = await contrastIssues(page, "body");
-    record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (analyse, strate, taux, tableaux)", String(width), bg === "rgb(18, 16, 25)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
-    if (width === 390) {
-      const stacked = await page.$$eval("#strata-content .stack-on-mobile", (w) => w.map((x) => ({ d: getComputedStyle(x.querySelector("td")).display, over: x.scrollWidth - x.clientWidth, label: x.querySelector("td").dataset.label })));
-      record("STRATA-STACK", "Tableaux de strate empilés sur mobile : intitulé de colonne devant chaque valeur, sans défilement", "390", stacked.length === 4 && stacked.every((t) => t.d === "flex" && t.over <= 0 && t.label) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(stacked).slice(0, 200));
-      const glo = await page.evaluate(() => ({ shown: [...document.querySelectorAll(".glossary-entry")].filter((e) => e.offsetParent !== null).length, more: !!document.querySelector(".glossary-more") && document.querySelector(".glossary-more").offsetParent !== null }));
-      await page.click(".glossary-more");
-      const after = await page.$$eval(".glossary-entry", (e) => e.filter((x) => x.offsetParent !== null).length);
-      record("GLO-MOBILE", "Glossaire mobile : 12 définitions puis bouton « Afficher les … définitions »", "390", glo.shown === 12 && glo.more && after > 12 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(glo) + " ; après clic=" + after);
+    for (const pg of PAGES) {
+      const { context, page, log } = await newPage(browser, { width, height: 900 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck", colorScheme: "dark" });
+      await page.goto(BASE + pg.file, { waitUntil: "networkidle" });
+      if (await page.$("#commune-form")) {
+        await page.fill("#commune-query", "Fameck");
+        await page.click("#commune-form button[type=submit]");
+      }
+      if (DARK_READY[pg.name]) await page.waitForFunction(DARK_READY[pg.name], null, { timeout: 15000 });
+      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const low = await contrastIssues(page, "body");
+      record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (" + pg.name + ")", String(width), bg === "rgb(18, 16, 25)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
+      if (width === 390 && pg.name === "commune") {
+        const stacked = await page.$$eval("#strata-content .stack-on-mobile", (w) => w.map((x) => ({ d: getComputedStyle(x.querySelector("td")).display, over: x.scrollWidth - x.clientWidth, label: x.querySelector("td").dataset.label })));
+        record("STRATA-STACK", "Tableaux de strate empilés sur mobile : intitulé de colonne devant chaque valeur, sans défilement", "390", stacked.length === 4 && stacked.every((t) => t.d === "flex" && t.over <= 0 && t.label) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(stacked).slice(0, 200));
+      }
+      if (width === 390 && pg.name === "savoir") {
+        const glo = await page.evaluate(() => ({ shown: [...document.querySelectorAll(".glossary-entry")].filter((e) => e.offsetParent !== null).length, more: !!document.querySelector(".glossary-more") && document.querySelector(".glossary-more").offsetParent !== null }));
+        await page.click(".glossary-more");
+        const after = await page.$$eval(".glossary-entry", (e) => e.filter((x) => x.offsetParent !== null).length);
+        record("GLO-MOBILE", "Glossaire mobile : 12 définitions puis bouton « Afficher les … définitions »", "390", glo.shown === 12 && glo.more && after > 12 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(glo) + " ; après clic=" + after);
+      }
+      if (pg.name === "commune") await page.screenshot({ path: path.join(OUT, "sombre-" + width + ".png") });
+      await context.close();
     }
-    await page.screenshot({ path: path.join(OUT, "sombre-" + width + ".png") });
-    await context.close();
   }
 
   // 7. Fiche standard : même analyse et même structure pour Fameck et pour Lyon (socle commun + OFGL).
@@ -590,7 +644,7 @@ async function overflow(page) {
     const shapes = {};
     for (const [name, geo, ofgl] of [["Fameck", "fameck", "fameck_full"], ["Lyon", "lyon", "lyon_full"]]) {
       const { context, page, log } = await newPage(browser, { width: 1280, height: 900 }, { geo, ofgl });
-      await page.goto(BASE, { waitUntil: "networkidle" });
+      await page.goto(COMMUNE, { waitUntil: "networkidle" });
       await page.fill("#commune-query", name);
       await page.click("#commune-form button[type=submit]");
       await page.waitForSelector("#commune-dataset a[download]", { timeout: 5000 }).catch(() => null);
@@ -611,7 +665,7 @@ async function overflow(page) {
   // 8. Statut de vérification, dates et limites de chaque indicateur, en thème clair et sombre (390 px).
   for (const colorScheme of ["light", "dark"]) {
     const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck", colorScheme });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForFunction(() => document.querySelectorAll("#commune-history-body tr").length > 2 && document.getElementById("municipal-history-quality"), null, { timeout: 15000 }).catch(() => null);
@@ -648,10 +702,18 @@ async function overflow(page) {
   //    320 px sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1 en clair et en sombre.
   for (const colorScheme of ["light", "dark"]) {
     const { context, page, log } = await newPage(browser, { width: 320, height: 800 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", dgfip: "fameck", colorScheme });
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForFunction(() => /Taux officiels DGFiP pour 2025/.test(document.getElementById("personal-tax-rate-year").textContent), null, { timeout: 15000 }).catch(() => null);
+    // Page taxe : la recherche montre la commune choisie et un lien vers ses comptes, sans la carte des comptes OFGL.
+    const compact = await page.evaluate(() => ({
+      lists: document.querySelectorAll("#commune-result .finance-result-list").length,
+      link: [...document.querySelectorAll("#commune-result a")].some((a) => /commune\.html\?commune=57206#analyse-communale$/.test(a.getAttribute("href") || "")),
+      toolTop: Math.round(document.getElementById("taxe-personnelle").getBoundingClientRect().top + window.scrollY)
+    }));
+    record("TAXE-RECHERCHE-COMPACTE", "Page taxe : commune choisie sans la carte des comptes, lien vers « Ma commune »", "320 " + colorScheme,
+      compact.lists === 0 && compact.link ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(compact));
     const resultText = async () => (await page.textContent("#personal-tax-result")).replace(/\s+/g, " ").replace(/[\u202f\u00a0]/g, " ");
     await page.fill("#personal-tax-total", "1 250");
     await page.fill("#personal-tax-base", "1800");
@@ -690,6 +752,119 @@ async function overflow(page) {
       ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(bar).slice(0, 260) + " ; contrôle=" + controlOk + " ; cibles < 44 px : " + (small.join(", ") || "aucune")
         + " ; contraste : " + (low.join(" | ") || "aucun texte sous 4,5:1") + ` ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; erreurs=${log.pageErrors.length}`);
     await page.locator("#taxe-personnelle").screenshot({ path: path.join(OUT, "taxe-fonciere-320-" + colorScheme + ".png") });
+    await context.close();
+  }
+
+  // 10. Une page par porte : chaque page à 320 px (clair et sombre), menu commun, commune conservée, anciennes ancres.
+  for (const colorScheme of ["light", "dark"]) {
+    for (const pg of PAGES) {
+      const { context, page, log } = await newPage(browser, { width: 320, height: 700 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck", colorScheme });
+      const resp = await page.goto(BASE + pg.file, { waitUntil: "networkidle" });
+      await page.click(".nav-toggle");
+      const state = await page.evaluate(() => ({
+        h1: document.querySelectorAll("h1").length,
+        current: [...document.querySelectorAll("#navigation-principale a[aria-current='page']")].map((a) => a.textContent.trim()),
+        small: [...document.querySelectorAll(".site-header a, .site-header button, .site-footer a, main .button, main input, main select, main summary, .hero-links a, .strata-next a")]
+          .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().height < 44).map((e) => (e.id || e.tagName.toLowerCase() + "." + [...e.classList].join(".")) + "=" + Math.round(e.getBoundingClientRect().height))
+      }));
+      const low = await contrastIssues(page, "body");
+      const ov = await overflow(page);
+      const tag = (colorScheme === "dark" ? "SOMBRE-" : "") + pg.name;
+      const currentOk = pg.menu ? state.current.length === 1 && state.current[0] === pg.menu : state.current.length === 0;
+      record("PAGE-LOAD", "Page " + pg.name + " : HTTP 200, aucune erreur ni avertissement console, aucune requête en échec", "320 " + colorScheme,
+        resp.status() === 200 && !log.pageErrors.length && !log.console.length && !log.failed.length ? "VALIDÉ" : "ÉCHOUÉ", `erreurs JS=${log.pageErrors.join(" | ") || 0} ; console=${log.console.join(" | ") || "aucune"} ; échecs=${log.failed.join(" | ") || "aucun"}`);
+      record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
+      record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
+        ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
+      await context.close();
+    }
+  }
+
+  // Navigation par le menu entre les six pages (1280 px et menu replié à 390 px).
+  for (const width of [1280, 390]) {
+    const { context, page, log } = await newPage(browser, { width, height: 900 });
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    const visited = [];
+    let ok = true;
+    for (const pg of PAGES.filter((p) => p.menu)) {
+      if (width < 1180) await page.click(".nav-toggle");
+      await Promise.all([page.waitForURL("**/" + pg.file), page.click(`#navigation-principale a:has-text("${pg.menu}")`)]);
+      await page.waitForLoadState("networkidle");
+      const s = await page.evaluate(() => ({ title: document.title, current: [...document.querySelectorAll("#navigation-principale a[aria-current='page']")].map((a) => a.getAttribute("href")) }));
+      const good = pg.title.test(s.title) && s.current.length === 1 && s.current[0].split("?")[0] === pg.file;
+      ok = ok && good;
+      visited.push(pg.file + (good ? " ✓" : " ✗ " + JSON.stringify(s)));
+    }
+    await Promise.all([page.waitForURL("**/verifier.html"), page.click(".site-footer a[href^='verifier.html']")]);
+    const verifier = /^Vérifier/.test(await page.title());
+    await Promise.all([page.waitForURL((u) => new URL(u).pathname === "/"), page.click(".site-header .brand")]);
+    const home = await page.evaluate(() => ({ title: document.title, brand: document.querySelector(".site-header .brand").getAttribute("aria-current") }));
+    ok = ok && verifier && /^Information citoyenne/.test(home.title) && home.brand === "page" && !log.pageErrors.length;
+    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dette publique → En savoir plus, puis pied de page (Vérifier) et logo (accueil)", String(width),
+      ok ? "VALIDÉ" : "ÉCHOUÉ", visited.join(" ; ") + ` ; vérifier=${verifier} ; accueil=${JSON.stringify(home)}`);
+    await context.close();
+  }
+
+  // Commune conservée d’une page à l’autre (Fameck) : paramètre ?commune= dans les liens, puis rappel de l’onglet.
+  {
+    const { context, page, log } = await newPage(browser, { width: 1280, height: 900 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fameck_full", dgfip: "fameck" });
+    await page.goto(COMMUNE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Fameck/.test(document.getElementById("municipal-title").textContent) && document.querySelectorAll("#commune-history-body tr").length > 2, null, { timeout: 15000 });
+    const steps = [];
+    const go = async (label, file) => {
+      await Promise.all([page.waitForURL("**/" + file + "?commune=57206*"), page.click(`#navigation-principale a:has-text("${label}")`)]);
+      await page.waitForLoadState("networkidle");
+      steps.push(page.url().replace(BASE, ""));
+    };
+    await go("Ma taxe foncière", "taxe-fonciere.html");
+    await page.waitForFunction(() => /Taux officiels DGFiP pour 2025/.test(document.getElementById("personal-tax-rate-year").textContent), null, { timeout: 15000 }).catch(() => null);
+    const taxe = await page.evaluate(() => ({ commune: document.getElementById("personal-tax-commune").textContent, input: document.getElementById("commune-query").value, taux: !!document.querySelector("#taux-content table") }));
+    await go("Dette publique", "dette.html");
+    await go("En savoir plus", "en-savoir-plus.html");
+    await Promise.all([page.waitForURL("**/?commune=57206"), page.click(".site-header .brand")]);
+    await page.waitForFunction(() => !document.querySelector(".headline-commune").hidden, null, { timeout: 15000 }).catch(() => null);
+    const ribbon = await page.evaluate(() => document.getElementById("ribbon-local-savings-context").textContent);
+    steps.push(page.url().replace(BASE, "") || "./");
+    await go("Ma commune", "commune.html");
+    await page.waitForFunction(() => /Fameck/.test(document.getElementById("municipal-title").textContent), null, { timeout: 15000 }).catch(() => null);
+    const title = await page.textContent("#municipal-title");
+    // Adresse sans paramètre dans le même onglet : la commune est reprise du rappel de session.
+    await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
+    await page.waitForFunction(() => /Fameck/.test(document.getElementById("personal-tax-commune").textContent), null, { timeout: 15000 }).catch(() => null);
+    const restored = await page.evaluate(() => ({ commune: document.getElementById("personal-tax-commune").textContent, url: location.search }));
+    const ok = /Fameck \(57206\)/.test(taxe.commune) && taxe.input === "57206" && taxe.taux && /Fameck/.test(ribbon) && /Fameck/.test(title)
+      && /Fameck \(57206\)/.test(restored.commune) && restored.url === "?commune=57206" && !log.pageErrors.length;
+    record("NAV-COMMUNE", "Fameck choisie sur « Ma commune » reste choisie sur toutes les pages (adresse, liens, rappel de l’onglet)", "1280", ok ? "VALIDÉ" : "ÉCHOUÉ",
+      steps.join(" → ") + " ; taxe=" + JSON.stringify(taxe) + " ; bandeau=" + ribbon + " ; analyse=" + title + " ; sans paramètre=" + JSON.stringify(restored));
+    await context.close();
+  }
+
+  // Anciennes ancres de la page unique : redirection vers la bonne page et la bonne ancre (commune conservée).
+  for (const [old, expected] of [
+    ["#glossaire", "en-savoir-plus.html#glossaire"],
+    ["#taxe-personnelle", "taxe-fonciere.html#taxe-personnelle"],
+    ["#indicateur-dette", "dette.html#indicateur-dette"],
+    ["#verifier", "verifier.html#verifier"],
+    ["index.html?commune=57206#analyse-communale", "commune.html?commune=57206#analyse-communale"],
+    ["#methode", "en-savoir-plus.html#methode"],
+    ["#encours-de-dette", "en-savoir-plus.html#encours-de-dette"]
+  ]) {
+    const { context, page, log } = await newPage(browser, { width: 1280, height: 900 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck" });
+    await page.goto(BASE + old, { waitUntil: "networkidle" });
+    await page.waitForURL("**/" + expected, { timeout: 5000 }).catch(() => null);
+    await page.waitForTimeout(600);
+    const id = expected.split("#")[1];
+    const pos = await page.evaluate((id) => { const el = document.getElementById(id); return el ? { top: Math.round(el.getBoundingClientRect().top), open: el.tagName === "DETAILS" ? el.open : null } : null; }, id);
+    const ok = page.url() === BASE + expected && pos && pos.top >= 0 && pos.top < 160 && pos.open !== false && !log.pageErrors.length;
+    record("NAV-REDIRECT", "Ancienne adresse " + old + " → " + expected, "1280", ok ? "VALIDÉ" : "ÉCHOUÉ", page.url().replace(BASE, "") + " ; " + JSON.stringify(pos));
+    await context.close();
+  }
+  {
+    const { context, page } = await newPage(browser, { width: 1280, height: 900 });
+    await page.goto(BASE + "#communes", { waitUntil: "networkidle" });
+    record("NAV-REDIRECT", "Ancre restée sur l’accueil (#communes) : aucune redirection", "1280", page.url() === BASE + "#communes" ? "VALIDÉ" : "ÉCHOUÉ", page.url());
     await context.close();
   }
 

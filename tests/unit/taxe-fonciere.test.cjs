@@ -203,8 +203,10 @@ test("commune tax rates are displayed from the DGFiP payload and the year follow
 });
 
 test("Formulaire : libellés de l'avis, seul le montant est obligatoire, schéma simplifié", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
-  const section = html.slice(html.indexOf('id="taxe-personnelle"'), html.indexOf("Lire une moyenne de strate"));
+  // L'outil est sur la page « Ma taxe foncière », suivi de la section des taux par bénéficiaire.
+  const html = fs.readFileSync(path.join(__dirname, "../../taxe-fonciere.html"), "utf8");
+  assert.ok(html.indexOf('id="taxe-personnelle"') > 0 && html.indexOf('id="taux-fonciers"') > html.indexOf('id="taxe-personnelle"'));
+  const section = html.slice(html.indexOf('id="taxe-personnelle"'), html.indexOf('id="taux-fonciers"'));
   assert.ok(!/Base nette imposable/i.test(section), "libellé absent de l'avis");
   assert.match(section, /Montant de votre impôt \(€\)/);
   assert.match(section, /«\sBase\s»,\scolonne\s«\sCommune\s»/);

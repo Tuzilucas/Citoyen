@@ -21,7 +21,8 @@ test("Chaque source a une licence relevée, datée et prouvée, ou est déclaré
 });
 
 test("Mentions exactes : « Source : Insee » pour la dette, « calcul OFGL - source DGFiP » pour les communes", () => {
-  const html = sansInsecables(lire("index.html"));
+  // La dette (série et composition) est sur la page « Dette publique » depuis le 7 décembre 2026.
+  const html = sansInsecables(lire("dette.html"));
   const app = sansInsecables(lire("assets/js/app.js"));
   assert.ok(html.includes("Source : Insee, données mises à jour le 29 septembre 2026."), "série de dette");
   assert.ok(html.includes("Source : Insee, <a"), "composition de la dette");
