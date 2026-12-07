@@ -307,6 +307,36 @@
       "notes": "geo.api.gouv.fr indiquait encore l'ancienne intercommunalité (CA du Val de Fensch) : le socle suit la DGCL et l'INSEE. Quatre îles mono-communales n'ont pas d'intercommunalité.",
       "license_proof_url": "https://www.collectivites-locales.gouv.fr/mentions-legales",
       "license_checked_on": "2026-12-07"
+    },
+    {
+      "source_id": "dgfip-fiscalite-locale-particuliers",
+      "exact_name": "Fiscalité locale des particuliers",
+      "producer": "DGFiP",
+      "administrative_level": "commune",
+      "entity_id": "toutes_communes",
+      "category": "taux_fiscaux_locaux",
+      "description": "Taux de fiscalité directe locale votés (taxe foncière bâtie et non bâtie, taxe d'habitation) par commune et par groupement, taux de TEOM, taxes spéciales et GEMAPI ; utilisés par l'outil « Comprendre ma taxe foncière ».",
+      "official_page_url": "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/",
+      "download_or_api_url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/fiscalite-locale-des-particuliers/records",
+      "format": "API JSON",
+      "license_and_obligations": "Licence Ouverte v2.0 (Etalab) indiquée dans les métadonnées du jeu (consultées le 2026-12-07) : mention de la source (DGFiP) et date de dernière mise à jour du jeu",
+      "license_proof_url": "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/information/",
+      "license_checked_on": "2026-12-07",
+      "available_vintages": [
+        "exercice le plus récent servi par l'API"
+      ],
+      "publication_date": "2026-05-21",
+      "consultation_date": "2026-12-07",
+      "retrieval_date": null,
+      "official_identifier": "code INSEE de la commune",
+      "fameck_present": true,
+      "detail_level": "taux par collectivité",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "Taux votés : en période d'harmonisation des taux (commune nouvelle, restructuration intercommunale), le taux appliqué sur l'avis peut différer du taux publié. Plusieurs taux de TEOM peuvent exister selon les zones ; seul le taux plein est publié.",
+      "validation_method": "Lecture automatique de l'API au choix de la commune ; aucune vérification à la main consignée.",
+      "file_sha256": null,
+      "notes": "Métadonnées du jeu : dernière modification le 21/05/2026."
     }
   ]
 }

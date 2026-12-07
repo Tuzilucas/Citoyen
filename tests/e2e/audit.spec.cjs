@@ -644,6 +644,55 @@ async function overflow(page) {
     await context.close();
   }
 
+  // 9. « Comprendre ma taxe foncière » (Fameck, taux simulés) : barre, méthode, contrôle ± 1 €, années différentes,
+  //    320 px sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1 en clair et en sombre.
+  for (const colorScheme of ["light", "dark"]) {
+    const { context, page, log } = await newPage(browser, { width: 320, height: 800 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", dgfip: "fameck", colorScheme });
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Taux officiels DGFiP pour 2025/.test(document.getElementById("personal-tax-rate-year").textContent), null, { timeout: 15000 }).catch(() => null);
+    const resultText = async () => (await page.textContent("#personal-tax-result")).replace(/\s+/g, " ").replace(/[\u202f\u00a0]/g, " ");
+    await page.fill("#personal-tax-total", "1 250");
+    await page.fill("#personal-tax-base", "1800");
+    await page.click("#personal-tax-form button[type=submit]");
+    await page.waitForSelector("#personal-tax-result .tax-bar", { timeout: 5000 }).catch(() => null);
+    const bar = await page.evaluate(() => ({
+      parts: document.querySelectorAll("#personal-tax-result .tax-bar-part").length,
+      hidden: document.querySelector("#personal-tax-result .tax-bar")?.getAttribute("aria-hidden"),
+      legend: [...document.querySelectorAll("#personal-tax-result .tax-legend-item")].map((li) => li.textContent.replace(/\s+/g, " ").replace(/[\u202f\u00a0]/g, " ").trim())
+    }));
+    const estim = await resultText();
+    const barOk = bar.parts === 6 && bar.hidden === "true" && bar.legend.length === 6 && bar.legend[0].includes("Commune≈ 501 €40 %")
+      && bar.legend.some((l) => /Frais de gestion de l’État≈ 32 €3 %/.test(l)) && /Méthode : estimation, votre base \(1 800 €\) × taux publiés 2025/.test(estim)
+      && /Notre estimation explique 65 %/.test(estim) && /exercice 2025, consultés le/.test(estim);
+    await page.click(".personal-tax-details summary");
+    await page.fill("#personal-tax-commune-amount", "501");
+    const conforme = await resultText();
+    await page.fill("#personal-tax-commune-amount", "520");
+    const ecart = await resultText();
+    await page.selectOption("#personal-tax-year", "2026");
+    await page.dispatchEvent("#personal-tax-year", "input");
+    const annee = await resultText();
+    await page.selectOption("#personal-tax-year", "2025");
+    await page.fill("#personal-tax-commune-amount", "501");
+    const controlOk = /Contrôle : conforme au taux voté par la commune \(27,85 %\)/.test(conforme) && /écart de 18,70 € avec le taux voté par la commune \(27,85 %\), à vérifier/.test(ecart)
+      && /Contrôle non fait : votre avis est de 2026, les taux disponibles sont ceux de 2025/.test(annee) && !/conforme|écart de/.test(annee)
+      && !/\b(vrai|faux|exacte|inexacte|normale|excessive)\b/i.test(conforme + ecart + annee);
+    await page.click(".personal-tax-method summary");
+    const small = await page.$$eval("#taxe-personnelle input, #taxe-personnelle select, #taxe-personnelle button, #taxe-personnelle summary",
+      (els) => els.filter((e) => e.offsetParent !== null && e.getBoundingClientRect().height < 44).map((e) => (e.id || e.tagName) + "=" + Math.round(e.getBoundingClientRect().height)));
+    const low = await contrastIssues(page, "#taxe-personnelle");
+    const ov = await overflow(page);
+    const sw = await page.$eval("#taxe-personnelle", (e) => e.scrollWidth - e.clientWidth);
+    const ok = barOk && controlOk && !small.length && !low.length && ov.scrollWidth <= ov.vw && sw <= 0 && !log.pageErrors.length;
+    record("TAXE-" + (colorScheme === "dark" ? "SOMBRE" : "CLAIR"), "Taxe foncière : barre « Où va votre argent ? », méthode affichée, contrôle ± 1 €, années différentes, 320 px, cibles ≥ 44 px, contraste ≥ 4,5:1", "320",
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(bar).slice(0, 260) + " ; contrôle=" + controlOk + " ; cibles < 44 px : " + (small.join(", ") || "aucune")
+        + " ; contraste : " + (low.join(" | ") || "aucun texte sous 4,5:1") + ` ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; erreurs=${log.pageErrors.length}`);
+    await page.locator("#taxe-personnelle").screenshot({ path: path.join(OUT, "taxe-fonciere-320-" + colorScheme + ".png") });
+    await context.close();
+  }
+
   fs.writeFileSync(path.join(OUT, "resultats.json"), JSON.stringify(results, null, 2));
   await browser.close();
   if (server) server.close();
