@@ -137,7 +137,7 @@
         "Valeur publiée par l'INSEE : " + formatDebt(match.debt_eur_billion) + " (milliards d'euros), soit " + ratio.format(match.debt_gdp_percent) + " % du PIB.",
         comparison,
         "Périmètre : dette brute consolidée de toutes les administrations publiques françaises, au sens de Maastricht. C'est un stock en fin de trimestre, pas le budget de l'année.",
-        "Valeurs transcrites du tableau de l'INSEE et relues contre cette publication. Aucun verdict « vrai » ou « faux » n'est émis."
+        "Valeurs rapprochées du fichier officiel de l'INSEE (XLSX) le 7 décembre 2026. Aucun verdict « vrai » ou « faux » n'est émis."
       ], [
         { label: "Ouvrir le fichier brut officiel (XLSX)", href: debtData.source.raw_file_url },
         { label: "Ouvrir la page de référence de l'INSEE", href: debtData.source.official_page_url },

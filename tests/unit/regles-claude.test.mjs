@@ -249,10 +249,29 @@ test("Aucun verdict « vrai » ou « faux » n'est émis par la vérification d'
 test("Donnée transcrite non rapprochée du fichier brut : statut affiché et consigné", () => {
   // regle:exigences-ux-et-verification-citoyenne-toute-donnee-transcrite-mais-non-rapproc
   const dette = json("data/indicators/dette-publique-france.json");
-  assert.equal(dette.extraction.cross_check.raw_xlsx_machine_checked, false);
-  assert.equal(dette.extraction.validated_for_publication, false);
+  const controle = dette.extraction.cross_check;
+  if (controle.raw_xlsx_machine_checked) {
+    // Série rapprochée (07/12/2026) : la preuve du rapprochement doit être complète et consignée.
+    assert.match(dette.source.raw_file_sha256, /^[0-9a-f]{64}$/, "empreinte du XLSX consignée");
+    assert.equal(controle.raw_xlsx_check.file_sha256, dette.source.raw_file_sha256);
+    assert.equal(controle.raw_xlsx_check.observations_compared, dette.records.length, "toutes les observations comparées");
+    assert.equal(controle.raw_xlsx_check.observations_matching, dette.records.length, "aucun écart avec le XLSX");
+    assert.ok(html.includes("rapprochées automatiquement du fichier XLSX officiel le 7 décembre 2026"), "rapprochement affiché");
+  } else {
+    assert.ok(html.includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut affiché sur la page");
+  }
+  // Validation de publication seulement après rapprochement ET visa humain consigné.
+  if (dette.extraction.validated_for_publication) {
+    assert.equal(controle.raw_xlsx_machine_checked, true);
+    assert.equal(controle.human_publication_approval_pending, false);
+    assert.ok(dette.extraction.publication_approval?.approved_by && dette.extraction.publication_approval?.approved_on);
+  } else {
+    assert.equal(controle.human_publication_approval_pending, true);
+  }
+  // Composition du T2 2026 : toujours transcrite, non rapprochée : le statut doit rester affiché à côté.
   assert.match(json("data/indicators/dette-publique-composition-2026-T2.json").source.validation_status, /non_effectue/);
-  assert.ok(html.includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut affiché sur la page");
+  const composition = html.slice(html.indexOf('class="composition-source"'));
+  assert.ok(composition.slice(0, composition.indexOf("</p>")).includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut de la composition affiché");
 });
 
 test("Direction « Le panneau » : indigo #4b2fd8 en clair, #a493ff en sombre", () => {

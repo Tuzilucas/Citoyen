@@ -156,16 +156,16 @@
       ],
       "publication_date": "2026-09-29",
       "consultation_date": "2026-10-21",
-      "retrieval_date": null,
+      "retrieval_date": "2026-12-07",
       "official_identifier": "S13",
       "fameck_present": "non applicable",
       "detail_level": "données trimestrielles agrégées pour la France",
-      "retrieval_status": "tableau_html_consulte_recoupement_partiel_publication_xlsx_non_recupere",
-      "validation_status": "recoupement_partiel_validation_humaine_en_attente",
-      "known_limitations": "Les 12 montants de dette et périodes ont été recoupés avec la publication INSEE du 29 septembre 2026 ; les ratios en % du PIB n'ont été recoupés avec cette publication que pour les cinq trimestres les plus récents. Le XLSX n'a pas été récupéré ni contrôlé automatiquement, et la validation humaine de publication reste en attente.",
-      "validation_method": "Recoupement des périodes et montants avec le tableau de la publication INSEE du 29/09/2026 ; recoupement des ratios pour 2025-T2 à 2026-T2. Étapes restantes : récupérer le XLSX, rapprocher toutes les observations et obtenir une validation humaine.",
-      "file_sha256": null,
-      "notes": "Le statut de récupération décrit séparément la page HTML consultée et le fichier XLSX non récupéré. Le recoupement partiel n'équivaut pas à une validation de publication."
+      "retrieval_status": "tableau_html_consulte_et_xlsx_recupere",
+      "validation_status": "xlsx_rapproche_publication_validee",
+      "known_limitations": "Les 12 observations affichées (périodes, montants et ratios en % du PIB) ont été rapprochées automatiquement du XLSX brut le 7 décembre 2026 : identiques après arrondi au dixième. Le fichier peut être révisé par l'INSEE à chaque publication : refaire le rapprochement à chaque mise à jour.",
+      "validation_method": "Recoupement avec la publication INSEE du 29/09/2026, puis rapprochement machine des 12 observations avec le XLSX brut (empreinte SHA-256 consignée) le 07/12/2026 ; publication validée par le propriétaire le 07/12/2026.",
+      "file_sha256": "a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132",
+      "notes": "Empreinte du XLSX téléchargé le 07/12/2026. Une nouvelle version du fichier impose un nouveau rapprochement."
     },
     {
       "source_id": "insee-dette-composition-t2-2026",

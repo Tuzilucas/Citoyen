@@ -16,7 +16,7 @@ réseaux n’affichant pas d’aperçu SVG.
 
 ## Chiffres disponibles
 
-La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publique brute atteint **3 595,5 Md€**, soit **119,0 % du PIB**. La dette publique nette s’établit à **3 366,8 Md€** (111,4 % du PIB). La dette brute augmente de **59,6 Md€** sur le trimestre ; la contribution de l’État progresse de 53,0 Md€, tandis que celle des administrations publiques locales baisse de 1,7 Md€. Ces chiffres sont transcrits de la publication officielle ; le rapprochement automatisé du fichier XLSX source reste à réaliser. Les données de détail sont dans `data/indicators/dette-publique-composition-2026-T2.json`.
+La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publique brute atteint **3 595,5 Md€**, soit **119,0 % du PIB**. La dette publique nette s’établit à **3 366,8 Md€** (111,4 % du PIB). La dette brute augmente de **59,6 Md€** sur le trimestre ; la contribution de l’État progresse de 53,0 Md€, tandis que celle des administrations publiques locales baisse de 1,7 Md€. La série trimestrielle (montants et % du PIB) a été rapprochée automatiquement du fichier XLSX de l’INSEE le 7 décembre 2026 (12 trimestres identiques) et sa publication validée par le propriétaire ; la répartition par administration reste transcrite de la publication, sans rapprochement automatique de son fichier XLSX. Les données de détail sont dans `data/indicators/dette-publique-composition-2026-T2.json`.
 
 ## État du prototype
 
@@ -24,7 +24,7 @@ La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publi
 - Les sources et limites sont documentées dans `data/sources.json` et dans l’interface.
 - La recherche de commune interroge le référentiel national geo.api.gouv.fr (nom, code postal ou code INSEE, Corse comprise) ; chaque commune est identifiée par son code INSEE. La requête OFGL utilise les champs documentés dans les exemples officiels indexés du jeu « Comptes des communes » : `com_code`, `exer`, `type_de_budget="Budget principal"`, `agregat`, `montant` et `euros_par_habitant`. Le test HTTP réel depuis le site déployé et le rapprochement ligne à ligne des montants restent à faire ; les données locales restent donc marquées « non rapprochées » (voir `AUDIT-TECHNIQUE.md`).
 - La section locale n’est plus figée sur Fameck : elle se remplit avec la commune recherchée, présente les agrégats reconnus, calcule des ratios quand les données nécessaires sont disponibles, explique les indicateurs en langage courant et affiche une série annuelle. Les montants OFGL restent à rapprocher de la documentation officielle ; une donnée absente n’est jamais assimilée à zéro.
-- Le rapprochement automatique du fichier XLSX brut de l’INSEE reste à effectuer. Les chiffres affichés doivent donc être considérés comme un prototype tant que ce contrôle n’est pas terminé.
+- Série de dette nationale : rapprochée du fichier XLSX brut de l’INSEE le 7 décembre 2026 (empreinte SHA-256 consignée dans `data/indicators/dette-publique-france.json`) et publication validée par le propriétaire. La répartition par administration (`dette-publique-composition-2026-T2.json`) n’est pas encore rapprochée de son fichier XLSX.
 
 ## Publication
 
