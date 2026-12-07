@@ -12,6 +12,7 @@ Tests unitaires (fonctions pures).<!--a-->
 |---|---|
 | `citoyen-lib.test.cjs` | Tests unitaires des fonctions pures : node --test tests/unit<!--a--> |
 | `indicateurs-qualite.test.cjs` | Statut de vérification, limites et dates de chaque indicateur de la fiche communale (fonction commune à toutes les communes, fiches de référence, identifiants affichés). |
+| `licences.test.cjs` | Licences des sources (vérifiées le 07/12/2026) et mentions de source exactes exigées par ces licences.<!--a--> |
 | `regles-claude.test.mjs` | Règles de CLAUDE.md vérifiées automatiquement ; chaque test porte l'étiquette `regle:<identifiant>` lue par la porte livraison-coordonnee. |
 | `taxe-fonciere.test.cjs` | Tests de taxe-fonciere<!--a--> |
 | `visual-assets.test.cjs` | Tests de visual-assets<!--a--> |

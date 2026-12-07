@@ -341,7 +341,9 @@
     }
     card.append(
       statusBadge("Données OFGL · exercice " + summary.latestYear + " · budget principal · lecture automatique", "warning"),
-      paragraph("Montants lus automatiquement dans la base de données de l’OFGL, pour le dernier exercice reçu (" + summary.received + " lignes). Ce sont les totaux publiés par l’OFGL, hors écritures comptables internes (opérations d’ordre). Ils peuvent différer de la fiche DGFiP de la commune, dont le périmètre n’est pas le même. Une ligne absente ne vaut pas zéro.")
+      paragraph("Montants lus automatiquement dans la base de données de l’OFGL, pour le dernier exercice reçu (" + summary.received + " lignes). Ce sont les totaux publiés par l’OFGL, hors écritures comptables internes (opérations d’ordre). Ils peuvent différer de la fiche DGFiP de la commune, dont le périmètre n’est pas le même. Une ligne absente ne vaut pas zéro."),
+      // Mention mot pour mot demandée par l’OFGL (Licence Ouverte v2.0, métadonnées consultées le 07/12/2026).
+      paragraph("Source : calcul OFGL - source DGFiP (Licence Ouverte v2.0).", "commune-method-note")
     );
     if (summary.foreignCount) card.appendChild(paragraph(summary.foreignCount + " ligne(s) concernant un autre code INSEE ont été écartées.", "commune-method-note"));
     const list = document.createElement("dl");
@@ -586,7 +588,7 @@
     analysis.appendChild(limits);
     if (historyWrap) historyWrap.hidden = false;
     const cap = document.getElementById("municipal-history-caption");
-    if (cap) cap.textContent = commune.nom + " · budget principal · source : OFGL (lecture automatique)";
+    if (cap) cap.textContent = commune.nom + " · budget principal · source : calcul OFGL - source DGFiP (lecture automatique)";
     const historyIntro = document.getElementById("municipal-history-intro");
     if (historyIntro) historyIntro.textContent = typo("Exercices reçus : " + yearList.join(", ") + ". Montants en euros courants. « Non disponible » signifie que le poste n’a pas été trouvé ; cela ne veut pas dire zéro.");
     // Tableau annuel : fiche standard, même structure pour toutes les communes.
@@ -671,7 +673,7 @@
       const pop = entity.population && Number.isFinite(entity.population.municipale)
         ? new Intl.NumberFormat("fr-FR").format(entity.population.municipale) + " habitants (population municipale en vigueur au 1er janvier 2026)"
         : "non disponible";
-      box.appendChild(paragraph("Identité de la commune : " + entity.official_name + " · " + entity.department_name + " · " + entity.region_name + " · intercommunalité : " + epci + " · population : " + pop + ". Sources : INSEE (Code officiel géographique 2026) et DGCL (composition des intercommunalités au 1er janvier 2026).", "commune-meta"));
+      box.appendChild(paragraph("Identité de la commune : " + entity.official_name + " · " + entity.department_name + " · " + entity.region_name + " · intercommunalité : " + epci + " · population : " + pop + ". Source : Insee (Code officiel géographique 2026) ; DGCL (composition des intercommunalités au 1er janvier 2026).", "commune-meta"));
     }
     if (!dataset) return;
     if (entity) dataset.entity = { ...dataset.entity, department_name: entity.department_name, region_code: entity.region_code, region_name: entity.region_name, parent_epci: entity.parent_epci, population_legale: entity.population };
