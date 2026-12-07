@@ -17,6 +17,9 @@
     "^Les données brutes officielles doivent rester accessibles en un clic",
     "^Aucun symbole national, politique ou religieux",
     "^Les états de validation restent explicites",
-    "^Vérifier : `npm run check` \\(rapide\\) puis `npm test` avant chaque poussée"
+    "^Vérifier : `npm run check` \\(rapide\\) puis `npm test` avant chaque poussée",
+    "^Amélioration réutilisable : skill `feed-structure`",
+    "^Relecture de sécurité : agent `security-reviewer`",
+    "^Qualité et clôture : `\\.claude/PROTOCOLE-QUALITE\\.md`"
   ]
 }

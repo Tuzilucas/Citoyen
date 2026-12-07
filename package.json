@@ -11,6 +11,6 @@
     "check": "npm run carte:verifier"
   },
   "devDependencies": {
-    "playwright": "1.56.1"
+    "playwright": "1.63.0"
   }
 }

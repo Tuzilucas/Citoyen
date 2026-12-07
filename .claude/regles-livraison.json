@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "c46c31d47f571c112c91ff48b24db0f9dbf23aa2b658aa800eeca4fe13912b8d",
+  "source_sha256": "3fc67c7027d03a636ea6e9dac6756bd19305324dade5a34cb583105416667f36",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -32,7 +32,10 @@
     "^Les données brutes officielles doivent rester accessibles en un clic",
     "^Aucun symbole national, politique ou religieux",
     "^Les états de validation restent explicites",
-    "^Vérifier : `npm run check` \\(rapide\\) puis `npm test` avant chaque poussée"
+    "^Vérifier : `npm run check` \\(rapide\\) puis `npm test` avant chaque poussée",
+    "^Amélioration réutilisable : skill `feed-structure`",
+    "^Relecture de sécurité : agent `security-reviewer`",
+    "^Qualité et clôture : `\\.claude/PROTOCOLE-QUALITE\\.md`"
   ],
   "routes": [],
   "largeurs": [
@@ -480,7 +483,7 @@
       "id": "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha",
       "section": "Socle commun (STRUCTURE-PROJET)",
       "ligne": 70,
-      "texte": "Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement. `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).",
+      "texte": "Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement (skill `cartographier`). `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).",
       "controle": "processus",
       "testee": false,
       "couverte": false,
@@ -517,11 +520,41 @@
       "bloquante": false
     },
     {
-      "id": "socle-commun-structure-projet-les-skills-cartographier-incident-triage",
+      "id": "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan",
       "section": "Socle commun (STRUCTURE-PROJET)",
       "ligne": 74,
-      "texte": "Les skills `cartographier`, `incident-triage` et `feed-structure`, l'agent `security-reviewer` et `.claude/PROTOCOLE-QUALITE.md` du socle ne sont pas encore copiés dans ce dépôt (pas de `ERROR_LOG.md` non plus) : les utiliser depuis STRUCTURE-PROJET.",
+      "texte": "Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).",
       "controle": "processus",
+      "testee": false,
+      "couverte": false,
+      "bloquante": false
+    },
+    {
+      "id": "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str",
+      "section": "Socle commun (STRUCTURE-PROJET)",
+      "ligne": 75,
+      "texte": "Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).",
+      "controle": "humaine",
+      "testee": false,
+      "couverte": false,
+      "bloquante": false
+    },
+    {
+      "id": "socle-commun-structure-projet-relecture-de-securite-agent-security-rev",
+      "section": "Socle commun (STRUCTURE-PROJET)",
+      "ligne": 76,
+      "texte": "Relecture de sécurité : agent `security-reviewer`.",
+      "controle": "humaine",
+      "testee": false,
+      "couverte": false,
+      "bloquante": false
+    },
+    {
+      "id": "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual",
+      "section": "Socle commun (STRUCTURE-PROJET)",
+      "ligne": 77,
+      "texte": "Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.",
+      "controle": "humaine",
       "testee": false,
       "couverte": false,
       "bloquante": false
@@ -551,6 +584,9 @@
     "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha (ligne 70)",
     "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis (ligne 71)",
     "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t (ligne 73)",
-    "socle-commun-structure-projet-les-skills-cartographier-incident-triage (ligne 74)"
+    "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan (ligne 74)",
+    "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str (ligne 75)",
+    "socle-commun-structure-projet-relecture-de-securite-agent-security-rev (ligne 76)",
+    "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual (ligne 77)"
   ]
 }

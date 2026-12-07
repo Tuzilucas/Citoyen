@@ -18,3 +18,6 @@ Règles communes du portefeuille (décisions de Lucas du 25/11/2026) :
 6. **Cartes des dossiers** : chaque dossier a un `CARTE.md` (rôle, contenu, liens). Le lire avant de travailler ;
    après avoir ajouté, déplacé ou supprimé un fichier, lancer `npm run carte`, décrire ce qui est « À décrire », et
    commiter les cartes avec le changement. `npm run carte:verifier` refuse une carte périmée.
+7. **Outils du socle** (STRUCTURE-PROJET) : pour un incident, suivre `.claude/skills/incident-triage/SKILL.md` et
+   consigner une ligne dans `ERROR_LOG.md` ; pour une relecture de sécurité, `.claude/agents/security-reviewer.md` ; pour
+   clore un travail, `.claude/PROTOCOLE-QUALITE.md` (normatif) ; pour les cartes, `.claude/skills/cartographier/SKILL.md`.
