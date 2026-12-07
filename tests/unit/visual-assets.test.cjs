@@ -22,7 +22,6 @@ test("les illustrations éditoriales locales sont présentes et référencées",
     assert.ok(html.includes(relative), relative + " est intégré dans la page");
   }
   assert.match(html, /class="hero-visual"/);
-  assert.match(html, /property="og:image"[^>]+illustration-hero\.svg/);
 });
 
 test("les images secondaires sont différées et les images décoratives sont accessibles", () => {
@@ -41,4 +40,21 @@ test("les images secondaires sont différées et les images décoratives sont ac
 test("la recherche communale reste ergonomique sur petit écran", () => {
   assert.match(css, /@media \(max-width: 619px\)[\s\S]*?\.commune-search-row \{\s*flex-direction: column/s);
   assert.match(css, /\.commune-search-row input,[\s\S]*?min-height: 3rem/);
+});
+
+test("l'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 publié avec la page", () => {
+  // Les réseaux sociaux n'affichent pas d'aperçu SVG : og:image et twitter:image visent le même PNG.
+  const og = html.match(/property="og:image" content="([^"]+)"/);
+  const tw = html.match(/name="twitter:image" content="([^"]+)"/);
+  assert.ok(og && tw, "og:image et twitter:image sont déclarés");
+  assert.equal(og[1], tw[1]);
+  assert.match(og[1], /^https:\/\/tuzilucas\.github\.io\/Citoyen\/assets\/img\/[a-z-]+\.png$/);
+  const file = path.join(root, og[1].replace("https://tuzilucas.github.io/Citoyen/", ""));
+  const png = fs.readFileSync(file);
+  assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
+  assert.equal(png.readUInt32BE(16), 1200, "largeur 1200 px");
+  assert.equal(png.readUInt32BE(20), 630, "hauteur 630 px");
+  assert.match(html, /property="og:image:width" content="1200"/);
+  assert.match(html, /property="og:image:height" content="630"/);
+  assert.match(html, /property="og:image:alt" content="[^"]{20,}"/);
 });

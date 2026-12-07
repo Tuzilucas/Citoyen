@@ -10,12 +10,13 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 
 | Fichier | Description |
 |---|---|
-| `bandeau-editorial.svg` | Image SVG<!--a--> |
-| `bandeau-metz.svg` | Image SVG<!--a--> |
-| `illustration-commune.svg` | Image SVG<!--a--> |
-| `illustration-france.svg` | Image SVG<!--a--> |
-| `illustration-hero.svg` | Image SVG<!--a--> |
-| `illustration-verification.svg` | Image SVG<!--a--> |
-| `logo-information-citoyenne.svg` | Image SVG<!--a--> |
+| `apercu-information-citoyenne.png` | Image d’aperçu 1200×630 pour les réseaux sociaux (og:image) |
+| `bandeau-editorial.svg` | Bandeau paysage lorrain abstrait (palette indigo et lilas) |
+| `bandeau-metz.svg` | Bannière panorama de Metz et Moselle (palette indigo et lilas) |
+| `illustration-commune.svg` | Illustration « comptes d’une commune » (mairie, logements, arbres) |
+| `illustration-france.svg` | Illustration « finances publiques françaises » (bâtiment, graphique de dette) |
+| `illustration-hero.svg` | Illustration d’accueil : ville, document et graphique de données |
+| `illustration-verification.svg` | Illustration « vérifier un chiffre » (loupe et validation) |
+| `logo-information-citoyenne.svg` | Signe du site : trois barres de données blanches sur carré indigo (logo et favicon) |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

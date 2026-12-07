@@ -572,7 +572,7 @@ async function overflow(page) {
     await page.waitForFunction(() => !document.getElementById("strata-status").hidden && document.querySelectorAll("#commune-history-body tr").length > 2 && document.querySelector("#taux-content table"), null, { timeout: 15000 });
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const low = await contrastIssues(page, "body");
-    record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (analyse, strate, taux, tableaux)", String(width), bg === "rgb(19, 21, 17)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
+    record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (analyse, strate, taux, tableaux)", String(width), bg === "rgb(18, 16, 25)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
     if (width === 390) {
       const stacked = await page.$$eval("#strata-content .stack-on-mobile", (w) => w.map((x) => ({ d: getComputedStyle(x.querySelector("td")).display, over: x.scrollWidth - x.clientWidth, label: x.querySelector("td").dataset.label })));
       record("STRATA-STACK", "Tableaux de strate empilés sur mobile : intitulé de colonne devant chaque valeur, sans défilement", "390", stacked.length === 4 && stacked.every((t) => t.d === "flex" && t.over <= 0 && t.label) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(stacked).slice(0, 200));
