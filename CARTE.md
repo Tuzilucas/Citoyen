@@ -1,4 +1,4 @@
-# Citoyen — carte du dossier
+# citoyen — carte du dossier
 
 ## Rôle
 
@@ -35,6 +35,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
   - [workflows/](.github/workflows/CARTE.md) — Workflows GitHub Actions : contrôles et publications automatiques.
 - [assets/](assets/CARTE.md) — Ressources (images, sons, modèles, polices…).
   - [css/](assets/css/CARTE.md) — Feuilles de style.
+  - [fonts/](assets/fonts/CARTE.md) — Polices auto-hébergées de la direction « Le panneau » (sous-ensemble latin, licence SIL OFL 1.1) : aucun service tiers.
   - [img/](assets/img/CARTE.md) — Ressources « img » (modèles, textures, sons…) avec leur licence.
   - [js/](assets/js/CARTE.md) — Scripts exécutés dans le navigateur.
 - [audit/](audit/CARTE.md) — Audits datés et leurs constats.

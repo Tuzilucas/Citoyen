@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 560" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title desc">
 <title id="title">Paysage abstrait de la Lorraine</title><desc id="desc">Composition sobre inspirée de la Moselle, des reliefs lorrains et de l’architecture de Metz.</desc>
-<defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7ecea"/><stop offset="1" stop-color="#d6dedc"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7799a4"/><stop offset="1" stop-color="#294e66"/></linearGradient><linearGradient id="veil"><stop stop-color="#f8f7f2" stop-opacity=".4"/><stop offset=".52" stop-color="#f8f7f2" stop-opacity=".08"/><stop offset="1" stop-color="#102f49" stop-opacity=".14"/></linearGradient></defs>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#efecfd"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b2fd8"/><stop offset="1" stop-color="#3a22b5"/></linearGradient><linearGradient id="veil"><stop stop-color="#ffffff" stop-opacity=".4"/><stop offset=".52" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#3a22b5" stop-opacity=".08"/></linearGradient></defs>
 <rect width="1800" height="560" fill="url(#paper)"/>
-<path d="M0 245L145 188 270 222 395 163 535 218 680 151 830 211 965 159 1115 205 1275 137 1415 188 1570 126 1710 175 1800 142V560H0Z" fill="#b6c6c5"/>
-<path d="M0 322L160 265 310 302 455 236 610 290 780 232 930 280 1090 225 1250 273 1405 217 1555 258 1710 204 1800 222V560H0Z" fill="#8ea9a9"/>
-<path d="M0 365Q260 335 460 362T850 351T1240 344T1580 331T1800 315V560H0Z" fill="#c3ceca"/>
-<g fill="#536e7b" opacity=".88"><path d="M1020 346V233H1042V209H1064V185H1082V145L1096 112 1110 145V185H1134V209H1154V233H1175V346Z"/><path d="M1195 346V266H1215V238H1236V266H1257V346Z"/><path d="M1274 346V280H1296V254H1317V280H1337V346Z"/><path d="M1380 346V270H1404V241H1427V270H1448V346Z"/></g>
-<g fill="#e7e9e2" opacity=".85"><path d="M1034 228H1160V237H1034Z"/><path d="M1056 191H1138V199H1056Z"/><path d="M1086 156H1108V346H1086Z"/></g>
+<path d="M0 245L145 188 270 222 395 163 535 218 680 151 830 211 965 159 1115 205 1275 137 1415 188 1570 126 1710 175 1800 142V560H0Z" fill="#e1deea"/>
+<path d="M0 322L160 265 310 302 455 236 610 290 780 232 930 280 1090 225 1250 273 1405 217 1555 258 1710 204 1800 222V560H0Z" fill="#d9d2ff"/>
+<path d="M0 365Q260 335 460 362T850 351T1240 344T1580 331T1800 315V560H0Z" fill="#efecfd"/>
+<g fill="#3a22b5" opacity=".88"><path d="M1020 346V233H1042V209H1064V185H1082V145L1096 112 1110 145V185H1134V209H1154V233H1175V346Z"/><path d="M1195 346V266H1215V238H1236V266H1257V346Z"/><path d="M1274 346V280H1296V254H1317V280H1337V346Z"/><path d="M1380 346V270H1404V241H1427V270H1448V346Z"/></g>
+<g fill="#efecfd" opacity=".85"><path d="M1048 262H1062V290H1048ZM1078 262H1092V290H1078ZM1104 262H1118V290H1104ZM1132 262H1146V290H1132Z"/><path d="M1086 306H1108V346H1086Z"/></g>
 <path d="M0 402Q260 374 470 401T880 390T1290 379T1800 366V560H0Z" fill="url(#water)"/>
-<path d="M0 431Q300 402 540 431T1010 419T1440 404T1800 398" fill="none" stroke="#dce6e2" stroke-width="4" opacity=".7"/><path d="M0 467Q330 442 620 465T1180 451T1800 437" fill="none" stroke="#dce6e2" stroke-width="2" opacity=".5"/>
-<g fill="none" stroke="#f8f7f2" stroke-width="2" opacity=".65"><path d="M1310 0C1190 110 1400 180 1270 300S1390 430 1250 560"/><path d="M1370 0C1250 110 1460 180 1330 300S1450 430 1310 560"/><path d="M1430 0C1310 110 1520 180 1390 300S1510 430 1370 560"/></g>
-<rect width="1800" height="560" fill="url(#veil)"/><path d="M0 0H1800V10H0Z" fill="#102f49"/><path d="M0 10H620V15H0Z" fill="#a9323b"/><path d="M620 10H1120V15H620Z" fill="#d8c28e"/>
+<path d="M0 431Q300 402 540 431T1010 419T1440 404T1800 398" fill="none" stroke="#d9d2ff" stroke-width="4" opacity=".7"/><path d="M0 467Q330 442 620 465T1180 451T1800 437" fill="none" stroke="#d9d2ff" stroke-width="2" opacity=".5"/>
+<g fill="none" stroke="#ffffff" stroke-width="2" opacity=".65"><path d="M1310 0C1190 110 1400 180 1270 300S1390 430 1250 560"/><path d="M1370 0C1250 110 1460 180 1330 300S1450 430 1310 560"/><path d="M1430 0C1310 110 1520 180 1390 300S1510 430 1370 560"/></g>
+<rect width="1800" height="560" fill="url(#veil)"/><path d="M0 0H1800V10H0Z" fill="#4b2fd8"/><path d="M0 10H620V15H0Z" fill="#ffd23f"/>
 </svg>

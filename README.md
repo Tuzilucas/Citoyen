@@ -4,7 +4,15 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 
 ## Direction visuelle
 
-L’interface adopte une direction éditoriale : grille de publication, typographie à empattements pour les titres, séparateurs francs et annotations proches des données. Elle évite les tableaux de bord génériques et conserve les états de validation explicites. Le brief réutilisable est documenté dans le dépôt privé STRUCTURE-PROJET, sous `03-ui/exemples/direction-artistique-information-citoyenne.md`.
+Depuis le 7 décembre 2026, l’interface suit la direction « Le panneau », commune avec le site frère
+[Pièces à l’appui](https://tuzilucas.github.io/FRANCE_2027/) : couleur signature indigo (`#4b2fd8`, `#a493ff` en
+sombre), lilas pour les bandes et panneaux, une seule bande sombre, titres et grands chiffres en Archivo, texte en
+Source Sans 3 (polices auto-hébergées dans `assets/fonts/`, licence SIL OFL 1.1), cartes arrondies à ombre légère,
+surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (trois barres de données au
+trait blanc sur carré indigo) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
+dans la même palette. Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
+L’image d’aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les
+réseaux n’affichant pas d’aperçu SVG.
 
 ## Chiffres disponibles
 

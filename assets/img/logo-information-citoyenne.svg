@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
-<title id="title">Information citoyenne</title><desc id="desc">Emblème bleu nuit, croix de Lorraine dorée et lignes de données.</desc>
-<rect x="4" y="4" width="152" height="152" rx="22" fill="#102f49"/>
-<path d="M18 18H142V142H18Z" fill="none" stroke="#d8c28e" stroke-width="1.5"/>
-<path d="M27 112H133" stroke="#e8edf0" stroke-width="1.5" opacity=".55"/>
-<g fill="none" stroke="#e8edf0" stroke-width="5" stroke-linecap="square"><path d="M31 99V83H42V99M49 99V67H60V99M67 99V76H78V99"/></g>
-<g stroke="#d8c28e" stroke-width="6" stroke-linecap="square" fill="none"><path d="M104 31V91M91 43H117M91 54H117"/></g>
-<path d="M28 123H132" stroke="#a9323b" stroke-width="5"/><circle cx="104" cy="31" r="4" fill="#d8c28e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">Information citoyenne</title><desc id="desc">Signe : trois barres de données arrondies et montantes, tracées en blanc sur un carré indigo arrondi.</desc>
+<rect width="64" height="64" rx="14" fill="#4b2fd8"/>
+<!-- Trois barres au trait, même famille que le trombone de « Pièces à l'appui » (trait 3,8, extrémités arrondies) -->
+<g fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11.5" y="35" width="10" height="16" rx="5"/><rect x="27" y="24.5" width="10" height="26.5" rx="5"/><rect x="42.5" y="13" width="10" height="38" rx="5"/></g>
 </svg>
