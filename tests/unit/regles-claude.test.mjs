@@ -1,0 +1,296 @@
+// Règles de CLAUDE.md vérifiées automatiquement. Chaque test porte l'étiquette « regle:<identifiant> » lue par la
+// porte de qualité livraison-coordonnee (scripts/regles.mjs). Les règles de processus ou de jugement humain sont
+// classées en revue humaine dans .claude/livraison.json, sans test.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const lire = (f) => readFileSync(join(root, f), "utf8");
+const json = (f) => JSON.parse(lire(f));
+const lib = require(join(root, "assets/js/citoyen-lib.js"));
+
+const html = lire("index.html");
+const appJs = lire("assets/js/app.js");
+const libJs = lire("assets/js/citoyen-lib.js");
+const taxeJs = lire("assets/js/taxe-fonciere.js");
+const css = lire("assets/css/app.css");
+const pkg = json("package.json");
+const sources = json("data/sources.json").sources;
+const fixture = json("tests/fixtures/ofgl-fameck-57206.json");
+const FAMECK = { code: "57206", nom: "Fameck", codesPostaux: ["57290"], codeDepartement: "57" };
+const fiche = () => lib.buildCommuneDataset(FAMECK, fixture.results, fixture.total_count, "2026-10-23T00:00:00Z");
+// Texte visible approximatif : balises retirées.
+const texteHtml = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+
+test("Aucune donnée inventée : montants repris de la source, chaque source a producteur et adresse officielle", () => {
+  // regle:regles-non-negociables-ne-jamais-inventer-chiffres-sources-url
+  const d = fiche();
+  for (const i of d.indicators) {
+    if (i.value_eur === null) continue;
+    const row = fixture.results.find((r) => String(r.exer) === String(d.display_year) && r.agregat === i.source_aggregate);
+    assert.ok(row, `${i.id} : une valeur sans ligne source serait inventée`);
+    assert.equal(i.value_eur, Math.round(row.montant * 100) / 100, i.id);
+  }
+  assert.ok(sources.length > 0);
+  for (const s of sources) {
+    assert.ok(s.producer && s.exact_name, `${s.source_id} : producteur et intitulé exact`);
+    assert.match(s.official_page_url ?? "", /^https:\/\//, `${s.source_id} : page officielle`);
+  }
+});
+
+test("Donnée absente : null et « Non disponible », jamais zéro", () => {
+  // regle:regles-non-negociables-une-donnee-absente-n-est-jamais-remplace
+  assert.equal(lib.pickAmount({}), null);
+  assert.equal(lib.pickAmount({ montant: null }), null);
+  assert.equal(lib.pickAmount({ montant: "n.d." }), null);
+  assert.equal(lib.pickAmount({ montant: 0 }), 0, "un vrai zéro reste zéro");
+  assert.equal(lib.formatEuros(null), "Non disponible");
+  assert.equal(lib.percentChange(10, null), null);
+  const rows = [
+    { com_code: "01001", exer: "2025", type_de_budget: "Budget principal", agregat: "Recettes de fonctionnement", montant: 1000, ptot: 10 }
+  ];
+  const d = lib.buildCommuneDataset({ code: "01001", nom: "Essai" }, rows, 1);
+  const absents = d.indicators.filter((i) => i.source_aggregate !== "Recettes de fonctionnement");
+  assert.ok(absents.length > 0);
+  for (const i of absents) assert.equal(i.value_eur, null, `${i.id} absent → null`);
+  assert.ok(d.notes.some((n) => /null .*jamais 0/.test(n)));
+});
+
+test("Fichiers bruts et libellés officiels préservés ; brut, normalisé et calculé séparés", () => {
+  // regle:regles-non-negociables-preserver-les-fichiers-bruts-et-les-libe
+  const d = fiche();
+  const libellesOfgl = new Set(fixture.results.map((r) => r.agregat));
+  for (const i of d.indicators) assert.ok(libellesOfgl.has(i.source_aggregate), `libellé officiel conservé : ${i.source_aggregate}`);
+  for (const c of d.calculated_indicators) {
+    assert.ok(c.formula, `${c.id} : un indicateur calculé expose sa formule`);
+    assert.equal(c.source_aggregate, undefined, `${c.id} : un calcul n'est pas présenté comme une ligne source`);
+  }
+  // La fixture brute (réponse OFGL) reste intacte et datée.
+  assert.ok(fixture.retrieved_at && fixture.query && Array.isArray(fixture.results));
+});
+
+test("Aucun score, classement de collectivités ni jugement de gestion", () => {
+  // regle:regles-non-negociables-aucun-score-politique-classement-de-coll
+  const interdit = /\bscore\b|palmar[eè]s|classement (des|de) (communes|collectivit)|meilleures? communes?|pires? communes?/i;
+  for (const [nom, texte] of [["index.html", texteHtml], ["app.js", appJs], ["citoyen-lib.js", libJs]]) {
+    assert.ok(!interdit.test(texte), `${nom} : ${(texte.match(interdit) || [""])[0]}`);
+    // « bonne / mauvaise gestion » n'apparaît que dans une phrase négative (« ne prouve pas… »).
+    for (const m of texte.matchAll(/(bonne|mauvaise) gestion|bien ou mal géré/gi)) {
+      const phrase = texte.slice(Math.max(0, m.index - 120), m.index);
+      assert.match(phrase.split(/[.!?]\s/).pop(), /\bne\b|\bn['’]|\bpas\b|\bsi\b/, `${nom} : jugement affirmatif « ${m[0]} »`);
+    }
+  }
+  const cles = Object.keys(fiche()).concat(fiche().indicators.flatMap(Object.keys));
+  for (const cle of cles) assert.ok(!/score|rank|classement|^rang$|^note$/i.test(cle), cle);
+  assert.ok(fiche().notes.some((n) => /pas un jugement sur la gestion/.test(n)));
+});
+
+test("Budget voté, exécution, paiement, stock/flux, budget principal/annexes et commune/EPCI distingués", () => {
+  // regle:regles-non-negociables-distinguer-budget-vote-execution-paiemen
+  for (const id of ["credits-votes", "compte-administratif-compte-financier-unique", "mandat-de-paiement", "stock-et-flux", "budget-principal", "budget-annexe", "comptes-consolides", "etablissement-public-de-cooperation-intercommunale-epci"])
+    assert.ok(html.includes(`id="${id}"`), `définition du glossaire : ${id}`);
+  assert.match(lib.buildOfglParams("57206").get("where"), /type_de_budget="Budget principal"/);
+  const d = fiche();
+  assert.equal(d.budget_scope, "budget principal");
+  assert.match(d.provenance.primary_data_origin, /comptes de gestion/);
+  const publiee = json("data/communes/finances/57206.json");
+  assert.notEqual(publiee.entity.parent_epci.entity_id, publiee.entity.insee_code, "commune et EPCI sont deux entités");
+});
+
+test("Licences consignées pour chaque source ; les montants personnels ne quittent pas le navigateur", () => {
+  // regle:regles-non-negociables-verifier-les-licences-avant-reutilisatio
+  for (const s of sources) assert.ok((s.license_and_obligations ?? "").trim(), `${s.source_id} : licence ou statut de vérification`);
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(taxeJs), "taxe-fonciere.js n'envoie ni ne stocke rien");
+  assert.ok(!/google-analytics|googletagmanager|gtag\(|matomo|facebook\.net|hotjar/i.test(html + appJs), "aucun traceur");
+});
+
+test("Aucune analyse générée par IA publiée automatiquement : aucun appel à un service d'IA", () => {
+  // regle:regles-non-negociables-ne-jamais-publier-automatiquement-une-an
+  const ia = /openai|anthropic|api\.mistral|generativelanguage|huggingface|chatgpt|claude\.ai/i;
+  for (const f of ["index.html", "assets/js/app.js", "assets/js/citoyen-lib.js", "assets/js/taxe-fonciere.js"])
+    assert.ok(!ia.test(lire(f)), f);
+});
+
+test("Architecture : page unique, styles, polices et scripts aux emplacements décrits", () => {
+  // regle:architecture-index-html-page-unique-assets-css-app-cs
+  assert.ok(existsSync(join(root, "assets/css/app.css")));
+  assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
+  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")), ["index.html"]);
+  assert.match(html, /href="assets\/css\/app\.css"/);
+});
+
+test("citoyen-lib.js : fonctions pures sans DOM ni réseau, buildCommuneDataset exposée", () => {
+  // regle:architecture-assets-js-citoyen-lib-js-fonctions-pures
+  const code = libJs.replace(/\/\/.*$/gm, "");
+  assert.ok(!/\bdocument\.|\bwindow\.|\bfetch\(|XMLHttpRequest|localStorage/.test(code));
+  assert.equal(typeof lib.buildCommuneDataset, "function");
+});
+
+test("app.js et taxe-fonciere.js chargés par la page ; la taxe foncière reste locale", () => {
+  // regle:architecture-assets-js-app-js-comportement-d-interfac
+  assert.match(html, /src="assets\/js\/app\.js"/);
+  assert.match(html, /src="assets\/js\/taxe-fonciere\.js"/);
+  assert.match(html, /src="assets\/js\/citoyen-lib\.js"/);
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(taxeJs));
+});
+
+test("Données : socle des communes, fiches de référence, indicateurs nationaux et registre des sources", () => {
+  // regle:architecture-data-entities-json-et-data-entities-socl
+  const socle = json("data/entities.json");
+  assert.ok(socle.sources["insee-cog-2026"] && socle.sources["dgcl-epci-2026"]);
+  assert.ok(readdirSync(join(root, "data/entities/communes")).length > 90, "un fichier par département");
+  assert.ok(readdirSync(join(root, "data/communes/finances")).some((f) => /^\d{5}\.json$/.test(f)));
+  assert.ok(readdirSync(join(root, "data/indicators")).length > 0);
+  assert.ok(sources.every((s) => s.source_id && s.retrieval_status && s.validation_status !== undefined));
+});
+
+test("Scripts du socle présents ; la fiche de référence publiée a la structure de buildCommuneDataset", () => {
+  // regle:architecture-scripts-socle-construction-du-socle-cons
+  assert.ok(existsSync(join(root, "scripts/socle/construire-socle.py")));
+  assert.ok(existsSync(join(root, "scripts/socle/fiche-commune.cjs")));
+  assert.match(lire("scripts/socle/fiche-commune.cjs"), /buildCommuneDataset/);
+  assert.deepEqual(Object.keys(json("data/communes/finances/57206.json")), Object.keys(fiche()));
+});
+
+test("Contrôles avant publication : nuls, zéros, négatifs, doublons et changement de schéma", () => {
+  // regle:controles-obligatoires-avant-publication-tester-valeurs-nulles-zeros-valeurs-nega
+  assert.equal(lib.pickAmount({ montant: null }), null);
+  assert.equal(lib.pickAmount({ montant: 0 }), 0);
+  assert.equal(lib.percentChange(10, 0), null, "base nulle");
+  assert.equal(lib.percentChange(10, -5), null, "base négative");
+  const fusion = lib.mergeCommunes([
+    { communes: [{ nom: "Fameck", code: "57206" }], matchedBy: "nom" },
+    { communes: [{ nom: "Fameck", code: "57206" }], matchedBy: "code" }
+  ]);
+  assert.equal(fusion.length, 1, "doublon fusionné");
+  // Schéma inattendu (champ montant renommé) : aucune valeur n'est inventée.
+  const renomme = fixture.results.map(({ montant, ...r }) => ({ ...r, amount: montant }));
+  const d = lib.buildCommuneDataset(FAMECK, renomme, renomme.length);
+  assert.ok(d.indicators.every((i) => i.value_eur === null));
+  // Réponse tronquée : pas de fiche plutôt qu'une fiche fausse.
+  assert.equal(lib.buildCommuneDataset(FAMECK, fixture.results.slice(0, 5), fixture.total_count), null);
+});
+
+test("Commandes : test:unit lance les tests unitaires Node sans dépendance", () => {
+  // regle:commandes-npm-run-test-unit-fonctions-pures-de-ass
+  assert.match(pkg.scripts["test:unit"], /^node --test tests\/unit\//);
+  assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], "aucune dépendance applicative");
+});
+
+test("Commandes : test:e2e lance la recette Playwright, réseau officiel simulé, 320 à 1440 px", () => {
+  // regle:commandes-npm-run-test-e2e-recette-playwright-320
+  assert.equal(pkg.scripts["test:e2e"], "node tests/e2e/audit.spec.cjs");
+  const spec = lire("tests/e2e/audit.spec.cjs");
+  assert.match(spec, /require\("playwright"\)/);
+  for (const hote of ["https://geo.api.gouv.fr/", "https://data.ofgl.fr/", "https://data.economie.gouv.fr/"])
+    assert.ok(spec.includes(`url.startsWith("${hote}")`), `réponses simulées pour ${hote}`);
+  assert.match(spec, /route\.abort\("blockedbyclient"\)/, "tout autre accès réseau est bloqué");
+  assert.match(spec, /\b320\b/);
+  assert.match(spec, /\b1440\b/);
+});
+
+test("Commandes : npm test enchaîne les deux suites, npm run check vérifie les cartes", () => {
+  // regle:commandes-npm-test-les-deux-suites-npm-run-check-v
+  assert.equal(pkg.scripts.test, "npm run test:unit && npm run test:e2e");
+  assert.equal(pkg.scripts.check, "npm run carte:verifier");
+  assert.equal(pkg.scripts["carte:verifier"], "node scripts/carte.mjs --verifier");
+  assert.equal(pkg.scripts.build, undefined, "aucune étape de construction");
+});
+
+test("Workflow : pull requests et lancement manuel seulement, tests sans publication", () => {
+  // regle:commandes-le-workflow-github-workflows-tests-yml-s
+  const wf = lire(".github/workflows/tests.yml");
+  const on = wf.match(/^on:\n((?:\s+.*\n)+?)(?=\S)/m)[1];
+  assert.match(on, /pull_request:/);
+  assert.match(on, /workflow_dispatch:/);
+  assert.ok(!/\bpush:/.test(on), "pas de déclenchement à chaque push");
+  assert.match(wf, /npm run test:unit/);
+  assert.match(wf, /npm run test:e2e/);
+  assert.match(wf, /contents: read/);
+  assert.ok(!/deploy-pages|upload-pages-artifact|gh-pages/.test(wf), "le workflow ne publie pas");
+});
+
+test("Valeur source, valeur normalisée et indicateurs calculés présentés séparément", () => {
+  // regle:exigences-ux-et-verification-citoyenne-presenter-separement-valeur-officielle-s
+  const d = fiche();
+  assert.ok(Array.isArray(d.indicators) && Array.isArray(d.calculated_indicators));
+  for (const i of d.indicators) assert.ok(i.source_aggregate && "value_eur" in i && "value_per_capita_eur" in i);
+  const idsSource = new Set(d.indicators.map((i) => i.id));
+  for (const c of d.calculated_indicators) {
+    assert.ok(!idsSource.has(c.id), `${c.id} n'est pas mélangé aux valeurs source`);
+    assert.ok(c.formula);
+  }
+});
+
+test("Comparaisons trompeuses signalées : stock/flux, voté/exécuté, euros courants/constants", () => {
+  // regle:exigences-ux-et-verification-citoyenne-ne-jamais-comparer-dette-encours-avec-de
+  assert.ok(appJs.includes("La dette est un stock : elle se mesure à une date."));
+  assert.ok(appJs.includes("Ne comparez donc pas directement les dépenses de l’année et la dette."));
+  assert.ok(appJs.includes("Montants en euros courants, non corrigés de l’inflation."));
+  assert.ok(appJs.includes("Les crédits votés au budget de l'État et les dépenses réellement exécutées ne sont pas la même chose."));
+  assert.ok(appJs.includes("Précisez aussi s'il s'agit d'euros courants ou d'euros constants"));
+});
+
+test("Aucun verdict « vrai » ou « faux » n'est émis par la vérification d'affirmation", () => {
+  // regle:exigences-ux-et-verification-citoyenne-ne-jamais-afficher-vrai-ou-faux-si-le-pe
+  const sansMention = appJs.replace("Aucun verdict « vrai » ou « faux » n'est émis.", "");
+  assert.ok(!/\b(vrai|faux|fausse|exacte|inexacte|mensonger)\b/i.test(sansMention), "aucun verdict dans app.js");
+  assert.ok(!/«\s?(vrai|faux)\s?»/i.test(texteHtml.replace(/Aucun verdict[^.]*\./g, "")));
+  // Dette demandée pour une année entière : période à préciser, aucune comparaison.
+  assert.ok(appJs.includes("Aucune comparaison n'est produite tant que la période n'est pas précisée."));
+  assert.ok(appJs.includes("Cet écart ne suffit pas à qualifier l'affirmation"));
+});
+
+test("Donnée transcrite non rapprochée du fichier brut : statut affiché et consigné", () => {
+  // regle:exigences-ux-et-verification-citoyenne-toute-donnee-transcrite-mais-non-rapproc
+  const dette = json("data/indicators/dette-publique-france.json");
+  assert.equal(dette.extraction.cross_check.raw_xlsx_machine_checked, false);
+  assert.equal(dette.extraction.validated_for_publication, false);
+  assert.match(json("data/indicators/dette-publique-composition-2026-T2.json").source.validation_status, /non_effectue/);
+  assert.ok(html.includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut affiché sur la page");
+});
+
+test("Direction « Le panneau » : indigo #4b2fd8 en clair, #a493ff en sombre", () => {
+  // regle:direction-visuelle-le-panneau-couleur-signature-indigo-4b2fd8-a493ff-e
+  const clair = css.match(/:root \{([\s\S]*?)\n\}/)[1];
+  const sombre = css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\) \{([\s\S]*?)\}/)[1];
+  assert.match(clair, /--color-primary: #4b2fd8;/);
+  assert.match(clair, /--color-accent: #4b2fd8;/);
+  assert.match(sombre, /--color-link: #a493ff;/);
+});
+
+test("Polices Archivo et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, aucun service tiers", () => {
+  // regle:direction-visuelle-le-panneau-titres-et-grands-chiffres-en-archivo-tex
+  for (const [famille, fichier] of [["Archivo", "archivo-variable-latin.woff2"], ["Source Sans 3", "source-sans-3-variable-latin.woff2"]]) {
+    assert.ok(css.includes(`font-family: "${famille}";`), famille);
+    assert.ok(css.includes(`url("../fonts/${fichier}")`), fichier);
+    assert.ok(existsSync(join(root, "assets/fonts", fichier)), fichier);
+  }
+  for (const ofl of ["OFL-archivo.txt", "OFL-source-sans-3.txt"])
+    assert.match(lire(`assets/fonts/${ofl}`), /SIL OPEN FONT LICENSE Version 1\.1/i);
+  assert.ok(!/fonts\.googleapis|fonts\.gstatic|typekit|fonts\.bunny/.test(html + css));
+});
+
+test("Image d'aperçu des réseaux sociaux : PNG 1200 × 630", () => {
+  // regle:direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est
+  const og = html.match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
+  assert.ok(og);
+  assert.equal(og[1], "assets/img/apercu-information-citoyenne.png");
+  const png = readFileSync(join(root, og[1]));
+  assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+});
+
+test("Socle STRUCTURE-PROJET : modèle déclaré dans .claude/socle.json", () => {
+  // regle:socle-commun-structure-projet-ce-projet-suit-le-socle-de-tuzilucas-str
+  const socle = json(".claude/socle.json");
+  assert.equal(socle.moule, "plateforme-info");
+  assert.equal(socle.source, "Tuzilucas/STRUCTURE-PROJET/socle");
+  assert.match(socle.socle, /^\d+\.\d+\.\d+$/);
+});

@@ -1,0 +1,22 @@
+{
+  "revue_humaine": [
+    "^Ne pas afficher de chiffre financier comme réel avant validation humaine",
+    "^Chaque indicateur doit exposer période, périmètre, unité, statut",
+    "^Lire ce fichier, `AGENTS\\.md`",
+    "^Commencer par inspecter l'arborescence",
+    "^Travailler par petites étapes cohérentes",
+    "^Ne pas écraser de travail existant",
+    "^Dans chaque compte rendu",
+    "^Si une information manque, la marquer « non vérifiée »",
+    "^Vérifier les liens et la source originale",
+    "^Contrôler les identifiants officiels, l'exercice",
+    "^Documenter les transformations et tester chaque formule",
+    "^Effectuer une revue humaine",
+    "^Mettre à jour les journaux de sources et de corrections",
+    "^L'interface doit être compréhensible sans connaissance comptable",
+    "^Les données brutes officielles doivent rester accessibles en un clic",
+    "^Aucun symbole national, politique ou religieux",
+    "^Les états de validation restent explicites",
+    "^Vérifier : `npm run check` \\(rapide\\) puis `npm test` avant chaque poussée"
+  ]
+}

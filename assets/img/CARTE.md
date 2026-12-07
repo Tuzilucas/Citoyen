@@ -17,6 +17,6 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 | `illustration-france.svg` | Illustration « finances publiques françaises » (bâtiment, graphique de dette) |
 | `illustration-hero.svg` | Illustration d’accueil : ville, document et graphique de données |
 | `illustration-verification.svg` | Illustration « vérifier un chiffre » (loupe et validation) |
-| `logo-information-citoyenne.svg` | Signe du site : trois barres de données blanches sur carré indigo (logo et favicon) |
+| `logo-information-citoyenne.svg` | Signe du site : loupe sur une pièce en euro (vérifier l’argent public), sur carré indigo (logo et favicon) |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

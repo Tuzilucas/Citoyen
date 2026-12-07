@@ -1,7 +1,9 @@
 # Consignes pour les assistants (ChatGPT, Codex, Claude…)
 
-Ce dépôt n'a pas encore de `CLAUDE.md` : lire `README.md` et `AUDIT-TECHNIQUE.md` avant toute modification ;
-les commandes de vérification sont dans `README.md` (section Tests).
+Les consignes de développement du projet sont dans `CLAUDE.md` (mission, règles non négociables, contrôles avant
+publication, exigences UX, direction visuelle) : elles valent pour tous les assistants. Lire aussi `README.md` et
+`AUDIT-TECHNIQUE.md` avant toute modification ; les commandes de vérification sont dans `CLAUDE.md` (section Commandes)
+et `README.md` (section Tests).
 
 Règles communes du portefeuille (décisions de Lucas du 25/11/2026) :
 
