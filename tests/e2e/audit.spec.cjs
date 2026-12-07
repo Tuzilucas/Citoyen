@@ -608,6 +608,42 @@ async function overflow(page) {
       l.rows.length === f.rows.length && l.heads === f.heads && /Métropole de Lyon/.test(l.socle) && l.download === "fiche-69123-finances.json" && !l.errors ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(l).slice(0, 300));
   }
 
+  // 8. Statut de vérification, dates et limites de chaque indicateur, en thème clair et sombre (390 px).
+  for (const colorScheme of ["light", "dark"]) {
+    const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: "fameck", ofgl: "fameck_full", dgfip: "fameck", colorScheme });
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => document.querySelectorAll("#commune-history-body tr").length > 2 && document.getElementById("municipal-history-quality"), null, { timeout: 15000 }).catch(() => null);
+    await page.click("#municipal-history-quality summary").catch(() => null);
+    const q = await page.evaluate(() => {
+      const blocks = [...document.querySelectorAll("#analyse-communale .indicator-quality")];
+      const bad = blocks.filter((b) => {
+        const t = b.textContent.replace(/\s+/g, " ");
+        return !/Statut\s?: .*non vérifié à la main/.test(t) || !/Source consultée le\s?\d{1,2}(er)? [a-zéû]+ \d{4}/.test(t)
+          || !/Vérifié à la main le\s?Non consignée/.test(t) || !/Ce que ce chiffre ne dit pas/.test(t)
+          || b.querySelectorAll(".indicator-quality-limits li").length < 2 || /\b(vrai|faux)\b/i.test(t);
+      }).map((b) => b.dataset.indicator);
+      return {
+        cards: document.querySelectorAll("#commune-metrics .municipal-metric").length,
+        cardBlocks: document.querySelectorAll("#commune-metrics .municipal-metric .indicator-quality").length,
+        calcs: document.querySelectorAll("#commune-calculs .municipal-calculation").length,
+        calcBlocks: document.querySelectorAll("#commune-calculs .municipal-calculation .indicator-quality").length,
+        tableBlocks: document.querySelectorAll("#municipal-history-quality .indicator-quality").length,
+        open: document.getElementById("municipal-history-quality")?.open === true,
+        total: blocks.length, bad
+      };
+    });
+    const low = await contrastIssues(page, "#analyse-communale");
+    const ov = await overflow(page);
+    const ok = q.cards === 10 && q.cardBlocks === 10 && q.calcs === 4 && q.calcBlocks === 4 && q.tableBlocks === 4 && q.open
+      && !q.bad.length && !low.length && ov.scrollWidth <= ov.vw && !log.pageErrors.length;
+    record("IND-QUALITE-" + (colorScheme === "dark" ? "SOMBRE" : "CLAIR"), "Chaque indicateur affiche statut, date de consultation, date de vérification (« Non consignée ») et limites ; contraste ≥ 4,5:1", "390",
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(q) + " ; contraste : " + (low.join(" | ") || "aucun texte sous 4,5:1") + ` ; scrollWidth=${ov.scrollWidth}/${ov.vw}`);
+    await page.locator("#analyse-communale").screenshot({ path: path.join(OUT, "indicateurs-qualite-" + colorScheme + ".png") });
+    await context.close();
+  }
+
   fs.writeFileSync(path.join(OUT, "resultats.json"), JSON.stringify(results, null, 2));
   await browser.close();
   if (server) server.close();

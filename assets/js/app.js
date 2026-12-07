@@ -270,7 +270,8 @@
       rows.push(...payload.results);
       if (payload.results.length < lib.OFGL.pageSize || (total !== null && rows.length >= total)) break;
     }
-    return { rows, total };
+    // Date de récupération réelle des lignes : affichée comme date de consultation de la source.
+    return { rows, total, retrievedAt: new Date().toISOString() };
   }
 
   function serviceErrorText(error, serviceLabel) {
@@ -372,16 +373,16 @@
 
   // Définitions courtes (phrases de 25 mots au plus) ; la définition complète est celle du glossaire, commune aux deux sites.
   const MUNICIPAL_DEFINITIONS = [
-    { key: "Recettes de fonctionnement", aliases: ["recettes de fonctionnement"], label: "Recettes de fonctionnement", glossary: "recettes-de-fonctionnement", definition: "Les ressources courantes de l’année : impôts, dotations, participations et produits des services. Ce n’est pas une somme librement disponible.", formula: "Total des recettes de fonctionnement publié par l’OFGL." },
-    { key: "Dépenses de fonctionnement", aliases: ["depenses de fonctionnement"], label: "Dépenses de fonctionnement", glossary: "charges-depenses-de-fonctionnement", definition: "Le coût courant des services : personnel, énergie, achats, entretien, prestations. Le contenu exact dépend du classement comptable.", formula: "Total des dépenses de fonctionnement publié par l’OFGL." },
-    { key: "Épargne brute", aliases: ["epargne brute", "capacite d'autofinancement brute"], label: "Épargne brute", glossary: "epargne-brute", definition: "La marge de l’année sur le fonctionnement. Elle vient avant le remboursement du capital des emprunts et le financement des investissements.", formula: "Contrôle : recettes − dépenses de fonctionnement. La définition comptable de la source prévaut." },
-    { key: "Épargne nette", aliases: ["epargne nette"], label: "Épargne nette", glossary: "epargne-nette", definition: "La marge qui reste après le remboursement du capital de la dette. Elle ne représente pas, à elle seule, tout le financement disponible.", formula: "Souvent : épargne brute − remboursement du capital. Vérifiez la définition de l’OFGL." },
-    { key: "Encours de dette", aliases: ["encours de dette", "dette"], label: "Encours de dette", glossary: "encours-de-dette", definition: "Le capital restant dû à une date, en général en fin d’année. C’est un stock, différent des emprunts, remboursements et intérêts de l’année.", formula: "Encours déclaré pour l’exercice. La date de référence figure dans la fiche de l’indicateur." },
-    { key: "Annuité de la dette", aliases: ["annuite de la dette"], label: "Annuité de la dette", glossary: "annuite-de-la-dette", definition: "La somme payée sur l’année au titre de la dette. Selon la source, elle regroupe capital et intérêts. Ce n’est pas la dette restante.", formula: "Total publié par l’OFGL : vérifiez ce qu’il comprend." },
-    { key: "Dépenses d’équipement", aliases: ["depenses d'equipement"], label: "Dépenses d’équipement", glossary: "depenses-d-equipement", definition: "Ce qui sert à construire, acheter ou rénover durablement : bâtiments, écoles, voirie, matériels. C’est une partie des dépenses d’investissement.", formula: "Total des dépenses d’équipement publié par l’OFGL." },
-    { key: "Dépenses d’investissement", aliases: ["depenses d'investissement"], label: "Dépenses d’investissement", glossary: "depenses-d-investissement", definition: "Les dépenses classées en investissement. Elles dépassent parfois les seuls équipements. Comparez seulement des séries définies de la même façon.", formula: "Total des dépenses d’investissement publié par l’OFGL." },
-    { key: "Recettes d’investissement", aliases: ["recettes d'investissement"], label: "Recettes d’investissement", glossary: "recettes-d-investissement", definition: "Les ressources qui financent l’investissement : subventions, fonds, cessions, emprunts selon le total. Un emprunt finance une dépense, mais il augmente la dette.", formula: "Total des recettes d’investissement publié par l’OFGL." },
-    { key: "Frais de personnel", aliases: ["frais de personnel", "charges de personnel"], label: "Frais de personnel", glossary: null, definition: "Les dépenses liées aux agents et à leur rémunération. Leur part dans les dépenses informe, mais ne mesure pas l’efficacité des services.", formula: "Frais de personnel ÷ dépenses de fonctionnement × 100, si les deux totaux sont disponibles." }
+    { id: "operating_revenue", key: "Recettes de fonctionnement", aliases: ["recettes de fonctionnement"], label: "Recettes de fonctionnement", glossary: "recettes-de-fonctionnement", definition: "Les ressources courantes de l’année : impôts, dotations, participations et produits des services. Ce n’est pas une somme librement disponible.", formula: "Total des recettes de fonctionnement publié par l’OFGL." },
+    { id: "operating_expenses", key: "Dépenses de fonctionnement", aliases: ["depenses de fonctionnement"], label: "Dépenses de fonctionnement", glossary: "charges-depenses-de-fonctionnement", definition: "Le coût courant des services : personnel, énergie, achats, entretien, prestations. Le contenu exact dépend du classement comptable.", formula: "Total des dépenses de fonctionnement publié par l’OFGL." },
+    { id: "gross_savings", key: "Épargne brute", aliases: ["epargne brute", "capacite d'autofinancement brute"], label: "Épargne brute", glossary: "epargne-brute", definition: "La marge de l’année sur le fonctionnement. Elle vient avant le remboursement du capital des emprunts et le financement des investissements.", formula: "Contrôle : recettes − dépenses de fonctionnement. La définition comptable de la source prévaut." },
+    { id: "net_savings", key: "Épargne nette", aliases: ["epargne nette"], label: "Épargne nette", glossary: "epargne-nette", definition: "La marge qui reste après le remboursement du capital de la dette. Elle ne représente pas, à elle seule, tout le financement disponible.", formula: "Souvent : épargne brute − remboursement du capital. Vérifiez la définition de l’OFGL." },
+    { id: "debt_outstanding", key: "Encours de dette", aliases: ["encours de dette", "dette"], label: "Encours de dette", glossary: "encours-de-dette", definition: "Le capital restant dû à une date, en général en fin d’année. C’est un stock, différent des emprunts, remboursements et intérêts de l’année.", formula: "Encours déclaré pour l’exercice. La date de référence figure dans la fiche de l’indicateur." },
+    { id: "debt_service", key: "Annuité de la dette", aliases: ["annuite de la dette"], label: "Annuité de la dette", glossary: "annuite-de-la-dette", definition: "La somme payée sur l’année au titre de la dette. Selon la source, elle regroupe capital et intérêts. Ce n’est pas la dette restante.", formula: "Total publié par l’OFGL : vérifiez ce qu’il comprend." },
+    { id: "equipment_expenses", key: "Dépenses d’équipement", aliases: ["depenses d'equipement"], label: "Dépenses d’équipement", glossary: "depenses-d-equipement", definition: "Ce qui sert à construire, acheter ou rénover durablement : bâtiments, écoles, voirie, matériels. C’est une partie des dépenses d’investissement.", formula: "Total des dépenses d’équipement publié par l’OFGL." },
+    { id: "investment_expenses", key: "Dépenses d’investissement", aliases: ["depenses d'investissement"], label: "Dépenses d’investissement", glossary: "depenses-d-investissement", definition: "Les dépenses classées en investissement. Elles dépassent parfois les seuls équipements. Comparez seulement des séries définies de la même façon.", formula: "Total des dépenses d’investissement publié par l’OFGL." },
+    { id: "investment_revenue", key: "Recettes d’investissement", aliases: ["recettes d'investissement"], label: "Recettes d’investissement", glossary: "recettes-d-investissement", definition: "Les ressources qui financent l’investissement : subventions, fonds, cessions, emprunts selon le total. Un emprunt finance une dépense, mais il augmente la dette.", formula: "Total des recettes d’investissement publié par l’OFGL." },
+    { id: "staff_costs", key: "Frais de personnel", aliases: ["frais de personnel", "charges de personnel"], label: "Frais de personnel", glossary: null, definition: "Les dépenses liées aux agents et à leur rémunération. Leur part dans les dépenses informe, mais ne mesure pas l’efficacité des services.", formula: "Frais de personnel ÷ dépenses de fonctionnement × 100, si les deux totaux sont disponibles." }
   ];
 
   function municipalNumber(value) {
@@ -403,7 +404,7 @@
     return row ? lib.pickAmount(row) : null;
   }
 
-  function appendMunicipalMetric(container, definition, value, perCapita, year) {
+  function appendMunicipalMetric(container, definition, value, perCapita, year, retrievedAt) {
     const card = document.createElement("article");
     card.className = "municipal-metric";
     const label = paragraph(definition.label, "municipal-metric-label");
@@ -421,7 +422,43 @@
       more.appendChild(link);
       card.appendChild(more);
     }
+    appendIndicatorQuality(card, definition.id, retrievedAt);
     container.appendChild(card);
+  }
+
+  // Statut de vérification, date de consultation de la source, date de vérification à la main et limites d’un
+  // indicateur (citoyen-lib.js, indicatorQuality) : même bloc pour toutes les communes. Aucun verdict n’est émis.
+  function appendIndicatorQuality(container, id, retrievedAt) {
+    const q = lib.indicatorQuality(id, retrievedAt);
+    if (!q) return;
+    const box = document.createElement("div");
+    box.className = "indicator-quality";
+    box.dataset.indicator = id;
+    const status = document.createElement("p");
+    status.className = "indicator-quality-status";
+    status.appendChild(statusBadge("Statut : " + q.status_label, "warning"));
+    const dates = document.createElement("dl");
+    dates.className = "indicator-quality-dates";
+    [
+      ["Source consultée le", q.retrieved_at ? lib.formatQualityDate(q.retrieved_at) + " (lecture de l’API de l’OFGL)" : "non consignée"],
+      ["Vérifié à la main le", q.verification_date ? lib.formatQualityDate(q.verification_date) : q.verification_date_label]
+    ].forEach(([term, value]) => {
+      const dt = document.createElement("dt");
+      dt.textContent = typo(term);
+      const dd = document.createElement("dd");
+      dd.textContent = typo(value);
+      dates.append(dt, dd);
+    });
+    const title = paragraph("Ce que ce chiffre ne dit pas", "indicator-quality-title");
+    const limits = document.createElement("ul");
+    limits.className = "indicator-quality-limits";
+    q.limits.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = typo(text);
+      limits.appendChild(li);
+    });
+    box.append(status, dates, title, limits);
+    container.appendChild(box);
   }
 
   function renderSelectedTerritory(commune, data) {
@@ -455,10 +492,11 @@
     }
 
     const latestYear = summary.latestYear;
+    const retrievedAt = data.retrievedAt || null;
     const shown = MUNICIPAL_DEFINITIONS.filter((d) => municipalRow(summary.latestRecords, d, latestYear));
     shown.forEach((d) => {
       const row = municipalRow(summary.latestRecords, d, latestYear);
-      appendMunicipalMetric(metrics, d, lib.pickAmount(row), lib.pickPerCapita(row), latestYear);
+      appendMunicipalMetric(metrics, d, lib.pickAmount(row), lib.pickPerCapita(row), latestYear, retrievedAt);
     });
     if (!shown.length) metrics.appendChild(paragraph("L’OFGL a renvoyé des lignes, mais aucun des postes comptables habituels n’a été reconnu. Aucun montant n’est interprété automatiquement. Consultez la source officielle et ses libellés.", "commune-method-note"));
 
@@ -473,7 +511,7 @@
     const investmentRevenue = municipalValue(data.rows, MUNICIPAL_DEFINITIONS[8], latestYear);
     const staff = municipalValue(data.rows, MUNICIPAL_DEFINITIONS[9], latestYear);
     const ratio = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const addCalculation = (label, value, explanation) => {
+    const addCalculation = (label, value, explanation, id) => {
       const article = document.createElement("article");
       article.className = "municipal-calculation";
       const h = document.createElement("strong");
@@ -481,20 +519,22 @@
       const v = document.createElement("span");
       v.textContent = value === null || !Number.isFinite(value) ? "Non calculable" : typo(ratio.format(value) + (label.includes("désendettement") ? " ans" : " %"));
       article.append(h, v, paragraph(explanation));
+      appendIndicatorQuality(article, id, retrievedAt);
       calculations.appendChild(article);
     };
     const savingsRate = revenue !== null && revenue > 0 && savings !== null ? savings / revenue * 100 : null;
     const staffRate = expense !== null && expense > 0 && staff !== null ? staff / expense * 100 : null;
     const debtYears = savings !== null && savings > 0 && debt !== null ? debt / savings : null;
-    addCalculation("Taux d’épargne brute", savingsRate, "Épargne brute ÷ recettes de fonctionnement × 100. C’est la part des recettes courantes mise de côté. Il ne dit pas si les services sont suffisants ni si les investissements sont utiles.");
-    addCalculation("Dépenses de personnel / fonctionnement", staffRate, "Frais de personnel ÷ dépenses de fonctionnement × 100. Affiché seulement si les deux totaux sont présents et positifs. Il ne mesure, à lui seul, ni la productivité ni la qualité du service.");
-    addCalculation("Capacité de désendettement théorique", debtYears, "Encours de dette ÷ épargne brute, en années. Le calcul suppose que toute l’épargne brute rembourse la dette, ce qui n’arrive jamais en pratique. Non interprétable si l’épargne brute est nulle ou négative.");
+    addCalculation("Taux d’épargne brute", savingsRate, "Épargne brute ÷ recettes de fonctionnement × 100. C’est la part des recettes courantes mise de côté. Il ne dit pas si les services sont suffisants ni si les investissements sont utiles.", "gross_savings_rate");
+    addCalculation("Dépenses de personnel / fonctionnement", staffRate, "Frais de personnel ÷ dépenses de fonctionnement × 100. Affiché seulement si les deux totaux sont présents et positifs. Il ne mesure, à lui seul, ni la productivité ni la qualité du service.", "staff_to_operating_expenses");
+    addCalculation("Capacité de désendettement théorique", debtYears, "Encours de dette ÷ épargne brute, en années. Le calcul suppose que toute l’épargne brute rembourse la dette, ce qui n’arrive jamais en pratique. Non interprétable si l’épargne brute est nulle ou négative.", "debt_to_gross_savings");
     if (revenue !== null && expense !== null) {
       const article = document.createElement("article");
       article.className = "municipal-calculation";
       const h = document.createElement("strong"); h.textContent = "Écart recettes − dépenses de fonctionnement";
       const v = document.createElement("span"); v.textContent = formatFinancialAmount(revenue - expense);
       article.append(h, v, paragraph("Simple soustraction des deux totaux de l’OFGL. Le résultat peut différer de l’épargne brute officielle, dont la définition comptable est plus précise. Vérifiez cette définition avant de les assimiler."));
+      appendIndicatorQuality(article, "operating_gap", retrievedAt);
       calculations.appendChild(article);
     }
 
@@ -550,7 +590,7 @@
     const historyIntro = document.getElementById("municipal-history-intro");
     if (historyIntro) historyIntro.textContent = typo("Exercices reçus : " + yearList.join(", ") + ". Montants en euros courants. « Non disponible » signifie que le poste n’a pas été trouvé ; cela ne veut pas dire zéro.");
     // Tableau annuel : fiche standard, même structure pour toutes les communes.
-    const dataset = lib.buildCommuneDataset(commune, data.rows, data.total, new Date().toISOString());
+    const dataset = lib.buildCommuneDataset(commune, data.rows, data.total, retrievedAt || new Date().toISOString());
     if (history && dataset) {
       const euros0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
       const amount = (v) => (v === null ? "Non disponible" : formatFinancialAmount(v));
@@ -570,8 +610,38 @@
         history.appendChild(tr);
       });
     }
+    renderHistoryQuality(historyWrap, retrievedAt);
     renderDatasetTools(commune, dataset);
     updateRibbon(commune, latestYear, savings, debt, savingsRate);
+  }
+
+  // Colonnes du tableau annuel sans carte au-dessus : même bloc statut, dates et limites, replié par défaut.
+  const HISTORY_ONLY_INDICATORS = [
+    ["debt_per_capita", "Dette par habitant"],
+    ["local_taxes", "Impôts locaux"],
+    ["dgf", "Dotation globale de fonctionnement"],
+    ["working_capital", "Fonds de roulement"]
+  ];
+  function renderHistoryQuality(historyWrap, retrievedAt) {
+    if (!historyWrap) return;
+    const previous = document.getElementById("municipal-history-quality");
+    if (previous) previous.remove();
+    const details = document.createElement("details");
+    details.id = "municipal-history-quality";
+    details.className = "indicator-quality-more";
+    const summary = document.createElement("summary");
+    summary.textContent = typo("Statut, dates et limites des colonnes sans carte ci-dessus");
+    details.appendChild(summary);
+    HISTORY_ONLY_INDICATORS.forEach(([id, label]) => {
+      const item = document.createElement("section");
+      item.className = "indicator-quality-item";
+      const h = document.createElement("h4");
+      h.textContent = typo(label);
+      item.appendChild(h);
+      appendIndicatorQuality(item, id, retrievedAt);
+      details.appendChild(item);
+    });
+    historyWrap.appendChild(details);
   }
 
   // Bandeau : les tuiles communales n’apparaissent qu’une fois une commune chargée ; donnée absente = « Non disponible ».
