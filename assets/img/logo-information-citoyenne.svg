@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-<title id="title">Information citoyenne</title><desc id="desc">Signe : trois barres de données arrondies et montantes, tracées en blanc sur un carré indigo arrondi.</desc>
+<title id="title">Information citoyenne</title><desc id="desc">Signe : une loupe blanche posée sur une pièce jaune marquée du symbole euro, sur un carré indigo arrondi. Vérifier l’argent public.</desc>
 <rect width="64" height="64" rx="14" fill="#4b2fd8"/>
-<!-- Trois barres au trait, même famille que le trombone de « Pièces à l'appui » (trait 3,8, extrémités arrondies) -->
-<g fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11.5" y="35" width="10" height="16" rx="5"/><rect x="27" y="24.5" width="10" height="26.5" rx="5"/><rect x="42.5" y="13" width="10" height="38" rx="5"/></g>
+<!-- Loupe sur pièce en euro (même famille que le trombone de « Pièces à l'appui ») : vérifier les dépenses publiques. -->
+<path d="M39.6 39.6L49.5 49.5" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="27.5" cy="27.5" r="15.5" fill="none" stroke="#ffffff" stroke-width="4.2"/>
+<circle cx="27.5" cy="27.5" r="11.5" fill="#ffd23f"/>
+<g fill="none" stroke="#4b2fd8" stroke-width="3" stroke-linecap="round"><path d="M32.9 22.8A6.2 6.2 0 1 0 32.9 32.2"/><path d="M20.7 25.9h9.4M20.7 29.4h8.6"/></g>
 </svg>

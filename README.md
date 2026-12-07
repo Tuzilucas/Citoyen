@@ -8,8 +8,8 @@ Depuis le 7 décembre 2026, l’interface suit la direction « Le panneau », co
 [Pièces à l’appui](https://tuzilucas.github.io/FRANCE_2027/) : couleur signature indigo (`#4b2fd8`, `#a493ff` en
 sombre), lilas pour les bandes et panneaux, une seule bande sombre, titres et grands chiffres en Archivo, texte en
 Source Sans 3 (polices auto-hébergées dans `assets/fonts/`, licence SIL OFL 1.1), cartes arrondies à ombre légère,
-surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (trois barres de données au
-trait blanc sur carré indigo) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
+surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (loupe blanche posée sur
+une pièce jaune marquée du symbole euro, sur carré indigo : vérifier l’argent public) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
 dans la même palette. Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
 L’image d’aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les
 réseaux n’affichant pas d’aperçu SVG.

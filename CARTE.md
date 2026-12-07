@@ -23,11 +23,23 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `.nojekyll` | Désactive Jekyll sur GitHub Pages : les fichiers sont servis tels quels<!--a--> |
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
+| `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
 | `LICENSE` | Licence<!--a--> |
 | `README.md` | Information citoyenne — site public<!--a--> |
 | `carte.json` | Données JSON<!--a--> |
 | `index.html` | Page « Information citoyenne — Finances publiques, sources à l’appui »<!--a--> |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
+
+## Contenu décrit ici
+
+Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt généré) : leur contenu est décrit ci-dessous.
+
+| Élément | Description |
+|---|---|
+| `.claude/` | Configuration Claude Code du projet : socle suivi et configuration de la porte de qualité livraison-coordonnee. |
+| `.claude/livraison.json` | Configuration stable de la porte livraison-coordonnee : règles de CLAUDE.md classées en revue humaine (écrite à la main). |
+| `.claude/regles-livraison.json` | Règles de CLAUDE.md et leur couverture, générées par `livraison-coordonnee/scripts/regles.mjs` (ne pas modifier à la main). |
+| `.claude/socle.json` | Version et modèle du socle STRUCTURE-PROJET suivis (modèle `plateforme-info`). |
 
 ## Arborescence
 
