@@ -12,6 +12,6 @@ Scripts exécutés dans le navigateur.<!--a-->
 |---|---|
 | `app.js` | Interface du site : recherche d'une commune, affichage des indicateurs et des sources. |
 | `citoyen-lib.js` | Fonctions pures partagées par app.js (navigateur) et par les tests unitaires (Node). Aucune dépendance, aucun accès au DOM ni au réseau.<!--a--> |
-| `taxe-fonciere.js` | Simulateur de taxe foncière (calcul et affichage). |
+| `taxe-fonciere.js` | Outil « Comprendre ma taxe foncière » : répartition « Où va votre argent ? » et contrôle base × taux voté (calculs purs testés, affichage) ; rien n’est envoyé. |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->
