@@ -415,6 +415,8 @@ Les 12 observations et la composition du T2 2026 sont transcrites de l’INSEE ;
 
 **Source non consultée** (INSEE inaccessible depuis l’environnement).
 
+**Mise à jour du 7 décembre 2026** : le XLSX brut de la série trimestrielle (`econ-gen-dette-trim-adm-pub-2.xlsx`, SHA-256 `a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132`) a été téléchargé et comparé automatiquement aux 12 observations affichées : périodes, montants et ratios en % du PIB identiques après arrondi au dixième (12/12). Publication validée par le propriétaire le même jour. La composition du T2 2026 reste transcrite, sans rapprochement de son fichier XLSX.
+
 ### D4. Risques de confusion vérifiés dans les libellés et le glossaire
 
 | Paire de notions | Traitement sur le site | Appréciation |

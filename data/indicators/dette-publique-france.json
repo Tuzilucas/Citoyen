@@ -26,21 +26,22 @@
     "raw_file_format": "XLSX",
     "page_publication_date": "2026-09-29",
     "page_label": "Données trimestrielles du T4-1995 au T2-2026",
-    "raw_file_retrieved": false,
-    "raw_file_sha256": null
+    "raw_file_retrieved": true,
+    "raw_file_sha256": "a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132",
+    "raw_file_retrieved_at": "2026-12-07"
   },
   "extraction": {
     "method": "Transcription des valeurs visibles dans le tableau HTML de la page officielle INSEE.",
-    "status": "source_table_transcribed_file_not_yet_machine_checked",
-    "note": "Les 12 observations affichées ont été rapprochées de la table HTML officielle INSEE et de la publication INSEE du 29 septembre 2026 sur la dette du T2 2026. Le fichier XLSX brut n'a pas pu être récupéré depuis l'environnement de travail ; aucun rapprochement automatique ni visa humain de publication n'est déclaré. Avant publication définitive, comparer le XLSX et consigner une validation humaine.",
+    "status": "raw_xlsx_machine_checked_and_human_approved",
+    "note": "Les 12 observations affichées ont été rapprochées de la table HTML officielle INSEE et de la publication INSEE du 29 septembre 2026 (21 octobre 2026), puis, le 7 décembre 2026, du fichier XLSX brut téléchargé (onglet « Données ») : périodes, montants en milliards d'euros et ratios en % du PIB sont identiques pour les 12 observations après arrondi au dixième, comme les publie l'INSEE. Publication validée par le propriétaire du projet le 7 décembre 2026.",
     "extracted_at": "2026-10-21",
-    "checked_by": "Initialisation du projet",
-    "validated_for_publication": false,
+    "checked_by": "Initialisation du projet (transcription) ; rapprochement machine du XLSX le 2026-12-07",
+    "validated_for_publication": true,
     "cross_check": {
       "official_release_page_url": "https://www.insee.fr/fr/statistiques/9053525",
       "publication_date": "2026-09-29",
       "consultation_date": "2026-10-21",
-      "result": "periods_and_debt_amounts_match_for_12_observations; gdp_ratio_matches_for_5_recent_observations",
+      "result": "periods_debt_amounts_and_gdp_ratios_match_for_12_observations_against_raw_xlsx",
       "fields_checked": [
         {
           "field": "period",
@@ -55,8 +56,21 @@
           "coverage": "5 observations, from 2025-T2 through 2026-T2"
         }
       ],
-      "raw_xlsx_machine_checked": false,
-      "human_publication_approval_pending": true
+      "raw_xlsx_machine_checked": true,
+      "human_publication_approval_pending": false,
+      "raw_xlsx_check": {
+        "date": "2026-12-07",
+        "file_sha256": "a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132",
+        "sheet": "Données",
+        "method": "Lecture des colonnes Trimestre, Dette (Md€) et Dette (% du PIB) du XLSX ; comparaison de chaque observation affichée avec la valeur du fichier arrondie au dixième.",
+        "observations_compared": 12,
+        "observations_matching": 12
+      }
+    },
+    "publication_approval": {
+      "approved_by": "Lucas, propriétaire du projet",
+      "approved_on": "2026-12-07",
+      "basis": "Rapprochement machine du XLSX brut INSEE : 12 observations sur 12 identiques"
     }
   },
   "records": [
