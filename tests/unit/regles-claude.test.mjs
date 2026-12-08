@@ -14,7 +14,11 @@ const lire = (f) => readFileSync(join(root, f), "utf8");
 const json = (f) => JSON.parse(lire(f));
 const lib = require(join(root, "assets/js/citoyen-lib.js"));
 
-const html = lire("index.html");
+// Une page par porte (7 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
+// toutes les pages quand la règle vaut pour tout le site.
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const page = Object.fromEntries(PAGES.map((f) => [f, lire(f)]));
+const html = PAGES.map((f) => page[f]).join("\n");
 const appJs = lire("assets/js/app.js");
 const libJs = lire("assets/js/citoyen-lib.js");
 const taxeJs = lire("assets/js/taxe-fonciere.js");
@@ -24,7 +28,7 @@ const sources = json("data/sources.json").sources;
 const fixture = json("tests/fixtures/ofgl-fameck-57206.json");
 const FAMECK = { code: "57206", nom: "Fameck", codesPostaux: ["57290"], codeDepartement: "57" };
 const fiche = () => lib.buildCommuneDataset(FAMECK, fixture.results, fixture.total_count, "2026-10-23T00:00:00Z");
-// Texte visible approximatif : balises retirées.
+// Texte visible approximatif de toutes les pages : balises retirées.
 const texteHtml = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
 
 test("Aucune donnée inventée : montants repris de la source, chaque source a producteur et adresse officielle", () => {
@@ -77,7 +81,7 @@ test("Fichiers bruts et libellés officiels préservés ; brut, normalisé et ca
 test("Aucun score, classement de collectivités ni jugement de gestion", () => {
   // regle:regles-non-negociables-aucun-score-politique-classement-de-coll
   const interdit = /\bscore\b|palmar[eè]s|classement (des|de) (communes|collectivit)|meilleures? communes?|pires? communes?/i;
-  for (const [nom, texte] of [["index.html", texteHtml], ["app.js", appJs], ["citoyen-lib.js", libJs]]) {
+  for (const [nom, texte] of [["pages HTML", texteHtml], ["app.js", appJs], ["citoyen-lib.js", libJs]]) {
     assert.ok(!interdit.test(texte), `${nom} : ${(texte.match(interdit) || [""])[0]}`);
     // « bonne / mauvaise gestion » n'apparaît que dans une phrase négative (« ne prouve pas… »).
     for (const m of texte.matchAll(/(bonne|mauvaise) gestion|bien ou mal géré/gi)) {
@@ -93,7 +97,7 @@ test("Aucun score, classement de collectivités ni jugement de gestion", () => {
 test("Budget voté, exécution, paiement, stock/flux, budget principal/annexes et commune/EPCI distingués", () => {
   // regle:regles-non-negociables-distinguer-budget-vote-execution-paiemen
   for (const id of ["credits-votes", "compte-administratif-compte-financier-unique", "mandat-de-paiement", "stock-et-flux", "budget-principal", "budget-annexe", "comptes-consolides", "etablissement-public-de-cooperation-intercommunale-epci"])
-    assert.ok(html.includes(`id="${id}"`), `définition du glossaire : ${id}`);
+    assert.ok(page["en-savoir-plus.html"].includes(`id="${id}"`), `définition du glossaire : ${id}`);
   assert.match(lib.buildOfglParams("57206").get("where"), /type_de_budget="Budget principal"/);
   const d = fiche();
   assert.equal(d.budget_scope, "budget principal");
@@ -112,16 +116,18 @@ test("Licences consignées pour chaque source ; les montants personnels ne quitt
 test("Aucune analyse générée par IA publiée automatiquement : aucun appel à un service d'IA", () => {
   // regle:regles-non-negociables-ne-jamais-publier-automatiquement-une-an
   const ia = /openai|anthropic|api\.mistral|generativelanguage|huggingface|chatgpt|claude\.ai/i;
-  for (const f of ["index.html", "assets/js/app.js", "assets/js/citoyen-lib.js", "assets/js/taxe-fonciere.js"])
+  for (const f of [...PAGES, "assets/js/app.js", "assets/js/citoyen-lib.js", "assets/js/taxe-fonciere.js", "assets/js/anciennes-ancres.js"])
     assert.ok(!ia.test(lire(f)), f);
 });
 
-test("Architecture : page unique, styles, polices et scripts aux emplacements décrits", () => {
-  // regle:architecture-index-html-page-unique-assets-css-app-cs
+test("Architecture : six pages, une par porte, styles, polices et scripts aux emplacements décrits", () => {
+  // regle:architecture-six-pages-une-par-porte-index-html-accue
   assert.ok(existsSync(join(root, "assets/css/app.css")));
   assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
-  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")), ["index.html"]);
-  assert.match(html, /href="assets\/css\/app\.css"/);
+  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")).sort(), PAGES.slice().sort());
+  for (const f of PAGES) assert.match(page[f], /href="assets\/css\/app\.css"/, f);
+  // Les anciennes ancres de index.html sont redirigées vers la page qui porte la section.
+  assert.match(page["index.html"], /<script src="assets\/js\/anciennes-ancres\.js"><\/script>/);
 });
 
 test("citoyen-lib.js : fonctions pures sans DOM ni réseau, buildCommuneDataset exposée", () => {
@@ -131,11 +137,13 @@ test("citoyen-lib.js : fonctions pures sans DOM ni réseau, buildCommuneDataset 
   assert.equal(typeof lib.buildCommuneDataset, "function");
 });
 
-test("app.js et taxe-fonciere.js chargés par la page ; la taxe foncière reste locale", () => {
+test("app.js chargé par chaque page, taxe-fonciere.js par « Ma taxe foncière » seulement ; la taxe foncière reste locale", () => {
   // regle:architecture-assets-js-app-js-comportement-d-interfac
-  assert.match(html, /src="assets\/js\/app\.js"/);
-  assert.match(html, /src="assets\/js\/taxe-fonciere\.js"/);
-  assert.match(html, /src="assets\/js\/citoyen-lib\.js"/);
+  for (const f of PAGES) {
+    assert.match(page[f], /src="assets\/js\/app\.js"/, f);
+    assert.match(page[f], /src="assets\/js\/citoyen-lib\.js"/, f);
+    assert.equal(/src="assets\/js\/taxe-fonciere\.js"/.test(page[f]), f === "taxe-fonciere.html", f + " : taxe-fonciere.js seulement si utile");
+  }
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(taxeJs));
 });
 
@@ -256,9 +264,9 @@ test("Donnée transcrite non rapprochée du fichier brut : statut affiché et co
     assert.equal(controle.raw_xlsx_check.file_sha256, dette.source.raw_file_sha256);
     assert.equal(controle.raw_xlsx_check.observations_compared, dette.records.length, "toutes les observations comparées");
     assert.equal(controle.raw_xlsx_check.observations_matching, dette.records.length, "aucun écart avec le XLSX");
-    assert.ok(html.includes("rapprochées automatiquement du fichier XLSX officiel le 7 décembre 2026"), "rapprochement affiché");
+    assert.ok(page["dette.html"].includes("rapprochées automatiquement du fichier XLSX officiel le 7 décembre 2026"), "rapprochement affiché");
   } else {
-    assert.ok(html.includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut affiché sur la page");
+    assert.ok(page["dette.html"].includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut affiché sur la page");
   }
   // Validation de publication seulement après rapprochement ET visa humain consigné.
   if (dette.extraction.validated_for_publication) {
@@ -270,7 +278,7 @@ test("Donnée transcrite non rapprochée du fichier brut : statut affiché et co
   }
   // Composition du T2 2026 : toujours transcrite, non rapprochée : le statut doit rester affiché à côté.
   assert.match(json("data/indicators/dette-publique-composition-2026-T2.json").source.validation_status, /non_effectue/);
-  const composition = html.slice(html.indexOf('class="composition-source"'));
+  const composition = page["dette.html"].slice(page["dette.html"].indexOf('class="composition-source"'));
   assert.ok(composition.slice(0, composition.indexOf("</p>")).includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut de la composition affiché");
 });
 
@@ -297,9 +305,12 @@ test("Polices Archivo et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, au
 
 test("Image d'aperçu des réseaux sociaux : PNG 1200 × 630", () => {
   // regle:direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est
-  const og = html.match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
-  assert.ok(og);
-  assert.equal(og[1], "assets/img/apercu-information-citoyenne.png");
+  let og = null;
+  for (const f of PAGES) {
+    og = page[f].match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
+    assert.ok(og, f);
+    assert.equal(og[1], "assets/img/apercu-information-citoyenne.png", f);
+  }
   const png = readFileSync(join(root, og[1]));
   assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
   assert.equal(png.readUInt32BE(16), 1200);

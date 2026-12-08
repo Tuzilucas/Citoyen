@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les données brutes officielles, un glossaire des finances publiques en langage simple, la méthode du site et ses limites actuelles.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>En savoir plus : données, glossaire, méthode et limites — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/en-savoir-plus.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="En savoir plus : données, glossaire, méthode et limites — Information citoyenne">
+  <meta property="og:description" content="Les données brutes officielles, un glossaire des finances publiques en langage simple, la méthode du site et ses limites actuelles.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/en-savoir-plus.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="En savoir plus : données, glossaire, méthode et limites — Information citoyenne">
+  <meta name="twitter:description" content="Les données brutes officielles, un glossaire des finances publiques en langage simple, la méthode du site et ses limites actuelles.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html" aria-current="page">En savoir plus</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Données, définitions et méthode</p>
+      <h1 id="page-title">En savoir plus</h1>
+      <p class="hero-copy">Chaque chiffre affiché indique sa source, sa période et son périmètre.</p>
+      <ul class="hero-links">
+        <li><a href="#explorer">Les données brutes</a></li>
+        <li><a href="#glossaire">Glossaire</a></li>
+        <li><a href="#methode">Notre méthode</a></li>
+        <li><a href="#limites">Limites actuelles</a></li>
+      </ul>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Données ouvertes</p><h2>Les données brutes restent accessibles</h2></div>
+        <p class="muted">Chaque indicateur permet de remonter au document d’origine.</p>
+      </div>
+      <div class="cards">
+        <article class="info-card">
+          <span class="card-kicker">Niveau national</span><h3>Dette et déficit publics</h3>
+          <p>Dette, déficit, répartition par sous-secteur et explications de méthode publiés par l’INSEE.</p>
+          <a href="https://www.insee.fr/fr/statistiques/8988843" target="_blank" rel="noopener noreferrer">Données détaillées et fichiers XLSX ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">Budget de l’État</span><h3>Crédits et exécution budgétaire</h3>
+          <p>Pour comparer des budgets, il faut distinguer crédits votés et crédits consommés, périmètres ministériels et exercices.</p>
+          <a href="https://www.budget.gouv.fr/" target="_blank" rel="noopener noreferrer">Portail officiel du budget de l’État ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">Niveau communal</span><h3>Comptes des communes</h3>
+          <p>L’analyse locale suit la commune recherchée. Les postes comptables affichés dépendent de ce que publie l’OFGL.</p>
+          <a href="https://data.ofgl.fr/explore/dataset/ofgl-base-communes/" target="_blank" rel="noopener noreferrer">Comptes des communes — OFGL ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </article>
+      </div>
+      <div class="raw-principle"><strong>Notre règle : deux niveaux, toujours.</strong><span>D’abord la donnée officielle d’origine, puis les indicateurs calculés par le site. Chaque calcul donne sa formule et ses données d’entrée.</span></div>
+    </section>
+
+    <section id="glossaire" class="section glossary-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Comprendre les finances publiques</p><h2>Glossaire en langage simple</h2></div>
+        <p class="muted">Les termes officiels sont conservés et expliqués simplement. Les définitions communes aux deux sites sont celles du <a href="https://tuzilucas.github.io/FRANCE_2027/glossaire/" target="_blank" rel="noopener noreferrer">glossaire de Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+      </div>
+      <label class="glossary-search-label" for="glossary-search">Rechercher un mot ou une notion</label>
+      <input id="glossary-search" class="glossary-search" type="search" placeholder="Ex. : dette, épargne, impôts, investissement…" autocomplete="off">
+      <p id="glossary-count" class="form-hint" aria-live="polite">48 définitions dans le glossaire.</p>
+      <div id="glossary-list" class="glossary-list">
+        <details class="glossary-entry" id="annuite-de-la-dette"><summary>Annuité de la dette</summary><p>Somme payée sur une année au titre des emprunts : les intérêts et le remboursement du capital. Ce n’est pas la même chose que le montant total de la dette restante. À distinguer de : encours de dette, intérêts, remboursement du capital.</p></details>
+        <details class="glossary-entry" id="autofinancement"><summary>Autofinancement</summary><p>Argent que la collectivité peut consacrer à ses projets grâce aux ressources dégagées par son activité courante, plutôt que par un nouvel emprunt ou une subvention. Le terme est souvent employé au sens large. Vérifier si l’indicateur concerne l’épargne brute ou l’épargne nette.</p></details>
+        <details class="glossary-entry" id="budget-annexe"><summary>Budget annexe</summary><p>Budget séparé du budget principal, voté par l’assemblée de la collectivité, qui sert à suivre une activité ou un service particulier (par exemple l’eau ou l’assainissement) et à en établir le coût réel. Il ne faut pas l’additionner au budget principal sans vérifier les règles de consolidation : certains flux entre budgets seraient comptés deux fois.</p></details>
+        <details class="glossary-entry" id="budget-principal"><summary>Budget principal</summary><p>Le budget central de la collectivité. Selon le principe d’unité, il retrace ses recettes et ses dépenses ; certaines activités sont suivies à part, dans des budgets annexes.</p></details>
+        <details class="glossary-entry" id="capacite-d-autofinancement-caf"><summary>Capacité d’autofinancement (CAF)</summary><p>Ressource dégagée par l’activité de l’année qui peut aider à financer les investissements ou à rembourser des emprunts. Selon le contexte, la CAF peut être définie selon des règles comptables précises : vérifier la formule utilisée par la source.</p></details>
+        <details class="glossary-entry" id="capacite-de-desendettement"><summary>Capacité de désendettement</summary><p>Nombre d’années théoriques nécessaires pour rembourser toute la dette si la collectivité y consacrait toute son épargne brute annuelle. C’est un indicateur simplifié, pas une date réelle de remboursement. Formule utilisée par la DGCL : dette au 31 décembre ÷ épargne brute de l’année, exprimée en années.</p></details>
+        <details class="glossary-entry" id="charges-depenses-de-fonctionnement"><summary>Charges / dépenses de fonctionnement</summary><p>Ce que la collectivité dépense pour faire fonctionner ses services au quotidien : principalement les frais de personnel, mais aussi les achats et charges externes, les subventions et participations versées et les intérêts de la dette. Le contenu exact dépend de l’agrégat comptable choisi.</p></details>
+        <details class="glossary-entry" id="charges-financieres"><summary>Charges financières</summary><p>Principalement les intérêts des emprunts, qui sont une dépense de fonctionnement. Le remboursement du capital est présenté séparément, en dépense d’investissement.</p></details>
+        <details class="glossary-entry" id="compte-administratif-compte-financier-unique"><summary>Compte administratif / compte financier unique</summary><p>Documents qui rendent compte de ce qui a réellement été encaissé et dépensé. Le nom et le format varient selon l’exercice et le cadre comptable ; ils ne doivent pas être confondus avec le budget prévisionnel.</p></details>
+        <details class="glossary-entry" id="comptes-consolides"><summary>Comptes consolidés</summary><p>Vue qui regroupe le budget principal et les budgets annexes en neutralisant certains échanges entre eux. Cela évite, autant que possible, de compter deux fois le même flux.</p></details>
+        <details class="glossary-entry" id="credits-votes"><summary>Crédits votés</summary><p>Montants autorisés par le budget pour une dépense. Ils indiquent ce qui peut être dépensé, pas nécessairement ce qui a effectivement été payé.</p></details>
+        <details class="glossary-entry" id="deficit-public"><summary>Déficit public</summary><p>Besoin de financement des administrations publiques sur une période, au sens de la comptabilité nationale : leurs dépenses dépassent l’ensemble de leurs ressources. Le déficit est mesuré sur une période ; la dette est un encours évalué à une date donnée.</p></details>
+        <details class="glossary-entry" id="depenses-d-equipement"><summary>Dépenses d’équipement</summary><p>Dépenses qui modifient la consistance ou la valeur du patrimoine de la collectivité : construction ou aménagement de bâtiments, travaux d’infrastructure, achats de matériels durables. Elles font partie de l’investissement, mais ne représentent pas toutes les dépenses d’investissement.</p></details>
+        <details class="glossary-entry" id="depenses-d-investissement"><summary>Dépenses d’investissement</summary><p>Dépenses liées à des biens ou projets qui servent au-delà de l’année : construction, rénovation importante, achat d’équipement ou certains remboursements et opérations financières selon le total utilisé.</p></details>
+        <details class="glossary-entry" id="dette-brute"><summary>Dette brute</summary><p>Montant des dettes retenues par la définition statistique, sans déduire les actifs financiers que l’administration possède. C’est la mesure utilisée notamment pour la dette publique au sens de Maastricht.</p></details>
+        <details class="glossary-entry" id="dette-nette"><summary>Dette nette</summary><p>Dette brute diminuée de certains actifs financiers. Elle donne une autre vue de la situation financière, mais ne signifie pas que tous ces actifs peuvent être utilisés immédiatement pour payer la dette.</p></details>
+        <details class="glossary-entry" id="dette-publique-au-sens-de-maastricht"><summary>Dette publique au sens de Maastricht</summary><p>Indicateur européen harmonisé de dette brute des administrations publiques, calculé à une date précise et après neutralisation des dettes entre administrations publiques. Il ne correspond pas à toutes les dettes possibles d’un pays ou d’une collectivité.</p></details>
+        <details class="glossary-entry" id="dotation-globale-de-fonctionnement-dgf"><summary>Dotation globale de fonctionnement (DGF)</summary><p>Somme versée chaque année par l’État aux collectivités selon des règles nationales. Elle contribue au financement de leurs dépenses, mais son montant varie selon la collectivité et les critères appliqués.</p></details>
+        <details class="glossary-entry" id="encours-de-dette"><summary>Encours de dette</summary><p>Capital qu’il reste à rembourser à une date donnée. C’est une photographie de la dette restante, pas la somme des remboursements effectués pendant l’année.</p></details>
+        <details class="glossary-entry" id="epargne-brute"><summary>Épargne brute</summary><p>Différence entre les recettes et les dépenses de fonctionnement. Elle indique la marge dégagée avant remboursement du capital des emprunts et avant le financement des investissements. Formule de la DGCL : recettes de fonctionnement − dépenses de fonctionnement (opérations réelles). Vérifier les libellés et les retraitements de la source.</p></details>
+        <details class="glossary-entry" id="epargne-de-gestion"><summary>Épargne de gestion</summary><p>Épargne issue du fonctionnement avant prise en compte de certains frais financiers, selon la définition de l’agrégat. Comparer uniquement des séries calculées selon la même méthode.</p></details>
+        <details class="glossary-entry" id="epargne-nette"><summary>Épargne nette</summary><p>Épargne brute après retrait du remboursement du capital de la dette. Elle donne une idée de ce qui reste pour contribuer au financement des investissements, avant les autres ressources et dépenses concernées.</p></details>
+        <details class="glossary-entry" id="etablissement-public-de-cooperation-intercommunale-epci"><summary>Établissement public de coopération intercommunale (EPCI)</summary><p>Structure administrative qui regroupe plusieurs communes exerçant des compétences en commun et élaborant des projets de développement intercommunaux : communautés de communes, d’agglomération, urbaines, métropoles, syndicats de communes. Toutes les recettes et dépenses intercommunales ne figurent pas dans le budget de chaque commune.</p></details>
+        <details class="glossary-entry" id="excedent"><summary>Excédent</summary><p>Situation où les recettes dépassent les dépenses pour le périmètre et la période considérés. Dans le budget d’une collectivité, l’excédent de la section de fonctionnement sert d’abord à rembourser le capital emprunté ; le surplus contribue à financer les investissements.</p></details>
+        <details class="glossary-entry" id="exercice-budgetaire"><summary>Exercice budgétaire</summary><p>Période de référence des comptes : pour les collectivités françaises, l’année civile, du 1er janvier au 31 décembre. Un chiffre annuel doit être comparé à un chiffre annuel de même périmètre, pas à une donnée trimestrielle ou prévisionnelle.</p></details>
+        <details class="glossary-entry" id="fiscalite-directe-locale"><summary>Fiscalité directe locale</summary><p>Impôts locaux dont le produit est attribué aux collectivités selon les règles en vigueur. Les contribuables, les taux, les bases et la répartition entre commune, intercommunalité et autres niveaux doivent être distingués.</p></details>
+        <details class="glossary-entry" id="fonds-de-compensation-pour-la-tva-fctva"><summary>Fonds de compensation pour la TVA (FCTVA)</summary><p>Mécanisme par lequel certaines collectivités reçoivent une compensation forfaitaire d’une partie de la TVA payée sur des dépenses d’investissement éligibles. Ce n’est pas le remboursement intégral de toute TVA.</p></details>
+        <details class="glossary-entry" id="fonds-de-roulement"><summary>Fonds de roulement</summary><p>Dans les comptes des collectivités publiés par la DGCL, la variation du fonds de roulement d’une année est la différence entre les recettes totales (emprunts compris) et les dépenses totales (remboursements de dette compris). Elle ne se confond pas avec la trésorerie, présentée à part.</p></details>
+        <details class="glossary-entry" id="impots-locaux"><summary>Impôts locaux</summary><p>Recettes fiscales liées à la fiscalité locale, selon le champ exact de la donnée. Le montant encaissé par une commune ne correspond pas forcément à tout ce que paient les habitants : certaines recettes reviennent à d’autres niveaux publics.</p></details>
+        <details class="glossary-entry" id="inflation"><summary>Inflation</summary><p>Hausse générale et durable des prix, qui traduit une perte du pouvoir d’achat de la monnaie. Une dépense qui augmente en euros ne signifie donc pas forcément que la collectivité achète davantage : une partie de la hausse peut venir des prix.</p></details>
+        <details class="glossary-entry" id="interets-d-emprunt"><summary>Intérêts d’emprunt</summary><p>Coût payé au prêteur pour avoir emprunté de l’argent. Les intérêts sont une dépense ; le remboursement du capital réduit le montant restant dû.</p></details>
+        <details class="glossary-entry" id="investissement"><summary>Investissement</summary><p>Dépenses destinées à créer, acquérir ou améliorer des biens durables, qui modifient le patrimoine de la collectivité. Elles sont financées par les ressources propres, les dotations et subventions et, éventuellement, l’emprunt.</p></details>
+        <details class="glossary-entry" id="mandat-de-paiement"><summary>Mandat de paiement</summary><p>Ordre émis par la collectivité pour qu’une dépense soit payée. Dans les comptes, les notions d’engagement, de mandat et de paiement effectif peuvent correspondre à des étapes différentes.</p></details>
+        <details class="glossary-entry" id="montant-par-habitant"><summary>Montant par habitant</summary><p>Montant total divisé par la population retenue. Cela facilite certaines comparaisons, mais ne signifie pas que chaque habitant paie ou reçoit exactement cette somme. Il faut vérifier l’année de population et le périmètre.</p></details>
+        <details class="glossary-entry" id="nomenclature-comptable-m14-m57"><summary>Nomenclature comptable (M14, M57…)</summary><p>Règles et catégories qui organisent la comptabilité des collectivités. Une évolution de nomenclature peut changer la présentation des données : une comparaison historique doit vérifier que les chiffres sont comparables.</p></details>
+        <details class="glossary-entry" id="population-de-reference"><summary>Population de référence</summary><p>Populations officielles de chaque commune, authentifiées chaque année par décret : population municipale, population comptée à part et population totale. Pour un montant par habitant, il faut savoir laquelle est utilisée : les fiches de la DGFiP retiennent la population légale au 1er janvier de l’exercice.</p></details>
+        <details class="glossary-entry" id="produit-interieur-brut-pib"><summary>Produit intérieur brut (PIB)</summary><p>Valeur de la richesse produite sur un territoire pendant une période. Le ratio dette/PIB compare un stock de dette à la taille annuelle de l’économie ; ce n’est pas une part de la dette qui serait remboursée en une année.</p></details>
+        <details class="glossary-entry" id="recettes-d-investissement"><summary>Recettes d’investissement</summary><p>Ressources destinées au financement des investissements : subventions, cessions, fonds dédiés, emprunts et autres recettes selon le total étudié. Un emprunt est une ressource de financement, mais il augmente la dette.</p></details>
+        <details class="glossary-entry" id="recettes-de-fonctionnement"><summary>Recettes de fonctionnement</summary><p>Ressources courantes servant à financer les services : impôts, dotations, participations, produits de services et autres recettes selon le périmètre. Elles ne sont pas synonymes de toutes les ressources de la collectivité.</p></details>
+        <details class="glossary-entry" id="recettes-fiscales"><summary>Recettes fiscales</summary><p>Recettes provenant des impôts et taxes. Le périmètre peut inclure des impôts différents selon la source : il faut lire le libellé plutôt que supposer qu’il s’agit uniquement des impôts payés directement par les habitants.</p></details>
+        <details class="glossary-entry" id="remboursement-du-capital"><summary>Remboursement du capital</summary><p>Part du remboursement d’un emprunt qui réduit réellement le montant emprunté restant dû. À distinguer des intérêts, qui rémunèrent le prêteur.</p></details>
+        <details class="glossary-entry" id="solde-budgetaire"><summary>Solde budgétaire</summary><p>Différence entre recettes et dépenses pour un périmètre donné. Il faut préciser s’il s’agit du fonctionnement, de l’investissement, du budget total, d’une prévision ou de l’exécution réelle.</p></details>
+        <details class="glossary-entry" id="stock-et-flux"><summary>Stock et flux</summary><p>Un stock se mesure à une date (par exemple la dette au 31 décembre). Un flux se mesure pendant une période (par exemple les dépenses de l’année). Les mélanger conduit à des comparaisons trompeuses.</p></details>
+        <details class="glossary-entry" id="strate-demographique"><summary>Strate démographique</summary><p>Groupe de communes comparables utilisé par la DGFiP. Les communes sont réparties selon trois critères : leur taille démographique, leur appartenance ou non à une intercommunalité à fiscalité propre, et le régime fiscal de celle-ci. Les moyennes de strate doivent être relativisées : elles recouvrent des situations et des modes de gestion très divers.</p></details>
+        <details class="glossary-entry" id="subvention"><summary>Subvention</summary><p>Concours volontaire versé par une collectivité à une association, une personne de droit privé ou un organisme public, pour son fonctionnement ou ses investissements. Une subvention versée est une dépense pour la collectivité ; une subvention reçue figure dans ses recettes.</p></details>
+        <details class="glossary-entry" id="taux-d-epargne-brute"><summary>Taux d’épargne brute</summary><p>Part des recettes de fonctionnement qui reste sous forme d’épargne brute, exprimée en pourcentage. Formule de la DGCL : épargne brute ÷ recettes de fonctionnement.</p></details>
+        <details class="glossary-entry" id="transfert-entre-administrations"><summary>Transfert entre administrations</summary><p>Transfert courant entre deux parties des administrations publiques : administration centrale, administrations locales, administrations de sécurité sociale. Les impôts, subventions, aides à l’investissement et autres transferts en capital n’en font pas partie. Pour présenter un total, les flux et les dettes entre administrations peuvent être neutralisés (consolidation), afin de ne pas compter deux fois le même montant.</p></details>
+        <details class="glossary-entry" id="valeur-nominale-euros-courants"><summary>Valeur nominale / euros courants</summary><p>Montant exprimé dans les euros de l’année concernée, sans correction de l’inflation. Pour savoir si une dépense a réellement augmenté en pouvoir d’achat, il faut aussi regarder l’évolution des prix.</p></details>
+      </div>
+      <p class="glossary-disclaimer">Une définition simplifiée aide à comprendre. Elle ne remplace pas la fiche méthodologique de la source. Deux indicateurs aux noms proches peuvent avoir des périmètres différents.</p>
+    </section>
+
+    <section id="methode" class="section method-section">
+      <p class="eyebrow">Une méthode lisible</p><h2>Compréhensible pour tous. Vérifiable par chacun.</h2>
+      <div class="method-grid">
+        <div><span class="step">01</span><h3>Le chiffre</h3><p>Une valeur, une unité et une période clairement affichées.</p></div>
+        <div><span class="step">02</span><h3>Ce qu’il signifie</h3><p>Une explication simple, qui ne remplace pas la définition officielle.</p></div>
+        <div><span class="step">03</span><h3>La preuve</h3><p>Un lien vers la source officielle et, quand il existe, le fichier brut.</p></div>
+        <div><span class="step">04</span><h3>Le calcul</h3><p>La formule, les données d’entrée et les limites sont consultables.</p></div>
+      </div>
+    </section>
+
+    <section id="limites" class="section limitations">
+      <p class="eyebrow">Limites actuelles</p><h2>Ce que le site ne fait pas encore</h2>
+      <ul>
+        <li>Un chiffre n’est comparé automatiquement que si la donnée couvre le même indicateur, la même période et le même périmètre.</li>
+        <li>Les comptes communaux sont lus automatiquement dans les bases de l’OFGL et de la DGFiP. Ils ne sont pas relus commune par commune.</li>
+        <li>La série de dette nationale a été rapprochée du fichier XLSX de l’INSEE le 7 décembre 2026. La répartition par administration est transcrite de la publication de l’INSEE et relue contre elle ; son rapprochement automatique avec le fichier XLSX reste à faire.</li>
+        <li>L’analyse communale dépend des postes publiés par l’OFGL. Vérifiez le périmètre, la période et les définitions avant toute comparaison.</li>
+      </ul>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+  </footer>
+</body>
+</html>

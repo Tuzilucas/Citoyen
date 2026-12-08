@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparer un chiffre ou une affirmation entendue à la donnée officielle de même sujet, même période et même périmètre, sans verdict.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>Vérifier un chiffre entendu — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/verifier.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="Vérifier un chiffre entendu — Information citoyenne">
+  <meta property="og:description" content="Comparer un chiffre ou une affirmation entendue à la donnée officielle de même sujet, même période et même périmètre, sans verdict.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/verifier.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vérifier un chiffre entendu — Information citoyenne">
+  <meta name="twitter:description" content="Comparer un chiffre ou une affirmation entendue à la donnée officielle de même sujet, même période et même périmètre, sans verdict.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Vérification</p>
+      <h1 id="page-title">Vérifier un chiffre entendu</h1>
+      <p class="hero-copy">Comparez-le à la donnée officielle de même sujet, même période et même périmètre.</p>
+    </section>
+
+    <section id="verifier" class="section verification-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Vérification rapide</p><h2>Que voulez-vous vérifier ?</h2></div>
+        <p class="muted">Indiquez un sujet ou recopiez une affirmation entendue dans un débat.</p>
+      </div>
+      <form id="claim-form" class="claim-form">
+        <label for="claim-text">Le chiffre ou l’affirmation</label>
+        <input id="claim-text" name="claim" type="search" placeholder="Ex. : la dette publique est de 3 500 milliards" autocomplete="off">
+        <div class="form-grid">
+          <div><label for="claim-period">Période concernée (si connue)</label><select id="claim-period" name="period"><option value="">Je ne sais pas</option><option value="2026-T2">2e trimestre 2026</option><option value="2026-T1">1er trimestre 2026</option><option value="2025-T4">4e trimestre 2025</option><option value="2025">Année 2025</option><option value="2024">Année 2024</option><option value="2015">Année 2015</option><option value="2014">Année 2014</option><option value="2014-2015">2014–2015 (deux exercices)</option></select></div>
+          <div><label for="claim-scope">Sujet</label><select id="claim-scope" name="scope"><option value="auto">Détecter automatiquement</option><option value="dette">Dette publique</option><option value="education">Budget de l’Éducation nationale</option><option value="commune">Finances d’une commune</option><option value="budget-etat">Budget de l’État</option></select></div>
+        </div>
+        <button class="button button-primary" type="submit">Rechercher les données officielles</button>
+        <p class="form-hint">Le site ne juge personne. Il ne qualifie pas une affirmation de « vraie » ou « fausse » sans donnée de même sujet, même période et même périmètre.</p>
+      </form>
+      <div id="claim-result" class="claim-result" aria-live="polite" hidden></div>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html" aria-current="page">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+  </footer>
+</body>
+</html>
