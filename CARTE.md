@@ -23,9 +23,11 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `.nojekyll` | Désactive Jekyll sur GitHub Pages : les fichiers sont servis tels quels<!--a--> |
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
+| `AUDIT_FINALISATION.md` | Audit de finalisation (phase A, 08/12/2026) : état de l’existant, écarts, priorités P0 à P2 et efforts. |
 | `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
 | `ERROR_LOG.md` | Journal des incidents (une ligne par incident, skill `incident-triage`) ; aucune donnée personnelle. |
 | `LICENSE` | Licence<!--a--> |
+| `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
 | `README.md` | Information citoyenne — site public<!--a--> |
 | `carte.json` | Données JSON<!--a--> |
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
