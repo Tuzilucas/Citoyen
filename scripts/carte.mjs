@@ -32,6 +32,9 @@ export function lireConfig(racine) {
     ignorer: [...IGNORER_DEFAUT, ...(c.ignorer || [])],
     depuisParent: [...DEPUIS_PARENT_DEFAUT, ...(c.decrire_depuis_parent || [])],
     racineSeulement: c.racine_seulement === true, // dépôt généré (site construit) : une seule carte, à la racine
+    // Titre de la carte racine : fixé ici, il ne dépend plus du nom du dossier ni de l'adresse du dépôt distant
+    // (un clone nommé « Citoyen » ou un worktree ne rend plus la carte « périmée »).
+    titre: typeof c.titre === "string" && c.titre.trim() ? c.titre.trim() : null,
   };
 }
 
@@ -422,7 +425,7 @@ export function construire(racine, cfg = lireConfig(racine)) {
   };
   for (const d of dossiers) {
     if (!aCarte(d)) continue;
-    const titre = d === "" ? nomDepot(racine) : d + "/";
+    const titre = d === "" ? cfg.titre || nomDepot(racine) : d + "/";
     const l = [];
     l.push(`# ${titre} — carte du dossier`, "");
     const nav = [];

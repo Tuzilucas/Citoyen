@@ -4,14 +4,15 @@
 
 ## Rôle
 
-Données.<!--a-->
+Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions. Les comptes des communes ne sont pas ici : ils sont lus en direct (OFGL, DGFiP).
 
 ## Fichiers
 
 | Fichier | Description |
 |---|---|
+| `JOURNAL.md` | Journal des versions des données publiées : date, jeu, changement, contrôle et commit (pour revenir à une version saine). |
 | `entities.json` | Socle commun des territoires : une structure identique pour chaque commune, chaque département, chaque région et chaque intercommunalité.<!--a--> |
-| `sources.json` | Identité officielle, code commune et rattachement intercommunal de Fameck.<!--a--> |
+| `sources.json` | Registre des sources : producteur, adresse de la page et de l’API réellement appelée, licence, usage par le site, fréquence de publication, dernière version, statuts et empreintes. |
 
 ## Contenu décrit ici
 
@@ -21,11 +22,11 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 |---|---|
 | `communes/` | Données par commune. |
 | `communes/finances/` | Finances par commune : un fichier JSON par code INSEE. |
-| `communes/finances/01001.json` | Données JSON<!--a--> |
-| `communes/finances/57206.json` | Données JSON<!--a--> |
-| `communes/finances/69123.json` | Données JSON<!--a--> |
+| `communes/finances/01001.json` | Fiche de référence de L’Abergement-Clémenciat (01001), structure standard, OFGL ; utilisée par les tests. |
+| `communes/finances/57206.json` | Fiche de référence de Fameck (57206), fiche pilote, OFGL ; utilisée par les tests. |
+| `communes/finances/69123.json` | Fiche de référence de Lyon (69123), structure standard, OFGL ; utilisée par les tests. |
 | `entities/` | Référentiel des entités (communes) et index de recherche. |
-| `entities/recherche.json` | Données JSON<!--a--> |
+| `entities/recherche.json` | Index compact de recherche (code INSEE, nom, département, codes postaux), utilisé si geo.api.gouv.fr ne répond pas. |
 | `entities/communes/` | Liste des communes, un fichier par département. |
 | `entities/communes/01.json` | Données JSON<!--a--> |
 | `entities/communes/02.json` | Données JSON<!--a--> |
@@ -129,7 +130,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `entities/communes/974.json` | Données JSON<!--a--> |
 | `entities/communes/976.json` | Données JSON<!--a--> |
 | `indicators/` | Indicateurs nationaux sourcés (dette publique et sa composition). |
-| `indicators/dette-publique-composition-2026-T2.json` | Données JSON<!--a--> |
-| `indicators/dette-publique-france.json` | Données JSON<!--a--> |
+| `indicators/dette-publique-composition-2026-T2.json` | Composition de la dette publique au T2 2026 par sous-secteur (INSEE), avec la preuve du rapprochement avec le fichier de données complémentaires. |
+| `indicators/dette-publique-france.json` | Dette publique trimestrielle au sens de Maastricht (INSEE, 12 trimestres), rapprochée du XLSX officiel. |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

@@ -83,7 +83,12 @@ Audit et plan de correction : `AUDIT-TECHNIQUE.md`.
 
 ## Sources
 
-Les sources officielles et les limites de chaque série sont répertoriées dans `data/sources.json`.
+Les sources officielles et les limites de chaque série sont répertoriées dans `data/sources.json` : adresse de l’API
+réellement appelée par le navigateur (OFGL, DGFiP, geo.api.gouv.fr), usage par le site, fréquence de publication et
+dernière version utilisée. Les versions des données publiées dans le dépôt sont tenues dans `data/JOURNAL.md` ; les
+procédures de mise à jour, de changement de millésime et de retour à une version saine sont dans
+`RUNBOOK_MAINTENANCE.md`. Si une API répond sans les champs ou agrégats attendus, le site affiche une alerte « Format
+inattendu » au lieu de « Non disponible » partout sans explication.
 
 
 ## Analyse territoriale dynamique
@@ -102,6 +107,6 @@ JSON) tant qu’aucune vérification n’est enregistrée. Aucun montant ni text
 
 ## Socle commun des territoires
 
-`data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py` (nécessite `openpyxl`). Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
+`data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py [--millesime 2026] [--essai] [--rafraichir]` (nécessite `openpyxl`) : empreintes SHA-256 des fichiers sources consignées dans `data/entities.json`, avertissement quand un fichier en cache est réutilisé, contrôles bloquants (nombre de communes, champs vides, doublons, écart avec le socle publié) avant toute écriture, statut `ingestion_automatique_cog_2026` (lecture automatique, et non vérification à la main) ; voir `RUNBOOK_MAINTENANCE.md`. Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
 
 **Limite explicite :** le fonctionnement réel de l’API OFGL depuis le navigateur et le rapprochement des champs/montants avec les fiches méthodologiques doivent encore être validés. L’analyse ne doit pas être lue comme un audit certifié des comptes ni comme un jugement sur la gestion d’une équipe municipale.
