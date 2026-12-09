@@ -13,7 +13,143 @@
     "publication_date": "2026-09-29",
     "url": "https://www.insee.fr/fr/statistiques/9053525",
     "raw_series_url": "https://www.insee.fr/fr/statistiques/fichier/2830301/econ-gen-dette-trim-adm-pub-2.xlsx",
-    "validation_status": "transcription_de_la_publication_officielle; rapprochement_machine_avec_le_xlsx_non_effectue"
+    "validation_status": "transcription_de_la_publication_officielle; rapprochement_machine_avec_le_fichier_de_donnees_complementaires_effectue; visa_humain_de_publication_en_attente",
+    "raw_check": {
+      "machine_checked": true,
+      "date": "2026-12-09",
+      "file_url": "https://www.insee.fr/fr/statistiques/fichier/9053525/Donnees_complementaires_T2_2026.xls",
+      "file_found_on": "https://www.insee.fr/fr/statistiques/9053525",
+      "file_format": "XLS (Excel 97-2003)",
+      "file_sha256": "40da7ac3e2f75b75c09858302315bbe6933d247cbf677d810fb72086eab71ffd",
+      "sheet": "Français",
+      "tables": [
+        "Tableau 1 : la dette de Maastricht des APU en fin de trimestre et sa répartition par sous-secteur (en Mds€)",
+        "Tableau 3 : la dette publique nette des administrations publiques et sa répartition par sous-secteur (en Mds€)"
+      ],
+      "unit_note": "Malgré l'intitulé « en Mds€ », les cellules du fichier sont en millions d'euros (Ensemble 2026T2 : 3 595 524,9) ; elles sont divisées par 1 000 puis arrondies au dixième, comme la publication.",
+      "values_read_million_eur": {
+        "2026T1": {
+          "total": 3535928.63,
+          "etat": 2889082.81,
+          "odac": 69306.26,
+          "apul": 276528.41,
+          "asso": 301011.15,
+          "net": 3298626.74
+        },
+        "2026T2": {
+          "total": 3595524.9,
+          "etat": 2942111.02,
+          "odac": 69170.52,
+          "apul": 274867.95,
+          "asso": 309375.41,
+          "net": 3366830.66,
+          "ratio": 1.1895435036420525
+        }
+      },
+      "method": "Lecture des colonnes 2026T1 et 2026T2 des tableaux 1 et 3 ; chaque valeur du site est comparée à la valeur du fichier (ou à la différence 2026T2 − 2026T1) arrondie au dixième.",
+      "comparisons": [
+        {
+          "champ": "headline.gross_debt",
+          "valeur_du_site": 3595.5,
+          "valeur_du_fichier_arrondie": 3595.5,
+          "calcul": "Tableau 1, Ensemble des APU, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "headline.gross_debt_change_qoq",
+          "valeur_du_site": 59.6,
+          "valeur_du_fichier_arrondie": 59.6,
+          "calcul": "Tableau 1, Ensemble, 2026T2 − 2026T1",
+          "concorde": true
+        },
+        {
+          "champ": "headline.debt_gdp_percent",
+          "valeur_du_site": 119,
+          "valeur_du_fichier_arrondie": 119.0,
+          "calcul": "Tableau 1, En point de PIB, 2026T2 × 100",
+          "concorde": true
+        },
+        {
+          "champ": "headline.net_debt",
+          "valeur_du_site": 3366.8,
+          "valeur_du_fichier_arrondie": 3366.8,
+          "calcul": "Tableau 3, Ensemble des APU, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "headline.net_debt_change_qoq",
+          "valeur_du_site": 68.2,
+          "valeur_du_fichier_arrondie": 68.2,
+          "calcul": "Tableau 3, Ensemble, 2026T2 − 2026T1",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.etat.debt",
+          "valeur_du_site": 2942.1,
+          "valeur_du_fichier_arrondie": 2942.1,
+          "calcul": "Tableau 1, État, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.etat.change_qoq",
+          "valeur_du_site": 53,
+          "valeur_du_fichier_arrondie": 53.0,
+          "calcul": "Tableau 1, État, 2026T2 − 2026T1",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.odac.debt",
+          "valeur_du_site": 69.2,
+          "valeur_du_fichier_arrondie": 69.2,
+          "calcul": "Tableau 1, Organismes divers d'adm. centrale, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.odac.change_qoq",
+          "valeur_du_site": -0.1,
+          "valeur_du_fichier_arrondie": -0.1,
+          "calcul": "Tableau 1, Organismes divers d'adm. centrale, 2026T2 − 2026T1",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.apul.debt",
+          "valeur_du_site": 274.9,
+          "valeur_du_fichier_arrondie": 274.9,
+          "calcul": "Tableau 1, Administrations publiques locales, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.apul.change_qoq",
+          "valeur_du_site": -1.7,
+          "valeur_du_fichier_arrondie": -1.7,
+          "calcul": "Tableau 1, Administrations publiques locales, 2026T2 − 2026T1",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.asso.debt",
+          "valeur_du_site": 309.4,
+          "valeur_du_fichier_arrondie": 309.4,
+          "calcul": "Tableau 1, Administrations de sécurité sociale, 2026T2 ÷ 1 000",
+          "concorde": true
+        },
+        {
+          "champ": "subsectors.asso.change_qoq",
+          "valeur_du_site": 8.4,
+          "valeur_du_fichier_arrondie": 8.4,
+          "calcul": "Tableau 1, Administrations de sécurité sociale, 2026T2 − 2026T1",
+          "concorde": true
+        }
+      ],
+      "observations_compared": 13,
+      "observations_matching": 13,
+      "not_in_file": {
+        "champ": "headline.net_debt_gdp_percent",
+        "valeur_du_site": 111.4,
+        "controle_indirect": 111.4,
+        "note": "Le ratio de dette nette au PIB n'est pas dans le fichier ; recalculé à titre de contrôle seulement (dette nette ÷ PIB implicite du tableau 1), il donne la même valeur arrondie. Il reste une transcription de la publication."
+      },
+      "human_publication_approval_pending": true
+    }
   },
   "headline": {
     "gross_debt": 3595.5,
@@ -58,6 +194,6 @@
   "caveats": [
     "La dette de Maastricht est une dette brute consolidée : elle n'est pas le déficit public.",
     "La variation de la dette ne permet pas à elle seule de déduire le déficit public.",
-    "Les données proviennent de la publication INSEE consultée; le fichier XLSX n'a pas encore fait l'objet d'un rapprochement automatisé indépendant."
+    "Les données proviennent de la publication INSEE n° 239 ; le 9 décembre 2026, elles ont été rapprochées automatiquement du fichier de données complémentaires de cette publication (13 valeurs identiques sur 13 après arrondi au dixième). Le visa humain de cette vérification reste à donner."
   ]
 }

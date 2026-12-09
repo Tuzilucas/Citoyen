@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site pour les moteurs de recherche : toutes les pages publiques, adresses canoniques absolues.
+     À soumettre dans Google Search Console (propriété « préfixe d’URL » https://tuzilucas.github.io/Citoyen/).
+     Contrôlé par tests/unit/pages.test.cjs : toute nouvelle page doit y figurer. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tuzilucas.github.io/Citoyen/</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/commune.html</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/taxe-fonciere.html</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/dette.html</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/verifier.html</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/en-savoir-plus.html</loc></url>
+  <url><loc>https://tuzilucas.github.io/Citoyen/a-propos.html</loc></url>
+</urlset>

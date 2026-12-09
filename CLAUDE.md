@@ -8,7 +8,9 @@ Depuis le 23 octobre 2026, ce dépôt public est le dépôt vivant du projet ; l
 ## Règles non négociables
 - Ne jamais inventer chiffres, sources, URL, licences, dates ou données.
 - Une donnée absente n'est jamais remplacée par zéro.
-- Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source.
+- Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source. Exception décidée par Lucas
+  le 09/12/2026 : les données lues en direct depuis une source officielle fiable (OFGL, DGFiP, INSEE) sont considérées
+  comme fiables et s'affichent sans contrôle manuel de chaque commune, avec leur source, leur date et leurs limites.
 - Préserver les fichiers bruts et les libellés officiels. Séparer brut, normalisé et calculé.
 - Chaque indicateur doit exposer période, périmètre, unité, statut, source, formule, limites et date de vérification.
 - Aucun score politique, classement de collectivités, accusation ou conclusion de qualité de gestion.
@@ -27,7 +29,7 @@ Depuis le 23 octobre 2026, ce dépôt public est le dépôt vivant du projet ; l
 
 ## Architecture
 Site statique sans étape de construction ni framework, publié par GitHub Pages (https://tuzilucas.github.io/Citoyen/), sans backend ni secret :
-- Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
+- Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
 - `assets/js/citoyen-lib.js` : fonctions pures partagées par le navigateur et les tests (aucun accès au DOM ni au réseau), dont `buildCommuneDataset`, qui produit la fiche standard de chaque commune.
 - `assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » (les montants saisis restent dans le navigateur).
 - `data/entities.json` et `data/entities/` : socle commun de toutes les communes ; `data/communes/finances/` : fiches de référence ; `data/indicators/` : indicateurs nationaux ; `data/sources.json` : registre des sources et de leur statut de vérification.
@@ -72,6 +74,7 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 - Ce projet suit le socle de `Tuzilucas/STRUCTURE-PROJET` : version et modèle dans `.claude/socle.json` (modèle : `plateforme-info`, dossier du moule : `plateforme info/`).
 - Vérifier : `npm run check` (rapide) puis `npm test` avant chaque poussée ; ce dépôt n'a pas de crochet pre-push : la vérification se lance à la main. Tout projet se valide aussi par `livraison-coordonnee` (`node scripts/valider.mjs <dossier>`).
 - Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).
+- Sentinelle des sources (`scripts/sentinelle.mjs`, workflow mensuel `sentinelle.yml`, codes 0 rien / 10 changement / 20 erreur) ; mise à jour d'un jeu : skill `mise-a-jour-donnees` ; avant publication : skill `pret-a-publier`.
 - Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).
 - Relecture de sécurité : agent `security-reviewer`.
 - Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.

@@ -824,6 +824,18 @@ select,
   background: var(--color-error-bg);
   color: var(--color-error);
 }
+/* Alerte « format inattendu » : une source a répondu sans les champs ou agrégats attendus. */
+.format-alert {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+.format-alert p {
+  margin: var(--space-2) 0 0;
+}
 .finance-result-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);
@@ -2345,4 +2357,104 @@ button:disabled,
   font-stretch: var(--stretch-title);
   font-size: clamp(1.45rem, 2.6vw, 2rem);
   line-height: 1.1;
+}
+
+/* ---------- Partage (pied de page de chaque page) : liens et boutons simples, sans service tiers ---------- */
+.footer-share {
+  flex-basis: 100%;
+  padding-top: var(--space-3);
+  border-top: var(--rule);
+}
+.site-footer .footer-share-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.share-links li[hidden] {
+  display: none;
+}
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.site-footer .share-status {
+  min-height: 1.4em;
+  margin: var(--space-1) 0 0;
+}
+
+/* ---------- Page « À propos » ---------- */
+.about-text {
+  max-width: var(--measure);
+}
+.about-text ul {
+  padding-left: 1.25rem;
+}
+.about-text li {
+  padding: var(--space-1) 0;
+}
+.about-text a,
+.about-more a,
+.legal-section a {
+  overflow-wrap: anywhere;
+}
+.about-more {
+  margin: var(--space-5) 0 0;
+  font-weight: 600;
+}
+.about-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+.about-email {
+  overflow-wrap: anywhere;
+}
+#contact .info-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+#contact .info-card a + a {
+  margin-top: var(--space-1);
+}
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  max-width: 72rem;
+}
+.legal-grid h3,
+.legal-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.125rem;
+}
+.legal-grid p {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+.legal-title {
+  margin-top: var(--space-6);
+}
+@media (max-width: 619px) {
+  .legal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

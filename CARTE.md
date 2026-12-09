@@ -11,7 +11,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | [.github/](.github/CARTE.md) | Configuration GitHub (workflows, modèles de PR). |
 | [assets/](assets/CARTE.md) | Ressources (images, sons, modèles, polices…). |
 | [audit/](audit/CARTE.md) | Audits datés et leurs constats. |
-| [data/](data/CARTE.md) | Données. |
+| [data/](data/CARTE.md) | Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions. |
 | [scripts/](scripts/CARTE.md) | Scripts d'outillage : vérification, construction, publication, maintenance. |
 | [tests/](tests/CARTE.md) | Tests automatisés. |
 
@@ -21,12 +21,18 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 |---|---|
 | `.gitignore` | Fichiers que Git ignore<!--a--> |
 | `.nojekyll` | Désactive Jekyll sur GitHub Pages : les fichiers sont servis tels quels<!--a--> |
+| `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
+| `AUDIT_FINALISATION.md` | Audit de finalisation (phase A, 08/12/2026) : état de l’existant, écarts, priorités P0 à P2 et efforts. |
+| `CHANTIER-FINALISATION.md` | Chantier de finalisation (lancé le 09/12/2026) : plan du propriétaire, état connu et contraintes de lancement. |
 | `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
 | `ERROR_LOG.md` | Journal des incidents (une ligne par incident, skill `incident-triage`) ; aucune donnée personnelle. |
 | `LICENSE` | Licence<!--a--> |
+| `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
 | `README.md` | Information citoyenne — site public<!--a--> |
+| `RUNBOOK_MAINTENANCE.md` | Procédures de maintenance : retour à la dernière version saine, mise à jour de chaque jeu de données, changement de millésime du socle. |
+| `a-propos.html` | Page « À propos » : projet, méthode en bref, contact et presse, signaler une erreur (courriel, issues GitHub), mentions légales et données personnelles. |
 | `carte.json` | Données JSON<!--a--> |
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
 | `dette.html` | Page « Dette publique » : dette de Maastricht trimestrielle (INSEE) et sa répartition par administration. |
@@ -34,6 +40,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `index.html` | Accueil : titre, recherche de commune, lien « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes ; redirige les anciennes ancres de la page unique. |
 | `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
+| `sitemap.xml` | Plan du site : adresses canoniques absolues de toutes les pages publiques, à soumettre dans Search Console (contrôlé par `tests/unit/pages.test.cjs`). |
 | `taxe-fonciere.html` | Page « Ma taxe foncière » : recherche, outil « Comprendre ma taxe foncière » et taux par bénéficiaire (DGFiP). |
 | `verifier.html` | Page « Vérifier un chiffre entendu » : comparaison d’une affirmation à la donnée officielle, sans verdict. |
 
@@ -57,6 +64,10 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `.claude/skills/feed-structure/SKILL.md` | Reporter automatiquement dans le dépôt STRUCTURE-PROJET chaque nouvelle fonctionnalité, correction, contrôle, outil ou leçon réutilisable développé dans ce pro…<!--a--> |
 | `.claude/skills/incident-triage/` | Skill : Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploi…<!--a--> |
 | `.claude/skills/incident-triage/SKILL.md` | Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploiement en…<!--a--> |
+| `.claude/skills/mise-a-jour-donnees/` | Skill : Mettre à jour un jeu de données du site Information citoyenne après une nouvelle publication officielle (XLSX INSEE de la dette, jeux OFGL ou DGFiP, mi…<!--a--> |
+| `.claude/skills/mise-a-jour-donnees/SKILL.md` | Mettre à jour un jeu de données du site Information citoyenne après une nouvelle publication officielle (XLSX INSEE de la dette, jeux OFGL ou DGFiP, millésime…<!--a--> |
+| `.claude/skills/pret-a-publier/` | Skill : Liste de contrôles à passer avant de publier une modification du site Information citoyenne (Pull Request vers main, donc mise en ligne par GitHub Page…<!--a--> |
+| `.claude/skills/pret-a-publier/SKILL.md` | Liste de contrôles à passer avant de publier une modification du site Information citoyenne (Pull Request vers main, donc mise en ligne par GitHub Pages) — car…<!--a--> |
 
 ## Arborescence
 
@@ -69,7 +80,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
   - [js/](assets/js/CARTE.md) — Scripts exécutés dans le navigateur.
 - [audit/](audit/CARTE.md) — Audits datés et leurs constats.
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).
-- [data/](data/CARTE.md) — Données.
+- [data/](data/CARTE.md) — Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions.
 - [scripts/](scripts/CARTE.md) — Scripts d'outillage : vérification, construction, publication, maintenance.
   - [socle/](scripts/socle/CARTE.md) — Construction du socle de données : fiches communes (fiche-commune.cjs) et assemblage (construire-socle.py).
 - [tests/](tests/CARTE.md) — Tests automatisés.

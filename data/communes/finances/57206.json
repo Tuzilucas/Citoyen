@@ -210,12 +210,12 @@
       "source_aggregate": "Annuité de la dette",
       "value_eur": 1116181.8,
       "value_per_capita_eur": 74.8261580746799,
-      "definition": "Montant payé dans l'année au titre de la dette.",
+      "definition": "Montant payé dans l'année au titre de la dette : en général capital remboursé et intérêts.",
       "status": "repris_source_officielle_non_verifie",
       "status_label": "Repris de la source officielle (OFGL) par lecture automatique, non vérifié à la main",
       "limits": [
         "Somme payée dans l'année, et non dette restante.",
-        "Vérifiez dans la documentation de l'OFGL ce que ce total comprend (capital, intérêts).",
+        "En général capital remboursé et intérêts, comme dans le glossaire ; le périmètre précis de cet agrégat est décrit dans la documentation de l'OFGL.",
         "Budget principal seulement : les budgets annexes ne sont pas inclus.",
         "Euros courants, non corrigés de l'inflation.",
         "Agrégat calculé par l'OFGL à partir des comptes de gestion de la DGFiP, et non écriture comptable détaillée."

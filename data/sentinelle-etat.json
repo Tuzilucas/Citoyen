@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "etabli_le": "2026-12-09",
+  "note": "État de référence de scripts/sentinelle.mjs, relevé sur le réseau réel le 09/12/2026 (Node 22) ; l'empreinte du XLSX INSEE coïncide avec celle consignée le 07/12/2026 (data/indicators/dette-publique-france.json). À actualiser par Pull Request après chaque mise à jour des données.",
+  "controles": {
+    "insee-dette-xlsx": {
+      "libelle": "Dette publique trimestrielle (XLSX INSEE)",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/2830301/econ-gen-dette-trim-adm-pub-2.xlsx",
+      "valeur": "a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132"
+    },
+    "ofgl-base-communes": {
+      "libelle": "Comptes des communes (OFGL)",
+      "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes",
+      "valeur": {
+        "modified": "2026-07-29T07:17:27.655000+00:00",
+        "data_processed": "2026-09-05T17:53:08.587000+00:00"
+      }
+    },
+    "dgfip-comptes-individuels-2025": {
+      "libelle": "Comptes individuels des communes 2025 (DGFiP)",
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025",
+      "valeur": {
+        "modified": "2026-09-24T12:47:20.769000+00:00",
+        "data_processed": "2026-09-24T12:47:20.769000+00:00"
+      }
+    },
+    "dgfip-comptes-individuels-2026": {
+      "libelle": "Comptes individuels des communes 2026 (DGFiP, exercice suivant)",
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2026",
+      "valeur": false
+    },
+    "dgfip-fiscalite-locale-des-particuliers": {
+      "libelle": "Fiscalité locale des particuliers (DGFiP)",
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/fiscalite-locale-des-particuliers",
+      "valeur": {
+        "modified": "2026-05-21T15:52:39.774000+00:00",
+        "data_processed": "2026-05-21T15:52:39.774000+00:00"
+      }
+    },
+    "insee-cog-millesime": {
+      "libelle": "Code officiel géographique (dernier millésime INSEE)",
+      "url": "https://www.insee.fr/fr/information/2560452",
+      "valeur": 2026
+    }
+  }
+}

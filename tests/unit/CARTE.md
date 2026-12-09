@@ -11,10 +11,12 @@ Tests unitaires (fonctions pures).<!--a-->
 | Fichier | Description |
 |---|---|
 | `citoyen-lib.test.cjs` | Tests unitaires des fonctions pures : node --test tests/unit<!--a--> |
+| `donnees.test.mjs` | Registre des sources (API réellement appelées, fréquence, dernière version), socle (statut d’ingestion, empreintes, contrôles bloquants du script Python) et titre des cartes. |
 | `indicateurs-qualite.test.cjs` | Statut de vérification, limites et dates de chaque indicateur de la fiche communale (fonction commune à toutes les communes, fiches de référence, identifiants affichés). |
 | `licences.test.cjs` | Licences des sources (vérifiées le 07/12/2026) et mentions de source exactes exigées par ces licences.<!--a--> |
 | `pages.test.cjs` | Une page par porte : six pages (h1, titre, description, canonique, Open Graph), en-tête et pied communs, aria-current, scripts utiles, liens internes et redirection des anciennes ancres. |
 | `regles-claude.test.mjs` | Règles de CLAUDE.md vérifiées automatiquement ; chaque test porte l'étiquette `regle:<identifiant>` lue par la porte livraison-coordonnee. |
+| `sentinelle.test.mjs` | Sentinelle des sources (scripts/sentinelle.mjs) : réponses simulées, aucun accès réseau dans ces tests.<!--a--> |
 | `taxe-fonciere.test.cjs` | Tests de taxe-fonciere<!--a--> |
 | `visual-assets.test.cjs` | Tests de visual-assets<!--a--> |
 

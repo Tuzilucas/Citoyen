@@ -203,7 +203,7 @@ test("Recherche de secours dans le socle et reconnaissance de toute commune", ()
 });
 
 // Une page par porte (7 décembre 2026) : chaque contrôle lit la page qui porte le contenu.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 const lirePage = (f) => fs.readFileSync(path.join(__dirname, "../..", f), "utf8");
 
 test("Analyse communale dynamique : aucune commune n'est imposée par défaut", () => {
@@ -360,4 +360,48 @@ test("communeRibbon : libellés courts, euros tels que publiés, donnée absente
   assert.deepEqual([empty.savings, empty.debt, empty.rate], ["Non disponible", "Non disponible", "Non disponible"]);
   // Petits montants : jamais « 0,00 M€ ».
   assert.equal(plain(lib.communeRibbon("X", "2024", 999, 1000, null).debt), "1 000 €");
+});
+
+// Changement de format d'une API : alerte « format inattendu » au lieu de « Non disponible » silencieux partout.
+test("checkOfglFormat reconnaît la réponse réelle et signale un champ ou un agrégat renommé", () => {
+  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, "../fixtures/ofgl-fameck-57206.json"), "utf8"));
+  const reel = lib.checkOfglFormat(fixture.results);
+  assert.equal(reel.ok, true);
+  assert.equal(lib.formatAlertText("L’OFGL", reel), null, "aucune alerte sur le format réel");
+  assert.equal(lib.checkOfglFormat([]).ok, true, "aucune ligne : traité à part (« aucune ligne reçue »), pas une alerte de format");
+
+  const montantRenomme = fixture.results.map(({ montant, ...r }) => ({ ...r, amount: montant }));
+  const c1 = lib.checkOfglFormat(montantRenomme);
+  assert.equal(c1.ok, false);
+  assert.deepEqual(c1.missingFields, ["montant"]);
+  assert.match(lib.formatAlertText("L’OFGL", c1), /format inattendu.*montant/);
+
+  const agregatsRenommes = fixture.results.map((r) => ({ ...r, agregat: "Poste " + r.agregat.length }));
+  const c2 = lib.checkOfglFormat(agregatsRenommes);
+  assert.equal(c2.ok, false);
+  assert.equal(c2.knownAggregates, 0);
+  assert.match(lib.formatAlertText("L’OFGL", c2), /aucun poste comptable connu/);
+
+  const sansPopulation = fixture.results.map(({ ptot, euros_par_habitant, ...r }) => r);
+  const c3 = lib.checkOfglFormat(sansPopulation);
+  assert.equal(c3.ok, false);
+  assert.deepEqual(c3.missingOptional, ["euros_par_habitant", "ptot"]);
+  assert.match(lib.formatAlertText("L’OFGL", c3), /pas un zéro/);
+});
+
+test("checkDgfipFormat et checkTauxFormat signalent une famille de champs absente, pas un champ isolé", () => {
+  const fiche = { an: "2025", pop1: 14917, prod: 1, fprod: 2, mprod: 3, rimpo1: 4, rmimpo1: 5, pfb: 6, tfb: 7 };
+  assert.equal(lib.checkDgfipFormat(fiche).ok, true, "un champ isolé absent (rimpo2) n'est pas une alerte");
+  const renommee = Object.fromEntries(Object.entries(fiche).map(([k, v]) => (k.startsWith("f") ? ["e" + k.slice(1), v] : [k, v])));
+  const c = lib.checkDgfipFormat(renommee);
+  assert.equal(c.ok, false);
+  assert.deepEqual(c.missingFields, ["montants par habitant"]);
+  assert.deepEqual(lib.checkDgfipFormat({ an: "2025" }).missingFields.slice(0, 1), ["pop1"]);
+  assert.equal(lib.checkDgfipFormat(null).ok, false);
+
+  const taux = { exercice: "2025", e12vote: 27.85, taux_global_tfb: 33.4 };
+  assert.equal(lib.checkTauxFormat(taux).ok, true);
+  const t2 = lib.checkTauxFormat({ exercice: "2025", e12_vote: 27.85, taux_global_tfb: 33.4 });
+  assert.deepEqual(t2.missingFields, ["taux par bénéficiaire"]);
+  assert.match(lib.formatAlertText("La DGFiP", t2), /^La DGFiP a répondu dans un format inattendu/);
 });

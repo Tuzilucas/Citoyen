@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+       GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Qui publie Information citoyenne, sa méthode en bref, comment écrire au site, signaler une erreur ou faire une demande de presse, et les mentions légales.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>À propos, contact et mentions légales — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/a-propos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="À propos, contact et mentions légales — Information citoyenne">
+  <meta property="og:description" content="Qui publie Information citoyenne, sa méthode en bref, comment écrire au site, signaler une erreur ou faire une demande de presse, et les mentions légales.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/a-propos.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="À propos, contact et mentions légales — Information citoyenne">
+  <meta name="twitter:description" content="Qui publie Information citoyenne, sa méthode en bref, comment écrire au site, signaler une erreur ou faire une demande de presse, et les mentions légales.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Données structurées : le site et son éditeur (mêmes informations que les mentions légales ci-dessous). -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tuzilucas.github.io/Citoyen/#site","url":"https://tuzilucas.github.io/Citoyen/","name":"Information citoyenne","description":"Les finances de votre commune et de la France, avec les sources officielles, les données brutes et des calculs expliqués.","inLanguage":"fr-FR","publisher":{"@id":"https://tuzilucas.github.io/Citoyen/a-propos.html#mentions-legales"}},{"@type":"Person","@id":"https://tuzilucas.github.io/Citoyen/a-propos.html#mentions-legales","name":"Lucas Tuzi","email":"france.2027.contact@gmail.com","url":"https://tuzilucas.github.io/Citoyen/a-propos.html"}]}</script>
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
+  <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a href="a-propos.html" aria-current="page">À propos</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Le site et son éditeur</p>
+      <h1 id="page-title">À propos d’Information citoyenne</h1>
+      <p class="hero-copy">Un site gratuit qui explique les finances publiques à partir des sources officielles. Il ne soutient aucun candidat ni aucun parti, et ne classe pas les collectivités.</p>
+      <ul class="hero-links">
+        <li><a href="#projet">Le projet</a></li>
+        <li><a href="#methode-en-bref">La méthode en bref</a></li>
+        <li><a href="#contact">Contact et presse</a></li>
+        <li><a href="#signaler">Signaler une erreur</a></li>
+        <li><a href="#mentions-legales">Mentions légales</a></li>
+      </ul>
+    </section>
+
+    <section id="projet" class="section about-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Le projet</p><h2>Des chiffres publics, expliqués et vérifiables</h2></div>
+        <p class="muted">Un observatoire citoyen des finances publiques, neutre et gratuit.</p>
+      </div>
+      <div class="about-text">
+        <p>Information citoyenne montre les comptes de chacune des 34 875 communes de France, la taxe foncière, et la dette publique du pays. Chaque chiffre renvoie au document officiel qui le publie.</p>
+        <ul>
+          <li>Les chiffres viennent des producteurs officiels : <abbr title="Institut national de la statistique et des études économiques">INSEE</abbr>, <abbr title="Observatoire des finances et de la gestion publique locales">OFGL</abbr> et <abbr title="Direction générale des finances publiques">DGFiP</abbr>.</li>
+          <li>Le site ne donne ni note, ni classement, ni jugement sur la gestion d’une commune.</li>
+          <li>Pas de compte à créer, pas de publicité, pas de cookie.</li>
+          <li>Pour partager la fiche d’une commune, copiez l’adresse de la page : elle contient le code INSEE de la commune (par exemple <code>?commune=75056</code> pour Paris) et rouvre la même commune. Les boutons « Partager cette page », en bas de chaque page, font la même chose.</li>
+        </ul>
+        <p>Le site associé <a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, du même éditeur, porte sur l’élection présidentielle de 2027. Le code du site est public : <a href="https://github.com/Tuzilucas/Citoyen" target="_blank" rel="noopener noreferrer">dépôt Tuzilucas/Citoyen sur GitHub ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
+      </div>
+    </section>
+
+    <section id="methode-en-bref" class="section method-section">
+      <p class="eyebrow">La méthode en bref</p><h2>Comment un chiffre arrive sur le site</h2>
+      <div class="method-grid">
+        <div><span class="step">01</span><h3>Une source officielle</h3><p>Les comptes des communes sont lus en direct dans les bases de l’OFGL et de la DGFiP. La dette vient des publications de l’INSEE.</p></div>
+        <div><span class="step">02</span><h3>Le contexte</h3><p>Chaque chiffre indique sa période, son périmètre, son unité et la date à laquelle la source a été consultée.</p></div>
+        <div><span class="step">03</span><h3>Le calcul montré</h3><p>Un chiffre calculé affiche sa formule et ses données d’entrée. Une donnée absente reste « Non disponible », jamais zéro.</p></div>
+        <div><span class="step">04</span><h3>Pas de verdict</h3><p>Le site compare un chiffre entendu à la donnée officielle de même sujet. Il ne tranche pas à la place du lecteur.</p></div>
+      </div>
+      <p class="about-more"><a href="en-savoir-plus.html#methode">La méthode complète</a> · <a href="en-savoir-plus.html#limites">Les limites actuelles</a></p>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Contact</p><h2>Écrire au site</h2></div>
+        <p class="muted">Une seule adresse, commune avec le site associé Pièces à l’appui : <strong class="about-email">france.2027.contact@gmail.com</strong></p>
+      </div>
+      <div class="cards">
+        <article class="info-card">
+          <span class="card-kicker">Question ou remarque</span><h3>Nous écrire</h3>
+          <p>Une question sur un chiffre, une suggestion, une source à ajouter.</p>
+          <a href="mailto:france.2027.contact@gmail.com?subject=Information%20citoyenne">Écrire un message</a>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">Journalistes</span><h3>Presse</h3>
+          <p>Une demande d’entretien, d’explication sur la méthode ou sur une donnée.</p>
+          <a href="mailto:france.2027.contact@gmail.com?subject=Presse%20%E2%80%94%20Information%20citoyenne">Écrire pour la presse</a>
+        </article>
+        <article id="signaler" class="info-card">
+          <span class="card-kicker">Correction</span><h3>Signaler une erreur</h3>
+          <p>Indiquez la page, le chiffre en cause, la commune (nom ou code INSEE) et la source qui vous semble le contredire. Chaque signalement est relu. Une correction confirmée est faite dans le dépôt public, où elle reste visible.</p>
+          <a href="mailto:france.2027.contact@gmail.com?subject=Signalement%20d%E2%80%99erreur%20%E2%80%94%20Information%20citoyenne&amp;body=Page%20concern%C3%A9e%20%3A%0AChiffre%20en%20cause%20%3A%0ACommune%20(nom%20ou%20code%20INSEE)%20%3A%0ASource%20qui%20le%20contredit%20(lien)%20%3A%0A">Signaler par e-mail</a>
+          <a href="https://github.com/Tuzilucas/Citoyen/issues" target="_blank" rel="noopener noreferrer">Signaler sur GitHub (public, compte GitHub requis) ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="mentions-legales" class="section limitations legal-section">
+      <p class="eyebrow">Mentions légales</p><h2>Qui publie ce site</h2>
+      <div class="legal-grid">
+        <div>
+          <h3>Éditeur</h3>
+          <p>Éditeur du site : Lucas Tuzi.<br>Direction de la publication : Lucas Tuzi.<br>Contact : <a href="mailto:france.2027.contact@gmail.com">france.2027.contact@gmail.com</a></p>
+        </div>
+        <div>
+          <h3>Hébergement</h3>
+          <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        </div>
+        <div>
+          <h3>Licences</h3>
+          <p>© 2026 Lucas Tuzi. Le code et la présentation du site sont protégés, tous droits réservés (<a href="https://github.com/Tuzilucas/Citoyen/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">fichier de licence ↗<span class="visually-hidden"> (nouvel onglet)</span></a>).</p>
+          <p>Les données publiques reprises restent sous la licence de leur producteur, indiquée avec chaque source : le plus souvent la Licence Ouverte 2.0 (Etalab). Les polices Archivo et Source Sans 3 sont sous licence SIL Open Font License 1.1.</p>
+        </div>
+        <div>
+          <h3>Indépendance</h3>
+          <p>Le site ne formule aucune consigne de vote et ne favorise aucun candidat. Il n’attribue ni note ni classement aux collectivités.</p>
+        </div>
+      </div>
+
+      <h3 id="donnees-personnelles" class="legal-title">Données personnelles</h3>
+      <ul>
+        <li>Le site ne demande aucun compte, ne dépose aucun cookie et ne construit aucun profil de ses visiteurs.</li>
+        <li>Mesure d’audience : le site utilise <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, un outil sans cookie ni identifiant persistant, pour compter les pages vues. La page est enregistrée sous son adresse de référence, sans le code de commune éventuellement présent dans l’adresse. Sont aussi transmis le site d’origine, le type de navigateur et la taille d’écran. Ces statistiques servent uniquement à savoir quelles pages sont consultées.</li>
+        <li>Quand vous cherchez une commune, votre navigateur interroge directement des services publics (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr). Comme pour toute consultation, ils reçoivent votre adresse IP et le nom ou le code recherché.</li>
+        <li>La commune choisie est gardée dans l’onglet ouvert (stockage de session du navigateur) et oubliée à sa fermeture. Les montants saisis dans « Ma taxe foncière » restent dans votre navigateur : rien n’est envoyé ni conservé.</li>
+        <li>L’hébergeur (GitHub Pages) peut enregistrer des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">déclaration de confidentialité de GitHub ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</li>
+        <li>Vous disposez de droits d’accès, de rectification, d’opposition et d’effacement (RGPD et loi Informatique et Libertés) : écrivez à france.2027.contact@gmail.com. Réclamation possible auprès de la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</li>
+      </ul>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="a-propos.html" aria-current="page">À propos, contact et mentions légales</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+    <div class="footer-share">
+      <p class="footer-share-title">Partager cette page</p>
+      <ul class="share-links">
+        <li hidden><button class="share-button share-copy" type="button">Copier le lien</button></li>
+        <li hidden><button class="share-button share-native" type="button">Partager…</button></li>
+        <li><a class="share-email" href="mailto:?subject=Information%20citoyenne&amp;body=https%3A%2F%2Ftuzilucas.github.io%2FCitoyen%2F">Envoyer le lien par e-mail</a></li>
+      </ul>
+      <p class="share-status" role="status"></p>
+    </div>
+  </footer>
+</body>
+</html>

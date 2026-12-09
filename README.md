@@ -27,8 +27,10 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
+| `a-propos.html` | Projet (`#projet`), méthode en bref, contact et presse (`#contact`), signaler une erreur (`#signaler` : courriel et issues GitHub), mentions légales (`#mentions-legales`) et données personnelles. |
+| `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 
-- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus ; la page courante porte
+- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus · À propos ; la page courante porte
   `aria-current="page"`. Le pied de page mène à toutes les pages.
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
@@ -37,10 +39,26 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 - Les anciennes adresses (`index.html#glossaire`, `#indicateur-dette`, `#taxe-personnelle`, une définition du
   glossaire…) sont redirigées vers la bonne page et la bonne ancre par `assets/js/anciennes-ancres.js`.
 - Chaque page a son titre, sa description, son adresse canonique et ses métadonnées Open Graph et Twitter (même image
-  d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ». Pas de `sitemap.xml` ni de `robots.txt` :
-  un `robots.txt` placé sous `/Citoyen/` ne serait pas lu par les moteurs (il doit être à la racine du domaine).
+  d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ».
+- Référencement (9 décembre 2026) : `sitemap.xml` liste les adresses canoniques de toutes les pages publiques
+  (https://tuzilucas.github.io/Citoyen/sitemap.xml). Il est à soumettre à la main dans Google Search Console, sur une
+  propriété « préfixe d’URL » `https://tuzilucas.github.io/Citoyen/` (fichier de vérification à fournir par Lucas,
+  non créé). Pas de `robots.txt` : placé sous `/Citoyen/`, il ne serait pas lu par les moteurs (il doit être à la
+  racine du domaine, qui n’appartient pas à ce dépôt) ; le sitemap se déclare donc dans Search Console.
+- Mesure d’audience : GoatCounter, sans cookie ni identifiant persistant, même compteur que Pièces à l’appui
+  (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
+  chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
+  Pendant les tests, le script est remplacé par un script vide.
+- Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
+  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
+  (gc.zgo.at, observatoire2027.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
+  (contrôlé par `tests/unit/pages.test.cjs` et la recette `SEC-CSP`, `SEC-CSP-PARCOURS`).
+- Partage : en pied de page, « Copier le lien », partage du système (mobile) et courriel, sans service tiers. Le lien
+  partagé est l’adresse canonique de la page, avec la commune choisie (`?commune=<code INSEE>`).
+- Données structurées : JSON-LD `WebSite` et éditeur (`Person`, Lucas Tuzi) sur l’accueil et « À propos ».
 - Contrôles : `tests/unit/pages.test.cjs` et, dans la recette, `PAGE-LOAD`, `PAGE-H1`, `PAGE-320` (chaque page en
-  clair et en sombre à 320 px), `NAV-PAGES`, `NAV-COMMUNE`, `NAV-REDIRECT`, `DARK-CONTRAST` par page.
+  clair et en sombre à 320 px), `NAV-PAGES`, `NAV-COMMUNE`, `NAV-REDIRECT`, `DARK-CONTRAST` par page, `SEC-CSP`,
+  `AUDIENCE-GOATCOUNTER`, `PARTAGE`, `APROPOS`, `PAGE-404`.
 
 ## Chiffres disponibles
 
@@ -83,7 +101,12 @@ Audit et plan de correction : `AUDIT-TECHNIQUE.md`.
 
 ## Sources
 
-Les sources officielles et les limites de chaque série sont répertoriées dans `data/sources.json`.
+Les sources officielles et les limites de chaque série sont répertoriées dans `data/sources.json` : adresse de l’API
+réellement appelée par le navigateur (OFGL, DGFiP, geo.api.gouv.fr), usage par le site, fréquence de publication et
+dernière version utilisée. Les versions des données publiées dans le dépôt sont tenues dans `data/JOURNAL.md` ; les
+procédures de mise à jour, de changement de millésime et de retour à une version saine sont dans
+`RUNBOOK_MAINTENANCE.md`. Si une API répond sans les champs ou agrégats attendus, le site affiche une alerte « Format
+inattendu » au lieu de « Non disponible » partout sans explication.
 
 
 ## Analyse territoriale dynamique
@@ -102,6 +125,6 @@ JSON) tant qu’aucune vérification n’est enregistrée. Aucun montant ni text
 
 ## Socle commun des territoires
 
-`data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py` (nécessite `openpyxl`). Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
+`data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py [--millesime 2026] [--essai] [--rafraichir]` (nécessite `openpyxl`) : empreintes SHA-256 des fichiers sources consignées dans `data/entities.json`, avertissement quand un fichier en cache est réutilisé, contrôles bloquants (nombre de communes, champs vides, doublons, écart avec le socle publié) avant toute écriture, statut `ingestion_automatique_cog_2026` (lecture automatique, et non vérification à la main) ; voir `RUNBOOK_MAINTENANCE.md`. Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
 
 **Limite explicite :** le fonctionnement réel de l’API OFGL depuis le navigateur et le rapprochement des champs/montants avec les fiches méthodologiques doivent encore être validés. L’analyse ne doit pas être lue comme un audit certifié des comptes ni comme un jugement sur la gestion d’une équipe municipale.
