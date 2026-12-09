@@ -30,6 +30,7 @@ const bloc = (h, debut, fin) => h.slice(h.indexOf(debut), h.indexOf(fin, h.index
 test("Chaque page : un seul h1, titre, description, canonique absolu et métadonnées de partage propres", () => {
   const titres = new Set();
   const descriptions = new Set();
+  const apercus = new Set();
   for (const [f, h] of Object.entries(html)) {
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, f + " : un seul h1");
     const titre = (h.match(/<title>([^<]+)<\/title>/) || [])[1];
@@ -44,7 +45,10 @@ test("Chaque page : un seul h1, titre, description, canonique absolu et métadon
     assert.equal(meta(h, "property", "og:description"), description, f);
     assert.equal(meta(h, "name", "twitter:title"), titre, f);
     assert.equal(meta(h, "name", "twitter:card"), "summary_large_image", f);
-    assert.equal(meta(h, "property", "og:image"), SITE + "assets/img/apercu-information-citoyenne.png", f);
+    // Une image d'aperçu propre à chaque page (décision de Lucas du 09/12/2026), générée par scripts/apercus.mjs.
+    const apercu = SITE + "assets/img/apercu-" + (f === "index.html" ? "accueil" : f.replace(/\.html$/, "")) + ".png";
+    assert.equal(meta(h, "property", "og:image"), apercu, f);
+    apercus.add(apercu);
     assert.equal(meta(h, "name", "twitter:image"), meta(h, "property", "og:image"), f);
     assert.equal(meta(h, "property", "og:image:width"), "1200", f);
     assert.equal(meta(h, "property", "og:image:height"), "630", f);
@@ -57,6 +61,7 @@ test("Chaque page : un seul h1, titre, description, canonique absolu et métadon
   }
   assert.equal(titres.size, Object.keys(PAGES).length, "titres différents");
   assert.equal(descriptions.size, Object.keys(PAGES).length, "descriptions différentes");
+  assert.equal(apercus.size, Object.keys(PAGES).length, "images d'aperçu différentes");
 });
 
 test("Même en-tête et même pied de page partout ; page courante marquée aria-current=\"page\"", () => {

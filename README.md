@@ -11,8 +11,10 @@ Source Sans 3 (polices auto-hébergées dans `assets/fonts/`, licence SIL OFL 1.
 surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (loupe blanche posée sur
 une pièce jaune marquée du symbole euro, sur carré indigo : vérifier l’argent public) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
 dans la même palette. Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
-L’image d’aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les
-réseaux n’affichant pas d’aperçu SVG.
+Chaque page a sa propre image d’aperçu pour les réseaux sociaux : un PNG 1200 × 630 (`assets/img/apercu-<page>.png`,
+moins de 120 Ko), les réseaux n’affichant pas d’aperçu SVG. Les images sont produites par `node scripts/apercus.mjs`
+(Playwright, polices et couleurs du site, logo, titre et sous-titre de la page ; ni photo ni symbole) : relancer le
+script après un changement de titre, puis vérifier les images.
 
 ## Structure du site
 
@@ -153,6 +155,10 @@ Aucune étape de construction : le site reste un ensemble de fichiers statiques.
 
 Audit et plan de correction : `AUDIT-TECHNIQUE.md`.
 
+Documents de travail (`docs/`) : `DATAGOUV-REUTILISATION.md` (texte prêt à coller et marche à suivre pour déclarer le
+site comme réutilisation sur data.gouv.fr) ; `ETUDE-CARBURANTS.md` (faisabilité d'un volet « prix des carburants » :
+source, licence, poids, risques ; recommandation : plus tard).
+
 ## Sources
 
 Les sources officielles et les limites de chaque série sont répertoriées dans `data/sources.json` : adresse de l’API
@@ -180,5 +186,17 @@ JSON) tant qu’aucune vérification n’est enregistrée. Aucun montant ni text
 ## Socle commun des territoires
 
 `data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py [--millesime 2026] [--essai] [--rafraichir]` (nécessite `openpyxl`) : empreintes SHA-256 des fichiers sources consignées dans `data/entities.json`, avertissement quand un fichier en cache est réutilisé, contrôles bloquants (nombre de communes, champs vides, doublons, écart avec le socle publié) avant toute écriture, statut `ingestion_automatique_cog_2026` (lecture automatique, et non vérification à la main) ; voir `RUNBOOK_MAINTENANCE.md`. Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
+
+Recherche de secours allégée (09/12/2026) : l'ancien index unique `data/entities/recherche.json` (1 400 131 octets,
+environ 362 Ko compressés, téléchargé en entier au premier clic dans « Vérifier une affirmation » et à chaque
+recherche de secours) est découpé dans `data/entities/recherche/` : `index.json` (manifeste, 1,9 Ko : départements et,
+pour chaque début de code postal, les départements à lire), un fichier par département (`57.json` : 28 Ko, 7 Ko
+compressés ; le plus gros, `62.json`, 35 Ko) et `noms.json` (noms seuls, 525 Ko, environ 186 Ko compressés). Une
+recherche par code postal ou code INSEE ne lit que le manifeste et le ou les départements concernés (au plus
+14 Ko compressés, mesuré sur tous les débuts de code postal, au lieu de 362 Ko) ; une recherche par nom lit les noms puis les départements des communes trouvées ;
+« Vérifier une affirmation » ne précharge plus que les noms. Les résultats sont ceux de l'ancien index, contrôlés
+sur 58 requêtes (noms, accents, homonymes, codes postaux partagés entre départements, Corse, outre-mer) enregistrées
+avant le découpage (`tests/fixtures/recherche-legere-attendu.json`, test `tests/unit/recherche-legere.test.cjs`).
+Reconstruction sans téléchargement à partir du socle publié : `python3 scripts/socle/construire-socle.py --index-recherche`.
 
 **Limite explicite :** le fonctionnement réel de l’API OFGL depuis le navigateur et le rapprochement des champs/montants avec les fiches méthodologiques doivent encore être validés. L’analyse ne doit pas être lue comme un audit certifié des comptes ni comme un jugement sur la gestion d’une équipe municipale.

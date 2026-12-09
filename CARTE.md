@@ -12,6 +12,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | [assets/](assets/CARTE.md) | Ressources (images, sons, modèles, polices…). |
 | [audit/](audit/CARTE.md) | Audits datés et leurs constats. |
 | [data/](data/CARTE.md) | Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions. |
+| [docs/](docs/CARTE.md) | Documents de travail : déclaration data.gouv.fr, études de faisabilité (pas des pages du site). |
 | [scripts/](scripts/CARTE.md) | Scripts d'outillage : vérification, construction, publication, maintenance. |
 | [tests/](tests/CARTE.md) | Tests automatisés. |
 
@@ -83,6 +84,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 - [audit/](audit/CARTE.md) — Audits datés et leurs constats.
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).
 - [data/](data/CARTE.md) — Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions.
+- [docs/](docs/CARTE.md) — Documents de travail : déclaration data.gouv.fr, études de faisabilité (pas des pages du site).
 - [scripts/](scripts/CARTE.md) — Scripts d'outillage : vérification, construction, publication, maintenance.
   - [socle/](scripts/socle/CARTE.md) — Construction du socle de données : fiches communes (fiche-commune.cjs) et assemblage (construire-socle.py).
 - [tests/](tests/CARTE.md) — Tests automatisés.

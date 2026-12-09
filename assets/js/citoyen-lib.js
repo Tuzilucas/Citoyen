@@ -80,8 +80,10 @@
     return [...byCode.values()];
   }
 
-  // Recherche dans l'index compact du socle commun (data/entities/recherche.json : [code INSEE, nom,
-  // département, codes postaux]) : même résultat que geo.api.gouv.fr, utilisé si ce service ne répond pas.
+  // Recherche dans l'index compact du socle commun ([code INSEE, nom, département, codes postaux], lignes
+  // triées par code INSEE) : même résultat que geo.api.gouv.fr, utilisé si ce service ne répond pas.
+  // L'index est découpé (data/entities/recherche/) : socleSearchParts dit quels fichiers lire, assembleSocleIndex
+  // les réunit ; le résultat est celui qu'aurait donné l'index complet.
   function searchSocleIndex(index, kind, limit) {
     const list = index && Array.isArray(index.communes) ? index.communes : [];
     const max = limit || 10;
@@ -93,22 +95,60 @@
       return mergeCommunes([{ communes: byCode, matchedBy: "code" }, { communes: byPostal, matchedBy: "codePostal" }]).slice(0, max);
     }
     if (kind.type !== "name") return [];
-    const q = normalizeText(kind.value).replace(/-/g, " ");
+    return mergeCommunes([{ communes: rankByName(list, kind.value, max).map(toItem), matchedBy: "nom" }]);
+  }
+
+  // Classement par nom : nom identique, puis début du nom, puis nom contenant la saisie ; ordre alphabétique dans
+  // chaque groupe, ordre des codes INSEE entre noms identiques (tri stable). rows : [clé, nom, …].
+  function rankByName(rows, value, max) {
+    const q = normalizeText(value).replace(/-/g, " ");
     const norm = (n) => normalizeText(n).replace(/-/g, " ");
     const exact = [], starts = [], contains = [];
-    list.forEach((c) => {
+    rows.forEach((c) => {
       const n = norm(c[1]);
       if (n === q) exact.push(c); else if (n.startsWith(q)) starts.push(c); else if (n.includes(q)) contains.push(c);
     });
     const byName = (a, b) => a[1].localeCompare(b[1], "fr");
-    const found = [...exact.sort(byName), ...starts.sort(byName), ...contains.sort(byName)].slice(0, max);
-    return mergeCommunes([{ communes: found.map(toItem), matchedBy: "nom" }]);
+    return [...exact.sort(byName), ...starts.sort(byName), ...contains.sort(byName)].slice(0, max);
   }
 
-  // Ensemble des noms de communes normalisés (pour detectTopic).
+  // Département d'un code INSEE (3 caractères outre-mer, 2 sinon, Corse 2A et 2B).
+  function socleDepartment(code) {
+    const value = String(code ?? "").toUpperCase();
+    return value.startsWith("97") ? value.slice(0, 3) : value.slice(0, 2);
+  }
+
+  // Fichiers de département à lire pour une recherche (index découpé). manifest : data/entities/recherche/index.json ;
+  // names : data/entities/recherche/noms.json, nécessaire seulement pour une recherche par nom (sinon null est
+  // renvoyé pour une recherche par nom : charger noms.json puis rappeler). Départements rangés comme le manifeste.
+  function socleSearchParts(manifest, kind, names, limit) {
+    const deps = manifest && Array.isArray(manifest.departements) ? manifest.departements : [];
+    const wanted = new Set();
+    if (kind.type === "insee" || kind.type === "postal-or-insee") {
+      const value = String(kind.value).toUpperCase();
+      wanted.add(socleDepartment(value));
+      if (kind.type === "postal-or-insee") ((manifest && manifest.codes_postaux) || {})[value.slice(0, 2)]?.forEach((d) => wanted.add(d));
+    } else if (kind.type === "name") {
+      if (!names || !Array.isArray(names.noms) || !Array.isArray(names.departements)) return null;
+      const rows = [];
+      names.departements.forEach((dep, i) => (names.noms[i] || []).forEach((nom) => rows.push([dep, nom])));
+      rankByName(rows, kind.value, limit || 10).forEach((row) => wanted.add(row[0]));
+    }
+    return deps.filter((d) => wanted.has(d));
+  }
+
+  // Réunit des fichiers de département ({ communes: [...] }) en un index, dans l'ordre des départements donnés.
+  function assembleSocleIndex(parts) {
+    return { communes: (parts || []).flatMap((p) => (p && Array.isArray(p.communes) ? p.communes : [])) };
+  }
+
+  // Ensemble des noms de communes normalisés (pour detectTopic) : index complet ({ communes }) ou noms seuls
+  // (data/entities/recherche/noms.json : { noms: [[noms d'un département], …] }).
   function communeNameSet(index) {
     const set = new Set();
-    (index && Array.isArray(index.communes) ? index.communes : []).forEach((c) => set.add(normalizeText(c[1]).replace(/-/g, " ")));
+    const add = (nom) => set.add(normalizeText(nom).replace(/-/g, " "));
+    if (index && Array.isArray(index.noms)) index.noms.forEach((list) => (Array.isArray(list) ? list : []).forEach(add));
+    (index && Array.isArray(index.communes) ? index.communes : []).forEach((c) => add(c[1]));
     return (name) => set.has(normalizeText(name).replace(/-/g, " "));
   }
 
@@ -675,7 +715,7 @@
     return pct > 0 ? up : down;
   }
 
-  // isCommuneName (facultatif) : reconnaît un nom de commune du socle commun (data/entities/recherche.json),
+  // isCommuneName (facultatif) : reconnaît un nom de commune du socle commun (data/entities/recherche/noms.json),
   // pour toutes les communes de France et non une liste figée.
   function detectTopic(text, selectedScope, isCommuneName) {
     if (selectedScope && selectedScope !== "auto") return selectedScope;
@@ -692,5 +732,5 @@
     return "unknown";
   }
 
-  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
+  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, socleSearchParts, assembleSocleIndex, socleDepartment, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
 });

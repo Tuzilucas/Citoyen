@@ -191,7 +191,11 @@ test("Socle commun : toutes les communes de France, une structure unique", () =>
 });
 
 test("Recherche de secours dans le socle et reconnaissance de toute commune", () => {
-  const idx = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/entities/recherche.json"), "utf8"));
+  // Index découpé (data/entities/recherche/) réuni en entier : la recherche porte sur toutes les communes.
+  const dir = path.join(__dirname, "../../data/entities/recherche");
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+  const idx = lib.assembleSocleIndex(manifest.departements.map((d) => JSON.parse(fs.readFileSync(path.join(dir, d + ".json"), "utf8"))));
+  assert.equal(idx.communes.length, 34875);
   assert.deepEqual(lib.searchSocleIndex(idx, { type: "name", value: "fameck" }).map((c) => c.code), ["57206"]);
   const byCode = lib.searchSocleIndex(idx, { type: "postal-or-insee", value: "57290" });
   assert.ok(byCode.some((c) => c.code === "57206" && c.matchedBy.includes("codePostal")));

@@ -10,7 +10,14 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 
 | Fichier | Description |
 |---|---|
-| `apercu-information-citoyenne.png` | Image d’aperçu 1200×630 pour les réseaux sociaux (og:image) |
+| `apercu-a-propos.png` | Image d’aperçu 1200 × 630 de « À propos » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-accueil.png` | Image d’aperçu 1200 × 630 de l’accueil pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-commune.png` | Image d’aperçu 1200 × 630 de « Ma commune » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-depenses-publiques.png` | Image d’aperçu 1200 × 630 de « Où vont 1 000 € d’argent public » (page depenses-publiques.html) pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-dette.png` | Image d’aperçu 1200 × 630 de « Dette publique » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-en-savoir-plus.png` | Image d’aperçu 1200 × 630 de « En savoir plus » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-taxe-fonciere.png` | Image d’aperçu 1200 × 630 de « Ma taxe foncière » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-verifier.png` | Image d’aperçu 1200 × 630 de « Vérifier un chiffre » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
 | `bandeau-editorial.svg` | Bandeau paysage lorrain abstrait (palette indigo et lilas) |
 | `bandeau-metz.svg` | Bannière panorama de Metz et Moselle (palette indigo et lilas) |
 | `illustration-commune.svg` | Illustration « comptes d’une commune » (mairie, logements, arbres) |

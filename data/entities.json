@@ -62,7 +62,7 @@
     "communes_sans_code_postal": 0
   },
   "communes_files": "data/entities/communes/<code département>.json",
-  "search_index": "data/entities/recherche.json",
+  "search_index": "data/entities/recherche/ (index.json, noms.json, <code département>.json)",
   "entities": [
     {
       "entity_id": "01",

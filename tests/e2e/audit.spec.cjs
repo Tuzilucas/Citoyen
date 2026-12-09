@@ -34,14 +34,15 @@ function startServer() {
 // Une page par porte (7 décembre 2026) : accueil, Ma commune, Ma taxe foncière, Dette publique, Vérifier, En savoir plus.
 const SITE = "https://tuzilucas.github.io/Citoyen/";
 const PAGES = [
-  { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/ },
-  { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/ },
-  { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/ },
-  { name: "depenses", file: "depenses-publiques.html", menu: "Dépenses publiques", title: /^Où vont 1 000 € d’argent public/ },
-  { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/ },
-  { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/ },
-  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ },
-  { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/ }
+  // apercu : image d'aperçu propre à la page (PNG 1200 × 630, scripts/apercus.mjs).
+  { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/, apercu: "apercu-accueil.png" },
+  { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/, apercu: "apercu-commune.png" },
+  { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/, apercu: "apercu-taxe-fonciere.png" },
+  { name: "depenses", file: "depenses-publiques.html", menu: "Dépenses publiques", title: /^Où vont 1 000 € d’argent public/, apercu: "apercu-depenses-publiques.png" },
+  { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/, apercu: "apercu-dette.png" },
+  { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/, apercu: "apercu-verifier.png" },
+  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/, apercu: "apercu-en-savoir-plus.png" },
+  { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/, apercu: "apercu-a-propos.png" }
 ];
 const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: "https://observatoire2027.goatcounter.com/counter/" };
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
@@ -354,7 +355,7 @@ async function overflow(page) {
     });
     metas.push(meta);
     const metaOk = og && pg.title.test(meta.title) && meta.description.length > 40 && meta.canonical === SITE + pg.file && meta.ogUrl === meta.canonical && meta.ogTitle === meta.title
-      && meta.ogImage === SITE + "assets/img/apercu-information-citoyenne.png" && meta.tw === meta.ogImage && meta.w === "1200" && meta.h === "630" && meta.alt.length > 20 && meta.card === "summary_large_image";
+      && meta.ogImage === SITE + "assets/img/" + pg.apercu && meta.tw === meta.ogImage && meta.w === "1200" && meta.h === "630" && meta.alt.length > 20 && meta.card === "summary_large_image";
     record("SEO-OG", "Métadonnées de partage : titre, description, canonical absolu, Open Graph et Twitter (" + pg.name + ")", "1280", metaOk ? "VALIDÉ" : "ÉCHOUÉ", `${og} balise(s) ; ` + JSON.stringify(meta).slice(0, 240));
     await page.keyboard.press("Tab");
     const first = await page.evaluate(() => document.activeElement.className + " " + document.activeElement.textContent.trim());
@@ -366,6 +367,19 @@ async function overflow(page) {
   {
     const unique = (k) => new Set(metas.map((m) => m[k])).size === metas.length;
     record("SEO-UNIQUE", "Chaque page a son titre, sa description et son adresse canonique", "1280", unique("title") && unique("description") && unique("canonical") ? "VALIDÉ" : "ÉCHOUÉ", metas.map((m) => m.title).join(" | "));
+    // Image d'aperçu propre à chaque page, servie en image/png et décodée par le navigateur en 1200 × 630.
+    const { context, page } = await newPage(browser, { width: 1280, height: 900 });
+    await page.goto(BASE, { waitUntil: "load" });
+    const images = [];
+    for (const m of metas) {
+      const local = BASE + m.ogImage.slice(SITE.length);
+      const res = await page.request.get(local);
+      const dims = await page.evaluate((src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth + "x" + i.naturalHeight); i.onerror = () => ok("illisible"); i.src = src; }), local);
+      images.push({ image: m.ogImage.slice(SITE.length), statut: res.status(), type: res.headers()["content-type"], dims, octets: (await res.body()).length });
+    }
+    await context.close();
+    const imagesOk = unique("ogImage") && images.every((i) => i.statut === 200 && i.type === "image/png" && i.dims === "1200x630" && i.octets < 120 * 1024);
+    record("SEO-OG-IMAGES", "Une image d’aperçu par page : PNG servi en image/png, 1200 × 630, moins de 120 Ko, toutes différentes", "1280", imagesOk ? "VALIDÉ" : "ÉCHOUÉ", images.map((i) => `${i.image} ${i.statut} ${i.type} ${i.dims} ${Math.round(i.octets / 1024)} Ko`).join(" ; "));
   }
 
   // 3. Glossaire (page « En savoir plus »).
@@ -431,9 +445,12 @@ async function overflow(page) {
   await communeCase("COM-GEO-DOWN", "Indisponibilité geo.api.gouv.fr : relais par le référentiel local", "Fameck", { geoFail: true }, async ({ text }) => ({
     status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /57206/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
   }));
-  // geo.api.gouv.fr muet (aucune réponse) : bascule sur data/entities/recherche.json en 4 s environ.
+  // geo.api.gouv.fr muet (aucune réponse) : bascule en 4 s environ sur l'index découpé data/entities/recherche/,
+  // dont seuls les fichiers utiles sont lus (manifeste, noms, département de la commune).
   {
     const { context, page } = await newPage(browser, { width: 390, height: 844 }, { geoHangMs: 15000, ofgl: "fields_euros_par_habitant" });
+    const socle = [];
+    page.on("response", (r) => { if (r.url().includes("/data/entities/recherche")) socle.push({ fichier: r.url().split("/data/entities/").pop(), corps: r.body().catch(() => Buffer.alloc(0)) }); });
     await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     const t0 = Date.now();
@@ -441,6 +458,9 @@ async function overflow(page) {
     const ok = await page.waitForFunction(() => /référentiel des communes publié avec ce site/.test(document.getElementById("commune-result").textContent), null, { timeout: 7000 }).then(() => true).catch(() => false);
     const elapsed = Date.now() - t0;
     record("COM-GEO-TIMEOUT", "geo.api.gouv.fr sans réponse : référentiel local utilisé en moins de 6 s", "390 (simulé)", ok && elapsed < 6000 ? "VALIDÉ" : "ÉCHOUÉ", `bascule en ${elapsed} ms`);
+    const lus = socle.map((f) => f.fichier).sort().join(",");
+    const total = (await Promise.all(socle.map((f) => f.corps))).reduce((n, b) => n + b.length, 0);
+    record("COM-SOCLE-LEGER", "Recherche de secours par nom : seuls le manifeste, les noms et le département de la commune sont lus (plus de recherche.json de 1,4 Mo)", "390 (simulé)", lus === "recherche/57.json,recherche/index.json,recherche/noms.json" && total < 600000 ? "VALIDÉ" : "ÉCHOUÉ", `${lus} ; ${total} octets`);
     await context.close();
   }
   // Commune reflétée dans l’adresse et rechargement qui relance la recherche.

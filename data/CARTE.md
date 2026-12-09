@@ -27,7 +27,6 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `communes/finances/57206.json` | Fiche de référence de Fameck (57206), fiche pilote, OFGL ; utilisée par les tests. |
 | `communes/finances/69123.json` | Fiche de référence de Lyon (69123), structure standard, OFGL ; utilisée par les tests. |
 | `entities/` | Référentiel des entités (communes) et index de recherche. |
-| `entities/recherche.json` | Index compact de recherche (code INSEE, nom, département, codes postaux), utilisé si geo.api.gouv.fr ne répond pas. |
 | `entities/communes/` | Liste des communes, un fichier par département. |
 | `entities/communes/01.json` | Données JSON<!--a--> |
 | `entities/communes/02.json` | Données JSON<!--a--> |
@@ -130,6 +129,110 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `entities/communes/973.json` | Données JSON<!--a--> |
 | `entities/communes/974.json` | Données JSON<!--a--> |
 | `entities/communes/976.json` | Données JSON<!--a--> |
+| `entities/recherche/` | Index de recherche de secours découpé (si geo.api.gouv.fr ne répond pas), produit par scripts/socle/construire-socle.py : un fichier par département, lu au besoin. |
+| `entities/recherche/01.json` | Données JSON<!--a--> |
+| `entities/recherche/02.json` | Données JSON<!--a--> |
+| `entities/recherche/03.json` | Données JSON<!--a--> |
+| `entities/recherche/04.json` | Données JSON<!--a--> |
+| `entities/recherche/05.json` | Données JSON<!--a--> |
+| `entities/recherche/06.json` | Données JSON<!--a--> |
+| `entities/recherche/07.json` | Données JSON<!--a--> |
+| `entities/recherche/08.json` | Données JSON<!--a--> |
+| `entities/recherche/09.json` | Données JSON<!--a--> |
+| `entities/recherche/10.json` | Données JSON<!--a--> |
+| `entities/recherche/11.json` | Données JSON<!--a--> |
+| `entities/recherche/12.json` | Données JSON<!--a--> |
+| `entities/recherche/13.json` | Données JSON<!--a--> |
+| `entities/recherche/14.json` | Données JSON<!--a--> |
+| `entities/recherche/15.json` | Données JSON<!--a--> |
+| `entities/recherche/16.json` | Données JSON<!--a--> |
+| `entities/recherche/17.json` | Données JSON<!--a--> |
+| `entities/recherche/18.json` | Données JSON<!--a--> |
+| `entities/recherche/19.json` | Données JSON<!--a--> |
+| `entities/recherche/21.json` | Données JSON<!--a--> |
+| `entities/recherche/22.json` | Données JSON<!--a--> |
+| `entities/recherche/23.json` | Données JSON<!--a--> |
+| `entities/recherche/24.json` | Données JSON<!--a--> |
+| `entities/recherche/25.json` | Données JSON<!--a--> |
+| `entities/recherche/26.json` | Données JSON<!--a--> |
+| `entities/recherche/27.json` | Données JSON<!--a--> |
+| `entities/recherche/28.json` | Données JSON<!--a--> |
+| `entities/recherche/29.json` | Données JSON<!--a--> |
+| `entities/recherche/2A.json` | Données JSON<!--a--> |
+| `entities/recherche/2B.json` | Données JSON<!--a--> |
+| `entities/recherche/30.json` | Données JSON<!--a--> |
+| `entities/recherche/31.json` | Données JSON<!--a--> |
+| `entities/recherche/32.json` | Données JSON<!--a--> |
+| `entities/recherche/33.json` | Données JSON<!--a--> |
+| `entities/recherche/34.json` | Données JSON<!--a--> |
+| `entities/recherche/35.json` | Données JSON<!--a--> |
+| `entities/recherche/36.json` | Données JSON<!--a--> |
+| `entities/recherche/37.json` | Données JSON<!--a--> |
+| `entities/recherche/38.json` | Données JSON<!--a--> |
+| `entities/recherche/39.json` | Données JSON<!--a--> |
+| `entities/recherche/40.json` | Données JSON<!--a--> |
+| `entities/recherche/41.json` | Données JSON<!--a--> |
+| `entities/recherche/42.json` | Données JSON<!--a--> |
+| `entities/recherche/43.json` | Données JSON<!--a--> |
+| `entities/recherche/44.json` | Données JSON<!--a--> |
+| `entities/recherche/45.json` | Données JSON<!--a--> |
+| `entities/recherche/46.json` | Données JSON<!--a--> |
+| `entities/recherche/47.json` | Données JSON<!--a--> |
+| `entities/recherche/48.json` | Données JSON<!--a--> |
+| `entities/recherche/49.json` | Données JSON<!--a--> |
+| `entities/recherche/50.json` | Données JSON<!--a--> |
+| `entities/recherche/51.json` | Données JSON<!--a--> |
+| `entities/recherche/52.json` | Données JSON<!--a--> |
+| `entities/recherche/53.json` | Données JSON<!--a--> |
+| `entities/recherche/54.json` | Données JSON<!--a--> |
+| `entities/recherche/55.json` | Données JSON<!--a--> |
+| `entities/recherche/56.json` | Données JSON<!--a--> |
+| `entities/recherche/57.json` | Données JSON<!--a--> |
+| `entities/recherche/58.json` | Données JSON<!--a--> |
+| `entities/recherche/59.json` | Données JSON<!--a--> |
+| `entities/recherche/60.json` | Données JSON<!--a--> |
+| `entities/recherche/61.json` | Données JSON<!--a--> |
+| `entities/recherche/62.json` | Données JSON<!--a--> |
+| `entities/recherche/63.json` | Données JSON<!--a--> |
+| `entities/recherche/64.json` | Données JSON<!--a--> |
+| `entities/recherche/65.json` | Données JSON<!--a--> |
+| `entities/recherche/66.json` | Données JSON<!--a--> |
+| `entities/recherche/67.json` | Données JSON<!--a--> |
+| `entities/recherche/68.json` | Données JSON<!--a--> |
+| `entities/recherche/69.json` | Données JSON<!--a--> |
+| `entities/recherche/70.json` | Données JSON<!--a--> |
+| `entities/recherche/71.json` | Données JSON<!--a--> |
+| `entities/recherche/72.json` | Données JSON<!--a--> |
+| `entities/recherche/73.json` | Données JSON<!--a--> |
+| `entities/recherche/74.json` | Données JSON<!--a--> |
+| `entities/recherche/75.json` | Données JSON<!--a--> |
+| `entities/recherche/76.json` | Données JSON<!--a--> |
+| `entities/recherche/77.json` | Données JSON<!--a--> |
+| `entities/recherche/78.json` | Données JSON<!--a--> |
+| `entities/recherche/79.json` | Données JSON<!--a--> |
+| `entities/recherche/80.json` | Données JSON<!--a--> |
+| `entities/recherche/81.json` | Données JSON<!--a--> |
+| `entities/recherche/82.json` | Données JSON<!--a--> |
+| `entities/recherche/83.json` | Données JSON<!--a--> |
+| `entities/recherche/84.json` | Données JSON<!--a--> |
+| `entities/recherche/85.json` | Données JSON<!--a--> |
+| `entities/recherche/86.json` | Données JSON<!--a--> |
+| `entities/recherche/87.json` | Données JSON<!--a--> |
+| `entities/recherche/88.json` | Données JSON<!--a--> |
+| `entities/recherche/89.json` | Données JSON<!--a--> |
+| `entities/recherche/90.json` | Données JSON<!--a--> |
+| `entities/recherche/91.json` | Données JSON<!--a--> |
+| `entities/recherche/92.json` | Données JSON<!--a--> |
+| `entities/recherche/93.json` | Données JSON<!--a--> |
+| `entities/recherche/94.json` | Données JSON<!--a--> |
+| `entities/recherche/95.json` | Données JSON<!--a--> |
+| `entities/recherche/971.json` | Données JSON<!--a--> |
+| `entities/recherche/972.json` | Données JSON<!--a--> |
+| `entities/recherche/973.json` | Données JSON<!--a--> |
+| `entities/recherche/974.json` | Données JSON<!--a--> |
+| `entities/recherche/976.json` | Données JSON<!--a--> |
+| `entities/recherche/index.json` | Manifeste de la recherche : départements et, pour chaque début de code postal, les départements à lire. |
+| `entities/recherche/noms.json` | Noms seuls des communes, rangés par département : recherche par nom et reconnaissance dans « Vérifier ». |
 | `indicators/` | Indicateurs nationaux sourcés (dette publique et sa composition, revalorisation des valeurs locatives). |
 | `indicators/depenses-publiques-fonctions-2025.json` | Dépenses des administrations publiques par fonction (COFOG) en 2025, d’après le tableau 3.301 de l’INSEE : valeurs en Md€, calculs « sur 1 000 € », empreintes et rapprochement (80/80). |
 | `indicators/dette-publique-composition-2026-T2.json` | Composition de la dette publique au T2 2026 par sous-secteur (INSEE), avec la preuve du rapprochement avec le fichier de données complémentaires. |

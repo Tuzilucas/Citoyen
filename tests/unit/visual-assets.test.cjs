@@ -63,7 +63,7 @@ test("la recherche communale reste ergonomique sur petit écran", () => {
 
 for (const f of PAGES) test("l'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 publié avec la page " + f, () => {
   const html = pages[f];
-  // Les réseaux sociaux n'affichent pas d'aperçu SVG : og:image et twitter:image visent le même PNG.
+  // Les réseaux sociaux n'affichent pas d'aperçu SVG : og:image et twitter:image visent le même PNG, propre à la page.
   const og = html.match(/property="og:image" content="([^"]+)"/);
   const tw = html.match(/name="twitter:image" content="([^"]+)"/);
   assert.ok(og && tw, "og:image et twitter:image sont déclarés");
@@ -74,6 +74,9 @@ for (const f of PAGES) test("l'image d'aperçu des réseaux sociaux est un PNG 1
   assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
   assert.equal(png.readUInt32BE(16), 1200, "largeur 1200 px");
   assert.equal(png.readUInt32BE(20), 630, "hauteur 630 px");
+  assert.ok(png.length < 120 * 1024, `moins de 120 Ko : ${png.length} octets`);
+  const autres = PAGES.filter((g) => g !== f).map((g) => (pages[g].match(/property="og:image" content="([^"]+)"/) || [])[1]);
+  assert.ok(!autres.includes(og[1]), "image différente de celle des autres pages");
   assert.match(html, /property="og:image:width" content="1200"/);
   assert.match(html, /property="og:image:height" content="630"/);
   assert.match(html, /property="og:image:alt" content="[^"]{20,}"/);

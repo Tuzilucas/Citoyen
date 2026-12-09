@@ -338,18 +338,24 @@ test("Polices Archivo et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, au
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|typekit|fonts\.bunny/.test(html + css));
 });
 
-test("Image d'aperçu des réseaux sociaux : PNG 1200 × 630", () => {
+test("Image d'aperçu des réseaux sociaux : un PNG 1200 × 630 propre à chaque page, généré par scripts/apercus.mjs", () => {
   // regle:direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est
-  let og = null;
+  // Règle changée par Lucas le 09/12/2026 (une seule image auparavant) : une image par page, toutes différentes.
+  const script = lire("scripts/apercus.mjs");
+  const vues = new Map();
   for (const f of PAGES) {
-    og = page[f].match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
+    const og = page[f].match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
     assert.ok(og, f);
-    assert.equal(og[1], "assets/img/apercu-information-citoyenne.png", f);
+    assert.match(og[1], /^assets\/img\/apercu-[a-z-]+\.png$/, f);
+    assert.ok(!vues.has(og[1]), `${f} : même image que ${vues.get(og[1])}`);
+    vues.set(og[1], f);
+    assert.ok(script.includes(`page: "${f}", image: "${og[1].slice("assets/img/".length)}"`), f + " : image produite par le script");
+    const png = readFileSync(join(root, og[1]));
+    assert.equal(png.subarray(1, 4).toString("ascii"), "PNG", f);
+    assert.equal(png.readUInt32BE(16), 1200, f);
+    assert.equal(png.readUInt32BE(20), 630, f);
+    assert.ok(png.length < 120 * 1024, f + " : moins de 120 Ko");
   }
-  const png = readFileSync(join(root, og[1]));
-  assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
 });
 
 test("Socle STRUCTURE-PROJET : modèle déclaré dans .claude/socle.json", () => {
