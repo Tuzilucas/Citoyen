@@ -374,7 +374,7 @@
     {
       "source_id": "geo-api-decoupage-administratif",
       "exact_name": "API Découpage administratif (geo.api.gouv.fr)",
-      "producer": "Etalab / geo.api.gouv.fr",
+      "producer": "DINUM (Etalab) / geo.api.gouv.fr ; données Insee",
       "administrative_level": "commune",
       "entity_id": "toutes_communes",
       "category": "referentiel_geographique",
@@ -382,7 +382,7 @@
       "official_page_url": "https://geo.api.gouv.fr/decoupage-administratif",
       "download_or_api_url": "https://geo.api.gouv.fr/communes",
       "format": "API JSON",
-      "license_and_obligations": "Non établi au 2026-12-09 : licence non relevée dans ce dépôt ; à vérifier sur la documentation du service",
+      "license_and_obligations": "Non établi au 2026-12-09 (aucune licence nommée) : la fiche data.gouv.fr du service indique seulement des « licences Open Data » sans en nommer une ; la page geo.api.gouv.fr/decoupage-administratif n'en mentionne aucune ; le code du service (etalab/api-communes) est sous licence MIT, ce qui ne couvre pas les données. Le site cite la source et n'en republie que l'identité des communes.",
       "license_proof_url": null,
       "license_checked_on": "2026-12-09",
       "available_vintages": [

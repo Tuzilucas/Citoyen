@@ -72,10 +72,12 @@ Contrôles exécutés sur la branche finale : `npm run check` (17 cartes à jour
 
 Reste à faire par Lucas (actions manuelles ou décisions) :
 - visa de publication de la composition de la dette T2 2026 (rapprochée automatiquement : 13 valeurs sur 13) ;
-- licence de geo.api.gouv.fr à confirmer (registre : « Non établi ») ;
 - Search Console : fichier de vérification, puis soumission de `sitemap.xml` ;
 - premier run réel de la sentinelle (le 3 du mois, ou à la main) : seul moyen de constater l'ouverture d'issue ;
 - D2 (carburants) et G (data.gouv.fr) : non lancés, optionnels.
 
-Limites connues : une seule image d'aperçu pour toutes les pages ; GoatCounter reçoit aussi `?commune=<INSEE>` ;
+Licence de geo.api.gouv.fr : recherchée le 09/12/2026 (fiche data.gouv.fr, documentation, dépôt du code) ; aucune
+licence nommée pour les données, d'où le statut « Non établi » détaillé dans `data/sources.json`.
+
+Limites connues : une seule image d'aperçu pour toutes les pages (règle de `CLAUDE.md`) ; GoatCounter reçoit aussi `?commune=<INSEE>` ;
 liens vers les pages budgétaires de l'Éducation nationale non ajoutés (sites inaccessibles depuis l'environnement).
