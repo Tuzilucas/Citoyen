@@ -27,8 +27,10 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
+| `a-propos.html` | Projet (`#projet`), méthode en bref, contact et presse (`#contact`), signaler une erreur (`#signaler` : courriel et issues GitHub), mentions légales (`#mentions-legales`) et données personnelles. |
+| `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 
-- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus ; la page courante porte
+- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus · À propos ; la page courante porte
   `aria-current="page"`. Le pied de page mène à toutes les pages.
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
@@ -37,10 +39,26 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 - Les anciennes adresses (`index.html#glossaire`, `#indicateur-dette`, `#taxe-personnelle`, une définition du
   glossaire…) sont redirigées vers la bonne page et la bonne ancre par `assets/js/anciennes-ancres.js`.
 - Chaque page a son titre, sa description, son adresse canonique et ses métadonnées Open Graph et Twitter (même image
-  d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ». Pas de `sitemap.xml` ni de `robots.txt` :
-  un `robots.txt` placé sous `/Citoyen/` ne serait pas lu par les moteurs (il doit être à la racine du domaine).
+  d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ».
+- Référencement (9 décembre 2026) : `sitemap.xml` liste les adresses canoniques de toutes les pages publiques
+  (https://tuzilucas.github.io/Citoyen/sitemap.xml). Il est à soumettre à la main dans Google Search Console, sur une
+  propriété « préfixe d’URL » `https://tuzilucas.github.io/Citoyen/` (fichier de vérification à fournir par Lucas,
+  non créé). Pas de `robots.txt` : placé sous `/Citoyen/`, il ne serait pas lu par les moteurs (il doit être à la
+  racine du domaine, qui n’appartient pas à ce dépôt) ; le sitemap se déclare donc dans Search Console.
+- Mesure d’audience : GoatCounter, sans cookie ni identifiant persistant, même compteur que Pièces à l’appui
+  (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
+  chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
+  Pendant les tests, le script est remplacé par un script vide.
+- Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
+  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
+  (gc.zgo.at, observatoire2027.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
+  (contrôlé par `tests/unit/pages.test.cjs` et la recette `SEC-CSP`, `SEC-CSP-PARCOURS`).
+- Partage : en pied de page, « Copier le lien », partage du système (mobile) et courriel, sans service tiers. Le lien
+  partagé est l’adresse canonique de la page, avec la commune choisie (`?commune=<code INSEE>`).
+- Données structurées : JSON-LD `WebSite` et éditeur (`Person`, Lucas Tuzi) sur l’accueil et « À propos ».
 - Contrôles : `tests/unit/pages.test.cjs` et, dans la recette, `PAGE-LOAD`, `PAGE-H1`, `PAGE-320` (chaque page en
-  clair et en sombre à 320 px), `NAV-PAGES`, `NAV-COMMUNE`, `NAV-REDIRECT`, `DARK-CONTRAST` par page.
+  clair et en sombre à 320 px), `NAV-PAGES`, `NAV-COMMUNE`, `NAV-REDIRECT`, `DARK-CONTRAST` par page, `SEC-CSP`,
+  `AUDIENCE-GOATCOUNTER`, `PARTAGE`, `APROPOS`, `PAGE-404`.
 
 ## Chiffres disponibles
 

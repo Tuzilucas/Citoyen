@@ -21,6 +21,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 |---|---|
 | `.gitignore` | Fichiers que Git ignore<!--a--> |
 | `.nojekyll` | Désactive Jekyll sur GitHub Pages : les fichiers sont servis tels quels<!--a--> |
+| `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
 | `AUDIT_FINALISATION.md` | Audit de finalisation (phase A, 08/12/2026) : état de l’existant, écarts, priorités P0 à P2 et efforts. |
@@ -30,6 +31,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `LICENSE` | Licence<!--a--> |
 | `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
 | `README.md` | Information citoyenne — site public<!--a--> |
+| `a-propos.html` | Page « À propos » : projet, méthode en bref, contact et presse, signaler une erreur (courriel, issues GitHub), mentions légales et données personnelles. |
 | `carte.json` | Données JSON<!--a--> |
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
 | `dette.html` | Page « Dette publique » : dette de Maastricht trimestrielle (INSEE) et sa répartition par administration. |
@@ -37,6 +39,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `index.html` | Accueil : titre, recherche de commune, lien « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes ; redirige les anciennes ancres de la page unique. |
 | `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
+| `sitemap.xml` | Plan du site : adresses canoniques absolues de toutes les pages publiques, à soumettre dans Search Console (contrôlé par `tests/unit/pages.test.cjs`). |
 | `taxe-fonciere.html` | Page « Ma taxe foncière » : recherche, outil « Comprendre ma taxe foncière » et taux par bénéficiaire (DGFiP). |
 | `verifier.html` | Page « Vérifier un chiffre entendu » : comparaison d’une affirmation à la donnée officielle, sans verdict. |
 

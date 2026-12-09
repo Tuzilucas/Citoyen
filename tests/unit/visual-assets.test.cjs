@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..", "..");
 // Accueil (illustrations des trois grandes portes) et toutes les pages (images, aperçu des réseaux sociaux).
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 const pages = Object.fromEntries(PAGES.map((f) => [f, fs.readFileSync(path.join(root, f), "utf8")]));
 const html = pages["index.html"];
 const css = fs.readFileSync(path.join(root, "assets/css/app.css"), "utf8");

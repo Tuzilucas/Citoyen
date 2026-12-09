@@ -14,9 +14,11 @@ const lire = (f) => readFileSync(join(root, f), "utf8");
 const json = (f) => JSON.parse(lire(f));
 const lib = require(join(root, "assets/js/citoyen-lib.js"));
 
-// Une page par porte (7 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
+// Une page par porte (7 décembre 2026), plus « À propos » (9 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
 // toutes les pages quand la règle vaut pour tout le site.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+// Page d'erreur de GitHub Pages : hors navigation, liens absolus (contrôlée dans tests/unit/pages.test.cjs).
+const PAGE_404 = "404.html";
 const page = Object.fromEntries(PAGES.map((f) => [f, lire(f)]));
 const html = PAGES.map((f) => page[f]).join("\n");
 const appJs = lire("assets/js/app.js");
@@ -120,11 +122,12 @@ test("Aucune analyse générée par IA publiée automatiquement : aucun appel à
     assert.ok(!ia.test(lire(f)), f);
 });
 
-test("Architecture : six pages, une par porte, styles, polices et scripts aux emplacements décrits", () => {
+test("Architecture : six pages, une par porte, plus « À propos » et la page 404, styles, polices et scripts aux emplacements décrits", () => {
   // regle:architecture-six-pages-une-par-porte-index-html-accue
   assert.ok(existsSync(join(root, "assets/css/app.css")));
   assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
-  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")).sort(), PAGES.slice().sort());
+  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")).sort(), [...PAGES, PAGE_404].sort());
+  assert.match(lire(PAGE_404), /href="\/Citoyen\/assets\/css\/app\.css"/, PAGE_404);
   for (const f of PAGES) assert.match(page[f], /href="assets\/css\/app\.css"/, f);
   // Les anciennes ancres de index.html sont redirigées vers la page qui porte la section.
   assert.match(page["index.html"], /<script src="assets\/js\/anciennes-ancres\.js"><\/script>/);

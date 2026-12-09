@@ -2,7 +2,8 @@
 // Usage : node tests/e2e/audit.spec.cjs [baseUrl] [dossierSortie]
 // Sans baseUrl, le dépôt est servi par un serveur statique Node intégré et
 // TOUTES les requêtes externes sont interceptées : geo.api.gouv.fr et
-// data.ofgl.fr reçoivent des réponses simulées, explicitement nommées ci-dessous.
+// data.ofgl.fr reçoivent des réponses simulées, explicitement nommées ci-dessous ; le script de
+// mesure d'audience GoatCounter (gc.zgo.at) est remplacé par un script vide : aucune visite n'est comptée.
 // Ces simulations testent le comportement du code, pas la validité des données.
 "use strict";
 const path = require("path");
@@ -18,11 +19,12 @@ let BASE = process.argv[2] || "";
 function startServer() {
   const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
   const server = http.createServer((req, res) => {
-    const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    // Comme GitHub Pages : le site est aussi servi sous /Citoyen/, et une adresse inconnue reçoit 404.html (code 404).
+    const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/Citoyen\//, "/");
     let file = path.normalize(path.join(ROOT, urlPath.endsWith("/") ? urlPath + "index.html" : urlPath));
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
     fs.readFile(file, (err, data) => {
-      if (err) { res.writeHead(404); return res.end("404"); }
+      if (err) { res.writeHead(404, { "Content-Type": types[".html"] }); return res.end(fs.readFileSync(path.join(ROOT, "404.html"))); }
       res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
       res.end(data);
     });
@@ -37,8 +39,10 @@ const PAGES = [
   { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/ },
   { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/ },
   { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/ },
-  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ }
+  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ },
+  { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/ }
 ];
+const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count" };
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -110,7 +114,12 @@ const TAUX = {
 async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
   const page = await context.newPage();
-  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], geoUrls: [] };
+  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], geoUrls: [], goatcounter: [] };
+  // Violations de la politique de sécurité (CSP) relevées dans la page.
+  await page.addInitScript(() => {
+    window.__csp = [];
+    document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(e.violatedDirective + " " + e.blockedURI));
+  });
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") log.console.push(m.type() + ": " + m.text()); });
   page.on("pageerror", (e) => log.pageErrors.push(String(e)));
   page.on("requestfailed", (r) => log.failed.push(r.url() + " " + (r.failure() || {}).errorText));
@@ -140,6 +149,12 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     if (url.startsWith("https://data.economie.gouv.fr/")) {
       const s = DGFIP[dgfip];
       return route.fulfill({ status: s.status, contentType: "application/json", body: JSON.stringify(s.body) });
+    }
+    // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
+    // éventuel est refusé et resterait visible dans log.failed.
+    if (url === GOATCOUNTER.script) {
+      log.goatcounter.push(url);
+      return route.fulfill({ status: 200, contentType: "text/javascript", body: "/* GoatCounter simulé pour les tests */" });
     }
     return route.abort("blockedbyclient");
   });
@@ -273,7 +288,8 @@ async function overflow(page) {
       record("NAV-ANCHOR-MOBILE", "Ancre " + file + anchor + " visible sous l’en-tête collant", "360", pos.top >= pos.header - 1 && pos.top < pos.header + 60 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(pos));
     }
     }
-    const locals = await page.$$eval("a[href]:not([href^='#']):not([href^='http'])", (as) => as.map((a) => a.href));
+    // Liens locaux (les courriels mailto: sont contrôlés à part, dans « À propos » et le partage).
+    const locals = await page.$$eval("a[href]:not([href^='#']):not([href^='http']):not([href^='mailto:'])", (as) => as.map((a) => a.href));
     const broken = [];
     for (const u of locals) { const r = await page.request.get(u); if (r.status() !== 200) broken.push(u + " " + r.status()); }
     record("NAV-LOCAL-LINKS", "Liens locaux (pages, JSON) répondent 200 (" + pg.name + ")", "1280", broken.length ? "ÉCHOUÉ" : "VALIDÉ", `${locals.length} liens, en échec=${broken.join(",") || "aucun"}`);
@@ -764,7 +780,9 @@ async function overflow(page) {
       const state = await page.evaluate(() => ({
         h1: document.querySelectorAll("h1").length,
         current: [...document.querySelectorAll("#navigation-principale a[aria-current='page']")].map((a) => a.textContent.trim()),
-        small: [...document.querySelectorAll(".site-header a, .site-header button, .site-footer a, main .button, main input, main select, main summary, .hero-links a, .strata-next a")]
+        csp: window.__csp.slice(),
+        gc: [...document.querySelectorAll("script[data-goatcounter]")].map((s) => ({ src: s.src, async: s.async, endpoint: s.dataset.goatcounter })),
+        small: [...document.querySelectorAll(".site-header a, .site-header button, .site-footer a, main .button, main input, main select, main summary, .hero-links a, .strata-next a, .site-footer button, .about-more a, #contact a")]
           .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().height < 44).map((e) => (e.id || e.tagName.toLowerCase() + "." + [...e.classList].join(".")) + "=" + Math.round(e.getBoundingClientRect().height))
       }));
       const low = await contrastIssues(page, "body");
@@ -773,6 +791,10 @@ async function overflow(page) {
       const currentOk = pg.menu ? state.current.length === 1 && state.current[0] === pg.menu : state.current.length === 0;
       record("PAGE-LOAD", "Page " + pg.name + " : HTTP 200, aucune erreur ni avertissement console, aucune requête en échec", "320 " + colorScheme,
         resp.status() === 200 && !log.pageErrors.length && !log.console.length && !log.failed.length ? "VALIDÉ" : "ÉCHOUÉ", `erreurs JS=${log.pageErrors.join(" | ") || 0} ; console=${log.console.join(" | ") || "aucune"} ; échecs=${log.failed.join(" | ") || "aucun"}`);
+      record("SEC-CSP", "Page " + pg.name + " : politique de sécurité (CSP) présente, aucune violation", "320 " + colorScheme,
+        (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
+      record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
+        state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
@@ -780,7 +802,7 @@ async function overflow(page) {
     }
   }
 
-  // Navigation par le menu entre les six pages (1280 px et menu replié à 390 px).
+  // Navigation par le menu entre les pages (1280 px et menu replié à 390 px).
   for (const width of [1280, 390]) {
     const { context, page, log } = await newPage(browser, { width, height: 900 });
     await page.goto(BASE, { waitUntil: "networkidle" });
@@ -800,7 +822,7 @@ async function overflow(page) {
     await Promise.all([page.waitForURL((u) => new URL(u).pathname === "/"), page.click(".site-header .brand")]);
     const home = await page.evaluate(() => ({ title: document.title, brand: document.querySelector(".site-header .brand").getAttribute("aria-current") }));
     ok = ok && verifier && /^Information citoyenne/.test(home.title) && home.brand === "page" && !log.pageErrors.length;
-    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dette publique → En savoir plus, puis pied de page (Vérifier) et logo (accueil)", String(width),
+    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
       ok ? "VALIDÉ" : "ÉCHOUÉ", visited.join(" ; ") + ` ; vérifier=${verifier} ; accueil=${JSON.stringify(home)}`);
     await context.close();
   }
@@ -865,6 +887,89 @@ async function overflow(page) {
     const { context, page } = await newPage(browser, { width: 1280, height: 900 });
     await page.goto(BASE + "#communes", { waitUntil: "networkidle" });
     record("NAV-REDIRECT", "Ancre restée sur l’accueil (#communes) : aucune redirection", "1280", page.url() === BASE + "#communes" ? "VALIDÉ" : "ÉCHOUÉ", page.url());
+    await context.close();
+  }
+
+  // 11. CSP pendant un parcours réel : recherche de Fameck (geo, OFGL, DGFiP), taux de la taxe foncière, vérification
+  //     d'un chiffre de dette. Aucune requête bloquée par la politique de sécurité, aucune erreur de console.
+  {
+    const { context, page, log } = await newPage(browser, { width: 1280, height: 900 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fameck_full", dgfip: "fameck" });
+    const etapes = [];
+    await page.goto(BASE + "commune.html", { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    const commune = await page.waitForFunction(() => !document.getElementById("strata-status").hidden && document.querySelectorAll("#commune-history-body tr").length > 2, null, { timeout: 15000 }).then(() => true).catch(() => false);
+    etapes.push({ page: "commune", ok: commune, csp: await page.evaluate(() => window.__csp.slice()) });
+    await page.goto(BASE + "taxe-fonciere.html?commune=57206", { waitUntil: "networkidle" });
+    const taux = await page.waitForFunction(() => !!document.querySelector("#taux-content table"), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    etapes.push({ page: "taxe", ok: taux, csp: await page.evaluate(() => window.__csp.slice()) });
+    await page.goto(BASE + "verifier.html", { waitUntil: "networkidle" });
+    await page.fill("#claim-text", "la dette publique est de 3 500 milliards");
+    await page.click("#claim-form button[type=submit]");
+    const claim = await page.waitForFunction(() => /Référence officielle trouvée/.test(document.getElementById("claim-result").textContent), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    etapes.push({ page: "verifier", ok: claim, csp: await page.evaluate(() => window.__csp.slice()) });
+    const ok = etapes.every((e) => e.ok && !e.csp.length) && log.ofglUrls.length > 0 && log.geoUrls.length > 0 && !log.console.length && !log.pageErrors.length && !log.failed.length;
+    record("SEC-CSP-PARCOURS", "CSP compatible avec les services appelés (geo, OFGL, DGFiP) et la mesure d'audience : parcours sans violation ni erreur de console", "1280",
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(etapes) + ` ; console=${log.console.join(" | ") || "aucune"} ; échecs=${log.failed.join(" | ") || "aucun"} ; externes=${[...new Set(log.external.map((u) => new URL(u).origin))].join(", ")}`);
+    await context.close();
+  }
+
+  // 12. Partage : le lien copié et le courriel portent l'adresse de référence de la page et la commune choisie.
+  {
+    const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fameck_full", dgfip: "fameck" });
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+    await page.goto(BASE + "commune.html", { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Fameck/.test(document.getElementById("municipal-title").textContent), null, { timeout: 15000 }).catch(() => null);
+    const visible = await page.isVisible(".share-copy");
+    await page.click(".share-copy");
+    await page.waitForFunction(() => /Lien copié/.test(document.querySelector(".share-status").textContent), null, { timeout: 5000 }).catch(() => null);
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    const status = await page.textContent(".share-status");
+    await page.hover(".share-email");
+    const mail = await page.getAttribute(".share-email", "href");
+    const attendu = SITE + "commune.html?commune=57206";
+    const ok = visible && copied === attendu && status.includes(attendu) && mail.startsWith("mailto:?subject=") && decodeURIComponent(mail.split("&body=")[1] || "") === attendu && !log.pageErrors.length;
+    record("PARTAGE", "Copier le lien et partager par courriel : adresse de référence avec ?commune=57206, sans ancre", "390", ok ? "VALIDÉ" : "ÉCHOUÉ", `copié=${copied} ; statut=${status} ; courriel=${mail}`);
+    await context.close();
+  }
+
+  // 13. « À propos » : contact, signalement, mentions légales ; captures à 390 et 1280 px (clair et sombre).
+  for (const [width, colorScheme] of [[390, "light"], [1280, "light"], [390, "dark"]]) {
+    const { context, page, log } = await newPage(browser, { width, height: 900 }, { colorScheme });
+    await page.goto(BASE + "a-propos.html", { waitUntil: "networkidle" });
+    const s = await page.evaluate(() => ({
+      mailto: [...document.querySelectorAll("main a[href^='mailto:france.2027.contact@gmail.com']")].length,
+      issues: !!document.querySelector("main a[href='https://github.com/Tuzilucas/Citoyen/issues'][rel~='noopener']"),
+      editeur: /Éditeur du site : Lucas Tuzi/.test(document.getElementById("mentions-legales").textContent),
+      hebergeur: /GitHub, Inc\., 88 Colin P\. Kelly Jr\. Street, San Francisco, CA 94107/.test(document.getElementById("mentions-legales").textContent)
+    }));
+    const low = await contrastIssues(page, "body");
+    const ov = await overflow(page);
+    await page.screenshot({ path: path.join(OUT, `a-propos-${width}-${colorScheme}.png`), fullPage: true });
+    const ok = s.mailto >= 4 && s.issues && s.editeur && s.hebergeur && !low.length && ov.scrollWidth <= ov.vw && !log.pageErrors.length && !log.console.length;
+    record("APROPOS", "À propos : contact, presse, signalement (courriel et GitHub), éditeur et hébergeur ; contraste ≥ 4,5:1, sans débordement", width + " " + colorScheme,
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(s) + ` ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"} ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; capture=a-propos-${width}-${colorScheme}.png`);
+    await context.close();
+  }
+
+  // 14. Page 404 servie comme par GitHub Pages pour une adresse inconnue, dans un sous-dossier : styles chargés,
+  //     liens absolus /Citoyen/ valides.
+  for (const colorScheme of ["light", "dark"]) {
+    const { context, page, log } = await newPage(browser, { width: 320, height: 700 }, { colorScheme });
+    const url = BASE + "Citoyen/dossier/page-inexistante.html";
+    const resp = await page.goto(url, { waitUntil: "networkidle" });
+    const s = await page.evaluate(() => ({ title: document.title, h1: document.querySelectorAll("h1").length, font: getComputedStyle(document.querySelector("h1")).fontFamily, links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")) }));
+    const broken = [];
+    for (const href of s.links) if (href !== "#contenu") { const r = await page.request.get(new URL(href, BASE).href); if (r.status() !== 200) broken.push(href + " " + r.status()); }
+    const low = await contrastIssues(page, "body");
+    const ov = await overflow(page);
+    const autres = log.failed.filter((f) => !f.startsWith(url));
+    const ok = resp.status() === 404 && /^Page introuvable/.test(s.title) && s.h1 === 1 && /Archivo/.test(s.font) && s.links.every((h) => h === "#contenu" || h.startsWith("/Citoyen/"))
+      && !broken.length && !autres.length && !log.pageErrors.length && !low.length && ov.scrollWidth <= ov.vw;
+    record("PAGE-404", "Adresse inconnue : page 404 stylée, liens absolus /Citoyen/ valides, contraste ≥ 4,5:1", "320 " + colorScheme, ok ? "VALIDÉ" : "ÉCHOUÉ",
+      `HTTP ${resp.status()} ; ${JSON.stringify(s).slice(0, 220)} ; liens en échec=${broken.join(", ") || "aucun"} ; autres échecs=${autres.join(" | ") || "aucun"} ; contraste : ${low.join(" | ") || "aucun"}`);
     await context.close();
   }
 

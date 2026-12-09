@@ -203,7 +203,7 @@ test("Recherche de secours dans le socle et reconnaissance de toute commune", ()
 });
 
 // Une page par porte (7 décembre 2026) : chaque contrôle lit la page qui porte le contenu.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 const lirePage = (f) => fs.readFileSync(path.join(__dirname, "../..", f), "utf8");
 
 test("Analyse communale dynamique : aucune commune n'est imposée par défaut", () => {
