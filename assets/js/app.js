@@ -322,8 +322,22 @@
     card.append(title, meta);
   }
 
+  // Alerte visible quand une source répond dans un format inattendu (citoyen-lib.js, check…Format) : sans elle,
+  // un champ renommé ferait passer toutes les valeurs à « Non disponible » sans explication.
+  function formatAlert(serviceLabel, check) {
+    const text = lib.formatAlertText(serviceLabel, check);
+    if (!text) return null;
+    const box = document.createElement("div");
+    box.className = "format-alert";
+    box.setAttribute("role", "status");
+    box.append(statusBadge("Format inattendu", "error"), paragraph(text));
+    return box;
+  }
+
   function renderCommuneFinances(card, commune, data) {
     const summary = lib.summarizeOfglRecords(data.rows, data.total, commune.code);
+    const alertOfgl = formatAlert("L’OFGL", lib.checkOfglFormat(data.rows));
+    if (alertOfgl) card.appendChild(alertOfgl);
     if (!summary.received) {
       card.append(
         statusBadge("Aucune ligne financière reçue", "warning"),
@@ -368,7 +382,7 @@
     card.appendChild(list);
     card.appendChild(paragraph(
       (selected.length ? "" : "Les postes comptables habituels n’ont pas été reconnus : les premiers postes reçus sont affichés par ordre alphabétique. ") +
-      "Exercices reçus : " + summary.years.join(", ") + ". Montants en euros courants, non corrigés de l’inflation. Budgets annexes non inclus.", "commune-method-note"));
+      "Exercices reçus : " + summary.years.join(", ") + ". Montants en euros courants, non corrigés de l’inflation. Budgets annexes non inclus. Montants par habitant : calcul de l’OFGL, avec sa population de l’exercice.", "commune-method-note"));
   }
 
   function renderFinanceError(card, error) {
@@ -385,7 +399,7 @@
     { id: "gross_savings", key: "Épargne brute", aliases: ["epargne brute", "capacite d'autofinancement brute"], label: "Épargne brute", glossary: "epargne-brute", definition: "La marge de l’année sur le fonctionnement. Elle vient avant le remboursement du capital des emprunts et le financement des investissements.", formula: "Contrôle : recettes − dépenses de fonctionnement. La définition comptable de la source prévaut." },
     { id: "net_savings", key: "Épargne nette", aliases: ["epargne nette"], label: "Épargne nette", glossary: "epargne-nette", definition: "La marge qui reste après le remboursement du capital de la dette. Elle ne représente pas, à elle seule, tout le financement disponible.", formula: "Souvent : épargne brute − remboursement du capital. Vérifiez la définition de l’OFGL." },
     { id: "debt_outstanding", key: "Encours de dette", aliases: ["encours de dette", "dette"], label: "Encours de dette", glossary: "encours-de-dette", definition: "Le capital restant dû à une date, en général en fin d’année. C’est un stock, différent des emprunts, remboursements et intérêts de l’année.", formula: "Encours déclaré pour l’exercice. La date de référence figure dans la fiche de l’indicateur." },
-    { id: "debt_service", key: "Annuité de la dette", aliases: ["annuite de la dette"], label: "Annuité de la dette", glossary: "annuite-de-la-dette", definition: "La somme payée sur l’année au titre de la dette. Selon la source, elle regroupe capital et intérêts. Ce n’est pas la dette restante.", formula: "Total publié par l’OFGL : vérifiez ce qu’il comprend." },
+    { id: "debt_service", key: "Annuité de la dette", aliases: ["annuite de la dette"], label: "Annuité de la dette", glossary: "annuite-de-la-dette", definition: "La somme payée sur l’année au titre de la dette : en général, le capital remboursé et les intérêts. Ce n’est pas la dette restante.", formula: "Total publié par l’OFGL ; son périmètre précis est décrit dans la documentation de l’OFGL." },
     { id: "equipment_expenses", key: "Dépenses d’équipement", aliases: ["depenses d'equipement"], label: "Dépenses d’équipement", glossary: "depenses-d-equipement", definition: "Ce qui sert à construire, acheter ou rénover durablement : bâtiments, écoles, voirie, matériels. C’est une partie des dépenses d’investissement.", formula: "Total des dépenses d’équipement publié par l’OFGL." },
     { id: "investment_expenses", key: "Dépenses d’investissement", aliases: ["depenses d'investissement"], label: "Dépenses d’investissement", glossary: "depenses-d-investissement", definition: "Les dépenses classées en investissement. Elles dépassent parfois les seuls équipements. Comparez seulement des séries définies de la même façon.", formula: "Total des dépenses d’investissement publié par l’OFGL." },
     { id: "investment_revenue", key: "Recettes d’investissement", aliases: ["recettes d'investissement"], label: "Recettes d’investissement", glossary: "recettes-d-investissement", definition: "Les ressources qui financent l’investissement : subventions, fonds, cessions, emprunts selon le total. Un emprunt finance une dépense, mais il augmente la dette.", formula: "Total des recettes d’investissement publié par l’OFGL." },
@@ -416,7 +430,7 @@
     card.className = "municipal-metric";
     const label = paragraph(definition.label, "municipal-metric-label");
     const amount = paragraph(value === null ? "Non disponible" : formatFinancialAmount(value), "municipal-metric-value");
-    const context = paragraph(perCapita === null ? "Montant par habitant non disponible" : formatFinancialAmount(perCapita) + " par habitant · " + year, "municipal-metric-context");
+    const context = paragraph(perCapita === null ? "Montant par habitant non disponible" : formatFinancialAmount(perCapita) + " par habitant (calcul de l’OFGL, avec sa population de l’exercice) · " + year, "municipal-metric-context");
     const meaning = paragraph(definition.definition, "municipal-metric-definition");
     const formula = paragraph("Calcul : " + definition.formula, "municipal-metric-definition");
     card.append(label, amount, context, meaning, formula);
@@ -490,6 +504,8 @@
     analysis.replaceChildren();
     analysis.hidden = false;
     if (history) history.replaceChildren();
+    const alertOfgl = formatAlert("L’OFGL", lib.checkOfglFormat(data.rows));
+    if (alertOfgl) metrics.appendChild(alertOfgl);
 
     if (!summary.complete || summary.latestYear === null) {
       if (status) status.textContent = "Impossible de valider la série";
@@ -572,7 +588,7 @@
     if (netSavings !== null) block(["Épargne nette : " + formatFinancialAmount(netSavings) + ".", "C’est l’épargne brute après remboursement du capital de la dette, selon la définition de la source.", "Ce n’est pas l’argent disponible sur le compte bancaire de la commune."]);
     if (debt !== null) block(["Encours de dette : " + formatFinancialAmount(debt) + ".", "C’est le capital restant dû à la date de référence, pas la somme payée dans l’année.", "Pour l’interpréter, regardez aussi l’épargne brute, les annuités et les investissements financés."]);
     if (debtYears !== null) block(["Désendettement théorique : " + ratio.format(debtYears) + " ans (encours de dette ÷ épargne brute).", "Ce n’est pas une prévision : la commune doit aussi faire fonctionner ses services et investir."]);
-    if (annuity !== null) block(["Annuité de la dette : " + formatFinancialAmount(annuity) + ".", "C’est l’effort payé dans l’année ; l’encours, lui, mesure la dette restante.", "Vérifiez dans la fiche de l’OFGL si ce total regroupe capital et intérêts."]);
+    if (annuity !== null) block(["Annuité de la dette : " + formatFinancialAmount(annuity) + ".", "C’est l’effort payé dans l’année ; l’encours, lui, mesure la dette restante.", "En général, ce total regroupe capital et intérêts ; son périmètre précis est décrit par l’OFGL."]);
     if (equipment !== null || investment !== null) block(["Investissement : " + (equipment === null ? "dépenses d’équipement non disponibles" : formatFinancialAmount(equipment) + " de dépenses d’équipement") + (investment === null ? "." : " ; " + formatFinancialAmount(investment) + " de dépenses d’investissement."), "L’équipement est en général une partie de l’investissement, pas son total.", "Pour juger l’effort, regardez aussi les subventions, l’emprunt, l’état du patrimoine et les besoins."]);
     if (investmentRevenue !== null) block(["Recettes d’investissement : " + formatFinancialAmount(investmentRevenue) + ".", "Selon le total, elles comprennent subventions, fonds, ventes de biens ou emprunts.", "Un nouvel emprunt finance l’investissement mais augmente la dette : sa part compte."]);
     if (staff !== null) block(["Frais de personnel : " + formatFinancialAmount(staff) + (staffRate === null ? "." : " (" + ratio.format(staffRate) + " % des dépenses de fonctionnement)."), "Ce poste dépend des compétences exercées, des effectifs et des services rendus.", "Ce ratio seul ne permet pas de dire qu’une commune dépense trop ou trop peu."]);
@@ -597,7 +613,7 @@
     const cap = document.getElementById("municipal-history-caption");
     if (cap) cap.textContent = commune.nom + " · budget principal · source : calcul OFGL - source DGFiP (lecture automatique)";
     const historyIntro = document.getElementById("municipal-history-intro");
-    if (historyIntro) historyIntro.textContent = typo("Exercices reçus : " + yearList.join(", ") + ". Montants en euros courants. « Non disponible » signifie que le poste n’a pas été trouvé ; cela ne veut pas dire zéro.");
+    if (historyIntro) historyIntro.textContent = typo("Exercices reçus : " + yearList.join(", ") + ". Montants en euros courants. « Non disponible » signifie que le poste n’a pas été trouvé ; cela ne veut pas dire zéro. Colonne « Population » : population totale retenue par l’OFGL pour chaque exercice (champ ptot) ; elle sert à la dette par habitant. Elle peut différer de la population légale 2026 indiquée plus bas (DGCL) et de celle de la fiche DGFiP.");
     // Tableau annuel : fiche standard, même structure pour toutes les communes.
     const dataset = lib.buildCommuneDataset(commune, data.rows, data.total, retrievedAt || new Date().toISOString());
     if (history && dataset) {
@@ -695,7 +711,7 @@
     if (entity) {
       const epci = entity.parent_epci ? entity.parent_epci.official_name + " (" + entity.parent_epci.entity_id + ")" : "aucune (la commune n’appartient à aucune intercommunalité)";
       const pop = entity.population && Number.isFinite(entity.population.municipale)
-        ? new Intl.NumberFormat("fr-FR").format(entity.population.municipale) + " habitants (population municipale en vigueur au 1er janvier 2026)"
+        ? new Intl.NumberFormat("fr-FR").format(entity.population.municipale) + " habitants (population municipale en vigueur au 1er janvier 2026, publiée par la DGCL)"
         : "non disponible";
       box.appendChild(paragraph("Identité de la commune : " + entity.official_name + " · " + entity.department_name + " · " + entity.region_name + " · intercommunalité : " + epci + " · population : " + pop + ". Source : Insee (Code officiel géographique 2026) ; DGCL (composition des intercommunalités au 1er janvier 2026).", "commune-meta"));
     }
@@ -760,7 +776,7 @@
   function renderStrata(container, commune, d) {
     const year = d.year || "exercice inconnu";
     const nodes = [
-      paragraph(commune.nom + " · exercice " + year + " · budget principal · population légale : " + cellText(d.population, 0, " habitants") + ". Strate de comparaison de la DGFiP : " + (d.strate || "non disponible") + ".", "strata-context"),
+      paragraph(commune.nom + " · exercice " + year + " · budget principal · population retenue par la DGFiP pour cette fiche (population légale, champ pop1) : " + cellText(d.population, 0, " habitants") + ". Les montants par habitant de ces tableaux utilisent cette population. Strate de comparaison de la DGFiP : " + (d.strate || "non disponible") + ".", "strata-context"),
       strataTable("Montants par habitant : " + commune.nom + " et moyenne des communes de la même strate (DGFiP, " + year + ")",
         ["Poste", "Montant de la commune (milliers d’euros)", "Commune (€ par habitant)", "Moyenne de la strate (€ par habitant)"],
         d.perCapita.map((r) => [r.label, cellText(r.thousands, 2), cellText(r.commune, 2), cellText(r.strate, 2)])),
@@ -803,6 +819,8 @@
       }
       const fiche = lib.readDgfip(payload.results[0]);
       renderStrata(container, commune, fiche);
+      const alertDgfip = formatAlert("La DGFiP", lib.checkDgfipFormat(payload.results[0]));
+      if (alertDgfip) container.prepend(alertDgfip);
       requestAnimationFrame(restoreAnchor);
       if (badge) {
         badge.textContent = "Données officielles DGFiP" + (fiche && fiche.year ? " · exercice " + fiche.year : "");
@@ -844,6 +862,8 @@
         return;
       }
       renderTaux(container, commune, lib.readTaux(payload.results[0]));
+      const alertTaux = formatAlert("La DGFiP", lib.checkTauxFormat(payload.results[0]));
+      if (alertTaux) container.prepend(alertTaux);
       requestAnimationFrame(restoreAnchor);
     } catch (error) {
       if (signal && signal.aborted) return;

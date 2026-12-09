@@ -74,6 +74,8 @@ const OFGL = {
     { exer: "2019", com_code: "57206", agregat: "Encours de dette", montant: 1000 }
   ] } },
   malformed: { status: 200, rawBody: "<html>maintenance</html>" },
+  // Changement de format : le champ « montant » renommé (lignes réelles de Fameck) ; une alerte doit l'annoncer.
+  renamed_amount: { status: 200, body: { ...FIXTURE, results: FIXTURE.results.map(({ montant, ...r }) => ({ ...r, amount: montant })) } },
   // Lignes OFGL réelles de Fameck (tests/fixtures, relevées le 23/10/2026), et les mêmes lignes
   // attribuées à Lyon : la fiche standard doit avoir exactement la même structure pour les deux.
   fameck_full: { status: 200, body: FIXTURE },
@@ -365,6 +367,9 @@ async function overflow(page) {
   }));
   await communeCase("COM-MALFORMED", "Réponse OFGL mal formée (HTML) → message clair", "Fameck", { geo: "fameck", ofgl: "malformed" }, async ({ text, log }) => ({
     status: /format inattendu/.test(text) && !/Aucune ligne/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(-260) + " ; erreurs JS=" + log.pageErrors.length
+  }));
+  await communeCase("COM-FORMAT", "Champ OFGL renommé → alerte « format inattendu » visible, aucun montant inventé", "Fameck", { geo: "fameck", ofgl: "renamed_amount" }, async ({ text, log }) => ({
+    status: /Format inattendu/.test(text) && /champs attendus absents : montant/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 260)
   }));
   await communeCase("COM-GEO-DOWN", "Indisponibilité geo.api.gouv.fr : relais par le référentiel local", "Fameck", { geoFail: true }, async ({ text }) => ({
     status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /57206/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
