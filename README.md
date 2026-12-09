@@ -49,6 +49,10 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
   chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
   Pendant les tests, le script est remplacé par un script vide.
+- Compteur visible (9 décembre 2026) : `assets/js/compteur.js` additionne les totaux publics GoatCounter des 7 pages
+  (`/counter/<chemin>.json`) et les affiche en pied de page ; caché si GoatCounter ne répond pas. Pré-requis dans
+  GoatCounter : *Settings* → « Allow adding visitor counts on your website ». Pour ne pas compter un navigateur
+  (téléphone de l'éditeur) : ouvrir une fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
 - Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
   les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
   (gc.zgo.at, observatoire2027.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages

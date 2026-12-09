@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="assets/css/app.css">
   <script src="assets/js/citoyen-lib.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/compteur.js" defer></script>
   <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
   <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -160,6 +161,7 @@
       <ul>
         <li>Le site ne demande aucun compte, ne dépose aucun cookie et ne construit aucun profil de ses visiteurs.</li>
         <li>Mesure d’audience : le site utilise <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, un outil sans cookie ni identifiant persistant, pour compter les pages vues. La page est enregistrée sous son adresse de référence, sans le code de commune éventuellement présent dans l’adresse. Sont aussi transmis le site d’origine, le type de navigateur et la taille d’écran. Ces statistiques servent uniquement à savoir quelles pages sont consultées.</li>
+        <li>Le total des pages vues affiché en bas de chaque page est lu dans ces mêmes statistiques publiques de GoatCounter : il ne contient aucune donnée personnelle. Les visites de l’éditeur ne sont pas comptées.</li>
         <li>Quand vous cherchez une commune, votre navigateur interroge directement des services publics (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr). Comme pour toute consultation, ils reçoivent votre adresse IP et le nom ou le code recherché.</li>
         <li>La commune choisie est gardée dans l’onglet ouvert (stockage de session du navigateur) et oubliée à sa fermeture. Les montants saisis dans « Ma taxe foncière » restent dans votre navigateur : rien n’est envoyé ni conservé.</li>
         <li>L’hébergeur (GitHub Pages) peut enregistrer des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">déclaration de confidentialité de GitHub ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</li>
@@ -191,6 +193,7 @@
       </ul>
       <p class="share-status" role="status"></p>
     </div>
+    <p class="visit-counter" hidden>Pages vues depuis le 9 décembre 2026 : <strong class="visit-count"></strong> <span class="visit-counter-note">(compteur sans cookie)</span></p>
   </footer>
 </body>
 </html>
