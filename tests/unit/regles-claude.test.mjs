@@ -307,6 +307,9 @@ test("Donnée transcrite non rapprochée du fichier brut : statut affiché et co
     if (verif.human_publication_approval_pending) {
       assert.match(compo.source.validation_status, /visa_humain_de_publication_en_attente/);
       assert.ok(noteCompo.includes("attend encore le visa"), "visa humain en attente affiché");
+    } else {
+      assert.ok(compo.source.publication_approval?.approved_by && compo.source.publication_approval?.approved_on, "visa consigné");
+      assert.ok(noteCompo.includes("Publication validée par le responsable du site le"), "visa humain affiché");
     }
   } else {
     assert.match(compo.source.validation_status, /non_effectue/);
