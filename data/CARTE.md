@@ -11,6 +11,7 @@ Données.<!--a-->
 | Fichier | Description |
 |---|---|
 | `entities.json` | Socle commun des territoires : une structure identique pour chaque commune, chaque département, chaque région et chaque intercommunalité.<!--a--> |
+| `sentinelle-etat.json` | État de référence de la sentinelle (empreinte du XLSX INSEE, dates des jeux OFGL et DGFiP, millésime du COG), relevé le 09/12/2026 ; actualisé par PR. |
 | `sources.json` | Identité officielle, code commune et rattachement intercommunal de Fameck.<!--a--> |
 
 ## Contenu décrit ici

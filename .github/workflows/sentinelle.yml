@@ -1,0 +1,59 @@
+name: Sentinelle
+# Sentinelle des sources (phase B3, accord de Lucas du 09/12/2026) : une fois par mois, compare les sources officielles
+# à data/sentinelle-etat.json et ouvre une issue en cas de changement ou d'erreur. Ne publie aucune donnée.
+on:
+  schedule:
+    - cron: "37 5 3 * *" # le 3 de chaque mois à 05:37 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: sentinelle
+  cancel-in-progress: false
+jobs:
+  sentinelle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comparer les sources à l'état de référence
+        id: sentinelle
+        run: |
+          set +e
+          node scripts/sentinelle.mjs --rapport "$RUNNER_TEMP/rapport-sentinelle.md"
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ -s "$RUNNER_TEMP/rapport-sentinelle.md" ]; then
+            cat "$RUNNER_TEMP/rapport-sentinelle.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf "La sentinelle s'est arrêtée sans rapport (code %s). Voir le journal du run.\n" "$code" \
+              > "$RUNNER_TEMP/rapport-sentinelle.md"
+          fi
+      - name: Ouvrir une issue (changement ou erreur), sauf si une issue sentinelle est déjà ouverte
+        if: steps.sentinelle.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.sentinelle.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ouvertes=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title,labels \
+            --jq '[.[] | select((.labels | map(.name) | index("sentinelle")) or (.title | startswith("Sentinelle")))] | length')
+          if [ "$ouvertes" != "0" ]; then
+            echo "Une issue sentinelle est déjà ouverte : aucune nouvelle issue."
+            exit 0
+          fi
+          if [ "$CODE" = "10" ]; then nature="changement détecté"; else nature="erreur (code $CODE)"; fi
+          gh label create sentinelle --repo "$GITHUB_REPOSITORY" --color 4b2fd8 \
+            --description "Sentinelle des sources officielles" 2>/dev/null || true
+          printf '\n---\nRun : %s\n' "$RUN_URL" >> "$RUNNER_TEMP/rapport-sentinelle.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --label sentinelle \
+            --title "Sentinelle des sources : $nature ($(date -u +%Y-%m))" \
+            --body-file "$RUNNER_TEMP/rapport-sentinelle.md"
+      - name: Échec si la sentinelle a planté (code inattendu)
+        if: steps.sentinelle.outputs.code != '0' && steps.sentinelle.outputs.code != '10' && steps.sentinelle.outputs.code != '20'
+        run: exit 1

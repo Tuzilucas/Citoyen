@@ -21,3 +21,4 @@ Règles communes du portefeuille (décisions de Lucas du 25/11/2026) :
 7. **Outils du socle** (STRUCTURE-PROJET) : pour un incident, suivre `.claude/skills/incident-triage/SKILL.md` et
    consigner une ligne dans `ERROR_LOG.md` ; pour une relecture de sécurité, `.claude/agents/security-reviewer.md` ; pour
    clore un travail, `.claude/PROTOCOLE-QUALITE.md` (normatif) ; pour les cartes, `.claude/skills/cartographier/SKILL.md`.
+   Données et publication : `.claude/skills/mise-a-jour-donnees/SKILL.md` (après la sentinelle `scripts/sentinelle.mjs`) et `.claude/skills/pret-a-publier/SKILL.md`.

@@ -60,6 +60,10 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `.claude/skills/feed-structure/SKILL.md` | Reporter automatiquement dans le dépôt STRUCTURE-PROJET chaque nouvelle fonctionnalité, correction, contrôle, outil ou leçon réutilisable développé dans ce pro…<!--a--> |
 | `.claude/skills/incident-triage/` | Skill : Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploi…<!--a--> |
 | `.claude/skills/incident-triage/SKILL.md` | Diagnostiquer et corriger un incident sur n'importe quel projet issu d'un moule STRUCTURE-PROJET (fonctionnalité cassée, donnée erronée publiée, déploiement en…<!--a--> |
+| `.claude/skills/mise-a-jour-donnees/` | Skill : Mettre à jour un jeu de données du site Information citoyenne après une nouvelle publication officielle (XLSX INSEE de la dette, jeux OFGL ou DGFiP, mi…<!--a--> |
+| `.claude/skills/mise-a-jour-donnees/SKILL.md` | Mettre à jour un jeu de données du site Information citoyenne après une nouvelle publication officielle (XLSX INSEE de la dette, jeux OFGL ou DGFiP, millésime…<!--a--> |
+| `.claude/skills/pret-a-publier/` | Skill : Liste de contrôles à passer avant de publier une modification du site Information citoyenne (Pull Request vers main, donc mise en ligne par GitHub Page…<!--a--> |
+| `.claude/skills/pret-a-publier/SKILL.md` | Liste de contrôles à passer avant de publier une modification du site Information citoyenne (Pull Request vers main, donc mise en ligne par GitHub Pages) — car…<!--a--> |
 
 ## Arborescence
 

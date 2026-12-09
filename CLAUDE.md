@@ -74,6 +74,7 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 - Ce projet suit le socle de `Tuzilucas/STRUCTURE-PROJET` : version et modèle dans `.claude/socle.json` (modèle : `plateforme-info`, dossier du moule : `plateforme info/`).
 - Vérifier : `npm run check` (rapide) puis `npm test` avant chaque poussée ; ce dépôt n'a pas de crochet pre-push : la vérification se lance à la main. Tout projet se valide aussi par `livraison-coordonnee` (`node scripts/valider.mjs <dossier>`).
 - Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).
+- Sentinelle des sources (`scripts/sentinelle.mjs`, workflow mensuel `sentinelle.yml`, codes 0 rien / 10 changement / 20 erreur) ; mise à jour d'un jeu : skill `mise-a-jour-donnees` ; avant publication : skill `pret-a-publier`.
 - Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).
 - Relecture de sécurité : agent `security-reviewer`.
 - Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.
