@@ -42,8 +42,8 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   d’aperçu) ; `taxe-fonciere.js` n’est chargé que par « Ma taxe foncière ».
 - Référencement (9 décembre 2026) : `sitemap.xml` liste les adresses canoniques de toutes les pages publiques
   (https://tuzilucas.github.io/Citoyen/sitemap.xml). Il est à soumettre à la main dans Google Search Console, sur une
-  propriété « préfixe d’URL » `https://tuzilucas.github.io/Citoyen/` (fichier de vérification à fournir par Lucas,
-  non créé). Pas de `robots.txt` : placé sous `/Citoyen/`, il ne serait pas lu par les moteurs (il doit être à la
+  propriété « préfixe d’URL » `https://tuzilucas.github.io/Citoyen/` (fichier de vérification `google4f0190cbdc2a66a9.html`,
+  fourni par Lucas et publié le 9 décembre 2026). Pas de `robots.txt` : placé sous `/Citoyen/`, il ne serait pas lu par les moteurs (il doit être à la
   racine du domaine, qui n’appartient pas à ce dépôt) ; le sitemap se déclare donc dans Search Console.
 - Mesure d’audience : GoatCounter, sans cookie ni identifiant persistant, même compteur que Pièces à l’appui
   (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`

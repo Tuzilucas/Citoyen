@@ -126,7 +126,13 @@ test("Architecture : six pages, une par porte, plus « À propos » et la page 4
   // regle:architecture-six-pages-une-par-porte-index-html-accue
   assert.ok(existsSync(join(root, "assets/css/app.css")));
   assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
-  assert.deepEqual(readdirSync(root).filter((f) => f.endsWith(".html")).sort(), [...PAGES, PAGE_404].sort());
+  // Seul autre fichier HTML admis : le fichier de vérification Google Search Console (contenu imposé par Google).
+  const VERIFICATION_GOOGLE = /^google[0-9a-f]{16}\.html$/;
+  const html = readdirSync(root).filter((f) => f.endsWith(".html"));
+  assert.deepEqual(html.filter((f) => !VERIFICATION_GOOGLE.test(f)).sort(), [...PAGES, PAGE_404].sort());
+  for (const f of html.filter((f) => VERIFICATION_GOOGLE.test(f))) {
+    assert.equal(lire(f).trim(), `google-site-verification: ${f}`, f + " : contenu exact du fichier Google");
+  }
   assert.match(lire(PAGE_404), /href="\/Citoyen\/assets\/css\/app\.css"/, PAGE_404);
   for (const f of PAGES) assert.match(page[f], /href="assets\/css\/app\.css"/, f);
   // Les anciennes ancres de index.html sont redirigées vers la page qui porte la section.

@@ -71,7 +71,7 @@ Contrôles exécutés sur la branche finale : `npm run check` (17 cartes à jour
 `npm run test:e2e` 254 contrôles, 0 échec ; `livraison-coordonnee` (`valider.mjs`, 1.8.3) : PASS.
 
 Reste à faire par Lucas (actions manuelles ou décisions) :
-- Search Console : fichier de vérification, puis soumission de `sitemap.xml` ;
+- Search Console : fichier de vérification publié le 09/12/2026 ; reste à cliquer sur « Valider » et à soumettre `sitemap.xml` ;
 - premier run réel de la sentinelle (le 3 du mois, ou à la main) : seul moyen de constater l'ouverture d'issue ;
 - D2 (carburants) et G (data.gouv.fr) : non lancés, optionnels.
 
