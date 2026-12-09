@@ -11,13 +11,13 @@ const root = path.join(__dirname, "..", "..");
 const lire = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const SITE = "https://tuzilucas.github.io/Citoyen/";
 const PAGES = {
-  "index.html": { menu: null, scripts: ["anciennes-ancres.js", "citoyen-lib.js", "app.js"] },
-  "commune.html": { menu: "Ma commune", scripts: ["citoyen-lib.js", "app.js"] },
-  "taxe-fonciere.html": { menu: "Ma taxe foncière", scripts: ["citoyen-lib.js", "app.js", "taxe-fonciere.js"] },
-  "dette.html": { menu: "Dette publique", scripts: ["citoyen-lib.js", "app.js"] },
-  "verifier.html": { menu: null, scripts: ["citoyen-lib.js", "app.js"] },
-  "en-savoir-plus.html": { menu: "En savoir plus", scripts: ["citoyen-lib.js", "app.js"] },
-  "a-propos.html": { menu: "À propos", scripts: ["citoyen-lib.js", "app.js"] }
+  "index.html": { menu: null, scripts: ["anciennes-ancres.js", "citoyen-lib.js", "app.js", "compteur.js"] },
+  "commune.html": { menu: "Ma commune", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
+  "taxe-fonciere.html": { menu: "Ma taxe foncière", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "taxe-fonciere.js"] },
+  "dette.html": { menu: "Dette publique", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
+  "verifier.html": { menu: null, scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
+  "en-savoir-plus.html": { menu: "En savoir plus", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
+  "a-propos.html": { menu: "À propos", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] }
 };
 const html = Object.fromEntries(Object.keys(PAGES).map((f) => [f, lire(f)]));
 const meta = (h, attr, name) => (h.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)) || [])[1];

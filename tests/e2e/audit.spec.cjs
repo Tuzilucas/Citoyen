@@ -42,7 +42,7 @@ const PAGES = [
   { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ },
   { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/ }
 ];
-const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count" };
+const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: "https://observatoire2027.goatcounter.com/counter/" };
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -116,7 +116,7 @@ const TAUX = {
 async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
   const page = await context.newPage();
-  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], geoUrls: [], goatcounter: [] };
+  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], geoUrls: [], goatcounter: [], totaux: [] };
   // Violations de la politique de sécurité (CSP) relevées dans la page.
   await page.addInitScript(() => {
     window.__csp = [];
@@ -154,6 +154,11 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
     // éventuel est refusé et resterait visible dans log.failed.
+    // Totaux publics lus par le compteur du pied de page (assets/js/compteur.js) : 1 000 vues simulées par page.
+    if (url.startsWith(GOATCOUNTER.totaux)) {
+      log.totaux.push(url);
+      return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ count: "1,000" }) });
+    }
     if (url === GOATCOUNTER.script) {
       log.goatcounter.push(url);
       return route.fulfill({ status: 200, contentType: "text/javascript", body: "/* GoatCounter simulé pour les tests */" });
@@ -786,6 +791,7 @@ async function overflow(page) {
         h1: document.querySelectorAll("h1").length,
         current: [...document.querySelectorAll("#navigation-principale a[aria-current='page']")].map((a) => a.textContent.trim()),
         csp: window.__csp.slice(),
+        compteur: [...document.querySelectorAll(".site-footer .visit-counter")].map((p) => ({ visible: !p.hidden && p.offsetParent !== null, texte: p.textContent.trim() })),
         gc: [...document.querySelectorAll("script[data-goatcounter]")].map((s) => ({ src: s.src, async: s.async, endpoint: s.dataset.goatcounter })),
         small: [...document.querySelectorAll(".site-header a, .site-header button, .site-footer a, main .button, main input, main select, main summary, .hero-links a, .strata-next a, .site-footer button, .about-more a, #contact a")]
           .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().height < 44).map((e) => (e.id || e.tagName.toLowerCase() + "." + [...e.classList].join(".")) + "=" + Math.round(e.getBoundingClientRect().height))
@@ -800,6 +806,8 @@ async function overflow(page) {
         (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
       record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
         state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
+      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites visible en pied de page, total des 7 pages lu dans GoatCounter (simulé)", "320 " + colorScheme,
+        state.compteur.length === 1 && state.compteur[0].visible && state.compteur[0].texte.includes("7\u202f000") && log.totaux.length === 7 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
