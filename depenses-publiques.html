@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+       GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Où vont 1 000 € d’argent public : la dépense de l’État, des collectivités et de la sécurité sociale en 2025, répartie par grande fonction (retraites, santé, enseignement…), d’après le fichier officiel de l’INSEE.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>Où vont 1 000 € d’argent public — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/depenses-publiques.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="Où vont 1 000 € d’argent public — Information citoyenne">
+  <meta property="og:description" content="Où vont 1 000 € d’argent public : la dépense de l’État, des collectivités et de la sécurité sociale en 2025, répartie par grande fonction (retraites, santé, enseignement…), d’après le fichier officiel de l’INSEE.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/depenses-publiques.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Où vont 1 000 € d’argent public — Information citoyenne">
+  <meta name="twitter:description" content="Où vont 1 000 € d’argent public : la dépense de l’État, des collectivités et de la sécurité sociale en 2025, répartie par grande fonction (retraites, santé, enseignement…), d’après le fichier officiel de l’INSEE.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/compteur.js" defer></script>
+  <script src="assets/js/depenses-publiques.js" defer></script>
+  <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
+  <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="depenses-publiques.html" aria-current="page">Dépenses publiques</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Échelle nationale</p>
+      <h1 id="page-title">Où vont 1&nbsp;000&nbsp;€ d’argent public</h1>
+      <p class="hero-copy">Toute la dépense publique de 2025 (État, collectivités locales, sécurité sociale), ramenée à 1&nbsp;000&nbsp;€ et répartie par grande fonction, d’après l’INSEE.</p>
+    </section>
+    <section id="mille-euros" class="section depenses-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Comptes nationaux 2025</p><h2>Sur 1&nbsp;000&nbsp;€ de dépense publique</h2></div>
+        <span class="status status-source">Source : INSEE · rapprochée du fichier officiel le 9 décembre 2026</span>
+      </div>
+      <p class="depenses-reponse">Sur 1&nbsp;000&nbsp;€ de dépense publique en 2025, <strong class="depenses-montant" data-champ="calculs.sur_1000_eur.retraites">≈ 261 €</strong> vont à la vieillesse et aux survivants (surtout des retraites), <strong class="depenses-montant" data-champ="calculs.sur_1000_eur.sante">≈ 156 €</strong> à la santé et <strong class="depenses-montant" data-champ="calculs.sur_1000_eur.autres-aides-sociales">≈ 156 €</strong> aux autres aides sociales. <strong class="depenses-montant" data-champ="calculs.sur_1000_eur.interets-dette">≈ 38 €</strong> paient les intérêts de la dette publique.</p>
+      <ul class="depenses-liste" aria-label="Répartition de 1 000 € de dépense publique en 2025, en euros et en pourcentage">
+        <li class="depenses-ligne"><span class="depenses-libelle">Vieillesse et survivants (surtout les retraites)</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.retraites">≈ 261 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.retraites.part_pourcent">26,1 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="261"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Santé (hôpitaux, soins, médicaments)</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.sante">≈ 156 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.sante.part_pourcent">15,6 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="156"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Autres aides sociales (famille, chômage, invalidité, logement, insertion)</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.autres-aides-sociales">≈ 156 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.autres-aides-sociales.part_pourcent">15,6 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="156"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Affaires économiques (transports, emploi, énergie, agriculture…)</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.affaires-economiques">≈ 98 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.affaires-economiques.part_pourcent">9,8 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="98"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Enseignement</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.enseignement">≈ 87 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.enseignement.part_pourcent">8,7 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="87"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Fonctionnement général des administrations et recherche</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.services-generaux">≈ 72 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.services-generaux.part_pourcent">7,2 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="72"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Intérêts de la dette publique</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.interets-dette">≈ 38 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.interets-dette.part_pourcent">3,8 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="38"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Défense</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.defense">≈ 33 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.defense.part_pourcent">3,3 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="33"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Police, justice, pompiers et prisons</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.ordre-securite">≈ 31 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.ordre-securite.part_pourcent">3,1 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="31"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Sports, loisirs et culture</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.loisirs-culture">≈ 25 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.loisirs-culture.part_pourcent">2,5 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="25"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Logement et équipements collectifs</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.logement">≈ 25 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.logement.part_pourcent">2,5 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="25"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Protection de l’environnement</span><strong class="depenses-montant" data-champ="calculs.sur_1000_eur.environnement">≈ 17 €</strong><span class="depenses-part" data-champ="calculs.sur_1000_eur.environnement.part_pourcent">1,7 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="17"></span></span></li>
+      </ul>
+      <p class="depenses-note">Montants arrondis à l’euro : la somme des lignes fait <span data-champ="calculs.sur_1000_eur.somme_des_lignes_arrondies">999</span> €. C’est une répartition de la dépense : aucun impôt n’est réservé à une fonction.</p>
+      <details class="tax-answer-more depenses-details">
+        <summary>Le total : <span data-champ="total.value_md_eur">1 714,1 Md€</span>, <span data-champ="pib.depenses_pourcent_pib">57,3 %</span> du PIB</summary>
+        <p>En 2025, les administrations publiques ont dépensé <strong data-champ="total.value_md_eur">1 714,1 Md€</strong> (milliards d’euros courants), soit <strong data-champ="pib.depenses_pourcent_pib">57,3 %</strong> du produit intérieur brut (PIB), la richesse produite en France dans l’année. La somme des dix fonctions retombe sur ce total.</p>
+        <p>Dépense publique : tout ce que paient l’État, ses organismes, les collectivités locales et les organismes de sécurité sociale (salaires des agents, achats, investissements, prestations sociales, aides, intérêts de la dette), au sens de la comptabilité nationale.</p>
+        <p>Les fonctions suivent la classification internationale COFOG (classification des fonctions des administrations publiques, en dix grandes fonctions) : elle dit à quoi sert la dépense, quelle que soit l’administration qui la paie.</p>
+      </details>
+      <details class="tax-answer-more depenses-details">
+        <summary>Ce que recouvre chaque fonction</summary>
+        <p>Libellés officiels de l’INSEE, montants 2025 et trois principales sous-fonctions.</p>
+        <ul class="depenses-fonctions">
+          <li><strong>10 - Protection sociale</strong> : <span data-champ="fonctions.GF10.value_md_eur">715,0 Md€</span>. Dont Vieillesse : <span data-champ="fonctions.GF10.sous_fonctions.GF1002.value_md_eur">405,9 Md€</span> ; Maladie et invalidité : <span data-champ="fonctions.GF10.sous_fonctions.GF1001.value_md_eur">90,7 Md€</span> ; Famille et enfants : <span data-champ="fonctions.GF10.sous_fonctions.GF1004.value_md_eur">67,5 Md€</span>.</li>
+          <li><strong>07 - Santé</strong> : <span data-champ="fonctions.GF07.value_md_eur">267,6 Md€</span>. Dont Services hospitaliers : <span data-champ="fonctions.GF07.sous_fonctions.GF0703.value_md_eur">111,8 Md€</span> ; Services ambulatoires : <span data-champ="fonctions.GF07.sous_fonctions.GF0702.value_md_eur">94,3 Md€</span> ; Produits, appareils et matériels médicaux : <span data-champ="fonctions.GF07.sous_fonctions.GF0701.value_md_eur">45,5 Md€</span>.</li>
+          <li><strong>01 - Services généraux des administrations publiques</strong> : <span data-champ="fonctions.GF01.value_md_eur">188,0 Md€</span>. Dont Opérations concernant la dette publique : <span data-champ="fonctions.GF01.sous_fonctions.GF0107.value_md_eur">65,1 Md€</span> ; Services généraux : <span data-champ="fonctions.GF01.sous_fonctions.GF0103.value_md_eur">54,2 Md€</span> ; Fonctionnement des organes exécutifs et législatifs, affaires financières et fiscales, affaires étrangères : <span data-champ="fonctions.GF01.sous_fonctions.GF0101.value_md_eur">42,2 Md€</span>.</li>
+          <li><strong>04 - Affaires économiques</strong> : <span data-champ="fonctions.GF04.value_md_eur">168,8 Md€</span>. Dont Transports : <span data-champ="fonctions.GF04.sous_fonctions.GF0405.value_md_eur">64,7 Md€</span> ; Tutelle de l'économie générale, des échanges et de l'emploi : <span data-champ="fonctions.GF04.sous_fonctions.GF0401.value_md_eur">41,5 Md€</span> ; R-D concernant les affaires économiques : <span data-champ="fonctions.GF04.sous_fonctions.GF0408.value_md_eur">22,1 Md€</span>.</li>
+          <li><strong>09 - Enseignement</strong> : <span data-champ="fonctions.GF09.value_md_eur">149,6 Md€</span>. Dont Enseignement secondaire : <span data-champ="fonctions.GF09.sous_fonctions.GF0902.value_md_eur">62,8 Md€</span> ; Enseignement préélémentaire et primaire : <span data-champ="fonctions.GF09.sous_fonctions.GF0901.value_md_eur">42,8 Md€</span> ; Services annexes à l'enseignement : <span data-champ="fonctions.GF09.sous_fonctions.GF0906.value_md_eur">20,8 Md€</span>.</li>
+          <li><strong>02 - Défense</strong> : <span data-champ="fonctions.GF02.value_md_eur">56,7 Md€</span>. Dont Défense militaire : <span data-champ="fonctions.GF02.sous_fonctions.GF0201.value_md_eur">50,0 Md€</span> ; Défense n.c.a. : <span data-champ="fonctions.GF02.sous_fonctions.GF0205.value_md_eur">2,9 Md€</span> ; Aide militaire à des pays étrangers : <span data-champ="fonctions.GF02.sous_fonctions.GF0203.value_md_eur">1,8 Md€</span>.</li>
+          <li><strong>03 - Ordre et sécurité publics</strong> : <span data-champ="fonctions.GF03.value_md_eur">53,1 Md€</span>. Dont Services de police : <span data-champ="fonctions.GF03.sous_fonctions.GF0301.value_md_eur">28,8 Md€</span> ; Tribunaux : <span data-champ="fonctions.GF03.sous_fonctions.GF0303.value_md_eur">8,7 Md€</span> ; Services de protection civile : <span data-champ="fonctions.GF03.sous_fonctions.GF0302.value_md_eur">8,1 Md€</span>.</li>
+          <li><strong>08 - Loisirs, culture et culte</strong> : <span data-champ="fonctions.GF08.value_md_eur">43,6 Md€</span>. Dont Services culturels : <span data-champ="fonctions.GF08.sous_fonctions.GF0802.value_md_eur">19,3 Md€</span> ; Services récréatifs et sportifs : <span data-champ="fonctions.GF08.sous_fonctions.GF0801.value_md_eur">15,7 Md€</span> ; Services de radiodiffusion, de télévision et d'édition : <span data-champ="fonctions.GF08.sous_fonctions.GF0803.value_md_eur">7,5 Md€</span>.</li>
+          <li><strong>06 - Logements et équipements collectifs</strong> : <span data-champ="fonctions.GF06.value_md_eur">42,4 Md€</span>. Dont Équipements collectifs : <span data-champ="fonctions.GF06.sous_fonctions.GF0602.value_md_eur">26,4 Md€</span> ; Logements : <span data-champ="fonctions.GF06.sous_fonctions.GF0601.value_md_eur">9,5 Md€</span> ; Alimentation en eau : <span data-champ="fonctions.GF06.sous_fonctions.GF0603.value_md_eur">3,0 Md€</span>.</li>
+          <li><strong>05 - Protection de l'environnement</strong> : <span data-champ="fonctions.GF05.value_md_eur">29,4 Md€</span>. Dont Gestion des déchets : <span data-champ="fonctions.GF05.sous_fonctions.GF0501.value_md_eur">16,4 Md€</span> ; Gestion des eaux usées : <span data-champ="fonctions.GF05.sous_fonctions.GF0502.value_md_eur">5,3 Md€</span> ; Lutte contre la pollution : <span data-champ="fonctions.GF05.sous_fonctions.GF0503.value_md_eur">2,6 Md€</span>.</li>
+        </ul>
+        <p>Regroupements faits par ce site pour la liste « Sur 1&nbsp;000&nbsp;€ » : « Vieillesse et survivants » réunit les sous-fonctions 10.2 et 10.3 (pensions de retraite et de réversion, mais aussi aides aux personnes âgées) ; « Autres aides sociales » est le reste de la protection sociale (10) ; « Intérêts de la dette publique » est la sous-fonction 01.7 « Opérations concernant la dette publique », retirée des services généraux (01). La santé (07) comprend les soins remboursés et les hôpitaux publics ; les indemnités de maladie et d’invalidité sont dans la protection sociale.</p>
+      </details>
+      <details class="tax-answer-more depenses-details">
+        <summary>Ce que ce chiffre ne dit pas</summary>
+        <ul>
+          <li>Ce n’est pas le budget de l’État voté par le Parlement : ce sont les comptes de toutes les administrations publiques (État, collectivités locales, sécurité sociale), selon les règles de la comptabilité nationale.</li>
+          <li>Dépense consolidée : une somme versée par une administration à une autre (par exemple une dotation de l’État à une commune) n’est comptée qu’une fois. Le total n’est donc pas la somme de leurs budgets.</li>
+          <li>Euros courants : les montants ne sont pas corrigés de l’inflation.</li>
+          <li>Le remboursement du capital emprunté n’est pas une dépense : seuls les intérêts et frais de la dette y figurent. La dette elle-même est un stock, mesuré à une date ; ne la comparez pas directement à la dépense d’une année.</li>
+          <li>La fonction dit à quoi sert la dépense, pas si elle atteint son but ; ce site ne porte aucun jugement sur ces choix.</li>
+        </ul>
+      </details>
+      <div class="data-actions">
+        <a class="button button-primary" href="https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx" target="_blank" rel="noopener noreferrer">Ouvrir le fichier officiel (XLSX, tableau 3.301) ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="https://www.insee.fr/fr/statistiques/8988847" target="_blank" rel="noopener noreferrer">Consulter la page de l’INSEE ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="data/indicators/depenses-publiques-fonctions-2025.json">Voir les données utilisées par ce site (JSON)</a>
+      </div>
+      <p class="data-disclaimer depenses-source">Source : Insee, comptes nationaux annuels (base 2020), « Dépenses des administrations publiques ventilées par fonction en 2025 », publié le 3 décembre 2026 ; fichier consulté le 9 décembre 2026 (Licence Ouverte 2.0). Chaque montant de ce jeu a été rapproché automatiquement du fichier XLSX officiel le 9 décembre 2026 : 80 valeurs sur 80 identiques à l’arrondi du dixième ; le total et les dix fonctions concordent aussi avec l’<a href="https://www.insee.fr/fr/statistiques/9164148" target="_blank" rel="noopener noreferrer">Insee Première n° 2140 du 2 décembre 2026 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>. Part dans le PIB : <a href="https://www.insee.fr/fr/statistiques/8997691" target="_blank" rel="noopener noreferrer">Insee Première n° 2106 du 29 mai 2026 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>. Publication validée par le responsable du site le 9 décembre 2026 (données d’une source officielle).</p>
+    </section>
+    <section id="liens-depenses" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Pour aller plus loin</p><h2>La dette et l’échelle locale</h2></div>
+      </div>
+      <div class="cards depenses-cartes">
+        <article class="info-card">
+          <span class="card-kicker">Échelle nationale</span><h3>La dette publique</h3>
+          <p>Les intérêts de la dette pèsent <span data-champ="calculs.sur_1000_eur.interets-dette">≈ 38 €</span> sur 1&nbsp;000&nbsp;€ de dépense en 2025. La dette elle-même est un stock, mesuré chaque trimestre : combien, qui la porte.</p>
+          <a href="dette.html#indicateur-dette">Voir la dette publique</a>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">Échelle locale</span><h3>Ma taxe foncière</h3>
+          <p>Ce que reçoivent votre commune et votre intercommunalité, et comment la commune répartit ses propres dépenses.</p>
+          <a href="taxe-fonciere.html#taxe-personnelle">Comprendre ma taxe foncière</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="depenses-publiques.html" aria-current="page">Où vont 1 000 € d’argent public</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="a-propos.html">À propos, contact et mentions légales</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+    <div class="footer-share">
+      <p class="footer-share-title">Partager cette page</p>
+      <ul class="share-links">
+        <li hidden><button class="share-button share-copy" type="button">Copier le lien</button></li>
+        <li hidden><button class="share-button share-native" type="button">Partager…</button></li>
+        <li><a class="share-email" href="mailto:?subject=Information%20citoyenne&amp;body=https%3A%2F%2Ftuzilucas.github.io%2FCitoyen%2F">Envoyer le lien par e-mail</a></li>
+      </ul>
+      <p class="share-status" role="status"></p>
+    </div>
+    <p class="visit-counter" hidden>Pages vues depuis le 9 décembre 2026 : <strong class="visit-count"></strong> <span class="visit-counter-note">(compteur sans cookie)</span></p>
+  </footer>
+</body>
+</html>

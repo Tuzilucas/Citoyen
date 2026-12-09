@@ -8,7 +8,7 @@ const path = require("node:path");
 const compteur = require("../../assets/js/compteur.js");
 
 const root = path.join(__dirname, "..", "..");
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 
 test("les chemins comptés sont ceux des pages publiques du sitemap", () => {
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -31,7 +31,7 @@ const reponse = (status, corps) => ({ status, ok: status >= 200 && status < 300,
 
 test("total : somme des pages, une page jamais vue (404) compte 0", async () => {
   const fetchSimule = async (url) => (url.includes("dette") ? reponse(404, {}) : reponse(200, { count: "1,000" }));
-  assert.equal(await compteur.total(fetchSimule), 6000);
+  assert.equal(await compteur.total(fetchSimule), 7000);
 });
 
 test("total : une erreur ou un format inattendu rend le total inconnu (rien n'est affiché)", async () => {

@@ -24,13 +24,14 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | `index.html` (accueil) | Titre, recherche de commune, lien secondaire « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes (Ma commune, Ma taxe foncière, la dette de la France). |
 | `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale`), comparaison avec la strate (`#comparaison-strate`). |
 | `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
+| `depenses-publiques.html` | « Où vont 1 000 € d’argent public » (9 décembre 2026) : réponse en une phrase et liste « sur 1 000 € » par grande fonction (`#mille-euros`), détails repliés (total, % du PIB, sous-fonctions, limites, source), liens vers la dette et « Ma taxe foncière » (`#liens-depenses`). |
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
 | `a-propos.html` | Projet (`#projet`), méthode en bref, contact et presse (`#contact`), signaler une erreur (`#signaler` : courriel et issues GitHub), mentions légales (`#mentions-legales`) et données personnelles. |
 | `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 
-- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus · À propos ; la page courante porte
+- Menu commun : Ma commune · Ma taxe foncière · Dépenses publiques · Dette publique · En savoir plus · À propos ; la page courante porte
   `aria-current="page"`. Le pied de page mène à toutes les pages.
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
@@ -49,7 +50,7 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
   chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
   Pendant les tests, le script est remplacé par un script vide.
-- Compteur visible (9 décembre 2026) : `assets/js/compteur.js` additionne les totaux publics GoatCounter des 7 pages
+- Compteur visible (9 décembre 2026) : `assets/js/compteur.js` additionne les totaux publics GoatCounter des 8 pages
   (`/counter/<chemin>.json`) et les affiche en pied de page ; caché si GoatCounter ne répond pas. Pré-requis dans
   GoatCounter : *Settings* → « Allow adding visitor counts on your website ». Pour ne pas compter un navigateur
   (téléphone de l'éditeur) : ouvrir une fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
@@ -67,6 +68,27 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 ## Chiffres disponibles
 
 La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publique brute atteint **3 595,5 Md€**, soit **119,0 % du PIB**. La dette publique nette s’établit à **3 366,8 Md€** (111,4 % du PIB). La dette brute augmente de **59,6 Md€** sur le trimestre ; la contribution de l’État progresse de 53,0 Md€, tandis que celle des administrations publiques locales baisse de 1,7 Md€. La série trimestrielle (montants et % du PIB) a été rapprochée automatiquement du fichier XLSX de l’INSEE le 7 décembre 2026 (12 trimestres identiques) et sa publication validée par le propriétaire ; la répartition par administration reste transcrite de la publication, sans rapprochement automatique de son fichier XLSX. Les données de détail sont dans `data/indicators/dette-publique-composition-2026-T2.json`.
+
+## Où vont 1 000 € d’argent public (9 décembre 2026)
+
+Page `depenses-publiques.html`, demandée par Lucas : la dépense de toutes les administrations publiques (État,
+organismes, collectivités locales, sécurité sociale) en 2025, consolidée, répartie selon la classification COFOG.
+
+- Données : tableau 3.301 de l’INSEE (« Dépenses des administrations publiques (S13) ventilées par fonction »,
+  comptes nationaux annuels base 2020, publié le 3 décembre 2026, fichier `T_3301_fr.xlsx` consulté le 9 décembre
+  2026, empreinte dans `data/sources.json`), Licence Ouverte 2.0. Total 2025 : 1 714,1 Md€, soit 57,3 % du PIB
+  (Insee Première n° 2106).
+- Jeu : `data/indicators/depenses-publiques-fonctions-2025.json` (valeurs du fichier en Md€, dix fonctions et leurs
+  sous-fonctions, calculs « sur 1 000 € » avec leur formule). Il est produit et rapproché par
+  `scripts/depenses-publiques.py` (openpyxl) : chaque valeur est relue dans le fichier, et le total et les dix
+  fonctions sont aussi comparés à l’Insee Première n° 2140 ; 80 valeurs sur 80 concordent. Statut « rapproché du
+  fichier officiel », publication validée selon la décision de Lucas du 9 décembre 2026 (sources officielles fiables).
+- Regroupements du site, décrits sur la page : « Vieillesse et survivants » (10.2 + 10.3), « Autres aides sociales »
+  (reste de 10), « Intérêts de la dette publique » (01.7, retirée des services généraux 01).
+- Contrôle : `tests/unit/depenses-publiques.test.cjs` (étiquette `demande:ou-vont-1000-euros`) : somme des fonctions
+  égale au total, chaque valeur affichée (marquée `data-champ`) égale au jeu, rapprochement complet, source datée et
+  liée. Mise à jour annuelle : retélécharger les trois fichiers depuis les pages INSEE consignées dans le script,
+  changer l’année, relancer le script avec `--ecrire`, puis la page.
 
 ## État du prototype
 

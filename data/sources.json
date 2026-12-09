@@ -439,6 +439,39 @@
       "site_usage": "Copié dans assets/js/citoyen-lib.js (REVALORISATION) ; page Ma taxe foncière, bloc « Pourquoi votre impôt change ».",
       "publication_frequency": "annuelle (coefficient connu après l'indice de novembre de l'année précédente)",
       "latest_version_used": "année d'imposition 2026"
+    },
+    {
+      "source_id": "insee-depenses-apu-fonctions-2025",
+      "exact_name": "Dépenses des administrations publiques ventilées par fonction en 2025 — tableau 3.301 (S13)",
+      "producer": "INSEE",
+      "administrative_level": "ensemble_des_administrations_publiques",
+      "entity_id": "FR-S13",
+      "category": "depenses_publiques_nationales",
+      "description": "Dépenses consolidées des administrations publiques par fonction (classification COFOG), en milliards d'euros, comptes nationaux annuels base 2020.",
+      "official_page_url": "https://www.insee.fr/fr/statistiques/8988847",
+      "download_or_api_url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+      "format": "XLSX",
+      "license_and_obligations": "Licence Ouverte / Open Licence 2.0 (Etalab), selon les mentions légales INSEE (consultées le 2026-12-09) : mention « Source : Insee », date de dernière mise à jour des données (publication du 03/12/2026), ne pas altérer le sens des informations",
+      "available_vintages": [
+        "1995 à 2025 selon le fichier téléchargé le 9 décembre 2026"
+      ],
+      "publication_date": "2026-12-03",
+      "consultation_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "official_identifier": "T_3301",
+      "fameck_present": "non applicable",
+      "detail_level": "dix fonctions et leurs sous-fonctions, total consolidé",
+      "retrieval_status": "page_officielle_consultee; xlsx_recupere",
+      "validation_status": "xlsx_rapproche_publication_validee",
+      "known_limitations": "Comptabilité nationale, toutes administrations publiques, dépenses consolidées, euros courants. Ce n'est ni le budget de l'État voté ni les comptes d'une collectivité. Les comptes nationaux sont révisés chaque année : refaire le rapprochement à chaque nouvelle publication.",
+      "validation_method": "Rapprochement machine le 09/12/2026 (scripts/depenses-publiques.py) : 80 valeurs sur 80 identiques à l'arrondi du dixième ; total et dix fonctions concordants avec l'Insee Première n° 2140 (IP2140.xlsx, figure 2a) ; part dans le PIB (57,3 %) lue dans l'Insee Première n° 2106 (ip2106.xlsx, figure 2). Décision du propriétaire du 09/12/2026 : source officielle jugée fiable.",
+      "file_sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd",
+      "notes": "Empreintes des fichiers de contrôle : IP2140.xlsx e9b9e0852a13bb2aedb50bbb49e15ea94a89aeb3054e5d1e7b6706d868d42595 ; ip2106.xlsx 4a42854010a756c6900606ca3ccfe309bbdf4cec1e7a2b23091bbc04870abd86. Fichier créé par l'INSEE le 2026-11-30 (onglet Métadonnées).",
+      "license_proof_url": "https://www.insee.fr/fr/information/2008466",
+      "license_checked_on": "2026-12-09",
+      "site_usage": "Non appelée par le site : valeurs lues dans le fichier et consignées dans data/indicators/depenses-publiques-fonctions-2025.json, affichées sur la page « Où vont 1 000 € d'argent public » (depenses-publiques.html).",
+      "publication_frequency": "annuelle (comptes nationaux annuels, publication de la ventilation par fonction en fin d'année)",
+      "latest_version_used": "année 2025, publiée le 03/12/2026"
     }
   ]
 }

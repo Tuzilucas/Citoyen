@@ -37,6 +37,7 @@ const PAGES = [
   { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/ },
   { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/ },
   { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/ },
+  { name: "depenses", file: "depenses-publiques.html", menu: "Dépenses publiques", title: /^Où vont 1 000 € d’argent public/ },
   { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/ },
   { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/ },
   { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ },
@@ -887,8 +888,8 @@ async function overflow(page) {
         (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
       record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
         state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
-      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites visible en pied de page, total des 7 pages lu dans GoatCounter (simulé)", "320 " + colorScheme,
-        state.compteur.length === 1 && state.compteur[0].visible && state.compteur[0].texte.includes("7\u202f000") && log.totaux.length === 7 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
+      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites visible en pied de page, total des 8 pages lu dans GoatCounter (simulé)", "320 " + colorScheme,
+        state.compteur.length === 1 && state.compteur[0].visible && state.compteur[0].texte.includes("8\u202f000") && log.totaux.length === 8 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
@@ -916,7 +917,7 @@ async function overflow(page) {
     await Promise.all([page.waitForURL((u) => new URL(u).pathname === "/"), page.click(".site-header .brand")]);
     const home = await page.evaluate(() => ({ title: document.title, brand: document.querySelector(".site-header .brand").getAttribute("aria-current") }));
     ok = ok && verifier && /^Information citoyenne/.test(home.title) && home.brand === "page" && !log.pageErrors.length;
-    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
+    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dépenses publiques → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
       ok ? "VALIDÉ" : "ÉCHOUÉ", visited.join(" ; ") + ` ; vérifier=${verifier} ; accueil=${JSON.stringify(home)}`);
     await context.close();
   }

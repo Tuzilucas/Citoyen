@@ -16,7 +16,7 @@ const lib = require(join(root, "assets/js/citoyen-lib.js"));
 
 // Une page par porte (7 décembre 2026), plus « À propos » (9 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
 // toutes les pages quand la règle vaut pour tout le site.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 // Page d'erreur de GitHub Pages : hors navigation, liens absolus (contrôlée dans tests/unit/pages.test.cjs).
 const PAGE_404 = "404.html";
 const page = Object.fromEntries(PAGES.map((f) => [f, lire(f)]));

@@ -2505,3 +2505,25 @@ button:disabled,
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }
+
+/* Page « Où vont 1 000 € d’argent public » (09/12/2026) : réponse en une phrase, liste des fonctions avec barre
+   proportionnelle (largeur posée par assets/js/depenses-publiques.js), détails repliés (styles de « Ma taxe foncière »). */
+.depenses-reponse { max-width: 46rem; margin: 0 0 var(--space-4); font-size: 1.15rem; line-height: 1.5; }
+.depenses-reponse strong { white-space: nowrap; }
+.depenses-liste { display: grid; gap: .15rem; max-width: 46rem; margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.depenses-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.4rem; align-items: baseline; gap: .25rem .6rem; margin: 0; padding: .45rem 0; border-bottom: 1px solid var(--color-line); }
+.depenses-montant { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.depenses-part { color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.depenses-barre { grid-column: 1 / -1; display: block; height: .5rem; border-radius: 3px; background: var(--color-surface-2); overflow: hidden; }
+.depenses-barre > span { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--color-accent); }
+.depenses-note { max-width: 46rem; color: var(--color-muted); font-size: var(--text-sm); }
+.depenses-details { max-width: 46rem; }
+.depenses-details > ul, .depenses-fonctions { margin: .3rem 0 .6rem; padding-left: 1.1rem; font-size: var(--text-body-sm); }
+.depenses-details li { margin: .35rem 0; }
+.depenses-source { max-width: 46rem; }
+.depenses-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 619px) {
+  .depenses-reponse { font-size: 1.05rem; }
+  .depenses-ligne { grid-template-columns: minmax(0, 1fr) auto 2.9rem; gap: .2rem .45rem; }
+  .depenses-cartes { grid-template-columns: minmax(0, 1fr); }
+}

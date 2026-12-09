@@ -1,0 +1,1228 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "depenses-publiques-fonctions-2025",
+  "title": "Dépenses des administrations publiques par fonction (COFOG) — 2025",
+  "entity_id": "FR-S13",
+  "perimetre": "Ensemble des administrations publiques (S13) : État, organismes divers d'administration centrale, administrations publiques locales et administrations de sécurité sociale ; dépenses consolidées (hors dépenses à l'intérieur de chaque sous-secteur : intérêts, transferts courants et en capital).",
+  "period": "2025",
+  "unit": "milliards d'euros courants",
+  "unite_du_fichier": "Unité : Milliard d'euros",
+  "source": {
+    "producer": "INSEE",
+    "publication_title": "Dépenses des administrations publiques ventilées par fonction en 2025",
+    "collection": "Insee Résultats — comptes nationaux annuels, base 2020",
+    "publication_date": "2026-12-03",
+    "url": "https://www.insee.fr/fr/statistiques/8988847",
+    "file_url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+    "table": "3.301 – Dépenses des administrations publiques (S13) ventilées par fonction (En milliards d'euros)",
+    "retrieved_on": "2026-12-09",
+    "file_sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd",
+    "license": "Licence Ouverte / Open Licence 2.0 (Etalab), selon les mentions légales de l'INSEE (consultées le 2026-12-09) : mention « Source : Insee », date de dernière mise à jour des données, ne pas altérer le sens des informations",
+    "license_proof_url": "https://www.insee.fr/fr/information/2008466",
+    "validation_status": "rapproche_du_fichier_officiel; publication_validee_par_lucas_2026-12-09",
+    "publication_approval": {
+      "approved_by": "Lucas, propriétaire du projet",
+      "approved_on": "2026-12-09",
+      "basis": "Décision du 09/12/2026 : les données des sources officielles fiables (INSEE) sont considérées comme fiables ; publication après rapprochement machine de chaque valeur avec le fichier officiel."
+    },
+    "raw_check": {
+      "machine_checked": true,
+      "date": "2026-12-09",
+      "outil": "scripts/depenses-publiques.py",
+      "file_url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+      "file_sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd",
+      "sheet": "T_3301",
+      "selection": "lignes STO = OTE (« Total des dépenses des administrations publiques »), colonne 2025",
+      "method": "Chaque valeur du jeu est relue dans le fichier et comparée à l'arrondi du dixième de milliard ; les dix fonctions et le total sont en plus comparés à la figure 2a de l'Insee Première n° 2140 (contrôle indépendant de la même source).",
+      "somme_des_fonctions_md_eur": 1714.112,
+      "ecart_somme_total_md_eur": 0.0,
+      "observations_compared": 80,
+      "observations_matching": 80,
+      "comparisons": [
+        {
+          "champ": "total.value_md_eur",
+          "valeur_du_site": 1714.1,
+          "valeur_du_fichier_arrondie": 1714.1,
+          "valeur_de_la_publication_ip2140": 1714.1,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.value_md_eur",
+          "valeur_du_site": 188.0,
+          "valeur_du_fichier_arrondie": 188.0,
+          "valeur_de_la_publication_ip2140": 188.0,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0101.value_md_eur",
+          "valeur_du_site": 42.2,
+          "valeur_du_fichier_arrondie": 42.2,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0102.value_md_eur",
+          "valeur_du_site": 5.3,
+          "valeur_du_fichier_arrondie": 5.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0103.value_md_eur",
+          "valeur_du_site": 54.2,
+          "valeur_du_fichier_arrondie": 54.2,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0104.value_md_eur",
+          "valeur_du_site": 20.6,
+          "valeur_du_fichier_arrondie": 20.6,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0105.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0106.value_md_eur",
+          "valeur_du_site": 0.7,
+          "valeur_du_fichier_arrondie": 0.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0107.value_md_eur",
+          "valeur_du_site": 65.1,
+          "valeur_du_fichier_arrondie": 65.1,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF01.sous_fonctions.GF0108.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.value_md_eur",
+          "valeur_du_site": 56.7,
+          "valeur_du_fichier_arrondie": 56.7,
+          "valeur_de_la_publication_ip2140": 56.7,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.sous_fonctions.GF0201.value_md_eur",
+          "valeur_du_site": 50.0,
+          "valeur_du_fichier_arrondie": 50.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.sous_fonctions.GF0202.value_md_eur",
+          "valeur_du_site": 0.2,
+          "valeur_du_fichier_arrondie": 0.2,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.sous_fonctions.GF0203.value_md_eur",
+          "valeur_du_site": 1.8,
+          "valeur_du_fichier_arrondie": 1.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.sous_fonctions.GF0204.value_md_eur",
+          "valeur_du_site": 1.7,
+          "valeur_du_fichier_arrondie": 1.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF02.sous_fonctions.GF0205.value_md_eur",
+          "valeur_du_site": 2.9,
+          "valeur_du_fichier_arrondie": 2.9,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.value_md_eur",
+          "valeur_du_site": 53.1,
+          "valeur_du_fichier_arrondie": 53.1,
+          "valeur_de_la_publication_ip2140": 53.1,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0301.value_md_eur",
+          "valeur_du_site": 28.8,
+          "valeur_du_fichier_arrondie": 28.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0302.value_md_eur",
+          "valeur_du_site": 8.1,
+          "valeur_du_fichier_arrondie": 8.1,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0303.value_md_eur",
+          "valeur_du_site": 8.7,
+          "valeur_du_fichier_arrondie": 8.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0304.value_md_eur",
+          "valeur_du_site": 5.3,
+          "valeur_du_fichier_arrondie": 5.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0305.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF03.sous_fonctions.GF0306.value_md_eur",
+          "valeur_du_site": 2.2,
+          "valeur_du_fichier_arrondie": 2.2,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.value_md_eur",
+          "valeur_du_site": 168.8,
+          "valeur_du_fichier_arrondie": 168.8,
+          "valeur_de_la_publication_ip2140": 168.8,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0401.value_md_eur",
+          "valeur_du_site": 41.5,
+          "valeur_du_fichier_arrondie": 41.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0402.value_md_eur",
+          "valeur_du_site": 5.6,
+          "valeur_du_fichier_arrondie": 5.6,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0403.value_md_eur",
+          "valeur_du_site": 18.5,
+          "valeur_du_fichier_arrondie": 18.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0404.value_md_eur",
+          "valeur_du_site": 1.4,
+          "valeur_du_fichier_arrondie": 1.4,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0405.value_md_eur",
+          "valeur_du_site": 64.7,
+          "valeur_du_fichier_arrondie": 64.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0406.value_md_eur",
+          "valeur_du_site": 1.4,
+          "valeur_du_fichier_arrondie": 1.4,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0407.value_md_eur",
+          "valeur_du_site": 10.8,
+          "valeur_du_fichier_arrondie": 10.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0408.value_md_eur",
+          "valeur_du_site": 22.1,
+          "valeur_du_fichier_arrondie": 22.1,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF04.sous_fonctions.GF0409.value_md_eur",
+          "valeur_du_site": 2.7,
+          "valeur_du_fichier_arrondie": 2.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.value_md_eur",
+          "valeur_du_site": 29.4,
+          "valeur_du_fichier_arrondie": 29.4,
+          "valeur_de_la_publication_ip2140": 29.4,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0501.value_md_eur",
+          "valeur_du_site": 16.4,
+          "valeur_du_fichier_arrondie": 16.4,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0502.value_md_eur",
+          "valeur_du_site": 5.3,
+          "valeur_du_fichier_arrondie": 5.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0503.value_md_eur",
+          "valeur_du_site": 2.6,
+          "valeur_du_fichier_arrondie": 2.6,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0504.value_md_eur",
+          "valeur_du_site": 1.7,
+          "valeur_du_fichier_arrondie": 1.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0505.value_md_eur",
+          "valeur_du_site": 1.8,
+          "valeur_du_fichier_arrondie": 1.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF05.sous_fonctions.GF0506.value_md_eur",
+          "valeur_du_site": 1.5,
+          "valeur_du_fichier_arrondie": 1.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.value_md_eur",
+          "valeur_du_site": 42.4,
+          "valeur_du_fichier_arrondie": 42.4,
+          "valeur_de_la_publication_ip2140": 42.4,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0601.value_md_eur",
+          "valeur_du_site": 9.5,
+          "valeur_du_fichier_arrondie": 9.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0602.value_md_eur",
+          "valeur_du_site": 26.4,
+          "valeur_du_fichier_arrondie": 26.4,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0603.value_md_eur",
+          "valeur_du_site": 3.0,
+          "valeur_du_fichier_arrondie": 3.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0604.value_md_eur",
+          "valeur_du_site": 1.8,
+          "valeur_du_fichier_arrondie": 1.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0605.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF06.sous_fonctions.GF0606.value_md_eur",
+          "valeur_du_site": 1.7,
+          "valeur_du_fichier_arrondie": 1.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.value_md_eur",
+          "valeur_du_site": 267.6,
+          "valeur_du_fichier_arrondie": 267.6,
+          "valeur_de_la_publication_ip2140": 267.6,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0701.value_md_eur",
+          "valeur_du_site": 45.5,
+          "valeur_du_fichier_arrondie": 45.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0702.value_md_eur",
+          "valeur_du_site": 94.3,
+          "valeur_du_fichier_arrondie": 94.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0703.value_md_eur",
+          "valeur_du_site": 111.8,
+          "valeur_du_fichier_arrondie": 111.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0704.value_md_eur",
+          "valeur_du_site": 7.9,
+          "valeur_du_fichier_arrondie": 7.9,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0705.value_md_eur",
+          "valeur_du_site": 6.8,
+          "valeur_du_fichier_arrondie": 6.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF07.sous_fonctions.GF0706.value_md_eur",
+          "valeur_du_site": 1.3,
+          "valeur_du_fichier_arrondie": 1.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.value_md_eur",
+          "valeur_du_site": 43.6,
+          "valeur_du_fichier_arrondie": 43.6,
+          "valeur_de_la_publication_ip2140": 43.6,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0801.value_md_eur",
+          "valeur_du_site": 15.7,
+          "valeur_du_fichier_arrondie": 15.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0802.value_md_eur",
+          "valeur_du_site": 19.3,
+          "valeur_du_fichier_arrondie": 19.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0803.value_md_eur",
+          "valeur_du_site": 7.5,
+          "valeur_du_fichier_arrondie": 7.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0804.value_md_eur",
+          "valeur_du_site": 0.7,
+          "valeur_du_fichier_arrondie": 0.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0805.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF08.sous_fonctions.GF0806.value_md_eur",
+          "valeur_du_site": 0.3,
+          "valeur_du_fichier_arrondie": 0.3,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.value_md_eur",
+          "valeur_du_site": 149.6,
+          "valeur_du_fichier_arrondie": 149.6,
+          "valeur_de_la_publication_ip2140": 149.6,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0901.value_md_eur",
+          "valeur_du_site": 42.8,
+          "valeur_du_fichier_arrondie": 42.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0902.value_md_eur",
+          "valeur_du_site": 62.8,
+          "valeur_du_fichier_arrondie": 62.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0903.value_md_eur",
+          "valeur_du_site": 1.0,
+          "valeur_du_fichier_arrondie": 1.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0904.value_md_eur",
+          "valeur_du_site": 12.9,
+          "valeur_du_fichier_arrondie": 12.9,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0905.value_md_eur",
+          "valeur_du_site": 8.5,
+          "valeur_du_fichier_arrondie": 8.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0906.value_md_eur",
+          "valeur_du_site": 20.8,
+          "valeur_du_fichier_arrondie": 20.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0907.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF09.sous_fonctions.GF0908.value_md_eur",
+          "valeur_du_site": 0.6,
+          "valeur_du_fichier_arrondie": 0.6,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.value_md_eur",
+          "valeur_du_site": 715.0,
+          "valeur_du_fichier_arrondie": 715.0,
+          "valeur_de_la_publication_ip2140": 715.0,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1001.value_md_eur",
+          "valeur_du_site": 90.7,
+          "valeur_du_fichier_arrondie": 90.7,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1002.value_md_eur",
+          "valeur_du_site": 405.9,
+          "valeur_du_fichier_arrondie": 405.9,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1003.value_md_eur",
+          "valeur_du_site": 41.5,
+          "valeur_du_fichier_arrondie": 41.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1004.value_md_eur",
+          "valeur_du_site": 67.5,
+          "valeur_du_fichier_arrondie": 67.5,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1005.value_md_eur",
+          "valeur_du_site": 48.1,
+          "valeur_du_fichier_arrondie": 48.1,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1006.value_md_eur",
+          "valeur_du_site": 21.4,
+          "valeur_du_fichier_arrondie": 21.4,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1007.value_md_eur",
+          "valeur_du_site": 36.0,
+          "valeur_du_fichier_arrondie": 36.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1008.value_md_eur",
+          "valeur_du_site": 0.0,
+          "valeur_du_fichier_arrondie": 0.0,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        },
+        {
+          "champ": "fonctions.GF10.sous_fonctions.GF1009.value_md_eur",
+          "valeur_du_site": 3.8,
+          "valeur_du_fichier_arrondie": 3.8,
+          "valeur_de_la_publication_ip2140": null,
+          "concorde": true
+        }
+      ],
+      "controle_publication": {
+        "titre": "Usage de l’argent public : les dépenses publiques par fonction en 2025 (Insee Première n° 2140)",
+        "publication_date": "2026-12-02",
+        "url": "https://www.insee.fr/fr/statistiques/9164148",
+        "file_url": "https://www.insee.fr/fr/statistiques/fichier/9164148/IP2140.xlsx",
+        "feuille": "Figure 2a",
+        "file_sha256": "e9b9e0852a13bb2aedb50bbb49e15ea94a89aeb3054e5d1e7b6706d868d42595"
+      }
+    }
+  },
+  "total": {
+    "code": "_Z",
+    "libelle_officiel": "Total des dépenses des administrations publiques",
+    "value_md_eur": 1714.112
+  },
+  "fonctions": [
+    {
+      "code": "GF01",
+      "cofog": "01",
+      "libelle_officiel": "01 - Services généraux des administrations publiques",
+      "libelle_simple": "Services généraux des administrations",
+      "value_md_eur": 187.978,
+      "sous_fonctions": [
+        {
+          "code": "GF0101",
+          "libelle_officiel": "01.1 - Fonctionnement des organes exécutifs et législatifs, affaires financières et fiscales, affaires étrangères",
+          "value_md_eur": 42.151
+        },
+        {
+          "code": "GF0102",
+          "libelle_officiel": "01.2 - Aide économique extérieure",
+          "value_md_eur": 5.286
+        },
+        {
+          "code": "GF0103",
+          "libelle_officiel": "01.3 - Services généraux",
+          "value_md_eur": 54.22
+        },
+        {
+          "code": "GF0104",
+          "libelle_officiel": "01.4 - Recherche fondamentale",
+          "value_md_eur": 20.564
+        },
+        {
+          "code": "GF0105",
+          "libelle_officiel": "01.5 - R & D concernant les services généraux des administrations publiques",
+          "value_md_eur": 0.005
+        },
+        {
+          "code": "GF0106",
+          "libelle_officiel": "01.6 - Services généraux des administrations publiques n.c.a.",
+          "value_md_eur": 0.677
+        },
+        {
+          "code": "GF0107",
+          "libelle_officiel": "01.7 - Opérations concernant la dette publique",
+          "value_md_eur": 65.076
+        },
+        {
+          "code": "GF0108",
+          "libelle_officiel": "01.8 - Transferts de caractère général entre administrations publiques",
+          "value_md_eur": 0.0
+        }
+      ]
+    },
+    {
+      "code": "GF02",
+      "cofog": "02",
+      "libelle_officiel": "02 - Défense",
+      "libelle_simple": "Défense",
+      "value_md_eur": 56.659,
+      "sous_fonctions": [
+        {
+          "code": "GF0201",
+          "libelle_officiel": "02.1 - Défense militaire",
+          "value_md_eur": 50.032
+        },
+        {
+          "code": "GF0202",
+          "libelle_officiel": "02.2 - Défense civile",
+          "value_md_eur": 0.218
+        },
+        {
+          "code": "GF0203",
+          "libelle_officiel": "02.3 - Aide militaire à des pays étrangers",
+          "value_md_eur": 1.826
+        },
+        {
+          "code": "GF0204",
+          "libelle_officiel": "02.4 - R-D concernant la défense",
+          "value_md_eur": 1.704
+        },
+        {
+          "code": "GF0205",
+          "libelle_officiel": "02.5 - Défense n.c.a.",
+          "value_md_eur": 2.878
+        }
+      ]
+    },
+    {
+      "code": "GF03",
+      "cofog": "03",
+      "libelle_officiel": "03 - Ordre et sécurité publics",
+      "libelle_simple": "Police, justice, pompiers et prisons",
+      "value_md_eur": 53.124,
+      "sous_fonctions": [
+        {
+          "code": "GF0301",
+          "libelle_officiel": "03.1 - Services de police",
+          "value_md_eur": 28.817
+        },
+        {
+          "code": "GF0302",
+          "libelle_officiel": "03.2 - Services de protection civile",
+          "value_md_eur": 8.105
+        },
+        {
+          "code": "GF0303",
+          "libelle_officiel": "03.3 - Tribunaux",
+          "value_md_eur": 8.659
+        },
+        {
+          "code": "GF0304",
+          "libelle_officiel": "03.4 - Administration pénitentiaire",
+          "value_md_eur": 5.317
+        },
+        {
+          "code": "GF0305",
+          "libelle_officiel": "03.5 - R-D concernant l'ordre et la sécurité publics",
+          "value_md_eur": 0.0
+        },
+        {
+          "code": "GF0306",
+          "libelle_officiel": "03.6 - Ordre et sécurité publics n.c.a.",
+          "value_md_eur": 2.227
+        }
+      ]
+    },
+    {
+      "code": "GF04",
+      "cofog": "04",
+      "libelle_officiel": "04 - Affaires économiques",
+      "libelle_simple": "Affaires économiques (transports, emploi, énergie, agriculture…)",
+      "value_md_eur": 168.806,
+      "sous_fonctions": [
+        {
+          "code": "GF0401",
+          "libelle_officiel": "04.1 - Tutelle de l'économie générale, des échanges et de l'emploi",
+          "value_md_eur": 41.524
+        },
+        {
+          "code": "GF0402",
+          "libelle_officiel": "04.2 - Agriculture, sylviculture, pêche et chasse",
+          "value_md_eur": 5.618
+        },
+        {
+          "code": "GF0403",
+          "libelle_officiel": "04.3 - Combustibles et énergie",
+          "value_md_eur": 18.463
+        },
+        {
+          "code": "GF0404",
+          "libelle_officiel": "04.4 - Industries extractives et manufacturières, construction",
+          "value_md_eur": 1.368
+        },
+        {
+          "code": "GF0405",
+          "libelle_officiel": "04.5 - Transports",
+          "value_md_eur": 64.745
+        },
+        {
+          "code": "GF0406",
+          "libelle_officiel": "04.6 - Communications",
+          "value_md_eur": 1.413
+        },
+        {
+          "code": "GF0407",
+          "libelle_officiel": "04.7 - Autres branches d'activité",
+          "value_md_eur": 10.829
+        },
+        {
+          "code": "GF0408",
+          "libelle_officiel": "04.8 - R-D concernant les affaires économiques",
+          "value_md_eur": 22.139
+        },
+        {
+          "code": "GF0409",
+          "libelle_officiel": "04.9 - Affaires économiques n.c.a.",
+          "value_md_eur": 2.707
+        }
+      ]
+    },
+    {
+      "code": "GF05",
+      "cofog": "05",
+      "libelle_officiel": "05 - Protection de l'environnement",
+      "libelle_simple": "Protection de l’environnement",
+      "value_md_eur": 29.409,
+      "sous_fonctions": [
+        {
+          "code": "GF0501",
+          "libelle_officiel": "05.1 - Gestion des déchets",
+          "value_md_eur": 16.418
+        },
+        {
+          "code": "GF0502",
+          "libelle_officiel": "05.2 - Gestion des eaux usées",
+          "value_md_eur": 5.349
+        },
+        {
+          "code": "GF0503",
+          "libelle_officiel": "05.3 - Lutte contre la pollution",
+          "value_md_eur": 2.599
+        },
+        {
+          "code": "GF0504",
+          "libelle_officiel": "05.4 - Préservation de la diversité biologique et protection de la nature",
+          "value_md_eur": 1.729
+        },
+        {
+          "code": "GF0505",
+          "libelle_officiel": "05.5 - R-D dans le domaine de la protection de l'environnement",
+          "value_md_eur": 1.832
+        },
+        {
+          "code": "GF0506",
+          "libelle_officiel": "05.6 - Protection de l'environnement n.c.a.",
+          "value_md_eur": 1.481
+        }
+      ]
+    },
+    {
+      "code": "GF06",
+      "cofog": "06",
+      "libelle_officiel": "06 - Logements et équipements collectifs",
+      "libelle_simple": "Logement et équipements collectifs",
+      "value_md_eur": 42.368,
+      "sous_fonctions": [
+        {
+          "code": "GF0601",
+          "libelle_officiel": "06.1 - Logements",
+          "value_md_eur": 9.491
+        },
+        {
+          "code": "GF0602",
+          "libelle_officiel": "06.2 - Équipements collectifs",
+          "value_md_eur": 26.38
+        },
+        {
+          "code": "GF0603",
+          "libelle_officiel": "06.3 - Alimentation en eau",
+          "value_md_eur": 3.01
+        },
+        {
+          "code": "GF0604",
+          "libelle_officiel": "06.4 - Éclairage public",
+          "value_md_eur": 1.775
+        },
+        {
+          "code": "GF0605",
+          "libelle_officiel": "06.5 - R-D dans le domaine du logement et des équipements collectifs",
+          "value_md_eur": 0.0
+        },
+        {
+          "code": "GF0606",
+          "libelle_officiel": "06.6 - Logement et équipements collectifs n.c.a.",
+          "value_md_eur": 1.712
+        }
+      ]
+    },
+    {
+      "code": "GF07",
+      "cofog": "07",
+      "libelle_officiel": "07 - Santé",
+      "libelle_simple": "Santé",
+      "value_md_eur": 267.609,
+      "sous_fonctions": [
+        {
+          "code": "GF0701",
+          "libelle_officiel": "07.1 - Produits, appareils et matériels médicaux",
+          "value_md_eur": 45.45
+        },
+        {
+          "code": "GF0702",
+          "libelle_officiel": "07.2 - Services ambulatoires",
+          "value_md_eur": 94.286
+        },
+        {
+          "code": "GF0703",
+          "libelle_officiel": "07.3 - Services hospitaliers",
+          "value_md_eur": 111.837
+        },
+        {
+          "code": "GF0704",
+          "libelle_officiel": "07.4 - Services de santé publique",
+          "value_md_eur": 7.905
+        },
+        {
+          "code": "GF0705",
+          "libelle_officiel": "07.5 - R-D dans le domaine de la santé",
+          "value_md_eur": 6.782
+        },
+        {
+          "code": "GF0706",
+          "libelle_officiel": "07.6 - Santé n.c.a.",
+          "value_md_eur": 1.348
+        }
+      ]
+    },
+    {
+      "code": "GF08",
+      "cofog": "08",
+      "libelle_officiel": "08 - Loisirs, culture et culte",
+      "libelle_simple": "Sports, loisirs et culture",
+      "value_md_eur": 43.577,
+      "sous_fonctions": [
+        {
+          "code": "GF0801",
+          "libelle_officiel": "08.1 - Services récréatifs et sportifs",
+          "value_md_eur": 15.737
+        },
+        {
+          "code": "GF0802",
+          "libelle_officiel": "08.2 - Services culturels",
+          "value_md_eur": 19.336
+        },
+        {
+          "code": "GF0803",
+          "libelle_officiel": "08.3 - Services de radiodiffusion, de télévision et d'édition",
+          "value_md_eur": 7.467
+        },
+        {
+          "code": "GF0804",
+          "libelle_officiel": "08.4 - Culte et autres services communautaires",
+          "value_md_eur": 0.729
+        },
+        {
+          "code": "GF0805",
+          "libelle_officiel": "08.5 - R-D dans le domaine des loisirs, de la culture et du culte",
+          "value_md_eur": 0.0
+        },
+        {
+          "code": "GF0806",
+          "libelle_officiel": "08.6 - Loisirs, culture et culte n.c.a.",
+          "value_md_eur": 0.309
+        }
+      ]
+    },
+    {
+      "code": "GF09",
+      "cofog": "09",
+      "libelle_officiel": "09 - Enseignement",
+      "libelle_simple": "Enseignement",
+      "value_md_eur": 149.583,
+      "sous_fonctions": [
+        {
+          "code": "GF0901",
+          "libelle_officiel": "09.1 - Enseignement préélémentaire et primaire",
+          "value_md_eur": 42.848
+        },
+        {
+          "code": "GF0902",
+          "libelle_officiel": "09.2 - Enseignement secondaire",
+          "value_md_eur": 62.818
+        },
+        {
+          "code": "GF0903",
+          "libelle_officiel": "09.3 - Enseignement postsecondaire non supérieur",
+          "value_md_eur": 1.04
+        },
+        {
+          "code": "GF0904",
+          "libelle_officiel": "09.4 - Enseignement supérieur",
+          "value_md_eur": 12.934
+        },
+        {
+          "code": "GF0905",
+          "libelle_officiel": "09.5 - Enseignement non défini par niveau",
+          "value_md_eur": 8.519
+        },
+        {
+          "code": "GF0906",
+          "libelle_officiel": "09.6 - Services annexes à l'enseignement",
+          "value_md_eur": 20.848
+        },
+        {
+          "code": "GF0907",
+          "libelle_officiel": "09.7 - R-D dans le domaine de l'enseignement",
+          "value_md_eur": 0.0
+        },
+        {
+          "code": "GF0908",
+          "libelle_officiel": "09.8 - Enseignement n.c.a.",
+          "value_md_eur": 0.576
+        }
+      ]
+    },
+    {
+      "code": "GF10",
+      "cofog": "10",
+      "libelle_officiel": "10 - Protection sociale",
+      "libelle_simple": "Protection sociale",
+      "value_md_eur": 714.999,
+      "sous_fonctions": [
+        {
+          "code": "GF1001",
+          "libelle_officiel": "10.1 - Maladie et invalidité",
+          "value_md_eur": 90.731
+        },
+        {
+          "code": "GF1002",
+          "libelle_officiel": "10.2 - Vieillesse",
+          "value_md_eur": 405.893
+        },
+        {
+          "code": "GF1003",
+          "libelle_officiel": "10.3 - Survivants",
+          "value_md_eur": 41.49
+        },
+        {
+          "code": "GF1004",
+          "libelle_officiel": "10.4 - Famille et enfants",
+          "value_md_eur": 67.543
+        },
+        {
+          "code": "GF1005",
+          "libelle_officiel": "10.5 - Chômage",
+          "value_md_eur": 48.091
+        },
+        {
+          "code": "GF1006",
+          "libelle_officiel": "10.6 - Logement",
+          "value_md_eur": 21.444
+        },
+        {
+          "code": "GF1007",
+          "libelle_officiel": "10.7 - Exclusion sociale n.c.a.",
+          "value_md_eur": 36.029
+        },
+        {
+          "code": "GF1008",
+          "libelle_officiel": "10.8 - R-D dans le domaine de la protection sociale",
+          "value_md_eur": 0.0
+        },
+        {
+          "code": "GF1009",
+          "libelle_officiel": "10.9 - Protection sociale n.c.a.",
+          "value_md_eur": 3.781
+        }
+      ]
+    }
+  ],
+  "pib": {
+    "depenses_pourcent_pib": 57.3,
+    "source": {
+      "titre": "Le compte des administrations publiques en 2025 (Insee Première n° 2106)",
+      "publication_date": "2026-05-29",
+      "url": "https://www.insee.fr/fr/statistiques/8997691",
+      "file_url": "https://www.insee.fr/fr/statistiques/fichier/8997691/ip2106.xlsx",
+      "feuille": "Figure 2",
+      "file_sha256": "4a42854010a756c6900606ca3ccfe309bbdf4cec1e7a2b23091bbc04870abd86"
+    },
+    "raw_check": {
+      "champ": "pib.depenses_pourcent_pib",
+      "valeur_du_site": 57.3,
+      "valeur_du_fichier": 57.3,
+      "concorde": true
+    },
+    "note": "Part publiée par l'INSEE (comptes nationaux, base 2020). Le PIB n'est pas dans le tableau 3.301."
+  },
+  "calculs": {
+    "sur_1000_eur": {
+      "formule": "montant de la ligne ÷ total des dépenses × 1 000, arrondi à l'euro",
+      "note": "Regroupements faits par le site à partir des codes du fichier (codes_ajoutes − codes_retires). Les arrondis à l'euro font que la somme des lignes peut différer de 1 000 € de un ou deux euros.",
+      "somme_des_lignes_arrondies": 999,
+      "lignes": [
+        {
+          "id": "retraites",
+          "libelle": "Vieillesse et survivants (surtout les retraites)",
+          "codes_ajoutes": [
+            "GF1002",
+            "GF1003"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 447.383,
+          "sur_1000_eur": 261,
+          "part_pourcent": 26.1
+        },
+        {
+          "id": "sante",
+          "libelle": "Santé (hôpitaux, soins, médicaments)",
+          "codes_ajoutes": [
+            "GF07"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 267.609,
+          "sur_1000_eur": 156,
+          "part_pourcent": 15.6
+        },
+        {
+          "id": "autres-aides-sociales",
+          "libelle": "Autres aides sociales (famille, chômage, invalidité, logement, insertion)",
+          "codes_ajoutes": [
+            "GF10"
+          ],
+          "codes_retires": [
+            "GF1002",
+            "GF1003"
+          ],
+          "value_md_eur": 267.616,
+          "sur_1000_eur": 156,
+          "part_pourcent": 15.6
+        },
+        {
+          "id": "affaires-economiques",
+          "libelle": "Affaires économiques (transports, emploi, énergie, agriculture…)",
+          "codes_ajoutes": [
+            "GF04"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 168.806,
+          "sur_1000_eur": 98,
+          "part_pourcent": 9.8
+        },
+        {
+          "id": "enseignement",
+          "libelle": "Enseignement",
+          "codes_ajoutes": [
+            "GF09"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 149.583,
+          "sur_1000_eur": 87,
+          "part_pourcent": 8.7
+        },
+        {
+          "id": "services-generaux",
+          "libelle": "Fonctionnement général des administrations et recherche",
+          "codes_ajoutes": [
+            "GF01"
+          ],
+          "codes_retires": [
+            "GF0107"
+          ],
+          "value_md_eur": 122.902,
+          "sur_1000_eur": 72,
+          "part_pourcent": 7.2
+        },
+        {
+          "id": "interets-dette",
+          "libelle": "Intérêts de la dette publique",
+          "codes_ajoutes": [
+            "GF0107"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 65.076,
+          "sur_1000_eur": 38,
+          "part_pourcent": 3.8
+        },
+        {
+          "id": "defense",
+          "libelle": "Défense",
+          "codes_ajoutes": [
+            "GF02"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 56.659,
+          "sur_1000_eur": 33,
+          "part_pourcent": 3.3
+        },
+        {
+          "id": "ordre-securite",
+          "libelle": "Police, justice, pompiers et prisons",
+          "codes_ajoutes": [
+            "GF03"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 53.124,
+          "sur_1000_eur": 31,
+          "part_pourcent": 3.1
+        },
+        {
+          "id": "loisirs-culture",
+          "libelle": "Sports, loisirs et culture",
+          "codes_ajoutes": [
+            "GF08"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 43.577,
+          "sur_1000_eur": 25,
+          "part_pourcent": 2.5
+        },
+        {
+          "id": "logement",
+          "libelle": "Logement et équipements collectifs",
+          "codes_ajoutes": [
+            "GF06"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 42.368,
+          "sur_1000_eur": 25,
+          "part_pourcent": 2.5
+        },
+        {
+          "id": "environnement",
+          "libelle": "Protection de l’environnement",
+          "codes_ajoutes": [
+            "GF05"
+          ],
+          "codes_retires": [],
+          "value_md_eur": 29.409,
+          "sur_1000_eur": 17,
+          "part_pourcent": 1.7
+        }
+      ]
+    }
+  },
+  "caveats": [
+    "Dépense consolidée de toutes les administrations publiques : les sommes versées d'une administration à une autre ne sont pas comptées deux fois. Le total n'est donc pas la somme des budgets de l'État, des collectivités et de la sécurité sociale.",
+    "Comptabilité nationale : ce n'est pas le budget de l'État voté par le Parlement, ni les comptes d'une collectivité.",
+    "Euros courants : pas de correction de l'inflation.",
+    "« Sur 1 000 € » répartit la dépense, pas un impôt : aucun impôt n'est affecté à une fonction particulière.",
+    "La classification par fonction décrit le but de la dépense, pas son efficacité.",
+    "Opérations concernant la dette publique (01.7) : intérêts et frais d'emprunt ; le remboursement du capital emprunté n'est pas une dépense en comptabilité nationale."
+  ]
+}

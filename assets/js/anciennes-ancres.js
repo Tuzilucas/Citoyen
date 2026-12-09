@@ -13,8 +13,8 @@
       // Définitions du glossaire (une ancre par terme).
       "annuite-de-la-dette", "autofinancement", "budget-annexe", "budget-principal",
       "capacite-d-autofinancement-caf", "capacite-de-desendettement", "charges-depenses-de-fonctionnement",
-      "charges-financieres", "compte-administratif-compte-financier-unique", "comptes-consolides",
-      "credits-votes", "deficit-public", "depenses-d-equipement", "depenses-d-investissement", "dette-brute",
+      "charges-financieres", "classification-des-fonctions-cofog", "compte-administratif-compte-financier-unique", "comptes-consolides",
+      "credits-votes", "deficit-public", "depense-publique", "depenses-d-equipement", "depenses-d-investissement", "dette-brute",
       "dette-nette", "dette-publique-au-sens-de-maastricht", "dotation-globale-de-fonctionnement-dgf",
       "encours-de-dette", "epargne-brute", "epargne-de-gestion", "epargne-nette",
       "etablissement-public-de-cooperation-intercommunale-epci", "excedent", "exercice-budgetaire",

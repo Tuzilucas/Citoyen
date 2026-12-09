@@ -22,6 +22,7 @@
     "/Citoyen/commune.html",
     "/Citoyen/taxe-fonciere.html",
     "/Citoyen/dette.html",
+    "/Citoyen/depenses-publiques.html",
     "/Citoyen/verifier.html",
     "/Citoyen/en-savoir-plus.html",
     "/Citoyen/a-propos.html"

@@ -131,6 +131,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `entities/communes/974.json` | Données JSON<!--a--> |
 | `entities/communes/976.json` | Données JSON<!--a--> |
 | `indicators/` | Indicateurs nationaux sourcés (dette publique et sa composition, revalorisation des valeurs locatives). |
+| `indicators/depenses-publiques-fonctions-2025.json` | Dépenses des administrations publiques par fonction (COFOG) en 2025, d’après le tableau 3.301 de l’INSEE : valeurs en Md€, calculs « sur 1 000 € », empreintes et rapprochement (80/80). |
 | `indicators/dette-publique-composition-2026-T2.json` | Composition de la dette publique au T2 2026 par sous-secteur (INSEE), avec la preuve du rapprochement avec le fichier de données complémentaires. |
 | `indicators/dette-publique-france.json` | Dette publique trimestrielle au sens de Maastricht (INSEE, 12 trimestres), rapprochée du XLSX officiel. |
 | `indicators/revalorisation-valeurs-locatives.json` | Revalorisation forfaitaire nationale des valeurs locatives (CGI, art. 1518 bis), 2023 à 2026, avec citation, URL officielle, empreinte et date de consultation ; copiée dans `citoyen-lib.js` (`REVALORISATION`). |
