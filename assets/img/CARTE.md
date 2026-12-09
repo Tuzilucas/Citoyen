@@ -18,5 +18,9 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 | `illustration-hero.svg` | Illustration d’accueil : ville, document et graphique de données |
 | `illustration-verification.svg` | Illustration « vérifier un chiffre » (loupe et validation) |
 | `logo-information-citoyenne.svg` | Signe du site : loupe sur une pièce en euro (vérifier l’argent public), sur carré indigo (logo et favicon) |
+| `photo-accueil-place-mairie.webp` | Photo de l’accueil : place de Roussillon (decar66, CC BY 2.0, recadrée). |
+| `photo-commune-toits.webp` | Photo de la carte « Votre commune » : toits de Bonnieux (Miguel Virkkunen Carvalho, CC BY 2.0, recadrée). |
+| `photo-france-euros.webp` | Photo de la carte « France » : pièces en euros (Images_of_Money, CC BY 2.0, recadrée). |
+| `photo-taxe-fonciere-bureau.webp` | Photo de la carte « Ma taxe foncière » : bureau, calculatrice et papiers (Phil Gradwell, CC BY 2.0, recadrée). |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

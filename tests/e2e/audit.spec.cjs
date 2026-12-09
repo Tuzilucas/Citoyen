@@ -17,7 +17,7 @@ let BASE = process.argv[2] || "";
 
 // Serveur statique minimal (aucune dépendance) si aucune URL n'est fournie.
 function startServer() {
-  const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+  const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg" };
   const server = http.createServer((req, res) => {
     // Comme GitHub Pages : le site est aussi servi sous /Citoyen/, et une adresse inconnue reçoit 404.html (code 404).
     const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/Citoyen\//, "/");

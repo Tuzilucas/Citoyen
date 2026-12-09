@@ -11,19 +11,35 @@ const pages = Object.fromEntries(PAGES.map((f) => [f, fs.readFileSync(path.join(
 const html = pages["index.html"];
 const css = fs.readFileSync(path.join(root, "assets/css/app.css"), "utf8");
 
-test("les illustrations éditoriales locales sont présentes et référencées", () => {
-  const expected = [
-    "assets/img/illustration-hero.svg",
-    "assets/img/illustration-commune.svg",
-    "assets/img/illustration-france.svg",
-    "assets/img/illustration-verification.svg"
-  ];
-  for (const relative of expected) {
+const PHOTOS = [
+  "assets/img/photo-accueil-place-mairie.webp",
+  "assets/img/photo-commune-toits.webp",
+  "assets/img/photo-taxe-fonciere-bureau.webp",
+  "assets/img/photo-france-euros.webp"
+];
+
+test("les photos de l'accueil sont locales, en WebP, intégrées et créditées (auteur, source, licence)", () => {
+  const credits = pages["a-propos.html"];
+  for (const relative of PHOTOS) {
     const absolute = path.join(root, relative);
     assert.ok(fs.existsSync(absolute), relative + " existe");
-    assert.match(fs.readFileSync(absolute, "utf8"), /^<svg\s/i, relative + " est un SVG");
-    assert.ok(html.includes(relative), relative + " est intégré dans la page");
+    const octets = fs.readFileSync(absolute);
+    assert.equal(octets.subarray(0, 4).toString("ascii"), "RIFF", relative + " est un fichier RIFF");
+    assert.equal(octets.subarray(8, 12).toString("ascii"), "WEBP", relative + " est un WebP");
+    assert.ok(octets.length < 160 * 1024, relative + " pèse moins de 160 Ko");
+    assert.ok(html.includes(relative), relative + " est intégrée dans la page");
   }
+  // Licence CC BY : chaque photo affichée porte son crédit (lien vers l'original et vers la licence),
+  // repris dans la page « À propos ».
+  const creditsAccueil = [...html.matchAll(/class="photo-credit">([\s\S]*?\.)<\/(?:span|p)>/g)].map((m) => m[1]);
+  assert.equal(creditsAccueil.length, PHOTOS.length, "un crédit par photo");
+  for (const c of creditsAccueil) {
+    assert.match(c, /href="https:\/\/www\.flickr\.com\/photos\/[^"]+\/\d+"/, "lien vers la photo d'origine");
+    assert.match(c, /href="https:\/\/creativecommons\.org\/licenses\/by\/2\.0\/deed\.fr"/, "lien vers la licence");
+    const original = c.match(/href="(https:\/\/www\.flickr\.com[^"]+)"/)[1];
+    assert.ok(credits.includes(original), "crédit repris dans « À propos » : " + original);
+  }
+  assert.match(credits, /id="credits-photos"/);
   assert.match(html, /class="hero-visual"/);
 });
 
@@ -33,7 +49,7 @@ test("les images secondaires sont différées et les images décoratives sont ac
   for (const tag of tags) {
     assert.match(tag, /\balt=/, "chaque image possède un attribut alt");
   }
-  for (const relative of ["illustration-commune.svg", "illustration-france.svg", "illustration-verification.svg"]) {
+  for (const relative of PHOTOS.slice(1)) {
     const tag = tags.find((item) => item.includes(relative));
     assert.ok(tag, relative + " est référencée");
     assert.match(tag, /loading="lazy"/, relative + " est chargée en différé");

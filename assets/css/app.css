@@ -2458,3 +2458,15 @@ button:disabled,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Crédit des photos sous licence libre (auteur, source, licence), discret sous l’image. */
+.photo-credit {
+  display: block;
+  margin: .15rem 0 0;
+  color: var(--color-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+.hero-visual .photo-credit {
+  margin-top: .3rem;
+}
