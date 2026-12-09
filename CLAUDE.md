@@ -8,7 +8,9 @@ Depuis le 23 octobre 2026, ce dépôt public est le dépôt vivant du projet ; l
 ## Règles non négociables
 - Ne jamais inventer chiffres, sources, URL, licences, dates ou données.
 - Une donnée absente n'est jamais remplacée par zéro.
-- Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source.
+- Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source. Exception décidée par Lucas
+  le 09/12/2026 : les données lues en direct depuis une source officielle fiable (OFGL, DGFiP, INSEE) sont considérées
+  comme fiables et s'affichent sans contrôle manuel de chaque commune, avec leur source, leur date et leurs limites.
 - Préserver les fichiers bruts et les libellés officiels. Séparer brut, normalisé et calculé.
 - Chaque indicateur doit exposer période, périmètre, unité, statut, source, formule, limites et date de vérification.
 - Aucun score politique, classement de collectivités, accusation ou conclusion de qualité de gestion.

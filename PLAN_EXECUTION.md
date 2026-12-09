@@ -28,6 +28,17 @@ les constats les plus lourds (fonds de roulement, date de relecture de la dette,
   est en tension avec l'affichage en direct de 34 875 communes. Ce n'est pas un défaut technique mais une décision à
   écrire noir sur blanc.
 
+## Décisions de Lucas (09/12/2026)
+
+1. Affichage en direct : les données des sources officielles fiables sont considérées comme fiables ; pas de contrôle
+   manuel commune par commune. Règle de `CLAUDE.md` complétée en ce sens. Le P1 n° 1 est réglé.
+2. Contact : réutiliser `france.2027.contact@gmail.com` (phase F).
+3. Mesure d'audience : GoatCounter, sans cookie, comme Pièces à l'appui (phase E).
+4. Search Console : plus tard ; le fichier de vérification sera fourni par Lucas.
+5. Sentinelle : accord pour un workflow mensuel qui ouvre une issue en cas de changement (phase B3).
+
+Les phases restent à lancer sur demande de Lucas.
+
 ## Phases proposées
 
 | Phase | Contenu | Effort | Pré-requis Lucas |
