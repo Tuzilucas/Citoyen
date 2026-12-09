@@ -16,6 +16,7 @@ Scripts d'outillage : vérification, construction, publication, maintenance.<!--
 
 | Fichier | Description |
 |---|---|
+| `apercus.mjs` | Génère les images d’aperçu des réseaux sociaux (PNG 1200 × 630, une par page) avec Playwright : `node scripts/apercus.mjs` |
 | `carte.mjs` | carte.mjs — une carte (CARTE.md) dans chaque dossier d'un dépôt : rôle du dossier, sous-dossiers, fichiers, chacun avec une ligne de description, et des liens…<!--a--> |
 | `sentinelle.mjs` | Sentinelle des sources : signale les nouvelles publications (XLSX INSEE de la dette, jeux OFGL et DGFiP, millésime du COG) par rapport à l'état de référence da…<!--a--> |
 

@@ -1,0 +1,3649 @@
+{
+ "description": "Résultats de la recherche de secours calculés le 09/12/2026 avec l’ancien index unique data/entities/recherche.json (1,4 Mo), avant son découpage : la recherche découpée doit donner les mêmes.",
+ "cas": [
+  {
+   "requete": "Fameck",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Fameck",
+     "code": "57206",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "fameck",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Fameck",
+     "code": "57206",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "FAMECK",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Fameck",
+     "code": "57206",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Saint-Denis",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Saint-Denis",
+     "code": "11339",
+     "codeDepartement": "11",
+     "codesPostaux": [
+      "11310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "30247",
+     "codeDepartement": "30",
+     "codesPostaux": [
+      "30500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "93066",
+     "codeDepartement": "93",
+     "codesPostaux": [
+      "93200",
+      "93210",
+      "93380"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "97411",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97400",
+      "97417",
+      "97490"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-Catus",
+     "code": "46264",
+     "codeDepartement": "46",
+     "codesPostaux": [
+      "46150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-Combarnazat",
+     "code": "63333",
+     "codeDepartement": "63",
+     "codesPostaux": [
+      "63310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Aclon",
+     "code": "76572",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Anjou",
+     "code": "53210",
+     "codeDepartement": "53",
+     "codesPostaux": [
+      "53290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Augerons",
+     "code": "27530",
+     "codeDepartement": "27",
+     "codesPostaux": [
+      "27390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Oléron",
+     "code": "17323",
+     "codeDepartement": "17",
+     "codesPostaux": [
+      "17650"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "saint denis",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Saint-Denis",
+     "code": "11339",
+     "codeDepartement": "11",
+     "codesPostaux": [
+      "11310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "30247",
+     "codeDepartement": "30",
+     "codesPostaux": [
+      "30500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "93066",
+     "codeDepartement": "93",
+     "codesPostaux": [
+      "93200",
+      "93210",
+      "93380"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis",
+     "code": "97411",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97400",
+      "97417",
+      "97490"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-Catus",
+     "code": "46264",
+     "codeDepartement": "46",
+     "codesPostaux": [
+      "46150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-Combarnazat",
+     "code": "63333",
+     "codeDepartement": "63",
+     "codesPostaux": [
+      "63310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Aclon",
+     "code": "76572",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Anjou",
+     "code": "53210",
+     "codeDepartement": "53",
+     "codesPostaux": [
+      "53290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Augerons",
+     "code": "27530",
+     "codeDepartement": "27",
+     "codesPostaux": [
+      "27390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Denis-d'Oléron",
+     "code": "17323",
+     "codeDepartement": "17",
+     "codesPostaux": [
+      "17650"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Évry",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Évry",
+     "code": "89162",
+     "codeDepartement": "89",
+     "codesPostaux": [
+      "89140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évry-Courcouronnes",
+     "code": "91228",
+     "codeDepartement": "91",
+     "codesPostaux": [
+      "91000",
+      "91080"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évry-Grégy-sur-Yerre",
+     "code": "77175",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77166"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry",
+     "code": "01103",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-Cossigny",
+     "code": "77114",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77173"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-en-Sereine",
+     "code": "77115",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77710"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-sous-le-Bignon",
+     "code": "45094",
+     "codeDepartement": "45",
+     "codesPostaux": [
+      "45210"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Gevry",
+     "code": "39252",
+     "codeDepartement": "39",
+     "codesPostaux": [
+      "39100"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sévry",
+     "code": "18251",
+     "codeDepartement": "18",
+     "codesPostaux": [
+      "18140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "evry",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Évry",
+     "code": "89162",
+     "codeDepartement": "89",
+     "codesPostaux": [
+      "89140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évry-Courcouronnes",
+     "code": "91228",
+     "codeDepartement": "91",
+     "codesPostaux": [
+      "91000",
+      "91080"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évry-Grégy-sur-Yerre",
+     "code": "77175",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77166"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry",
+     "code": "01103",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-Cossigny",
+     "code": "77114",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77173"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-en-Sereine",
+     "code": "77115",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77710"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chevry-sous-le-Bignon",
+     "code": "45094",
+     "codeDepartement": "45",
+     "codesPostaux": [
+      "45210"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Gevry",
+     "code": "39252",
+     "codeDepartement": "39",
+     "codesPostaux": [
+      "39100"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sévry",
+     "code": "18251",
+     "codeDepartement": "18",
+     "codesPostaux": [
+      "18140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Ève",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Ève",
+     "code": "60226",
+     "codeDepartement": "60",
+     "codesPostaux": [
+      "60330"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évecquemont",
+     "code": "78227",
+     "codeDepartement": "78",
+     "codesPostaux": [
+      "78740"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évellys",
+     "code": "56144",
+     "codeDepartement": "56",
+     "codesPostaux": [
+      "56500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évenos",
+     "code": "83053",
+     "codeDepartement": "83",
+     "codesPostaux": [
+      "83330"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évergnicourt",
+     "code": "02299",
+     "codeDepartement": "02",
+     "codesPostaux": [
+      "02190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Everly",
+     "code": "77174",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77157"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Évette-Salbert",
+     "code": "90042",
+     "codeDepartement": "90",
+     "codesPostaux": [
+      "90350"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Éveux",
+     "code": "69083",
+     "codeDepartement": "69",
+     "codesPostaux": [
+      "69210"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ablainzevelle",
+     "code": "62002",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62116"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-en-Pévèle",
+     "code": "59004",
+     "codeDepartement": "59",
+     "codesPostaux": [
+      "59310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Metz",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Metz",
+     "code": "57463",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57000",
+      "57050",
+      "57070"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metz-en-Couture",
+     "code": "62572",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62124"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metz-le-Comte",
+     "code": "58165",
+     "codeDepartement": "58",
+     "codesPostaux": [
+      "58190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metz-Robert",
+     "code": "10241",
+     "codeDepartement": "10",
+     "codesPostaux": [
+      "10210"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metzeral",
+     "code": "68204",
+     "codeDepartement": "68",
+     "codesPostaux": [
+      "68380"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metzeresche",
+     "code": "57464",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57920"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metzervisse",
+     "code": "57465",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57940"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Metzing",
+     "code": "57466",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57980"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aubrometz",
+     "code": "62047",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aumetz",
+     "code": "57041",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57710"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Lyon",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Lyon",
+     "code": "69123",
+     "codeDepartement": "69",
+     "codesPostaux": [
+      "69001",
+      "69002",
+      "69003",
+      "69004",
+      "69005",
+      "69006",
+      "69007",
+      "69008",
+      "69009"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Lyons-la-Forêt",
+     "code": "27377",
+     "codeDepartement": "27",
+     "codesPostaux": [
+      "27480"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Beauficel-en-Lyons",
+     "code": "27048",
+     "codeDepartement": "27",
+     "codesPostaux": [
+      "27480"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Beauvoir-en-Lyons",
+     "code": "76067",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76220"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chazelles-sur-Lyon",
+     "code": "42059",
+     "codeDepartement": "42",
+     "codesPostaux": [
+      "42140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Cognat-Lyonne",
+     "code": "03080",
+     "codeDepartement": "03",
+     "codesPostaux": [
+      "03110"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Foy-lès-Lyon",
+     "code": "69202",
+     "codeDepartement": "69",
+     "codesPostaux": [
+      "69110"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Paris",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Paris",
+     "code": "75056",
+     "codeDepartement": "75",
+     "codesPostaux": [
+      "75001",
+      "75002",
+      "75003",
+      "75004",
+      "75005",
+      "75006",
+      "75007",
+      "75008",
+      "75009",
+      "75010",
+      "75011",
+      "75012",
+      "75013",
+      "75014",
+      "75015",
+      "75016",
+      "75017",
+      "75018",
+      "75019",
+      "75020",
+      "75116"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Paris-l'Hôpital",
+     "code": "71343",
+     "codeDepartement": "71",
+     "codesPostaux": [
+      "71150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Parisot",
+     "code": "81202",
+     "codeDepartement": "81",
+     "codesPostaux": [
+      "81310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Parisot",
+     "code": "82137",
+     "codeDepartement": "82",
+     "codesPostaux": [
+      "82160"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Cormeilles-en-Parisis",
+     "code": "95176",
+     "codeDepartement": "95",
+     "codesPostaux": [
+      "95240"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Damparis",
+     "code": "39189",
+     "codeDepartement": "39",
+     "codesPostaux": [
+      "39500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Fontenay-en-Parisis",
+     "code": "95241",
+     "codeDepartement": "95",
+     "codesPostaux": [
+      "95190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Le Touquet-Paris-Plage",
+     "code": "62826",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62520"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Seyssinet-Pariset",
+     "code": "38485",
+     "codeDepartement": "38",
+     "codesPostaux": [
+      "38170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Villeparisis",
+     "code": "77514",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77270"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Ajaccio",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Ajaccio",
+     "code": "2A004",
+     "codeDepartement": "2A",
+     "codesPostaux": [
+      "20000",
+      "20090",
+      "20167"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "bastia",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Bastia",
+     "code": "2B033",
+     "codeDepartement": "2B",
+     "codesPostaux": [
+      "20200",
+      "20600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Sainte",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Sainte-Adresse",
+     "code": "76552",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agathe",
+     "code": "63310",
+     "codeDepartement": "63",
+     "codesPostaux": [
+      "63120"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agathe-d'Aliermont",
+     "code": "76553",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76660"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agathe-en-Donzy",
+     "code": "42196",
+     "codeDepartement": "42",
+     "codesPostaux": [
+      "42510"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agathe-la-Bouteresse",
+     "code": "42197",
+     "codeDepartement": "42",
+     "codesPostaux": [
+      "42130"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agnès",
+     "code": "06113",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Agnès",
+     "code": "38350",
+     "codeDepartement": "38",
+     "codesPostaux": [
+      "38190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Anastasie",
+     "code": "15171",
+     "codeDepartement": "15",
+     "codesPostaux": [
+      "15170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Anastasie",
+     "code": "30228",
+     "codeDepartement": "30",
+     "codesPostaux": [
+      "30190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Sainte-Anastasie-sur-Issole",
+     "code": "83111",
+     "codeDepartement": "83",
+     "codesPostaux": [
+      "83136"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "ville",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Ville",
+     "code": "60676",
+     "codeDepartement": "60",
+     "codesPostaux": [
+      "60400"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Villé",
+     "code": "67507",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67220"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-au-Montois",
+     "code": "54568",
+     "codeDepartement": "54",
+     "codesPostaux": [
+      "54620"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-au-Val",
+     "code": "54569",
+     "codeDepartement": "54",
+     "codesPostaux": [
+      "54380"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-aux-Bois",
+     "code": "10411",
+     "codeDepartement": "10",
+     "codesPostaux": [
+      "10500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-d'Avray",
+     "code": "92077",
+     "codeDepartement": "92",
+     "codesPostaux": [
+      "92410"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-devant-Belrain",
+     "code": "55555",
+     "codeDepartement": "55",
+     "codesPostaux": [
+      "55260"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-devant-Chaumont",
+     "code": "55556",
+     "codeDepartement": "55",
+     "codesPostaux": [
+      "55150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-di-Paraso",
+     "code": "2B352",
+     "codeDepartement": "2B",
+     "codesPostaux": [
+      "20279"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ville-di-Pietrabugno",
+     "code": "2B353",
+     "codeDepartement": "2B",
+     "codesPostaux": [
+      "20200"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Aix",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Aix",
+     "code": "19002",
+     "codeDepartement": "19",
+     "codesPostaux": [
+      "19200"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-en-Ergny",
+     "code": "62017",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62650"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-en-Issart",
+     "code": "62018",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-en-Pévèle",
+     "code": "59004",
+     "codeDepartement": "59",
+     "codesPostaux": [
+      "59310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-en-Provence",
+     "code": "13001",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13080",
+      "13090",
+      "13100",
+      "13290",
+      "13540"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-la-Fayette",
+     "code": "63002",
+     "codeDepartement": "63",
+     "codesPostaux": [
+      "63980"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-les-Bains",
+     "code": "73008",
+     "codeDepartement": "73",
+     "codesPostaux": [
+      "73100"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-Noulette",
+     "code": "62019",
+     "codeDepartement": "62",
+     "codesPostaux": [
+      "62160"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aix-Villemaur-Pâlis",
+     "code": "10003",
+     "codeDepartement": "10",
+     "codesPostaux": [
+      "10160",
+      "10190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aixe-sur-Vienne",
+     "code": "87001",
+     "codeDepartement": "87",
+     "codesPostaux": [
+      "87700"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "les",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Les Ableuvenettes",
+     "code": "88001",
+     "codeDepartement": "88",
+     "codesPostaux": [
+      "88270"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Abrets en Dauphiné",
+     "code": "38001",
+     "codeDepartement": "38",
+     "codesPostaux": [
+      "38490"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Abymes",
+     "code": "97101",
+     "codeDepartement": "971",
+     "codesPostaux": [
+      "97139",
+      "97142"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Achards",
+     "code": "85152",
+     "codeDepartement": "85",
+     "codesPostaux": [
+      "85150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Adjots",
+     "code": "16002",
+     "codeDepartement": "16",
+     "codesPostaux": [
+      "16700"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Adrets",
+     "code": "38002",
+     "codeDepartement": "38",
+     "codesPostaux": [
+      "38190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Adrets-de-l'Estérel",
+     "code": "83001",
+     "codeDepartement": "83",
+     "codesPostaux": [
+      "83600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Ageux",
+     "code": "60006",
+     "codeDepartement": "60",
+     "codesPostaux": [
+      "60700"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Aires",
+     "code": "34008",
+     "codeDepartement": "34",
+     "codesPostaux": [
+      "34600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Les Aix-d'Angillon",
+     "code": "18003",
+     "codeDepartement": "18",
+     "codesPostaux": [
+      "18220"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "y",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Y",
+     "code": "80829",
+     "codeDepartement": "80",
+     "codesPostaux": [
+      "80190"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yainville",
+     "code": "76750",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76480"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ychoux",
+     "code": "40332",
+     "codeDepartement": "40",
+     "codesPostaux": [
+      "40160"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ydes",
+     "code": "15265",
+     "codeDepartement": "15",
+     "codesPostaux": [
+      "15210"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yébleron",
+     "code": "76751",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76640"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yèbles",
+     "code": "77534",
+     "codeDepartement": "77",
+     "codesPostaux": [
+      "77390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yenne",
+     "code": "73330",
+     "codeDepartement": "73",
+     "codesPostaux": [
+      "73170"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yermenonville",
+     "code": "28423",
+     "codeDepartement": "28",
+     "codesPostaux": [
+      "28130"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yerres",
+     "code": "91691",
+     "codeDepartement": "91",
+     "codesPostaux": [
+      "91330"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Yerville",
+     "code": "76752",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76760"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Oô",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Oô",
+     "code": "31404",
+     "codeDepartement": "31",
+     "codesPostaux": [
+      "31110"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Oost-Cappel",
+     "code": "59448",
+     "codeDepartement": "59",
+     "codesPostaux": [
+      "59122"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boô-Silhen",
+     "code": "65098",
+     "codeDepartement": "65",
+     "codesPostaux": [
+      "65400"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boofzheim",
+     "code": "67055",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boos",
+     "code": "76116",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76520"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Bootzheim",
+     "code": "67056",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Breuvery-sur-Coole",
+     "code": "51087",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51240"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Broons",
+     "code": "22020",
+     "codeDepartement": "22",
+     "codesPostaux": [
+      "22250"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Caubios-Loos",
+     "code": "64183",
+     "codeDepartement": "64",
+     "codesPostaux": [
+      "64230"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chooz",
+     "code": "08122",
+     "codeDepartement": "08",
+     "codesPostaux": [
+      "08600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "oo",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Oô",
+     "code": "31404",
+     "codeDepartement": "31",
+     "codesPostaux": [
+      "31110"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Oost-Cappel",
+     "code": "59448",
+     "codeDepartement": "59",
+     "codesPostaux": [
+      "59122"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boô-Silhen",
+     "code": "65098",
+     "codeDepartement": "65",
+     "codesPostaux": [
+      "65400"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boofzheim",
+     "code": "67055",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Boos",
+     "code": "76116",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76520"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Bootzheim",
+     "code": "67056",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67390"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Breuvery-sur-Coole",
+     "code": "51087",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51240"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Broons",
+     "code": "22020",
+     "codeDepartement": "22",
+     "codesPostaux": [
+      "22250"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Caubios-Loos",
+     "code": "64183",
+     "codeDepartement": "64",
+     "codesPostaux": [
+      "64230"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Chooz",
+     "code": "08122",
+     "codeDepartement": "08",
+     "codesPostaux": [
+      "08600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "L’Abergement",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "L'Abergement-Clémenciat",
+     "code": "01001",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-de-Cuisery",
+     "code": "71001",
+     "codeDepartement": "71",
+     "codesPostaux": [
+      "71290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-de-Varey",
+     "code": "01002",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01640"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-Sainte-Colombe",
+     "code": "71002",
+     "codeDepartement": "71",
+     "codesPostaux": [
+      "71370"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "L'Abergement",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "L'Abergement-Clémenciat",
+     "code": "01001",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-de-Cuisery",
+     "code": "71001",
+     "codeDepartement": "71",
+     "codesPostaux": [
+      "71290"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-de-Varey",
+     "code": "01002",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01640"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "L'Abergement-Sainte-Colombe",
+     "code": "71002",
+     "codeDepartement": "71",
+     "codesPostaux": [
+      "71370"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Saint-Pierre",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Saint-Pierre",
+     "code": "04194",
+     "codeDepartement": "04",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "15206",
+     "codeDepartement": "15",
+     "codesPostaux": [
+      "15350"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "31511",
+     "codeDepartement": "31",
+     "codesPostaux": [
+      "31590"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "39494",
+     "codeDepartement": "39",
+     "codesPostaux": [
+      "39150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "51509",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51510"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "67429",
+     "codeDepartement": "67",
+     "codesPostaux": [
+      "67140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "97225",
+     "codeDepartement": "972",
+     "codesPostaux": [
+      "97250"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "97416",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97410",
+      "97432"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre-à-Arnes",
+     "code": "08393",
+     "codeDepartement": "08",
+     "codesPostaux": [
+      "08310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre-Aigle",
+     "code": "02687",
+     "codeDepartement": "02",
+     "codesPostaux": [
+      "02600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Le Tampon",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Le Tampon",
+     "code": "97422",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97418",
+      "97430"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Mamoudzou",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Mamoudzou",
+     "code": "97611",
+     "codeDepartement": "976",
+     "codesPostaux": [
+      "97600",
+      "97605"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Cayenne",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Cayenne",
+     "code": "97302",
+     "codeDepartement": "973",
+     "codesPostaux": [
+      "97300"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "xyzabc",
+   "type": "name",
+   "resultat": []
+  },
+  {
+   "requete": "Châlons",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Châlons-du-Maine",
+     "code": "53049",
+     "codeDepartement": "53",
+     "codesPostaux": [
+      "53470"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Châlons-en-Champagne",
+     "code": "51108",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51000"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Châlons-sur-Vesle",
+     "code": "51109",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Montchâlons",
+     "code": "02501",
+     "codeDepartement": "02",
+     "codesPostaux": [
+      "02860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "chalons",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Châlons-du-Maine",
+     "code": "53049",
+     "codeDepartement": "53",
+     "codesPostaux": [
+      "53470"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Châlons-en-Champagne",
+     "code": "51108",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51000"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Châlons-sur-Vesle",
+     "code": "51109",
+     "codeDepartement": "51",
+     "codesPostaux": [
+      "51140"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Montchâlons",
+     "code": "02501",
+     "codeDepartement": "02",
+     "codesPostaux": [
+      "02860"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "Moûtiers",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Moutiers",
+     "code": "35200",
+     "codeDepartement": "35",
+     "codesPostaux": [
+      "35130"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers",
+     "code": "54391",
+     "codeDepartement": "54",
+     "codesPostaux": [
+      "54660"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moûtiers",
+     "code": "73181",
+     "codeDepartement": "73",
+     "codesPostaux": [
+      "73600"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-au-Perche",
+     "code": "61300",
+     "codeDepartement": "61",
+     "codesPostaux": [
+      "61110"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-en-Beauce",
+     "code": "28274",
+     "codeDepartement": "28",
+     "codesPostaux": [
+      "28150"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-en-Puisaye",
+     "code": "89273",
+     "codeDepartement": "89",
+     "codesPostaux": [
+      "89520"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-les-Mauxfaits",
+     "code": "85156",
+     "codeDepartement": "85",
+     "codesPostaux": [
+      "85540"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-Saint-Jean",
+     "code": "21446",
+     "codeDepartement": "21",
+     "codesPostaux": [
+      "21500"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Moutiers-sur-le-Lay",
+     "code": "85157",
+     "codeDepartement": "85",
+     "codesPostaux": [
+      "85320"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Eymoutiers",
+     "code": "87064",
+     "codeDepartement": "87",
+     "codesPostaux": [
+      "87120"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "sur-mer",
+   "type": "name",
+   "resultat": [
+    {
+     "nom": "Ancretteville-sur-Mer",
+     "code": "76011",
+     "codeDepartement": "76",
+     "codesPostaux": [
+      "76540"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Ardenay-sur-Mérize",
+     "code": "72007",
+     "codeDepartement": "72",
+     "codesPostaux": [
+      "72370"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Argelès-sur-Mer",
+     "code": "66008",
+     "codeDepartement": "66",
+     "codesPostaux": [
+      "66700"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Aure sur Mer",
+     "code": "14591",
+     "codeDepartement": "14",
+     "codesPostaux": [
+      "14520",
+      "14710"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Banyuls-sur-Mer",
+     "code": "66016",
+     "codeDepartement": "66",
+     "codesPostaux": [
+      "66650"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Batz-sur-Mer",
+     "code": "44010",
+     "codeDepartement": "44",
+     "codesPostaux": [
+      "44740"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Beaulieu-sur-Mer",
+     "code": "06011",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06310"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Beaussais-sur-Mer",
+     "code": "22209",
+     "codeDepartement": "22",
+     "codesPostaux": [
+      "22650"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Beauvoir-sur-Mer",
+     "code": "85018",
+     "codeDepartement": "85",
+     "codesPostaux": [
+      "85230"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    },
+    {
+     "nom": "Benerville-sur-Mer",
+     "code": "14059",
+     "codeDepartement": "14",
+     "codesPostaux": [
+      "14910"
+     ],
+     "matchedBy": [
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "57290",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Hampont",
+     "code": "57290",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57170"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Fameck",
+     "code": "57206",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Serémange-Erzange",
+     "code": "57647",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "75001",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Paris",
+     "code": "75056",
+     "codeDepartement": "75",
+     "codesPostaux": [
+      "75001",
+      "75002",
+      "75003",
+      "75004",
+      "75005",
+      "75006",
+      "75007",
+      "75008",
+      "75009",
+      "75010",
+      "75011",
+      "75012",
+      "75013",
+      "75014",
+      "75015",
+      "75016",
+      "75017",
+      "75018",
+      "75019",
+      "75020",
+      "75116"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "20000",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Ajaccio",
+     "code": "2A004",
+     "codeDepartement": "2A",
+     "codesPostaux": [
+      "20000",
+      "20090",
+      "20167"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "20090",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Ajaccio",
+     "code": "2A004",
+     "codeDepartement": "2A",
+     "codesPostaux": [
+      "20000",
+      "20090",
+      "20167"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "13100",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Saint-Rémy-de-Provence",
+     "code": "13100",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13210"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Aix-en-Provence",
+     "code": "13001",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13080",
+      "13090",
+      "13100",
+      "13290",
+      "13540"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Beaurecueil",
+     "code": "13012",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Antonin-sur-Bayon",
+     "code": "13090",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Marc-Jaumegarde",
+     "code": "13095",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Le Tholonet",
+     "code": "13109",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "97400",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Saint-Denis",
+     "code": "97411",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97400",
+      "97417",
+      "97490"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "01400",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Seillonnaz",
+     "code": "01400",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01470"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "L'Abergement-Clémenciat",
+     "code": "01001",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Chanoz-Châtenay",
+     "code": "01084",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Châtillon-sur-Chalaronne",
+     "code": "01093",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Condeissiat",
+     "code": "01113",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Dompierre-sur-Chalaronne",
+     "code": "01146",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Neuville-les-Dames",
+     "code": "01272",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Romans",
+     "code": "01328",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Georges-sur-Renon",
+     "code": "01356",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Sandrans",
+     "code": "01393",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "42620",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Saint-Pierre-Laval",
+     "code": "03250",
+     "codeDepartement": "03",
+     "codesPostaux": [
+      "42620"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Martin-d'Estréaux",
+     "code": "42257",
+     "codeDepartement": "42",
+     "codesPostaux": [
+      "42620"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "05110",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Puy-Saint-Vincent",
+     "code": "05110",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05290"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Claret",
+     "code": "04058",
+     "codeDepartement": "04",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Curbans",
+     "code": "04066",
+     "codeDepartement": "04",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Barcillonnette",
+     "code": "05013",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Esparron",
+     "code": "05049",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Lardier-et-Valença",
+     "code": "05071",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Monêtier-Allemont",
+     "code": "05078",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "La Saulce",
+     "code": "05162",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Vitrolles",
+     "code": "05184",
+     "codeDepartement": "05",
+     "codesPostaux": [
+      "05110"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "06260",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "La Rochette",
+     "code": "04170",
+     "codeDepartement": "04",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Pierre",
+     "code": "04194",
+     "codeDepartement": "04",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Ascros",
+     "code": "06005",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Auvare",
+     "code": "06008",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "La Croix-sur-Roudoule",
+     "code": "06051",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Lieuche",
+     "code": "06076",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "La Penne",
+     "code": "06093",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Pierlas",
+     "code": "06096",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Puget-Rostang",
+     "code": "06098",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Puget-Théniers",
+     "code": "06099",
+     "codeDepartement": "06",
+     "codesPostaux": [
+      "06260"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "48250",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Laveyrune",
+     "code": "07136",
+     "codeDepartement": "07",
+     "codesPostaux": [
+      "48250"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "La Bastide-Puylaurent",
+     "code": "48021",
+     "codeDepartement": "48",
+     "codesPostaux": [
+      "48250"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Mont Lozère et Goulet",
+     "code": "48027",
+     "codeDepartement": "48",
+     "codesPostaux": [
+      "48170",
+      "48190",
+      "48250"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Luc",
+     "code": "48086",
+     "codeDepartement": "48",
+     "codesPostaux": [
+      "48250"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "43450",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Leyvaux",
+     "code": "15105",
+     "codeDepartement": "15",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Autrac",
+     "code": "43014",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Blesle",
+     "code": "43033",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Espalem",
+     "code": "43088",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Grenier-Montgon",
+     "code": "43103",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Saint-Étienne-sur-Blesle",
+     "code": "43182",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Torsiac",
+     "code": "43247",
+     "codeDepartement": "43",
+     "codesPostaux": [
+      "43450"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "01090",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Châtenay",
+     "code": "01090",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01320"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Francheleins",
+     "code": "01165",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Genouilleux",
+     "code": "01169",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Guéreins",
+     "code": "01183",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Lurcy",
+     "code": "01225",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Montceaux",
+     "code": "01258",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Montmerle-sur-Saône",
+     "code": "01263",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01090"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "01100",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Cheignieu-la-Balme",
+     "code": "01100",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01510"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Apremont",
+     "code": "01011",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Arbent",
+     "code": "01014",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Bellignat",
+     "code": "01031",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Géovreisset",
+     "code": "01171",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Groissiat",
+     "code": "01181",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Martignat",
+     "code": "01237",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    },
+    {
+     "nom": "Oyonnax",
+     "code": "01283",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01100"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "99999",
+   "type": "postal-or-insee",
+   "resultat": []
+  },
+  {
+   "requete": "00000",
+   "type": "postal-or-insee",
+   "resultat": []
+  },
+  {
+   "requete": "2A004",
+   "type": "insee",
+   "resultat": [
+    {
+     "nom": "Ajaccio",
+     "code": "2A004",
+     "codeDepartement": "2A",
+     "codesPostaux": [
+      "20000",
+      "20090",
+      "20167"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "2B033",
+   "type": "insee",
+   "resultat": [
+    {
+     "nom": "Bastia",
+     "code": "2B033",
+     "codeDepartement": "2B",
+     "codesPostaux": [
+      "20200",
+      "20600"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "2a004",
+   "type": "insee",
+   "resultat": [
+    {
+     "nom": "Ajaccio",
+     "code": "2A004",
+     "codeDepartement": "2A",
+     "codesPostaux": [
+      "20000",
+      "20090",
+      "20167"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "57206",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Fameck",
+     "code": "57206",
+     "codeDepartement": "57",
+     "codesPostaux": [
+      "57290"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "97411",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Saint-Denis",
+     "code": "97411",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97400",
+      "97417",
+      "97490"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    },
+    {
+     "nom": "Saint-Paul",
+     "code": "97415",
+     "codeDepartement": "974",
+     "codesPostaux": [
+      "97411",
+      "97422",
+      "97423",
+      "97434",
+      "97435",
+      "97460"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "97608",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Dzaoudzi",
+     "code": "97608",
+     "codeDepartement": "976",
+     "codesPostaux": [
+      "97615"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "75056",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Paris",
+     "code": "75056",
+     "codeDepartement": "75",
+     "codesPostaux": [
+      "75001",
+      "75002",
+      "75003",
+      "75004",
+      "75005",
+      "75006",
+      "75007",
+      "75008",
+      "75009",
+      "75010",
+      "75011",
+      "75012",
+      "75013",
+      "75014",
+      "75015",
+      "75016",
+      "75017",
+      "75018",
+      "75019",
+      "75020",
+      "75116"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "13055",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Marseille",
+     "code": "13055",
+     "codeDepartement": "13",
+     "codesPostaux": [
+      "13001",
+      "13002",
+      "13003",
+      "13004",
+      "13005",
+      "13006",
+      "13007",
+      "13008",
+      "13009",
+      "13010",
+      "13011",
+      "13012",
+      "13013",
+      "13014",
+      "13015",
+      "13016"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "69123",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "Lyon",
+     "code": "69123",
+     "codeDepartement": "69",
+     "codesPostaux": [
+      "69001",
+      "69002",
+      "69003",
+      "69004",
+      "69005",
+      "69006",
+      "69007",
+      "69008",
+      "69009"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "01001",
+   "type": "postal-or-insee",
+   "resultat": [
+    {
+     "nom": "L'Abergement-Clémenciat",
+     "code": "01001",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "requete": "2B999",
+   "type": "insee",
+   "resultat": []
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "la dette de Lyon atteint 1 milliard",
+   "sujet": "commune"
+  },
+  {
+   "phrase": "l’endettement d’Aix-en-Provence est de 2 millions",
+   "sujet": "commune"
+  },
+  {
+   "phrase": "la dette de la France est de 3 000 milliards",
+   "sujet": "dette"
+  },
+  {
+   "phrase": "la dette de Y est de 3 millions",
+   "sujet": "dette"
+  },
+  {
+   "phrase": "la dette de Saint-Denis vaut 10 millions",
+   "sujet": "commune"
+  },
+  {
+   "phrase": "la dette de Châlons-en-Champagne est de 5 millions",
+   "sujet": "commune"
+  },
+  {
+   "phrase": "la dette de Xyzabc atteint 2 millions",
+   "sujet": "dette"
+  },
+  {
+   "phrase": "la dette d’Évry-Courcouronnes est de 1 million",
+   "sujet": "commune"
+  },
+  {
+   "phrase": "la dette de Le Tampon atteint 1 million",
+   "sujet": "commune"
+  }
+ ],
+ "noms_reconnus": [
+  {
+   "nom": "Fameck",
+   "reconnu": true
+  },
+  {
+   "nom": "fameck",
+   "reconnu": true
+  },
+  {
+   "nom": "Saint-Denis",
+   "reconnu": true
+  },
+  {
+   "nom": "Y",
+   "reconnu": true
+  },
+  {
+   "nom": "Oô",
+   "reconnu": true
+  },
+  {
+   "nom": "Paris",
+   "reconnu": true
+  },
+  {
+   "nom": "Marseille",
+   "reconnu": true
+  },
+  {
+   "nom": "Xyzabc",
+   "reconnu": false
+  },
+  {
+   "nom": "France",
+   "reconnu": false
+  },
+  {
+   "nom": "Moselle",
+   "reconnu": false
+  }
+ ]
+}

@@ -396,7 +396,7 @@
       "detail_level": "identité et codes postaux",
       "retrieval_status": "lecture_api_au_moment_de_l_affichage",
       "validation_status": "lecture_automatique_non_verifiee_a_la_main",
-      "known_limitations": "Le 23/10/2026, le service indiquait encore l'ancienne intercommunalité de Fameck : le site ne lui demande que l'identité et les codes postaux. En cas de panne, la recherche bascule sur data/entities/recherche.json.",
+      "known_limitations": "Le 23/10/2026, le service indiquait encore l'ancienne intercommunalité de Fameck : le site ne lui demande que l'identité et les codes postaux. En cas de panne, la recherche bascule sur l'index découpé data/entities/recherche/.",
       "validation_method": "Lecture automatique ; le code INSEE est contrôlé (format) avant usage.",
       "file_sha256": null,
       "notes": "Appelée en direct par le navigateur (assets/js/app.js, recherche de commune) et par scripts/socle/construire-socle.py (codes postaux).",

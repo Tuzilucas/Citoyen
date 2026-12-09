@@ -2,7 +2,7 @@
   "use strict";
   const lib = window.CitoyenLib;
   const REQUEST_TIMEOUT_MS = 10000;
-  // Au-delà de 4 s sans réponse de geo.api.gouv.fr, la recherche bascule sur le socle local (data/entities).
+  // Au-delà de 4 s sans réponse de geo.api.gouv.fr, la recherche bascule sur le socle local (data/entities/recherche).
   const GEO_TIMEOUT_MS = 4000;
   // Menu replié sous cette largeur (même seuil que la feuille de style).
   const NAV_COLLAPSED_QUERY = "(max-width: 1179px)";
@@ -103,7 +103,7 @@
     if (claimInput) claimInput.removeAttribute("aria-invalid");
     // Toutes les communes de France sont reconnues grâce au socle commun (chargé à la demande).
     let isCommuneName = null;
-    try { isCommuneName = lib.communeNameSet(await loadSearchIndex()); } catch (error) { isCommuneName = null; }
+    try { isCommuneName = lib.communeNameSet(await loadSearchFile("noms")); } catch (error) { isCommuneName = null; }
     const topic = lib.detectTopic(text, selectedScope, isCommuneName);
 
     if (topic === "dette" && debtData && /^\d{4}(-\d{4})?$/.test(period)) {
@@ -241,12 +241,22 @@
   }
 
   // Socle commun des territoires (data/entities) : même structure pour toutes les communes.
-  let searchIndexPromise = null;
-  function loadSearchIndex() {
-    if (!searchIndexPromise) {
-      searchIndexPromise = fetchJson("data/entities/recherche.json", "socle").catch((error) => { searchIndexPromise = null; throw error; });
+  // Index de recherche découpé (data/entities/recherche/) : un petit manifeste, un fichier par département et
+  // les noms seuls ; chaque fichier n'est lu qu'au besoin, une seule fois (nouvel essai après une erreur).
+  const searchFiles = new Map();
+  function loadSearchFile(name) {
+    if (!searchFiles.has(name)) {
+      searchFiles.set(name, fetchJson("data/entities/recherche/" + encodeURIComponent(name) + ".json", "socle").catch((error) => { searchFiles.delete(name); throw error; }));
     }
-    return searchIndexPromise;
+    return searchFiles.get(name);
+  }
+  // Recherche de secours : même résultat que l'ancien index complet, en ne lisant que les fichiers utiles.
+  async function searchSocle(kind, limit) {
+    const manifest = await loadSearchFile("index");
+    let deps = lib.socleSearchParts(manifest, kind, null, limit);
+    if (deps === null) deps = lib.socleSearchParts(manifest, kind, await loadSearchFile("noms"), limit);
+    const parts = await Promise.all(deps.map(loadSearchFile));
+    return lib.searchSocleIndex(lib.assembleSocleIndex(parts), kind, limit);
   }
   const socleFiles = new Map();
   async function loadSocleCommune(commune) {
@@ -1013,7 +1023,7 @@
     } catch (error) {
       if (signal.aborted) throw error;
       try {
-        return { communes: lib.searchSocleIndex(await loadSearchIndex(), kind, 10), fallback: true };
+        return { communes: await searchSocle(kind, 10), fallback: true };
       } catch (fallbackError) {
         throw error;
       }
@@ -1445,8 +1455,9 @@
     const form = document.getElementById("claim-form");
     if (form) {
       form.addEventListener("submit", handleClaim);
-      // Liste des communes préchargée dès la saisie (reconnaissance de toutes les communes).
-      form.addEventListener("focusin", () => { loadSearchIndex().catch(() => null); }, { once: true });
+      // Noms des communes préchargés dès la saisie (reconnaissance de toutes les communes) : noms seuls, sans les
+      // codes postaux ni les codes INSEE (environ 185 Ko transférés au lieu de 360 Ko).
+      form.addEventListener("focusin", () => { loadSearchFile("noms").catch(() => null); }, { once: true });
     }
     // Série de dette chargée seulement sur les pages qui l’affichent ou s’en servent (accueil, dette, vérification).
     const needsDebt = ["latest-debt", "ribbon-debt", "claim-form"].some((id) => document.getElementById(id));

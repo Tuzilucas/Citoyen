@@ -68,7 +68,9 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 - Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP
   dans `assets/img/`, chacune créditée sous l'image et dans « À propos » (auteur, lien vers l'original, licence),
   recadrées pour exclure drapeaux et symboles religieux ; les illustrations SVG d'origine restent dans le dépôt.
-- L'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les réseaux n'affichant pas d'aperçu SVG.
+- L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630
+  par page (`assets/img/apercu-<page>.png`, moins de 120 Ko), généré par `scripts/apercus.mjs` (texte, formes, logo et
+  polices du site, sans photo), les réseaux n'affichant pas d'aperçu SVG. Toute nouvelle page reçoit la sienne.
 
 ## Socle commun (STRUCTURE-PROJET)
 

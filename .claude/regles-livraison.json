@@ -473,7 +473,7 @@
       "id": "direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est",
       "section": "Direction visuelle « Le panneau »",
       "ligne": 66,
-      "texte": "L'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les réseaux n'affichant pas d'aperçu SVG.",
+      "texte": "L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630 par page (`assets/img/apercu-<page>.png`, moins de 120 Ko), généré par `scripts/apercus.mjs` (texte, formes, logo et polices du site, sans photo), les réseaux n'affichant pas d'aperçu SVG. Toute nouvelle page reçoit la sienne.",
       "controle": "affichage",
       "testee": true,
       "couverte": true,

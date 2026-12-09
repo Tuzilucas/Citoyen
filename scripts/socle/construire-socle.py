@@ -12,12 +12,14 @@ Sources (téléchargées par le script, jamais modifiées à la main) :
 
 Usage :
   python3 scripts/socle/construire-socle.py [dossier_cache] [--millesime 2026] [--rafraichir] [--essai]
-                                            [--accepter-ecart]
+                                            [--accepter-ecart] [--index-recherche]
   --millesime       millésime du COG et de la DGCL (adresses consignées dans MILLESIMES ci-dessous) ;
   --rafraichir      ignore le cache et retélécharge tous les fichiers ;
   --essai           construit et contrôle, n'écrit rien dans data/ (à lancer avant toute publication) ;
   --accepter-ecart  accepte un écart de nombre de communes ou d'EPCI au-delà du seuil (changement de millésime
                     relu par un humain) ; les autres contrôles restent bloquants.
+  --index-recherche reconstruit seulement l'index de recherche découpé (data/entities/recherche/) à partir du
+                    socle déjà publié (data/entities/communes/), sans téléchargement ni autre écriture.
 Dépendance : openpyxl (lecture du fichier .xlsx de la DGCL), chargée seulement pour la construction.
 
 Traçabilité : chaque fichier source est consigné avec son adresse, sa taille, son empreinte SHA-256 et sa date
@@ -158,11 +160,77 @@ def lire_arguments(argv):
     p.add_argument("--rafraichir", action="store_true")
     p.add_argument("--essai", action="store_true")
     p.add_argument("--accepter-ecart", action="store_true")
+    p.add_argument("--index-recherche", action="store_true")
     return p.parse_args(argv)
+
+
+def departement_du_code(code):
+    """Département d'une commune déduit de son code INSEE (3 caractères outre-mer, 2 sinon, Corse 2A/2B)."""
+    return code[:3] if code.startswith("97") else code[:2]
+
+
+def ecrire_index_recherche(lignes, dossier=None):
+    """Index de recherche de secours (si geo.api.gouv.fr ne répond pas), découpé pour alléger le site :
+    - index.json : départements (dans l'ordre des codes INSEE) et, pour chaque début de code postal (2 chiffres),
+      les départements à lire ; quelques centaines d'octets, seul fichier lu pour une recherche par code ;
+    - <département>.json : lignes [code INSEE, nom, département, codes postaux] du département ;
+    - noms.json : noms seuls, rangés comme les fichiers des départements, pour la recherche par nom et la
+      reconnaissance des communes dans « Vérifier une affirmation ».
+    lignes : [code, nom, département, codes postaux], triées par code INSEE. Remplace l'ancien index unique
+    recherche.json (1,4 Mo), supprimé s'il existe encore."""
+    dossier = dossier or os.path.join(ROOT, "data", "entities", "recherche")
+    codes = [l[0] for l in lignes]
+    if codes != sorted(codes) or len(set(codes)) != len(codes):
+        sys.exit("Index de recherche : codes INSEE non triés ou en double.")
+    par_dep, prefixes = {}, defaultdict(set)
+    for code, nom, dep, cps in lignes:
+        if departement_du_code(code) != dep:
+            sys.exit(f"Index de recherche : département {dep} inattendu pour {code}.")
+        par_dep.setdefault(dep, []).append([code, nom, dep, cps])
+        for cp in cps:
+            prefixes[cp[:2]].add(dep)
+    deps = list(par_dep)
+    os.makedirs(dossier, exist_ok=True)
+    for name in os.listdir(dossier):
+        if name.endswith(".json"):
+            os.remove(os.path.join(dossier, name))
+
+    def ecrire(nom_fichier, contenu):
+        with open(os.path.join(dossier, nom_fichier), "w", encoding="utf-8") as f:
+            json.dump(contenu, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+
+    champs = ["code_insee", "nom", "departement", "codes_postaux"]
+    ecrire("index.json", {"schema_version": "3.0.0", "communes": len(lignes), "fields": champs, "departements": deps,
+                          "codes_postaux": {p: [d for d in deps if d in v] for p, v in sorted(prefixes.items())}})
+    ecrire("noms.json", {"schema_version": "3.0.0", "departements": deps, "noms": [[l[1] for l in par_dep[d]] for d in deps]})
+    for dep in deps:
+        ecrire(f"{dep}.json", {"schema_version": "3.0.0", "departement": dep, "fields": champs, "communes": par_dep[dep]})
+    ancien = os.path.join(ROOT, "data", "entities", "recherche.json")
+    if os.path.exists(ancien):
+        os.remove(ancien)
+    return len(deps)
+
+
+def lignes_du_socle_publie():
+    """Lignes de l'index de recherche lues dans le socle déjà publié (data/entities/communes/<DEP>.json)."""
+    dossier = os.path.join(ROOT, "data", "entities", "communes")
+    lignes = []
+    for name in sorted(os.listdir(dossier)):
+        if name.endswith(".json"):
+            contenu = json.load(open(os.path.join(dossier, name), encoding="utf-8"))
+            lignes.extend([e["entity_id"], e["official_name"], contenu["department_code"], e["postal_codes"]] for e in contenu["entities"])
+    lignes.sort(key=lambda l: l[0])
+    return lignes
 
 
 def main(argv=None):
     args = lire_arguments(sys.argv[1:] if argv is None else argv)
+    if args.index_recherche:
+        lignes = lignes_du_socle_publie()
+        n = ecrire_index_recherche(lignes)
+        print(f"Index de recherche : {len(lignes)} communes, {n} départements (data/entities/recherche/).")
+        return
     m = args.millesime
     if m not in MILLESIMES:
         sys.exit(f"Millésime {m} inconnu : ajoutez ses adresses officielles dans MILLESIMES (voir RUNBOOK_MAINTENANCE.md).")
@@ -267,10 +335,9 @@ def main(argv=None):
             f.write("\n")
         search.extend([e["entity_id"], e["official_name"], dep, e["postal_codes"]] for e in items)
 
-    # Index compact pour la recherche de secours (si geo.api.gouv.fr ne répond pas) : [code, nom, département, codes postaux].
-    with open(os.path.join(ROOT, "data", "entities", "recherche.json"), "w", encoding="utf-8") as f:
-        json.dump({"schema_version": "2.0.0", "fields": ["code_insee", "nom", "departement", "codes_postaux"], "communes": search}, f, ensure_ascii=False, separators=(",", ":"))
-        f.write("\n")
+    # Index de recherche de secours (si geo.api.gouv.fr ne répond pas), découpé par département.
+    search.sort(key=lambda l: l[0])
+    ecrire_index_recherche(search)
 
     index = {
         "schema_version": "2.0.0",
@@ -283,7 +350,7 @@ def main(argv=None):
         "source_files": dl.consignation(),
         "counts": counts,
         "communes_files": "data/entities/communes/<code département>.json",
-        "search_index": "data/entities/recherche.json",
+        "search_index": "data/entities/recherche/ (index.json, noms.json, <code département>.json)",
         "entities": (
             [{"entity_id": k, "entity_type": "region", "official_name": v, "source_id": cog_id} for k, v in sorted(regions.items())]
             + [{"entity_id": k, "entity_type": "departement", "official_name": d["LIBELLE"], "region_code": d["REG"], "region_name": regions.get(d["REG"]), "chef_lieu": d["CHEFLIEU"], "source_id": cog_id} for k, d in sorted(departements.items())]
