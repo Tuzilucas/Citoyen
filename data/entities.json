@@ -4,6 +4,7 @@
   "millesime": "2026-01-01",
   "generated_on": "2026-10-23",
   "generator": "scripts/socle/construire-socle.py",
+  "verification_status_definition": "ingestion_automatique_cog_2026 : lecture automatique des fichiers officiels (INSEE, DGCL) par scripts/socle/construire-socle.py ; aucune vérification à la main commune par commune. verification_date = date de téléchargement du fichier des communes de l'INSEE (23/10/2026). Jusqu'au 09/12/2026, ce statut était libellé « verified_from_insee_cog_2026 », ce qui présentait à tort une ingestion automatique comme une vérification.",
   "sources": {
     "insee-cog-2026": {
       "producer": "INSEE",
@@ -21,6 +22,37 @@
       "url": "https://geo.api.gouv.fr/decoupage-administratif"
     }
   },
+  "source_files": [
+    {
+      "fichier": "v_region_2026.csv",
+      "octets": 1245,
+      "sha256": "d903566d9c0d263389d279baea6761917b7460749a07bec8ba37dd8f2ff7d98a",
+      "telecharge_le": "2026-12-09",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv"
+    },
+    {
+      "fichier": "v_departement_2026.csv",
+      "octets": 6076,
+      "sha256": "513900ca23edc682ef9b912d7bfc317129eac3a7d71ff19bc22b40ea4838e6eb",
+      "telecharge_le": "2026-12-09",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv"
+    },
+    {
+      "fichier": "v_commune_2026.csv",
+      "octets": 3565935,
+      "sha256": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3",
+      "telecharge_le": "2026-12-09",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv"
+    },
+    {
+      "fichier": "epcicom2026.xlsx",
+      "octets": 2954145,
+      "sha256": "1b42e5e8c6f6061a0414573a36348ace1e90628ff85870b9c4a7c784a4c69933",
+      "telecharge_le": "2026-12-09",
+      "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/DESL/2026/EPCI/epcicom2026.xlsx"
+    }
+  ],
+  "source_files_note": "Les empreintes des fichiers d'origine (téléchargés le 23/10/2026) n'avaient pas été consignées. Les fichiers ci-dessus, téléchargés le 09/12/2026 aux mêmes adresses, reproduisent à l'identique les 34 875 communes, les départements, les régions et les 1 253 EPCI publiés (contrôle du 09/12/2026 : script relancé sur une copie, sortie comparée champ par champ). Codes postaux (geo.api.gouv.fr) non recontrôlés ce jour : service injoignable depuis l'environnement de travail.",
   "counts": {
     "communes": 34875,
     "departements": 101,

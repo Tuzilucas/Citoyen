@@ -1,0 +1,23 @@
+# Journal des versions de données
+
+Une ligne par changement des données publiées dans `data/` (jamais les données lues en direct par le navigateur :
+OFGL, DGFiP, geo.api.gouv.fr). Les plus récentes en haut. Procédures : `RUNBOOK_MAINTENANCE.md`. Pour revenir à une
+version : commit indiqué ici, puis §1 du runbook.
+
+Dates au format JJ/MM/AAAA. « Commit » : commit Git qui a publié la version (avant le 26/11/2026, l’historique
+vient du dépôt d’origine et n’est pas dans ce dépôt).
+
+| Date | Jeu | Version ou période | Changement | Contrôle | Commit |
+|---|---|---|---|---|---|
+| 09/12/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 (INSEE, 29/09/2026) | Aucun chiffre changé. Rapprochement automatique avec le fichier de données complémentaires de la publication n° 239 (empreinte consignée) : 13 valeurs sur 13 identiques ; visa humain en attente. | `tests/unit/regles-claude.test.mjs` | branche `wt/donnees` |
+| 09/12/2026 | `entities/communes/*.json`, `entities.json` | COG et DGCL 2026 | Aucune donnée changée. Statut `verified_from_insee_cog_2026` renommé `ingestion_automatique_cog_2026` (34 875 communes) ; empreintes des fichiers sources consignées ; les fichiers retéléchargés le 09/12/2026 reproduisent le socle à l’identique (codes postaux non recontrôlés). | `tests/unit/donnees.test.mjs` | branche `wt/donnees` |
+| 09/12/2026 | `sources.json` | — | Registre aligné sur l’usage réel : adresses d’API appelées (OFGL, DGFiP, geo.api.gouv.fr), usage par le site, fréquence de publication, dernière version ; source DGFiP 2025 décrite comme lue en direct (et non « fichier non récupéré »). | `tests/unit/donnees.test.mjs` | branche `wt/donnees` |
+| 09/12/2026 | `communes/finances/*.json` | exercice 2025 | Aucun montant changé : limite et définition de l’annuité de la dette alignées sur le glossaire. | `tests/unit/indicateurs-qualite.test.cjs` | branche `wt/donnees` |
+| 07/12/2026 | `sources.json` | — | Licences vérifiées et datées ; source des taux DGFiP ajoutée. | `tests/unit/licences.test.cjs` | `4001534`, `231d3b5` |
+| 07/12/2026 | `communes/finances/*.json` | exercice 2025 | Statut, limites et dates de chaque indicateur (schéma 2.1.0) ; aucun montant changé. | `tests/unit/indicateurs-qualite.test.cjs` | `58d06bd` |
+| 07/12/2026 | `indicators/dette-publique-france.json` | T2 2026 (INSEE, 29/09/2026) | 12 observations rapprochées du XLSX INSEE (empreinte consignée) ; publication validée par Lucas. | `tests/unit/regles-claude.test.mjs` | `5d9d8c8` |
+| 26/11/2026 | tout `data/` | — | Import dans ce dépôt (cartes des dossiers). | — | `f108ab0` |
+| 23/10/2026 | `entities.json`, `entities/` | COG et DGCL 2026 | Socle commun construit par `scripts/socle/construire-socle.py` (34 875 communes, 1 253 EPCI). | contrôles manuels de Fameck | dépôt d’origine |
+| 23/10/2026 | `communes/finances/*.json` | exercice 2025 | Fiches de référence (01001, 57206, 69123) produites depuis l’API de l’OFGL. | — | dépôt d’origine |
+| 22/10/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 | Transcription de la publication INSEE n° 239. | relecture humaine | dépôt d’origine |
+| 21/10/2026 | `indicators/dette-publique-france.json` | T2 2026 | Transcription du tableau INSEE (12 trimestres). | relecture humaine | dépôt d’origine |

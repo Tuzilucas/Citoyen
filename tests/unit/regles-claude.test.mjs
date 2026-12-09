@@ -279,10 +279,33 @@ test("Donnée transcrite non rapprochée du fichier brut : statut affiché et co
   } else {
     assert.equal(controle.human_publication_approval_pending, true);
   }
-  // Composition du T2 2026 : toujours transcrite, non rapprochée : le statut doit rester affiché à côté.
-  assert.match(json("data/indicators/dette-publique-composition-2026-T2.json").source.validation_status, /non_effectue/);
+  // Composition du T2 2026 : transcrite de la publication ; si elle est rapprochée du fichier brut, la preuve doit être
+  // complète (empreinte, chaque valeur comparée, aucun écart) et le statut, visa humain compris, affiché à côté.
+  const compo = json("data/indicators/dette-publique-composition-2026-T2.json");
   const composition = page["dette.html"].slice(page["dette.html"].indexOf('class="composition-source"'));
-  assert.ok(composition.slice(0, composition.indexOf("</p>")).includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut de la composition affiché");
+  const noteCompo = composition.slice(0, composition.indexOf("</p>"));
+  const verif = compo.source.raw_check;
+  if (verif && verif.machine_checked) {
+    assert.match(verif.file_sha256, /^[0-9a-f]{64}$/, "empreinte du fichier de la composition consignée");
+    assert.match(verif.file_url, /^https:\/\/www\.insee\.fr\//);
+    const attendues = 5 + 2 * compo.subsectors.length;
+    assert.equal(verif.comparisons.length, attendues, "chaque valeur du jeu est comparée");
+    assert.ok(verif.comparisons.every((c) => c.concorde === true && c.valeur_du_site === c.valeur_du_fichier_arrondie));
+    assert.equal(verif.observations_compared, attendues);
+    assert.equal(verif.observations_matching, attendues);
+    for (const s of compo.subsectors) {
+      const lue = verif.values_read_million_eur["2026T2"][s.id];
+      assert.equal(Math.round(lue / 100) / 10, s.debt, `${s.id} : encours relu dans le fichier`);
+    }
+    assert.ok(noteCompo.includes("rapprochés automatiquement le 9 décembre 2026"), "rapprochement de la composition affiché");
+    if (verif.human_publication_approval_pending) {
+      assert.match(compo.source.validation_status, /visa_humain_de_publication_en_attente/);
+      assert.ok(noteCompo.includes("attend encore le visa"), "visa humain en attente affiché");
+    }
+  } else {
+    assert.match(compo.source.validation_status, /non_effectue/);
+    assert.ok(noteCompo.includes("Le rapprochement automatique avec le fichier XLSX reste à faire."), "statut de la composition affiché");
+  }
 });
 
 test("Direction « Le panneau » : indigo #4b2fd8 en clair, #a493ff en sombre", () => {

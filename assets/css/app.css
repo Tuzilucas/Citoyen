@@ -824,6 +824,18 @@ select,
   background: var(--color-error-bg);
   color: var(--color-error);
 }
+/* Alerte « format inattendu » : une source a répondu sans les champs ou agrégats attendus. */
+.format-alert {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+.format-alert p {
+  margin: var(--space-2) 0 0;
+}
 .finance-result-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);

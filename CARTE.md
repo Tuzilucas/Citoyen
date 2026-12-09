@@ -11,7 +11,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | [.github/](.github/CARTE.md) | Configuration GitHub (workflows, modèles de PR). |
 | [assets/](assets/CARTE.md) | Ressources (images, sons, modèles, polices…). |
 | [audit/](audit/CARTE.md) | Audits datés et leurs constats. |
-| [data/](data/CARTE.md) | Données. |
+| [data/](data/CARTE.md) | Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions. |
 | [scripts/](scripts/CARTE.md) | Scripts d'outillage : vérification, construction, publication, maintenance. |
 | [tests/](tests/CARTE.md) | Tests automatisés. |
 
@@ -31,6 +31,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `LICENSE` | Licence<!--a--> |
 | `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
 | `README.md` | Information citoyenne — site public<!--a--> |
+| `RUNBOOK_MAINTENANCE.md` | Procédures de maintenance : retour à la dernière version saine, mise à jour de chaque jeu de données, changement de millésime du socle. |
 | `a-propos.html` | Page « À propos » : projet, méthode en bref, contact et presse, signaler une erreur (courriel, issues GitHub), mentions légales et données personnelles. |
 | `carte.json` | Données JSON<!--a--> |
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
@@ -79,7 +80,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
   - [js/](assets/js/CARTE.md) — Scripts exécutés dans le navigateur.
 - [audit/](audit/CARTE.md) — Audits datés et leurs constats.
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).
-- [data/](data/CARTE.md) — Données.
+- [data/](data/CARTE.md) — Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions.
 - [scripts/](scripts/CARTE.md) — Scripts d'outillage : vérification, construction, publication, maintenance.
   - [socle/](scripts/socle/CARTE.md) — Construction du socle de données : fiches communes (fiche-commune.cjs) et assemblage (construire-socle.py).
 - [tests/](tests/CARTE.md) — Tests automatisés.

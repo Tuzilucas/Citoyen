@@ -305,7 +305,7 @@
     ["investment_revenue", "Recettes d'investissement", "Recettes d'investissement", "investment_revenue", "Ressources d'investissement de l'exercice, emprunts compris."],
     ["debt_outstanding", "Encours de dette", "Encours de dette", "debt", "Capital restant dû à la fin de l'exercice."],
     ["debt_repayment", "Remboursements d'emprunts hors GAD", "Remboursement du capital de la dette", "debt_repayment", "Capital des emprunts remboursé dans l'année (hors gestion active de la dette)."],
-    ["debt_service", "Annuité de la dette", "Annuité de la dette", "debt_service", "Montant payé dans l'année au titre de la dette."],
+    ["debt_service", "Annuité de la dette", "Annuité de la dette", "debt_service", "Montant payé dans l'année au titre de la dette : en général capital remboursé et intérêts."],
     ["working_capital", "Fonds de roulement", "Fonds de roulement", "working_capital", "Indicateur du financement à moyen terme, distinct de la trésorerie mobilisable."],
     ["local_taxes", "Impôts locaux", "Impôts locaux", "local_taxes", "Produit des impôts locaux perçus par la commune."],
     ["dgf", "Dotation globale de fonctionnement", "Dotation globale de fonctionnement", "dgf", "Principale dotation de l'État aux collectivités."],
@@ -318,7 +318,7 @@
   // la même façon (lecture de l'API de l'OFGL au moment de l'affichage) : ces métadonnées ne dépendent que de
   // l'identifiant de l'indicateur et de la date de récupération, elles valent donc pour les 34 875 communes.
   // Seul ce que les sources permettent d'affirmer est écrit : aucune vérification à la main n'est consignée
-  // (data/sources.json : « validation_method : À réaliser »), la date de vérification reste donc null.
+  // (data/sources.json : lecture automatique, décision du propriétaire du 09/12/2026), la date de vérification reste donc null.
   const INDICATOR_STATUS = {
     source: {
       code: "repris_source_officielle_non_verifie",
@@ -345,7 +345,7 @@
     investment_revenue: ["source", ["Peut comprendre des emprunts : un emprunt finance l'investissement mais augmente la dette."]],
     debt_outstanding: ["source", ["Stock à la fin de l'exercice (capital restant dû), et non dépense de l'année : ne pas le comparer directement aux dépenses annuelles.", "Il ne dit ni le taux ni la durée des emprunts."]],
     debt_repayment: ["source", ["Capital seulement : les intérêts ne sont pas compris.", "Hors gestion active de la dette (renégociations, refinancements)."]],
-    debt_service: ["source", ["Somme payée dans l'année, et non dette restante.", "Vérifiez dans la documentation de l'OFGL ce que ce total comprend (capital, intérêts)."]],
+    debt_service: ["source", ["Somme payée dans l'année, et non dette restante.", "En général capital remboursé et intérêts, comme dans le glossaire ; le périmètre précis de cet agrégat est décrit dans la documentation de l'OFGL."]],
     working_capital: ["source", ["Il ne donne pas la trésorerie mobilisable à une date donnée."]],
     local_taxes: ["source", ["Produit perçu par la commune seulement : les impôts perçus par l'intercommunalité ou d'autres organismes n'y sont pas.", "Il ne donne pas les taux votés (voir la fiche DGFiP)."]],
     dgf: ["source", ["Dotation globale de fonctionnement seulement : les autres dotations et participations n'y sont pas."]],
@@ -451,9 +451,73 @@
       notes: [
         "Montants en euros courants, budget principal seulement (budgets annexes exclus).",
         "Une valeur absente vaut null (« non disponible »), jamais 0.",
+        "Population de la série annuelle : population totale retenue par l'OFGL pour chaque exercice (champ ptot). Elle peut différer de la population légale 2026 du socle commun (DGCL) et de celle de la fiche DGFiP (champ pop1).",
         "Les ratios sont calculés uniquement à partir des valeurs publiées ; ils ne constituent pas un jugement sur la gestion."
       ]
     };
+  }
+
+  // Contrôle du format des réponses d'API. Si une source renomme un champ ou un agrégat, la lecture ne trouve plus
+  // rien et toutes les lignes passeraient à « Non disponible » sans explication : ces fonctions disent ce qui manque,
+  // pour qu'une alerte « format inattendu » soit affichée. Elles ne corrigent ni ne devinent aucune valeur.
+  const has = (rows, key) => rows.some((r) => Object.prototype.hasOwnProperty.call(r, key));
+
+  // OFGL : champs indispensables (code, exercice, agrégat, montant), champs utiles (montant par habitant,
+  // population de l'exercice) et au moins un agrégat connu du site.
+  function checkOfglFormat(records) {
+    const rows = (Array.isArray(records) ? records : []).filter((r) => r && typeof r === "object");
+    if (!rows.length) return { ok: true, missingFields: [], missingOptional: [], knownAggregates: 0 };
+    const f = OFGL.fields;
+    const missingFields = [f.insee, f.year, f.aggregate].filter((k) => !has(rows, k));
+    if (!f.amount.some((k) => has(rows, k))) missingFields.push(f.amount.join(" ou "));
+    const missingOptional = [];
+    if (!f.perCapita.some((k) => has(rows, k))) missingOptional.push(f.perCapita.join(" ou "));
+    if (!has(rows, "ptot")) missingOptional.push("ptot");
+    const known = new Set(COMMUNE_INDICATORS.map((i) => normalizeText(i[1])).concat(PRIORITY_AGGREGATES.map(normalizeText)));
+    const knownAggregates = new Set(rows.map((r) => normalizeText(r[f.aggregate])).filter((a) => known.has(a))).size;
+    return { ok: !missingFields.length && !missingOptional.length && knownAggregates > 0, missingFields, missingOptional, knownAggregates };
+  }
+
+  // Familles de champs d'une fiche DGFiP : une famille entièrement absente signale un changement de format
+  // (un champ isolé peut manquer dans une fiche réelle, par exemple « rimpo2 »).
+  function dgfipFamilies() {
+    const pc = DGFIP_PER_CAPITA.map(([, k]) => k);
+    const st = Object.values(DGFIP_STRUCTURE).flat().map(([, k]) => k);
+    return [
+      ["montants en milliers d'euros", pc],
+      ["montants par habitant", pc.map((k) => "f" + k)],
+      ["moyennes de la strate", pc.map((k) => "m" + k)],
+      ["ratios de structure", st.map((k) => "r" + k)],
+      ["ratios de structure de la strate", st.map((k) => "rm" + k)],
+      ["produits des impôts", DGFIP_TAXES.map((t) => t[1])],
+      ["taux votés", DGFIP_TAXES.map((t) => t[4]).filter(Boolean)]
+    ];
+  }
+  function checkDgfipFormat(record) {
+    if (!record || typeof record !== "object") return { ok: false, missingFields: ["fiche"], missingOptional: [] };
+    const rows = [record];
+    const missingFields = ["an", "pop1"].filter((k) => !has(rows, k))
+      .concat(dgfipFamilies().filter(([, keys]) => !keys.some((k) => has(rows, k))).map(([label]) => label));
+    return { ok: !missingFields.length, missingFields, missingOptional: [] };
+  }
+  function checkTauxFormat(record) {
+    if (!record || typeof record !== "object") return { ok: false, missingFields: ["fiche"], missingOptional: [] };
+    const rows = [record];
+    const rateKeys = TAUX_ROWS.flatMap((r) => r.slice(1)).filter(Boolean);
+    const missingFields = ["exercice"].filter((k) => !has(rows, k));
+    if (!rateKeys.some((k) => has(rows, k))) missingFields.push("taux par bénéficiaire");
+    if (!["taux_global_tfb", "taux_global_tfnb", "taux_global_th"].some((k) => has(rows, k))) missingFields.push("taux globaux");
+    return { ok: !missingFields.length, missingFields, missingOptional: [] };
+  }
+
+  // Texte de l'alerte (null si le format est reconnu).
+  function formatAlertText(serviceLabel, check) {
+    if (!check || check.ok) return null;
+    const parts = [];
+    if (check.missingFields && check.missingFields.length) parts.push("champs attendus absents : " + check.missingFields.join(", "));
+    if (check.missingOptional && check.missingOptional.length) parts.push("champs utiles absents : " + check.missingOptional.join(", "));
+    if (check.knownAggregates === 0) parts.push("aucun poste comptable connu du site");
+    return serviceLabel + " a répondu dans un format inattendu (" + parts.join(" ; ") + "). Les valeurs concernées s’affichent « Non disponible » : ce n’est pas un zéro, la source a sans doute changé de format. Consultez la source officielle.";
   }
 
   // Typographie française des textes d’interface : apostrophe typographique, espace fine insécable
@@ -527,5 +591,5 @@
     return "unknown";
   }
 
-  return { OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
+  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
 });

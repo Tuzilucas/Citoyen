@@ -29,7 +29,10 @@
       "file_sha256": null,
       "notes": "Le code postal 57290 n'est pas la clé technique.",
       "license_proof_url": "https://www.insee.fr/fr/information/2008466",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le site : page de contrôle de l'identité de Fameck (fiche pilote).",
+      "publication_frequency": "annuelle (Code officiel géographique au 1er janvier)",
+      "latest_version_used": "COG 2026"
     },
     {
       "source_id": "ofgl-comptes-communes-2018-2025",
@@ -40,8 +43,8 @@
       "category": "comptes_financiers",
       "description": "Principaux agrégats des comptes communaux calculés à partir des balances comptables DGFiP.",
       "official_page_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/",
-      "download_or_api_url": null,
-      "format": "jeu de données tabulaire; formats d'export à confirmer",
+      "download_or_api_url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes/records",
+      "format": "API JSON (Opendatasoft Explore v2.1) ; exports du jeu non utilisés",
       "license_and_obligations": "Licence Ouverte v2.0 (Etalab) indiquée dans les métadonnées OFGL (consultées le 2026-12-07) : mention « calcul OFGL - source DGFiP » et date de dernière mise à jour du jeu",
       "available_vintages": [
         "2018-2025 annoncés par la page"
@@ -50,16 +53,19 @@
       "consultation_date": "2026-10-21",
       "retrieval_date": null,
       "official_identifier": "57206",
-      "fameck_present": "à vérifier par filtre sur le code INSEE",
+      "fameck_present": true,
       "detail_level": "agrégats",
-      "retrieval_status": "page_verifiee",
-      "validation_status": "non_verifie_pour_fameck",
-      "known_limitations": "La page signale que les comptes 2025 de 97 communes sont indisponibles à ce stade; le statut de Fameck doit être contrôlé.",
-      "validation_method": "À réaliser : requête filtrée et rapprochement avec les sources DGFiP",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "La page du jeu signale que les comptes 2025 de 97 communes sont indisponibles à ce stade. Agrégats du budget principal seulement. Si l'API change de format (champ ou agrégat renommé), le site affiche une alerte « format inattendu ».",
+      "validation_method": "Lecture automatique de l'API au choix de la commune ; décision du propriétaire du 09/12/2026 : source officielle jugée fiable, sans contrôle à la main commune par commune ; aucune vérification à la main consignée.",
       "file_sha256": null,
       "notes": "Ne pas assimiler les agrégats à des écritures comptables détaillées.",
       "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/information/",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes.",
+      "publication_frequency": "annuelle : un exercice comptable de plus chaque année ; dates de mise à jour du jeu à lire dans ses métadonnées (non relevées ici)",
+      "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour Fameck au 23/10/2026)"
     },
     {
       "source_id": "ofgl-comptes-communes-consolides-2018-2025",
@@ -89,7 +95,10 @@
       "file_sha256": null,
       "notes": "Ne pas confondre avec une consolidation nationale.",
       "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/information/",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le site : référencée pour le glossaire (comptes consolidés) et pour une évolution future.",
+      "publication_frequency": "annuelle : un exercice comptable de plus chaque année (dates de mise à jour non relevées ici)",
+      "latest_version_used": "non utilisée"
     },
     {
       "source_id": "dgfip-comptes-individuels-communes-2025",
@@ -100,8 +109,8 @@
       "category": "comptes_financiers",
       "description": "Export global des comptes individuels des communes pour l'exercice 2025.",
       "official_page_url": "https://www.data.gouv.fr/datasets/comptes-individuels-des-communes-fichier-global-2025",
-      "download_or_api_url": null,
-      "format": "CSV, JSON; maquette ODS annoncés",
+      "download_or_api_url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records",
+      "format": "API JSON (Opendatasoft Explore v2.1, data.economie.gouv.fr) ; CSV, JSON et maquette ODS annoncés sur data.gouv.fr",
       "license_and_obligations": "Licence Ouverte / Open Licence 2.0 indiquée sur la page data.gouv.fr du jeu (vérifiée le 2026-12-07) : mention de la source (DGFiP, Ministères économiques et financiers) et date de dernière mise à jour",
       "available_vintages": [
         "2025"
@@ -110,16 +119,19 @@
       "consultation_date": "2026-10-21",
       "retrieval_date": null,
       "official_identifier": "57206",
-      "fameck_present": "à vérifier dans le fichier",
+      "fameck_present": true,
       "detail_level": "comptes individuels agrégés selon la maquette",
-      "retrieval_status": "page_verifiee_fichier_non_recupere",
-      "validation_status": "non_verifie",
-      "known_limitations": "Fichier CSV annoncé à environ 49,1 Mo; la maquette et les colonnes doivent être inspectées avant import.",
-      "validation_method": "À réaliser : télécharger CSV/JSON et maquette, calculer empreinte, contrôler l'échantillon Fameck",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "Valeurs publiées par la DGFiP, en milliers d'euros, en euros par habitant (population légale de la fiche, champ pop1) et avec la moyenne de la strate. Si l'API change de format, le site affiche une alerte « format inattendu ».",
+      "validation_method": "Lecture automatique de l'API (une fiche par commune) au choix de la commune ; aucune vérification à la main consignée. Le fichier global (CSV d'environ 49,1 Mo) n'est pas téléchargé par le site.",
       "file_sha256": null,
-      "notes": "La présence d'une page et la licence indiquée ne prouvent pas que le fichier a été récupéré.",
+      "notes": "Jusqu'au 09/12/2026, ce registre indiquait « fichier non récupéré » alors que le site lit l'API en direct. La fiche de Fameck a été consultée par l'API le 23/10/2026 (tests/e2e/audit.spec.cjs).",
       "license_proof_url": "https://www.data.gouv.fr/datasets/comptes-individuels-des-communes-fichier-global-2025",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, DGFIP.endpoint) : comparaison avec la strate et impôts locaux de la page « Ma commune ».",
+      "publication_frequency": "annuelle : un jeu par exercice (le nom du jeu porte l'exercice ; passer au jeu suivant demande de changer l'adresse dans citoyen-lib.js)",
+      "latest_version_used": "exercice 2025"
     },
     {
       "source_id": "ville-fameck",
@@ -147,7 +159,10 @@
       "file_sha256": null,
       "notes": "Ne pas considérer le site identifié comme preuve que les documents recherchés sont publiés.",
       "license_proof_url": null,
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le site.",
+      "publication_frequency": "non applicable (documents locaux)",
+      "latest_version_used": "non applicable"
     },
     {
       "source_id": "insee-dette-maastricht-trimestrielle",
@@ -177,7 +192,10 @@
       "file_sha256": "a68902221169c3635439c13184b41cae91ea7baa6e204fc4d7567e17072a8132",
       "notes": "Empreinte du XLSX téléchargé le 07/12/2026. Une nouvelle version du fichier impose un nouveau rapprochement.",
       "license_proof_url": "https://www.insee.fr/fr/information/2008466",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le site : valeurs recopiées dans data/indicators/dette-publique-france.json, rapprochées du XLSX (empreinte consignée).",
+      "publication_frequency": "trimestrielle",
+      "latest_version_used": "T2 2026, publié le 29/09/2026"
     },
     {
       "source_id": "insee-dette-composition-t2-2026",
@@ -188,26 +206,29 @@
       "category": "dette_publique_nationale",
       "description": "Dette brute, dette nette et contribution des sous-secteurs à la dette publique au T2 2026.",
       "official_page_url": "https://www.insee.fr/fr/statistiques/9053525",
-      "download_or_api_url": "https://www.insee.fr/fr/statistiques/fichier/2830301/econ-gen-dette-trim-adm-pub-2.xlsx",
-      "format": "publication officielle et fichier XLSX de série trimestrielle",
+      "download_or_api_url": "https://www.insee.fr/fr/statistiques/fichier/9053525/Donnees_complementaires_T2_2026.xls",
+      "format": "publication officielle et fichier XLS de données complémentaires",
       "license_and_obligations": "Licence Ouverte / Open Licence 2.0 (Etalab), selon les mentions légales INSEE (consultées le 2026-12-07) : mention « Source : Insee », date de publication (29/09/2026), ne pas altérer le sens des informations",
       "available_vintages": [
         "2026-T2"
       ],
       "publication_date": "2026-09-29",
       "consultation_date": "2026-10-22",
-      "retrieval_date": null,
+      "retrieval_date": "2026-12-09",
       "official_identifier": "FR-S13",
       "fameck_present": "non applicable",
       "detail_level": "dette brute et nette agrégée, contributions par sous-secteur",
-      "retrieval_status": "publication_officielle_consultee; fichier_xlsx_non_rapproche_automatiquement",
-      "validation_status": "transcription_de_publication_officielle; validation_machine_independante_en_attente",
+      "retrieval_status": "publication_officielle_consultee; fichier_xls_de_donnees_complementaires_recupere",
+      "validation_status": "transcription_de_publication_officielle; rapprochee_automatiquement_du_fichier_xls; visa_humain_en_attente",
       "known_limitations": "La dette de Maastricht est une dette brute consolidée ; la variation de dette ne se confond pas avec le déficit public. Les montants par sous-secteur sont publiés arrondis et peuvent ne pas s'additionner exactement au total.",
-      "validation_method": "Transcription de la publication INSEE n° 239 du 29 septembre 2026 ; rapprochement automatisé du XLSX encore à réaliser.",
-      "file_sha256": null,
-      "notes": "T2 2026 : dette brute 3 595,5 Md€ (119,0 % du PIB), dette nette 3 366,8 Md€ (111,4 % du PIB).",
+      "validation_method": "Transcription de la publication INSEE n° 239 du 29 septembre 2026, puis rapprochement automatique (09/12/2026) avec le fichier de données complémentaires de cette publication (tableaux 1 et 3) : 13 valeurs sur 13 identiques après arrondi au dixième. Le ratio de dette nette au PIB n'est pas dans ce fichier.",
+      "file_sha256": "40da7ac3e2f75b75c09858302315bbe6933d247cbf677d810fb72086eab71ffd",
+      "notes": "T2 2026 : dette brute 3 595,5 Md€ (119,0 % du PIB), dette nette 3 366,8 Md€ (111,4 % du PIB). Le fichier XLSX de la série (econ-gen-dette-trim-adm-pub-2.xlsx) ne contient que le total et le ratio au PIB : il ne permet pas de contrôler la répartition par sous-secteur.",
       "license_proof_url": "https://www.insee.fr/fr/information/2008466",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le site : valeurs recopiées dans data/indicators/dette-publique-composition-2026-T2.json.",
+      "publication_frequency": "trimestrielle",
+      "latest_version_used": "T2 2026, publié le 29/09/2026"
     },
     {
       "source_id": "fameck-finances-2024-retranscription",
@@ -244,7 +265,10 @@
       "file_sha256": null,
       "notes": "Fiche pilote ayant servi de modèle à la structure standard appliquée à toutes les communes (citoyen-lib.js, buildCommuneDataset). Fichier data/indicators/fameck-finances-2024.json retiré.",
       "license_proof_url": "https://www.fmpc.fr/mentions-legales.php",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non utilisée : source remplacée par l'API de l'OFGL le 23/10/2026.",
+      "publication_frequency": "non applicable (source remplacée)",
+      "latest_version_used": "non utilisée"
     },
     {
       "source_id": "insee-cog-2026",
@@ -269,13 +293,16 @@
       "fameck_present": null,
       "detail_level": null,
       "retrieval_status": "fichiers téléchargés par scripts/socle/construire-socle.py",
-      "validation_status": "source officielle ; rapprochement Fameck vérifié sur la page INSEE de la commune",
+      "validation_status": "ingestion automatique (statut ingestion_automatique_cog_2026 dans data/entities) ; rapprochement Fameck vérifié sur la page INSEE de la commune",
       "known_limitations": null,
-      "validation_method": null,
-      "file_sha256": null,
-      "notes": "Communes de type COM uniquement (hors communes déléguées, associées et arrondissements municipaux).",
+      "validation_method": "Contrôles bloquants du script (nombre de communes, champs vides, doublons) ; le 09/12/2026, les fichiers retéléchargés reproduisent le socle publié à l'identique.",
+      "file_sha256": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3",
+      "notes": "Communes de type COM uniquement (hors communes déléguées, associées et arrondissements municipaux). Empreinte : v_commune_2026.csv téléchargé le 09/12/2026 ; v_departement_2026.csv 513900ca23edc682ef9b912d7bfc317129eac3a7d71ff19bc22b40ea4838e6eb ; v_region_2026.csv d903566d9c0d263389d279baea6761917b7460749a07bec8ba37dd8f2ff7d98a (détail dans data/entities.json, source_files). Empreintes des fichiers du 23/10/2026 non consignées.",
       "license_proof_url": "https://www.insee.fr/fr/information/2008466",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le navigateur : fichiers lus par scripts/socle/construire-socle.py pour construire data/entities (socle).",
+      "publication_frequency": "annuelle (millésime au 1er janvier)",
+      "latest_version_used": "COG 2026"
     },
     {
       "source_id": "dgcl-epci-2026",
@@ -302,11 +329,14 @@
       "retrieval_status": "fichier téléchargé par scripts/socle/construire-socle.py",
       "validation_status": "source officielle ; Fameck → CA Thionville Fensch Agglomération (992367730), identique à l'INSEE",
       "known_limitations": null,
-      "validation_method": null,
-      "file_sha256": null,
-      "notes": "geo.api.gouv.fr indiquait encore l'ancienne intercommunalité (CA du Val de Fensch) : le socle suit la DGCL et l'INSEE. Quatre îles mono-communales n'ont pas d'intercommunalité.",
+      "validation_method": "Contrôles bloquants du script ; le 09/12/2026, le fichier retéléchargé reproduit à l'identique les intercommunalités et populations publiées.",
+      "file_sha256": "1b42e5e8c6f6061a0414573a36348ace1e90628ff85870b9c4a7c784a4c69933",
+      "notes": "geo.api.gouv.fr indiquait encore l'ancienne intercommunalité (CA du Val de Fensch) : le socle suit la DGCL et l'INSEE. Quatre îles mono-communales n'ont pas d'intercommunalité. Empreinte : epcicom2026.xlsx téléchargé le 09/12/2026 (celle du fichier du 23/10/2026 n'avait pas été consignée).",
       "license_proof_url": "https://www.collectivites-locales.gouv.fr/mentions-legales",
-      "license_checked_on": "2026-12-07"
+      "license_checked_on": "2026-12-07",
+      "site_usage": "Non appelée par le navigateur : fichier lu par scripts/socle/construire-socle.py (intercommunalité et populations légales du socle).",
+      "publication_frequency": "annuelle (composition au 1er janvier)",
+      "latest_version_used": "composition au 1er janvier 2026"
     },
     {
       "source_id": "dgfip-fiscalite-locale-particuliers",
@@ -336,7 +366,43 @@
       "known_limitations": "Taux votés : en période d'harmonisation des taux (commune nouvelle, restructuration intercommunale), le taux appliqué sur l'avis peut différer du taux publié. Plusieurs taux de TEOM peuvent exister selon les zones ; seul le taux plein est publié.",
       "validation_method": "Lecture automatique de l'API au choix de la commune ; aucune vérification à la main consignée.",
       "file_sha256": null,
-      "notes": "Métadonnées du jeu : dernière modification le 21/05/2026."
+      "notes": "Métadonnées du jeu : dernière modification le 21/05/2026.",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, TAUX.endpoint) : taux par bénéficiaire et outil « Comprendre ma taxe foncière ».",
+      "publication_frequency": "annuelle (taux de l'année ; dernière modification du jeu relevée : 21/05/2026)",
+      "latest_version_used": "exercice le plus récent servi par l'API"
+    },
+    {
+      "source_id": "geo-api-decoupage-administratif",
+      "exact_name": "API Découpage administratif (geo.api.gouv.fr)",
+      "producer": "Etalab / geo.api.gouv.fr",
+      "administrative_level": "commune",
+      "entity_id": "toutes_communes",
+      "category": "referentiel_geographique",
+      "description": "Recherche de commune par nom, code postal ou code INSEE ; codes postaux du socle commun.",
+      "official_page_url": "https://geo.api.gouv.fr/decoupage-administratif",
+      "download_or_api_url": "https://geo.api.gouv.fr/communes",
+      "format": "API JSON",
+      "license_and_obligations": "Non établi au 2026-12-09 : licence non relevée dans ce dépôt ; à vérifier sur la documentation du service",
+      "license_proof_url": null,
+      "license_checked_on": "2026-12-09",
+      "available_vintages": [
+        "référentiel courant servi par l'API"
+      ],
+      "publication_date": null,
+      "consultation_date": "2026-10-22",
+      "retrieval_date": null,
+      "official_identifier": "code INSEE de la commune",
+      "fameck_present": true,
+      "detail_level": "identité et codes postaux",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "Le 23/10/2026, le service indiquait encore l'ancienne intercommunalité de Fameck : le site ne lui demande que l'identité et les codes postaux. En cas de panne, la recherche bascule sur data/entities/recherche.json.",
+      "validation_method": "Lecture automatique ; le code INSEE est contrôlé (format) avant usage.",
+      "file_sha256": null,
+      "notes": "Appelée en direct par le navigateur (assets/js/app.js, recherche de commune) et par scripts/socle/construire-socle.py (codes postaux).",
+      "site_usage": "Appelée en direct par le navigateur à chaque recherche de commune ; lue aussi par le script du socle.",
+      "publication_frequency": "non documentée (référentiel tenu à jour par le service)",
+      "latest_version_used": "référentiel courant au moment de la recherche"
     }
   ]
 }
