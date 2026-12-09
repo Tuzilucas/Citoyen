@@ -65,6 +65,9 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 - Titres et grands chiffres en Archivo, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).
 - Aucun symbole national, politique ou religieux : le logo (décrit dans `README.md`, sur carré indigo) remplace l'ancien emblème à croix de Lorraine ; les illustrations sont recolorées dans la même palette.
 - Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
+- Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP
+  dans `assets/img/`, chacune créditée sous l'image et dans « À propos » (auteur, lien vers l'original, licence),
+  recadrées pour exclure drapeaux et symboles religieux ; les illustrations SVG d'origine restent dans le dépôt.
 - L'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les réseaux n'affichant pas d'aperçu SVG.
 
 ## Socle commun (STRUCTURE-PROJET)
