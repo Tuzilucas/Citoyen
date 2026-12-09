@@ -1,6 +1,5 @@
-> **Statut : LANCÉ le 09/12/2026 (décisions de Lucas dans `PLAN_EXECUTION.md`).
-> sur demande explicite du propriétaire. Le plan ci-dessous est celui fourni par le propriétaire, recopié sans
-> modification après cette note.
+> **Statut : LANCÉ le 09/12/2026** sur demande explicite du propriétaire (décisions dans `PLAN_EXECUTION.md`).
+> Le plan ci-dessous est celui fourni par le propriétaire, recopié sans modification après cette note.
 
 ## État connu au 08/12/2026 (pour éviter de refaire l'audit de ce qui est établi)
 
