@@ -406,7 +406,7 @@
     const f = OFGL.fields;
     const noms = DEPENSES_POSTES.map((p) => p[1]).concat(DEPENSES_TOTAL).map((n) => '"' + n.replace(/"/g, "") + '"').join(", ");
     return new URLSearchParams({
-      select: f.year + ", " + f.aggregate + ", " + f.amount[0],
+      select: f.year + ", " + f.aggregate + ", " + f.amount[0] + ", epci_code, epci_name",
       where: f.insee + '="' + String(inseeCode).toUpperCase() + '" AND ' + f.budgetType + '="' + OFGL.mainBudgetCode + '" AND ' + f.aggregate + " in (" + noms + ")",
       order_by: f.year + " DESC, " + f.aggregate,
       limit: "16"
@@ -598,6 +598,177 @@
     };
   }
 
+  // ---------- Ma commune sur plusieurs années (09/12/2026) ----------
+  // Quatre séries de la fiche standard (annual_series), sur les cinq dernières années d'écart quand elles sont
+  // publiées (exercices 2018 à 2025 servis par l'OFGL le 09/12/2026, donc 2020 à 2025). Euros courants.
+  // [clé de la série, libellé, sujet de la phrase, accord : « f » féminin singulier, « p » pluriel]
+  const TREND_SERIES = [
+    ["debt", "Dette (encours en fin d'année)", "La dette", "f"],
+    ["investment_expense", "Dépenses d'investissement", "Les dépenses d'investissement", "p"],
+    ["gross_savings", "Épargne brute", "L'épargne brute", "f"],
+    ["revenue", "Recettes de fonctionnement", "Les recettes de fonctionnement", "p"]
+  ];
+  const TREND_SPAN = 5;
+  const PCT1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // « de Fameck », « d'Hayange », « du Havre », « des Mureaux » : complément du nom d'une commune.
+  function deCommune(nom) {
+    const n = String(nom || "").trim();
+    if (!n) return "de la commune";
+    if (/^Le /.test(n)) return "du " + n.slice(3);
+    if (/^Les /.test(n)) return "des " + n.slice(4);
+    return /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyh]/.test(n) && !/^H[a-z]/.test(n) ? "d'" + n : "de " + n;
+  }
+
+  // Phrase d'évolution d'une série entre sa première et sa dernière valeur publiées (null si non calculable).
+  function trendSentence(subject, agreement, nom, first, last) {
+    const who = subject + " " + deCommune(nom);
+    const plural = agreement === "p";
+    if (!first || !last || first.year === last.year) return who + " : évolution non calculable (une seule année publiée).";
+    const pct = percentChange(last.value, first.value);
+    if (pct === null) return who + " : évolution non calculable entre " + first.year + " et " + last.year + " (valeur de départ nulle ou négative).";
+    if (Math.abs(pct) < 0.05) return who + (plural ? " sont restées stables" : " est restée stable") + " entre " + first.year + " et " + last.year + " (euros courants).";
+    return who + (plural ? " ont " : " a ") + (pct > 0 ? "augmenté" : "baissé") + " de " + PCT1.format(Math.abs(pct)) + " % entre " + first.year + " et " + last.year + " (euros courants).";
+  }
+
+  // dataset : fiche de buildCommuneDataset. Renvoie les années retenues, les quatre séries et leurs phrases ;
+  // une valeur absente reste null (jamais 0) et n'entre pas dans l'évolution.
+  function communeTrend(dataset, span) {
+    if (!dataset || !Array.isArray(dataset.annual_series) || !dataset.annual_series.length) return null;
+    const width = Number.isInteger(span) && span > 0 ? span : TREND_SPAN;
+    const series = dataset.annual_series.slice().sort((a, b) => a.year - b.year);
+    const to = series[series.length - 1].year;
+    const kept = series.filter((y) => y.year >= to - width);
+    const nom = dataset.entity && dataset.entity.name ? dataset.entity.name : null;
+    const indicators = TREND_SERIES.map(([key, label, subject, agreement]) => {
+      const points = kept.map((y) => ({ year: y.year, value: Number.isFinite(y[key]) ? y[key] : null }));
+      const known = points.filter((p) => p.value !== null);
+      const first = known[0] || null;
+      const last = known[known.length - 1] || null;
+      const pct = first && last && first.year !== last.year ? percentChange(last.value, first.value) : null;
+      return { key, label, points, first, last, pct, sentence: trendSentence(subject, agreement, nom, first, last) };
+    });
+    return { from: kept[0].year, to, years: kept.map((y) => y.year), available: series.map((y) => y.year), indicators, headline: indicators[0].sentence };
+  }
+
+  // ---------- Intercommunalité de la commune (OFGL, groupements à fiscalité propre) ----------
+  // Jeu « Comptes des groupements à fiscalité propre 2018-2025 » (champs relevés le 09/12/2026 : siren, exer,
+  // type_de_budget, agregat, montant, euros_par_habitant, ptot, epci_name). L'intercommunalité de la commune est lue
+  // dans les lignes OFGL de la commune (epci_code : code SIREN de l'EPCI au 1er janvier 2025, comme les comptes).
+  const OFGL_GFP = {
+    endpoint: "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp/records",
+    datasetPage: "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/"
+  };
+  const SIREN = /^\d{9}$/;
+
+  // { siren, name } de l'intercommunalité indiquée par l'OFGL pour la commune (exercice le plus récent), ou null.
+  function epciOfCommune(rows) {
+    const list = (Array.isArray(rows) ? rows : []).filter((r) => r && SIREN.test(String(r.epci_code || "")));
+    if (!list.length) return null;
+    const latest = list.slice().sort((a, b) => Number(b[OFGL.fields.year]) - Number(a[OFGL.fields.year]))[0];
+    return { siren: String(latest.epci_code), name: typeof latest.epci_name === "string" && latest.epci_name ? latest.epci_name : null };
+  }
+
+  // Un seul appel : sept postes de dépenses, leur total et l'encours de dette du budget principal (deux exercices au plus).
+  function buildEpciParams(siren) {
+    if (!SIREN.test(String(siren || ""))) throw new Error("Code SIREN invalide");
+    const noms = DEPENSES_POSTES.map((p) => p[1]).concat(DEPENSES_TOTAL, "Encours de dette").map((n) => '"' + n.replace(/"/g, "") + '"').join(", ");
+    return new URLSearchParams({
+      select: "exer, agregat, montant, euros_par_habitant, ptot, epci_name",
+      where: 'siren="' + siren + '" AND type_de_budget="' + OFGL.mainBudgetCode + '" AND agregat in (' + noms + ")",
+      order_by: "exer DESC, agregat",
+      limit: "18"
+    });
+  }
+
+  // Nom précédé de son article dans une phrase : « la Communauté d'agglomération du Val de Fensch », « la Métropole
+  // de Lyon » ; les sigles (« CA du Val de Fensch ») restent tels quels.
+  function epciLabel(name) {
+    const n = String(name || "").trim();
+    if (!n) return null;
+    return /^(Communaut[ée]|M[ée]tropole|Eurom[ée]tropole)(?=\s|$)/i.test(n) ? "la " + n : n;
+  }
+
+  // Dépenses (mêmes règles que readDepenses) et dette du dernier exercice reçu ; null si rien d'exploitable.
+  function readEpci(rows, siren) {
+    const list = Array.isArray(rows) ? rows : [];
+    const depenses = readDepenses(list);
+    if (!depenses) return null;
+    const f = OFGL.fields;
+    const ofYear = list.filter((r) => String(Number(r[f.year])) === depenses.year);
+    const debtRow = ofYear.find((r) => normalizeText(r[f.aggregate]) === normalizeText("Encours de dette")) || null;
+    const named = ofYear.find((r) => typeof r.epci_name === "string" && r.epci_name);
+    const pop = ofYear.find((r) => Number.isFinite(Number(r.ptot)) && r.ptot !== null && r.ptot !== "");
+    return {
+      siren: siren || null,
+      name: named ? named.epci_name : null,
+      label: named ? epciLabel(named.epci_name) : null,
+      year: depenses.year,
+      population: pop ? Number(pop.ptot) : null,
+      depenses,
+      debt: debtRow ? pickAmount(debtRow) : null,
+      debtPerCapita: debtRow ? pickPerCapita(debtRow) : null
+    };
+  }
+
+  // ---------- Fiche à partager : « <Commune> en 5 chiffres » ----------
+  const SITE_URL = "https://tuzilucas.github.io/Citoyen/";
+  function communePageUrl(code) {
+    return SITE_URL + "commune.html?commune=" + encodeURIComponent(String(code || "").toUpperCase());
+  }
+  const EUR0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+  const PCT2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // Cinq chiffres, chacun avec son année et sa source ; un chiffre absent garde value null et n'entre pas dans le
+  // texte à partager. dataset : buildCommuneDataset ; dgfip : readDgfip ; socle : entité du socle commun (DGCL).
+  function ficheCommune(input) {
+    const { commune, dataset, dgfip, socle, rows } = input || {};
+    const code = String((commune && commune.code) || (dataset && dataset.entity && dataset.entity.insee_code) || "").toUpperCase();
+    const nom = (commune && commune.nom) || (dataset && dataset.entity && dataset.entity.name) || code;
+    const ind = (id) => (dataset && Array.isArray(dataset.indicators) ? dataset.indicators.find((i) => i.id === id) : null) || null;
+    const ofglYear = dataset ? String(dataset.display_year) : null;
+    const OFGL_SRC = "OFGL (calcul OFGL - source DGFiP)";
+    const debt = ind("debt_outstanding");
+    const savings = ind("gross_savings");
+    const invest = ind("investment_expenses");
+    // Montant par habitant non arrondi (lignes OFGL brutes, si fournies) : même arrondi que les cartes de la page.
+    const perCapita = (indicator) => {
+      if (!indicator) return null;
+      const f = OFGL.fields;
+      const raw = (Array.isArray(rows) ? rows : []).find((r) => r && String(Number(r[f.year])) === ofglYear && normalizeText(r[f.aggregate]) === normalizeText(indicator.source_aggregate));
+      const v = raw ? pickPerCapita(raw) : null;
+      return v !== null ? v : indicator.value_per_capita_eur;
+    };
+    const tfb = dgfip && Array.isArray(dgfip.taxes) && dgfip.taxes[0] ? dgfip.taxes[0].rate : null;
+    const pop = socle && socle.population && Number.isFinite(socle.population.municipale) ? socle.population.municipale : null;
+    const popYear = socle && socle.population && /^\d{4}/.test(String(socle.population.en_vigueur_au || "")) ? String(socle.population.en_vigueur_au).slice(0, 4) : null;
+    const euro = (v) => (Number.isFinite(v) ? EUR0.format(v) + " €" : null);
+    const items = [
+      { id: "dette-par-habitant", label: "Dette par habitant", value: perCapita(debt), unit: "€", year: ofglYear, source: OFGL_SRC, note: "encours au 31 décembre ÷ population de l'exercice (OFGL)" },
+      { id: "epargne-brute", label: "Épargne brute", value: savings ? savings.value_eur : null, unit: "€", year: ofglYear, source: OFGL_SRC, note: "ce qui reste des recettes courantes après les dépenses courantes" },
+      { id: "investissement-par-habitant", label: "Investissement par habitant", value: perCapita(invest), unit: "€", year: ofglYear, source: OFGL_SRC, note: "dépenses d'investissement ÷ population de l'exercice (OFGL)" },
+      { id: "taux-foncier-bati", label: "Taux de taxe foncière (bâti) de la commune", value: Number.isFinite(tfb) ? tfb : null, unit: "%", year: dgfip && dgfip.year ? String(dgfip.year) : null, source: "DGFiP (comptes individuels des communes)", note: "taux voté par la commune, hors intercommunalité et autres colonnes de l'avis" },
+      { id: "population", label: "Population", value: pop, unit: "habitants", year: popYear, source: "DGCL (population municipale au 1er janvier " + (popYear || "") + ")", note: "population légale" }
+    ].map((it) => {
+      const ok = Number.isFinite(it.value) && it.year && it.source;
+      const display = !ok ? "Non disponible" : it.unit === "%" ? PCT2.format(it.value) + " %" : it.unit === "habitants" ? EUR0.format(it.value) + " habitants" : euro(it.value);
+      return { ...it, value: ok ? it.value : null, display };
+    });
+    return { code, nom, title: nom + " en 5 chiffres", url: communePageUrl(code), items, scope: "Budget principal, euros courants, dernier exercice publié." };
+  }
+
+  // Texte prêt à coller (réseau social, groupe local) : chaque chiffre avec son année et sa source, puis le lien.
+  function ficheTexte(fiche) {
+    if (!fiche) return "";
+    const lines = [fiche.title + " (sources officielles)"];
+    fiche.items.filter((it) => it.value !== null).forEach((it) => lines.push("• " + it.label + " : " + it.display + " (" + it.year + ", " + it.source.replace(/ \(.*\)$/, "") + ")"));
+    const absents = fiche.items.filter((it) => it.value === null).map((it) => it.label.toLowerCase());
+    if (absents.length) lines.push("Non disponible : " + absents.join(", ") + ".");
+    lines.push(fiche.scope + " Sources : OFGL (calcul OFGL - source DGFiP), DGFiP, DGCL.");
+    lines.push("Détail, définitions et sources : " + fiche.url);
+    return lines.join("\n");
+  }
+
   // Contrôle du format des réponses d'API. Si une source renomme un champ ou un agrégat, la lecture ne trouve plus
   // rien et toutes les lignes passeraient à « Non disponible » sans explication : ces fonctions disent ce qui manque,
   // pour qu'une alerte « format inattendu » soit affichée. Elles ne corrigent ni ne devinent aucune valeur.
@@ -732,5 +903,5 @@
     return "unknown";
   }
 
-  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, socleSearchParts, assembleSocleIndex, socleDepartment, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
+  return { communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
 });

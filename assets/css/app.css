@@ -2526,4 +2526,202 @@ button:disabled,
   .depenses-reponse { font-size: 1.05rem; }
   .depenses-ligne { grid-template-columns: minmax(0, 1fr) auto 2.9rem; gap: .2rem .45rem; }
   .depenses-cartes { grid-template-columns: minmax(0, 1fr); }
+/* « Ma commune » sur plusieurs années : une phrase, quatre petits graphiques en barres, valeurs repliées. */
+.municipal-trend,
+.commune-fiche,
+.municipal-epci {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  border: var(--rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.municipal-trend[hidden],
+.commune-fiche[hidden],
+.municipal-epci[hidden] {
+  display: none;
+}
+.municipal-trend h3,
+.commune-fiche h3,
+.municipal-epci h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+}
+.trend-headline {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  color: var(--color-heading);
+}
+.trend-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trend-item {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.trend-label {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+}
+.trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 5.5rem;
+  padding-bottom: 1.3rem;
+  position: relative;
+}
+.trend-col {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.trend-fill {
+  display: block;
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-accent);
+  opacity: .55;
+}
+.trend-col.is-last .trend-fill {
+  opacity: 1;
+}
+.trend-col.is-negative .trend-fill {
+  background: var(--color-error);
+}
+.trend-year {
+  position: absolute;
+  bottom: -1.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--color-muted);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+}
+.trend-values {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+.trend-sentence {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-body-sm);
+}
+.trend-table {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.trend-table dd {
+  margin: 0;
+}
+@media (max-width: 619px) {
+  .municipal-trend,
+  .commune-fiche,
+  .municipal-epci {
+    padding: var(--space-3);
+  }
+  .trend-year {
+    font-size: .6875rem;
+  }
+}
+
+/* Fiche à partager « <Commune> en 5 chiffres ». */
+.fiche-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+.fiche-item {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-lilac);
+}
+.fiche-label {
+  margin: 0;
+  font-weight: 700;
+}
+.fiche-value {
+  margin: var(--space-1) 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.fiche-unit {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+.fiche-item.is-missing .fiche-value {
+  font-size: var(--text-lead);
+  color: var(--color-muted);
+}
+.fiche-meta {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.fiche-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.fiche-status {
+  min-height: 1.4em;
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body-sm);
+}
+.fiche-texte textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-sm);
+  resize: vertical;
+}
+@media (max-width: 619px) {
+  .fiche-actions .button {
+    width: 100%;
+  }
+}
+
+/* Bloc « Votre intercommunalité » de la page « Ma commune ». */
+.epci-name {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+}
+.epci-intro,
+.epci-debt {
+  margin: var(--space-2) 0;
 }

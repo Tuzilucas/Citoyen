@@ -63,7 +63,7 @@
       "notes": "Ne pas assimiler les agrégats à des écritures comptables détaillées.",
       "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/information/",
       "license_checked_on": "2026-12-07",
-      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes ; page Ma taxe foncière : sept agrégats de dépenses du dernier exercice (budget principal) pour répartir en proportion la cotisation « Commune ».",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes ; page Ma taxe foncière : sept agrégats de dépenses du dernier exercice (budget principal) pour répartir en proportion la cotisation « Commune » ; code de l'intercommunalité de la commune (epci_code, epci_name) lu dans les mêmes lignes ; page Ma commune : évolution sur plusieurs années (exercices déjà reçus, aucun appel de plus) et fiche « en 5 chiffres ».",
       "publication_frequency": "annuelle : un exercice comptable de plus chaque année ; dates de mise à jour du jeu à lire dans ses métadonnées (non relevées ici)",
       "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour Fameck au 23/10/2026)"
     },
@@ -99,6 +99,39 @@
       "site_usage": "Non appelée par le site : référencée pour le glossaire (comptes consolidés) et pour une évolution future.",
       "publication_frequency": "annuelle : un exercice comptable de plus chaque année (dates de mise à jour non relevées ici)",
       "latest_version_used": "non utilisée"
+    },
+    {
+      "source_id": "ofgl-comptes-groupements-fiscalite-propre-2018-2025",
+      "exact_name": "Comptes des groupements à fiscalité propre 2018-2025",
+      "producer": "Observatoire des finances et de la gestion publique locales (OFGL)",
+      "administrative_level": "intercommunalité (EPCI à fiscalité propre)",
+      "entity_id": "245701222",
+      "category": "comptes_financiers",
+      "description": "Principaux agrégats des comptes des groupements à fiscalité propre, calculés par l'OFGL à partir des balances comptables publiées par la DGFiP.",
+      "official_page_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/",
+      "download_or_api_url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp/records",
+      "format": "API JSON (Opendatasoft Explore v2.1) ; exports du jeu non utilisés",
+      "license_and_obligations": "Licence Ouverte v2.0 (Etalab) indiquée dans les métadonnées OFGL du jeu (consultées le 2026-12-09) : mention « calcul OFGL - source DGFiP » (attribution déclarée dans les métadonnées) et date de dernière mise à jour du jeu",
+      "available_vintages": [
+        "2018-2025 (exercices servis par l'API le 2026-12-09)"
+      ],
+      "publication_date": null,
+      "consultation_date": "2026-12-09",
+      "retrieval_date": null,
+      "official_identifier": "245701222 (CA du Val de Fensch, intercommunalité de Fameck au sens de l'OFGL, code SIREN 2025)",
+      "fameck_present": true,
+      "detail_level": "agrégats",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "Budget principal seulement. Intercommunalités au 1er janvier 2025 (champ epci_code des comptes des communes) : une intercommunalité créée ou fusionnée au 1er janvier 2026 (ex. CA Thionville Fensch Agglomération pour Fameck) n'a pas encore de comptes. La page du jeu signale que les comptes 2025 de quatre groupements sont indisponibles à ce stade. Les reversements de fiscalité aux communes sont déduits des recettes (agrégat « Fiscalité reversée ») et ne figurent pas dans les dépenses.",
+      "validation_method": "Lecture automatique de l'API au choix de la commune (un appel filtré sur le code SIREN, le budget principal et neuf agrégats) ; somme des sept postes de dépenses contrôlée contre « Dépenses totales » (écart toléré 1 %), vérifiée sur le Val de Fensch 2025 le 09/12/2026 ; aucune vérification à la main consignée.",
+      "file_sha256": null,
+      "notes": "Ne pas additionner les comptes de la commune et de l'intercommunalité sans tenir compte des flux entre elles (attributions de compensation).",
+      "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/information/",
+      "license_checked_on": "2026-12-09",
+      "site_usage": "Appelée en direct par le navigateur (assets/js/citoyen-lib.js, OFGL_GFP.endpoint) : page Ma commune, bloc « Votre intercommunalité » (principales dépenses et dette du dernier exercice) ; page Ma taxe foncière, cotisation « Intercommunalité » répartie en proportion des dépenses de l'intercommunalité.",
+      "publication_frequency": "annuelle : un exercice comptable de plus chaque année (comptes 2025 publiés en 2026 ; dates à lire dans les métadonnées du jeu)",
+      "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour le Val de Fensch au 09/12/2026)"
     },
     {
       "source_id": "dgfip-comptes-individuels-communes-2025",
