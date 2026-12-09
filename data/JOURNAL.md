@@ -9,6 +9,7 @@ vient du dépôt d’origine et n’est pas dans ce dépôt).
 
 | Date | Jeu | Version ou période | Changement | Contrôle | Commit |
 |---|---|---|---|---|---|
+| 09/12/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 | Visa de publication de Lucas consigné (statut et page « Dette publique »). | rapprochement INSEE 13/13 + visa écrit | cette PR |
 | 09/12/2026 | `sources.json` | — | Licence de geo.api.gouv.fr : recherche faite (fiche data.gouv.fr, documentation, dépôt du code) ; aucune licence nommée pour les données, statut « Non établi » précisé. | relecture des pages officielles | cette PR |
 | 09/12/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 (INSEE, 29/09/2026) | Aucun chiffre changé. Rapprochement automatique avec le fichier de données complémentaires de la publication n° 239 (empreinte consignée) : 13 valeurs sur 13 identiques ; visa humain en attente. | `tests/unit/regles-claude.test.mjs` | branche `wt/donnees` |
 | 09/12/2026 | `entities/communes/*.json`, `entities.json` | COG et DGCL 2026 | Aucune donnée changée. Statut `verified_from_insee_cog_2026` renommé `ingestion_automatique_cog_2026` (34 875 communes) ; empreintes des fichiers sources consignées ; les fichiers retéléchargés le 09/12/2026 reproduisent le socle à l’identique (codes postaux non recontrôlés). | `tests/unit/donnees.test.mjs` | branche `wt/donnees` |

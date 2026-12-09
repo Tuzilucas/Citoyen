@@ -13,7 +13,7 @@
     "publication_date": "2026-09-29",
     "url": "https://www.insee.fr/fr/statistiques/9053525",
     "raw_series_url": "https://www.insee.fr/fr/statistiques/fichier/2830301/econ-gen-dette-trim-adm-pub-2.xlsx",
-    "validation_status": "transcription_de_la_publication_officielle; rapprochement_machine_avec_le_fichier_de_donnees_complementaires_effectue; visa_humain_de_publication_en_attente",
+    "validation_status": "transcription_de_la_publication_officielle; rapprochement_machine_avec_le_fichier_de_donnees_complementaires_effectue; publication_validee_par_lucas_2026-12-09",
     "raw_check": {
       "machine_checked": true,
       "date": "2026-12-09",
@@ -148,7 +148,12 @@
         "controle_indirect": 111.4,
         "note": "Le ratio de dette nette au PIB n'est pas dans le fichier ; recalculé à titre de contrôle seulement (dette nette ÷ PIB implicite du tableau 1), il donne la même valeur arrondie. Il reste une transcription de la publication."
       },
-      "human_publication_approval_pending": true
+      "human_publication_approval_pending": false
+    },
+    "publication_approval": {
+      "approved_by": "Lucas, propriétaire du projet",
+      "approved_on": "2026-12-09",
+      "basis": "Visa donné par écrit le 09/12/2026 (« je valide la composition de la dette ») après rapprochement machine avec le fichier de données complémentaires INSEE : 13 valeurs identiques sur 13."
     }
   },
   "headline": {
@@ -194,6 +199,6 @@
   "caveats": [
     "La dette de Maastricht est une dette brute consolidée : elle n'est pas le déficit public.",
     "La variation de la dette ne permet pas à elle seule de déduire le déficit public.",
-    "Les données proviennent de la publication INSEE n° 239 ; le 9 décembre 2026, elles ont été rapprochées automatiquement du fichier de données complémentaires de cette publication (13 valeurs identiques sur 13 après arrondi au dixième). Le visa humain de cette vérification reste à donner."
+    "Les données proviennent de la publication INSEE n° 239 ; le 9 décembre 2026, elles ont été rapprochées automatiquement du fichier de données complémentaires de cette publication (13 valeurs identiques sur 13 après arrondi au dixième). Publication validée par Lucas le 9 décembre 2026."
   ]
 }
