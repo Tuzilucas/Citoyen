@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+       GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Les finances de votre commune et de la France, avec les sources officielles, les données brutes et des calculs expliqués.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -26,6 +29,8 @@
   <meta name="twitter:description" content="Les finances de votre commune et de la France, avec les sources officielles, les données brutes et des calculs expliqués.">
   <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
   <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <!-- Données structurées : le site et son éditeur (mêmes informations que les mentions légales de a-propos.html). -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tuzilucas.github.io/Citoyen/#site","url":"https://tuzilucas.github.io/Citoyen/","name":"Information citoyenne","description":"Les finances de votre commune et de la France, avec les sources officielles, les données brutes et des calculs expliqués.","inLanguage":"fr-FR","publisher":{"@id":"https://tuzilucas.github.io/Citoyen/a-propos.html#mentions-legales"}},{"@type":"Person","@id":"https://tuzilucas.github.io/Citoyen/a-propos.html#mentions-legales","name":"Lucas Tuzi","email":"france.2027.contact@gmail.com","url":"https://tuzilucas.github.io/Citoyen/a-propos.html"}]}</script>
   <!-- Services publics interrogés lors d’une recherche de commune : connexion ouverte à l’avance. -->
   <link rel="preconnect" href="https://geo.api.gouv.fr" crossorigin>
   <link rel="preconnect" href="https://data.ofgl.fr" crossorigin>
@@ -37,6 +42,8 @@
   <script src="assets/js/anciennes-ancres.js"></script>
   <script src="assets/js/citoyen-lib.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
+  <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -52,6 +59,7 @@
       <a href="taxe-fonciere.html">Ma taxe foncière</a>
       <a href="dette.html">Dette publique</a>
       <a href="en-savoir-plus.html">En savoir plus</a>
+      <a href="a-propos.html">À propos</a>
       <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
     </nav>
   </header>
@@ -81,7 +89,7 @@
     </section>
 
     <section class="headline-ribbon" aria-label="Quelques chiffres clés">
-      <a href="dette.html#indicateur-dette" class="headline-metric"><span class="headline-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9.5 10 4l7 5.5V17H3z"/><path d="M8 17v-4.5h4V17"/></svg></span><span><small>Dette publique (au sens de Maastricht)</small><strong id="ribbon-debt">3 595,5 <abbr title="milliards d’euros">Md€</abbr></strong><em id="ribbon-debt-context">119,0 % du PIB · 2e trimestre 2026</em></span></a>
+      <a href="dette.html#indicateur-dette" class="headline-metric"><span class="headline-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9.5 10 4l7 5.5V17H3z"/><path d="M8 17v-4.5h4V17"/></svg></span><span><small>Dette publique (au sens de Maastricht)</small><strong id="ribbon-debt">3 595,5 <abbr title="milliards d’euros">Md€</abbr></strong><em id="ribbon-debt-context">119,0 % du PIB · 2e trimestre 2026</em><em class="headline-source">Un stock : la somme due en fin de trimestre, pas une dépense de l’année · Source : INSEE</em></span></a>
       <a href="#communes" class="headline-call" id="ribbon-call">Choisissez une commune pour afficher son épargne brute, sa dette et son taux d’épargne →</a>
       <a href="commune.html#analyse-communale" class="headline-metric headline-commune" hidden><span class="headline-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 16V9M8 16V5M12 16v-6M16 16V7"/></svg></span><span><small>Épargne brute</small><strong id="ribbon-commune-savings">Non disponible</strong><em id="ribbon-local-savings-context">Aucune commune choisie</em></span></a>
       <a href="commune.html#analyse-communale" class="headline-metric headline-commune" hidden><span class="headline-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 5h14M3 10h14M3 15h9"/></svg></span><span><small>Encours de dette</small><strong id="ribbon-commune-debt">Non disponible</strong><em id="ribbon-local-debt-context">En fin d’exercice</em></span></a>
@@ -133,8 +141,18 @@
       <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
       <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
       <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="a-propos.html">À propos, contact et mentions légales</a></li>
       <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
     </ul>
+    <div class="footer-share">
+      <p class="footer-share-title">Partager cette page</p>
+      <ul class="share-links">
+        <li hidden><button class="share-button share-copy" type="button">Copier le lien</button></li>
+        <li hidden><button class="share-button share-native" type="button">Partager…</button></li>
+        <li><a class="share-email" href="mailto:?subject=Information%20citoyenne&amp;body=https%3A%2F%2Ftuzilucas.github.io%2FCitoyen%2F">Envoyer le lien par e-mail</a></li>
+      </ul>
+      <p class="share-status" role="status"></p>
+    </div>
   </footer>
 </body>
 </html>

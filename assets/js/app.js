@@ -156,6 +156,7 @@
         links: [{ label: "Consulter les données détaillées des comptes nationaux — INSEE", href: "https://www.insee.fr/fr/statistiques/8988843" }, { label: "Consulter le portail officiel du budget de l'État", href: "https://www.budget.gouv.fr/" }],
         paragraphs: [
           "Ce site ne propose pas encore de série annuelle comparable pour ce montant.",
+          "Deux sources officielles mesurent des choses différentes : la loi de finances de l'État (mission « Enseignement scolaire », crédits votés puis consommés) et le compte de l'éducation publié par le ministère, qui ajoute notamment les dépenses des collectivités et des familles.",
           "Pour comparer, précisez d'abord ce que vise l'affirmation : crédits votés, crédits consommés, budget du ministère ou dépense d'éducation plus large.",
           "Précisez aussi s'il s'agit d'euros courants ou d'euros constants (corrigés de l'inflation).",
           "Sans donnée ici, l'affirmation n'est ni confirmée ni contredite."
@@ -1061,7 +1062,7 @@
 
   // Commune choisie conservée d’une page à l’autre : paramètre ?commune= (prioritaire), rappel dans
   // sessionStorage (onglet en cours seulement) et liens entre les pages complétés. Rien n’est envoyé à un tiers.
-  const PAGE_HREF = /^(?:\.\/|index\.html|commune\.html|taxe-fonciere\.html|dette\.html|verifier\.html|en-savoir-plus\.html)(?:#.*)?$/;
+  const PAGE_HREF = /^(?:\.\/|index\.html|commune\.html|taxe-fonciere\.html|dette\.html|verifier\.html|en-savoir-plus\.html|a-propos\.html)(?:#.*)?$/;
   function pageHref(file, hash, code) {
     const commune = code || currentCommune;
     return file + (commune ? "?commune=" + encodeURIComponent(commune) : "") + (hash ? "#" + hash : "");
@@ -1311,9 +1312,53 @@
     if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
+  // Partage (pied de page) : adresse de référence de la page, avec la commune choisie (?commune=<code INSEE>), sans
+  // ancre. Copie dans le presse-papiers, partage du système (mobile) ou courriel : aucun service tiers, aucun pistage.
+  function shareUrl() {
+    const canonical = document.querySelector("link[rel='canonical']");
+    const url = new URL(canonical ? canonical.href : window.location.href);
+    url.search = "";
+    url.hash = "";
+    if (currentCommune) url.searchParams.set("commune", currentCommune);
+    return url.toString();
+  }
+  function initShare() {
+    const box = document.querySelector(".footer-share");
+    if (!box) return;
+    const status = box.querySelector(".share-status");
+    const say = (text) => { if (status) status.textContent = text; };
+    const email = box.querySelector(".share-email");
+    const refreshEmail = () => {
+      if (email) email.href = "mailto:?subject=" + encodeURIComponent(document.title) + "&body=" + encodeURIComponent(shareUrl());
+    };
+    refreshEmail();
+    if (email) ["focus", "mouseenter", "click"].forEach((type) => email.addEventListener(type, refreshEmail));
+    const copy = box.querySelector(".share-copy");
+    if (copy && navigator.clipboard && window.isSecureContext) {
+      copy.closest("li").hidden = false;
+      copy.addEventListener("click", async () => {
+        const url = shareUrl();
+        try {
+          await navigator.clipboard.writeText(url);
+          say("Lien copié : " + url);
+        } catch (error) {
+          say("Copie impossible. Adresse à copier : " + url);
+        }
+      });
+    }
+    const native = box.querySelector(".share-native");
+    if (native && typeof navigator.share === "function") {
+      native.closest("li").hidden = false;
+      native.addEventListener("click", () => {
+        navigator.share({ title: document.title, url: shareUrl() }).catch(() => null);
+      });
+    }
+  }
+
   async function init() {
     const knownCommune = communeFromUrl() || storedCommune();
     if (knownCommune) rememberCommune(knownCommune);
+    initShare();
     initMunicipalitySearch();
     initGlossary();
     initCurrentSection();

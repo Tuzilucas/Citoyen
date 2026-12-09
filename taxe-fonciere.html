@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+       GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -35,6 +38,8 @@
   <link rel="stylesheet" href="assets/css/app.css">
   <script src="assets/js/citoyen-lib.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
+  <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="assets/js/taxe-fonciere.js" defer></script>
 </head>
 <body data-page="taxe-fonciere">
@@ -51,6 +56,7 @@
       <a href="taxe-fonciere.html" aria-current="page">Ma taxe foncière</a>
       <a href="dette.html">Dette publique</a>
       <a href="en-savoir-plus.html">En savoir plus</a>
+      <a href="a-propos.html">À propos</a>
       <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
     </nav>
   </header>
@@ -179,8 +185,18 @@
       <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
       <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
       <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="a-propos.html">À propos, contact et mentions légales</a></li>
       <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
     </ul>
+    <div class="footer-share">
+      <p class="footer-share-title">Partager cette page</p>
+      <ul class="share-links">
+        <li hidden><button class="share-button share-copy" type="button">Copier le lien</button></li>
+        <li hidden><button class="share-button share-native" type="button">Partager…</button></li>
+        <li><a class="share-email" href="mailto:?subject=Information%20citoyenne&amp;body=https%3A%2F%2Ftuzilucas.github.io%2FCitoyen%2F">Envoyer le lien par e-mail</a></li>
+      </ul>
+      <p class="share-status" role="status"></p>
+    </div>
   </footer>
 </body>
 </html>
