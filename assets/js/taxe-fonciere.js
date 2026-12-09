@@ -243,6 +243,147 @@
     return { lines };
   }
 
+  // ---------- Repères : pourquoi l'impôt change, comparaison du taux, usage des € de la commune ----------
+
+  // Colonnes dont l'effet d'un changement de taux est chiffré : même base que la colonne «\u00a0Commune\u00a0» sur l'avis.
+  // L'ordure ménagère n'est comptée qu'avec deux taux publiés (le taux de zone de l'avis peut différer).
+  const RATE_COLUMNS = [
+    { key: "commune", name: "commune", label: "de la commune", fee: 0.03, fromAvis: true },
+    { key: "interco", name: "intercommunalité", label: "de l’intercommunalité", fee: 0.03, fromAvis: true },
+    { key: "teom", name: "ordures ménagères", label: "des ordures ménagères (taux plein)", fee: 0.08, fromAvis: false }
+  ];
+
+  // Décompose l'écart avec l'an dernier : 1. revalorisation forfaitaire nationale des valeurs locatives
+  // (impôt de l'an dernier × pourcentage de l'année, consigné avec sa source) ; 2. changements de taux
+  // (Base × écart de taux, frais de gestion compris), pour les colonnes dont les deux taux sont connus ;
+  // 3. le reste, non attribué. Sans pourcentage consigné pour l'année, aucune décomposition n'est faite.
+  function explainChange(r, history, revalorisation) {
+    if (!r || r.error || r.previous === null || r.previous === undefined) return null;
+    const out = { year: r.year, total: r.total, previous: r.previous, delta: round2(r.total - r.previous) };
+    out.deltaPct = r.previous > 0 ? out.delta / r.previous * 100 : null;
+    const table = revalorisation || {};
+    const pct = r.year && Object.prototype.hasOwnProperty.call(table, r.year) ? table[r.year] : undefined;
+    if (!isRate(pct)) { out.status = "coefficient-inconnu"; out.knownYears = Object.keys(table).sort(); return out; }
+    out.status = "decompose";
+    out.revalPct = pct;
+    out.reval = r.previous * pct / 100;
+    const years = Array.isArray(history) ? history : [];
+    const prevYear = String(Number(r.year) - 1);
+    const hPrev = years.find((h) => h.year === prevYear);
+    const hCur = years.find((h) => h.year === r.year);
+    out.prevYear = prevYear;
+    out.rates = [];
+    RATE_COLUMNS.forEach((c) => {
+      const before = hPrev && isRate(hPrev[c.key]) ? hPrev[c.key] : null;
+      let after = null;
+      let from = null;
+      if (hCur && isRate(hCur[c.key])) { after = hCur[c.key]; from = "dgfip"; }
+      else if (c.fromAvis && r.base && r.cotisations && r.cotisations[c.key] !== undefined) { after = r.cotisations[c.key] / r.base * 100; from = "avis"; }
+      if (before === null || after === null) { out.rates.push({ key: c.key, name: c.name, label: c.label, before, after, from, effect: null }); return; }
+      // Taux tiré de l'avis : la cotisation est arrondie à l'euro, d'où une incertitude de ± 0,5 € ÷ Base.
+      const precision = from === "avis" ? 0.5 / r.base * 100 + 0.005 : 0.0005;
+      const changed = Math.abs(after - before) > precision;
+      const effect = changed && r.base ? r.base * (after - before) / 100 * (1 + c.fee) : changed ? null : 0;
+      out.rates.push({ key: c.key, name: c.name, label: c.label, before, after, from, changed, effect });
+    });
+    out.needsBase = !r.base && out.rates.some((x) => x.changed);
+    const effects = out.rates.reduce((s, x) => s + (x.effect || 0), 0);
+    out.rest = out.delta - out.reval - effects;
+    return out;
+  }
+
+  // Évolution d'un taux sur plusieurs années, en paliers : « 26,35 % en 2021-2022, puis 27,85 % de 2023 à 2025 ».
+  function rateSteps(history, key) {
+    const steps = [];
+    (Array.isArray(history) ? history : []).forEach((h) => {
+      const v = isRate(h[key]) ? Math.round(h[key] * 1000) / 1000 : null;
+      const last = steps[steps.length - 1];
+      if (last && last.value === v) last.to = h.year;
+      else steps.push({ value: v, from: h.year, to: h.year });
+    });
+    return steps;
+  }
+  function rateStepsText(steps) {
+    const known = steps.filter((s) => s.value !== null);
+    if (!known.length) return null;
+    const span = (s) => (s.from === s.to ? "en " + s.from : Number(s.to) === Number(s.from) + 1 ? "en " + s.from + " et " + s.to : "de " + s.from + " à " + s.to);
+    const period = (s) => (s !== known[0] && s === known[known.length - 1] && s.from !== s.to ? "depuis " + s.from : span(s));
+    if (known.length === 1) return percent.format(known[0].value) + "\u00a0% " + span(known[0]) + (known[0].from === known[0].to ? "" : ", sans changement");
+    return known.map((s) => percent.format(s.value) + "\u00a0% " + period(s)).join(", puis ");
+  }
+
+  // Position d'un taux parmi des communes : part des communes au taux plus bas et plus haut, en dixièmes.
+  function situer(rep) {
+    if (!rep || !rep.n || rep.n < 2) return null;
+    const below = rep.below / rep.n;
+    const above = rep.above / rep.n;
+    const tenth = (x) => Math.round(x * 10);
+    if (below >= above && tenth(below) > 5) {
+      return { side: "haut", tenths: tenth(below), text: tenth(below) >= 10 ? "plus élevé que celui de presque toutes les communes" : "plus élevé que celui d’environ " + tenth(below) + " communes sur 10" };
+    }
+    if (above > below && tenth(above) > 5) {
+      return { side: "bas", tenths: tenth(above), text: tenth(above) >= 10 ? "plus bas que celui de presque toutes les communes" : "plus bas que celui d’environ " + tenth(above) + " communes sur 10" };
+    }
+    return { side: "milieu", tenths: 5, text: "proche du milieu : autant de communes ont un taux plus bas qu’un taux plus haut" };
+  }
+
+  // Phrase complète pour un ensemble de communes (département ou strate).
+  function compareText(c) {
+    if (!c || !c.rep || !isRate(c.value)) return null;
+    const pos = situer(c.rep);
+    if (!pos) return null;
+    const r = c.rep;
+    const counts = pos.side === "bas" ? r.above : r.below;
+    return c.subject + " (" + percent.format(c.value) + "\u00a0%) est " + pos.text + " " + c.scope
+      + (pos.side === "milieu" ? "" : " : " + share.format(counts) + " sur " + share.format(r.n) + " ont un taux plus " + (pos.side === "bas" ? "haut" : "bas"))
+      + ". Médiane : " + percent.format(r.median) + "\u00a0% ; de " + percent.format(r.min) + "\u00a0% à " + percent.format(r.max) + "\u00a0%.";
+  }
+
+  // Répartit la cotisation «\u00a0Commune\u00a0» selon la part de chaque poste dans les dépenses de la commune
+  // (proportion seulement : l'impôt n'est affecté à aucune dépense). null si les comptes sont incomplets.
+  function shareCommune(amount, depenses) {
+    if (!depenses || !depenses.complete) return null;
+    const postes = depenses.postes.map((p) => ({ key: p.key, label: p.label, share: p.share, euros: isRate(amount) ? amount * p.share / 100 : null }))
+      .sort((a, b) => b.share - a.share);
+    return { year: depenses.year, amount: isRate(amount) ? amount : null, postes };
+  }
+
+  // Phrases du bloc « Pourquoi votre impôt change » (sans DOM, testées).
+  function changeLines(ch) {
+    if (!ch) return [];
+    const out = [];
+    const signe = (v) => (v >= 0 ? "+" : "−");
+    const eur = (v) => rond(Math.abs(v));
+    if (ch.delta === 0) out.push({ kind: "delta", text: "Votre impôt est le même que l’an dernier (" + rond(ch.total) + ")." });
+    else out.push({ kind: "delta", text: "Votre impôt passe de " + rond(ch.previous) + " à " + rond(ch.total) + " : " + signe(ch.delta) + eur(ch.delta)
+      + (ch.deltaPct === null ? "" : " (" + signe(ch.delta) + oneDecimal.format(Math.abs(ch.deltaPct)) + "\u00a0%)") + "." });
+    if (ch.status === "coefficient-inconnu") {
+      out.push({ kind: "reval-inconnu", text: "Décomposition impossible pour un avis " + (ch.year || "de cette année") + " : le site n’a pas consigné de source officielle pour la revalorisation nationale de cette année (années disponibles : "
+        + (ch.knownYears.length ? ch.knownYears.join(", ") : "aucune") + "). Aucune valeur n’est supposée." });
+      return out;
+    }
+    out.push({ kind: "reval", text: "≈ " + signe(ch.reval) + eur(ch.reval) + " : revalorisation forfaitaire des valeurs locatives (+" + oneDecimal.format(ch.revalPct) + "\u00a0% en " + ch.year
+      + "). Fixée par la loi selon l’inflation, elle est la même dans toute la France." });
+    ch.rates.forEach((x) => {
+      const from = x.from === "avis" ? " (" + ch.year + ", d’après votre avis : cotisation ÷ base)" : " (" + ch.year + ", DGFiP)";
+      if (x.before === null || x.after === null) return;
+      if (!x.changed) return;
+      const move = (x.after > x.before ? "hausse" : "baisse") + " du taux " + x.label + " : " + percent.format(x.before) + "\u00a0% en " + ch.prevYear + " (DGFiP), " + percent.format(x.after) + "\u00a0%" + from;
+      out.push({ kind: "taux", text: x.effect === null ? move.charAt(0).toUpperCase() + move.slice(1) + "." : "≈ " + signe(x.effect) + eur(x.effect) + " : " + move + ", frais de gestion compris." });
+    });
+    const unchanged = ch.rates.filter((x) => x.changed === false).map((x) => x.name + " (" + percent.format(x.before) + "\u00a0%)");
+    if (unchanged.length) out.push({ kind: "inchange", text: "Taux sans changement notable entre " + ch.prevYear + " et " + ch.year + " : " + unchanged.join(", ") + "." });
+    if (ch.needsBase) out.push({ kind: "base", text: "Ajoutez la «\u00a0Base\u00a0» de votre avis pour chiffrer l’effet des changements de taux." });
+    const unknown = ch.rates.filter((x) => x.after === null).map((x) => x.name);
+    const rest = Math.abs(ch.rest) < 1 ? null : ch.rest;
+    if (rest !== null) {
+      out.push({ kind: "reste", text: "≈ " + signe(rest) + eur(rest) + " : non attribué ici. Causes possibles : "
+        + (unknown.length ? "taux " + unknown.join(", ") + " (" + ch.year + " non publié par la DGFiP), " : "")
+        + "autres colonnes (taxes spéciales, GEMAPI), travaux ou changement de votre bien, fin d’une exonération, arrondis de l’avis." });
+    }
+    return out;
+  }
+
   // ---------- Affichage (navigateur seulement) ----------
 
   function el(tag, className, text) {
@@ -252,20 +393,43 @@
     return node;
   }
 
-  function renderResult(container, result, commune, rates) {
-    container.replaceChildren();
-    container.appendChild(el("h4", null, "Où va votre argent ?"));
-    if (result.error) {
-      container.appendChild(el("p", "tax-result-line tax-result-alert", result.error));
-      container.hidden = false;
-      return;
-    }
+  function externalA(label, href) {
+    const link = el("a", null, label);
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.appendChild(el("span", "visually-hidden", " (nouvel onglet)"));
+    return link;
+  }
 
+  function more(summary, nodes) {
+    const box = el("details", "tax-answer-more");
+    box.appendChild(el("summary", null, summary));
+    nodes.filter(Boolean).forEach((n) => box.appendChild(n));
+    return box;
+  }
+
+  function answer(title) {
+    const section = el("section", "tax-answer");
+    section.appendChild(el("h4", null, title));
+    return section;
+  }
+
+  const today = () => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
+  // Sources de la revalorisation, reprises de data/indicators/revalorisation-valeurs-locatives.json.
+  const REVAL_SOURCES = [
+    ["impots.gouv.fr, « Pourquoi a-t-elle augmenté en 2026 ? » (2026)", "https://www.impots.gouv.fr/particulier/questions/comment-est-calculee-ma-taxe-fonciere-pourquoi-t-elle-augmente-en-2026"],
+    ["DGCL, note d’analyse des taux votés en 2025 (2023 à 2025)", "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Taux%20de%20fiscalit%C3%A9%20directe%20locale%20vot%C3%A9s%20par%20les%20collectivit%C3%A9s/2025/Note%20analyse%20REI_2025.pdf"]
+  ];
+
+  // Bloc 1 : qui reçoit votre argent (barre, légende, contrôle) ; le détail du calcul est replié.
+  function renderSplit(container, result, commune, rates) {
+    const section = answer("Où va votre argent ?");
     const lead = el("p", "tax-result-lead");
-    lead.append(el("span", null, "Montant de votre impôt" + (commune ? " · " + commune.nom : "")), el("strong", null, money.format(result.total).replace(/\u202f/g, "\u00a0")));
     // Espace fine insécable remplacée : la police des grands chiffres ne la contient pas toujours.
-    container.appendChild(lead);
-
+    lead.append(el("span", null, "Montant de votre impôt" + (commune ? " · " + commune.nom : "")), el("strong", null, money.format(result.total).replace(/ /g, " ")));
+    section.appendChild(lead);
     if (result.segments.length) {
       // Barre empilée : visuelle seulement ; la liste qui suit donne les mêmes chiffres en texte.
       const bar = el("div", "tax-bar");
@@ -275,7 +439,7 @@
         part.style.flexBasis = seg.share + "%";
         bar.appendChild(part);
       });
-      container.appendChild(bar);
+      section.appendChild(bar);
       const list = el("ul", "tax-legend");
       list.setAttribute("aria-label", "Répartition de votre impôt, en euros et en pourcentage");
       result.segments.forEach((seg) => {
@@ -284,31 +448,129 @@
         swatch.setAttribute("aria-hidden", "true");
         li.append(swatch, el("span", "tax-legend-label", seg.label),
           el("strong", "tax-legend-amount", (seg.estimated ? "≈ " : "") + rond(seg.amount)),
-          el("span", "tax-legend-share", share.format(seg.share) + " %"));
+          el("span", "tax-legend-share", share.format(seg.share) + "\u00a0%"));
         list.appendChild(li);
       });
-      container.appendChild(list);
+      section.appendChild(list);
     }
-
-    describe(result).lines.forEach((line) => {
-      const cls = line.kind === "control-ok" ? "tax-result-good"
-        : line.kind === "control-gap" || line.kind === "invalid" ? "tax-result-alert"
-          : line.kind === "method" ? "tax-result-method" : "";
-      container.appendChild(el("p", ("tax-result-line " + cls).trim(), line.text));
+    const lines = describe(result).lines.filter((l) => l.kind !== "evolution");
+    const visible = ["control-ok", "control-gap", "control-year", "invalid"];
+    lines.filter((l) => visible.includes(l.kind) || result.method === "aucune").forEach((line) => {
+      const cls = line.kind === "control-ok" ? "tax-result-good" : line.kind === "control-gap" || line.kind === "invalid" ? "tax-result-alert" : "";
+      section.appendChild(el("p", ("tax-result-line " + cls).trim(), line.text));
     });
-
+    const hidden = lines.filter((l) => !visible.includes(l.kind) && result.method !== "aucune")
+      .map((line) => el("p", ("tax-result-line " + (line.kind === "method" ? "tax-result-method" : "")).trim(), line.text));
     // Mention de la source des taux (Licence Ouverte : source et date).
     if (rates && ((result.method !== "avis" && result.method !== "aucune") || result.control)) {
       const source = el("p", "tax-result-source");
-      const link = el("a", null, "DGFiP, « Fiscalité locale des particuliers »");
-      link.href = "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.appendChild(el("span", "visually-hidden", " (nouvel onglet)"));
-      const today = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-      source.append("Source des taux : ", link, ", exercice " + (rates.year || "non précisé") + ", consultés le " + today + ".");
-      container.appendChild(source);
+      source.append("Source des taux : ", externalA("DGFiP, « Fiscalité locale des particuliers »", "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/"),
+        ", exercice " + (rates.year || "non précisé") + ", consultés le " + today() + ".");
+      hidden.push(source);
     }
+    if (hidden.length) section.appendChild(more("Comment ce partage est calculé", hidden));
+    container.appendChild(section);
+  }
+
+  // Bloc 2 : pourquoi votre impôt change (revalorisation nationale, taux votés, reste) et taux sur plusieurs années.
+  function renderChange(container, result, commune, context) {
+    const section = answer("Pourquoi votre impôt change");
+    const history = context.history || [];
+    const ch = explainChange(result, history, context.revalorisation);
+    if (ch) changeLines(ch).forEach((l, i) => section.appendChild(el("p", "tax-result-line" + (i === 0 ? " tax-answer-lead" : ""), l.text)));
+    else section.appendChild(el("p", "tax-result-line", "Pour séparer la hausse votée localement de la hausse nationale, ajoutez « Montant de votre impôt l’an dernier » dans le détail de votre avis."));
+    const steps = rateStepsText(rateSteps(history, "commune"));
+    if (steps) section.appendChild(el("p", "tax-result-line", "Taux de foncier bâti voté par " + (commune ? commune.nom : "la commune") + " : " + steps + " (DGFiP)."));
+    const table = context.revalorisation || {};
+    const years = Object.keys(table).sort().reverse();
+    const list = el("ul");
+    years.forEach((y) => list.appendChild(el("li", null, y + " : +" + oneDecimal.format(table[y]) + "\u00a0%")));
+    const src = el("p", "tax-result-source");
+    src.append("Sources (consultées le 9 décembre 2026) : ");
+    REVAL_SOURCES.forEach(([label, href], i) => { if (i) src.append(" ; "); src.appendChild(externalA(label, href)); });
+    src.append(". Années antérieures à " + (years[years.length - 1] || "—") + " : non consignées par le site.");
+    section.appendChild(more("La revalorisation nationale, année par année", [
+      el("p", null, "Chaque année, la valeur locative cadastrale de chaque logement (le loyer théorique annuel fixé par l’administration) est relevée du même pourcentage partout, selon l’inflation (Code général des impôts, article 1518 bis). Votre impôt monte d’autant, même si aucun taux ne change."),
+      list, src,
+      el("p", "tax-result-note", "La décomposition suppose que votre bien n’a pas changé. Le taux « d’après votre avis » est la cotisation divisée par la base : l’arrondi de l’avis à l’euro le rend approximatif.")
+    ]));
+    container.appendChild(section);
+  }
+
+  // Bloc 3 : le taux de la commune comparé (département et communes de même taille) ; situer, pas juger.
+  function renderComparison(container, commune, context) {
+    const comps = (context.comparaisons || []).map((c) => ({ c, text: compareText(c) })).filter((x) => x.text);
+    const section = answer("Le taux de " + (commune ? commune.nom : "votre commune") + ", comparé");
+    if (!comps.length) {
+      section.appendChild(el("p", "tax-result-line", context.comparaisonsStatus === "chargement" ? "Comparaison en cours de chargement…" : "Comparaison indisponible pour le moment (données DGFiP non reçues). Aucune valeur n’est supposée."));
+      container.appendChild(section);
+      return;
+    }
+    comps.forEach((x, i) => section.appendChild(el("p", "tax-result-line", x.text)));
+    const src = el("p", "tax-result-source");
+    src.append("Sources : ", externalA("DGFiP, « Fiscalité locale des particuliers »", "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/"), " (département) et ",
+      externalA("DGFiP, comptes individuels des communes 2025", "https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/"),
+      " (communes de même taille), calculs du site le " + today() + ".");
+    section.appendChild(more("À lire avec prudence", [
+      el("p", null, "Un taux plus élevé ne veut pas dire un impôt plus élevé : l’impôt dépend aussi de la valeur locative des logements, qui varie beaucoup d’une commune à l’autre."),
+      el("p", null, "Depuis 2021, le taux de la commune comprend l’ancien taux du département (loi de finances pour 2020, article 16), différent selon le département : la comparaison avec les communes du même département est la plus parlante."),
+      el("p", null, "Le taux global additionne les taux de la commune, de l’intercommunalité, des syndicats et des taxes spéciales (DGFiP). Les communes « de même taille » sont celles de la même strate de la DGFiP : même tranche de population et même type d’intercommunalité, dans toute la France."),
+      el("p", null, "Le taux des ordures ménagères n’est pas compté. Ces repères situent la commune ; ils ne disent rien de la qualité de sa gestion."),
+      src
+    ]));
+    container.appendChild(section);
+  }
+
+  // Bloc 4 : vos € de la part «\u00a0Commune\u00a0», répartis en proportion des dépenses de la commune (OFGL).
+  function renderUse(container, result, commune, context) {
+    const seg = result.segments.find((x) => x.key === "commune");
+    const typed = result.cotisations && result.cotisations.commune !== undefined;
+    const amount = typed ? result.cotisations.commune : seg ? seg.amount : null;
+    const section = answer("À quoi servent vos € de la part «\u00a0Commune\u00a0»");
+    const split = shareCommune(amount, context.depenses);
+    if (!split) {
+      section.appendChild(el("p", "tax-result-line", context.depensesStatus === "chargement" ? "Comptes de la commune en cours de chargement…"
+        : "Répartition indisponible : les comptes de la commune (OFGL) ne sont pas reçus ou sont incomplets. Aucune valeur n’est supposée."));
+      container.appendChild(section);
+      return;
+    }
+    const nom = commune ? commune.nom : "la commune";
+    section.appendChild(el("p", "tax-result-line tax-answer-lead", split.amount === null
+      ? "Part de chaque poste dans les dépenses " + split.year + " de " + nom + " :"
+      : "Vos " + (typed ? "" : "≈ ") + rond(split.amount) + " versés à " + nom + ", répartis comme ses dépenses " + split.year + " (approximation) :"));
+    const list = el("ul", "tax-use");
+    split.postes.forEach((p) => {
+      const li = el("li", "tax-use-item");
+      li.append(el("span", "tax-use-label", p.label), el("strong", "tax-use-amount", p.euros === null ? share.format(p.share) + "\u00a0%" : "≈ " + rond(p.euros)),
+        el("span", "tax-use-share", p.euros === null ? "" : share.format(p.share) + "\u00a0%"));
+      list.appendChild(li);
+    });
+    section.appendChild(list);
+    section.appendChild(el("p", "tax-result-note", "Approximation proportionnelle : l’impôt n’est affecté à aucune dépense précise ; il se mêle aux dotations de l’État, aux emprunts et aux autres recettes."));
+    const src = el("p", "tax-result-source");
+    src.append("Source : calcul OFGL - source DGFiP (Licence Ouverte v2.0), ", externalA("comptes des communes", "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/"), ", consultés le " + today() + ".");
+    section.appendChild(more("Périmètre et méthode", [
+      el("p", null, "Budget principal de " + nom + ", exercice " + split.year + " (budgets annexes non inclus). Dépenses réelles de fonctionnement et d’investissement, remboursement du capital de la dette compris ; écritures internes exclues."),
+      el("p", null, "Calcul : votre cotisation × part du poste dans le total des sept postes. « Subventions, aides et participations » regroupe les « dépenses d’intervention » de l’OFGL (associations, centre communal d’action sociale, contributions obligatoires)."),
+      el("p", null, "Les dépenses de " + split.year + " ne sont pas celles de l’année de votre avis : c’est un ordre de grandeur."),
+      src
+    ]));
+    container.appendChild(section);
+  }
+
+  function renderResult(container, result, commune, rates, context) {
+    context = context || {};
+    container.replaceChildren();
+    if (result.error) {
+      container.appendChild(el("h4", null, "Où va votre argent ?"));
+      container.appendChild(el("p", "tax-result-line tax-result-alert", result.error));
+      container.hidden = false;
+      return;
+    }
+    renderSplit(container, result, commune, rates);
+    renderChange(container, result, commune, context);
+    if (commune) renderComparison(container, commune, context);
+    if (commune) renderUse(container, result, commune, context);
     container.hidden = false;
   }
 
@@ -339,13 +601,18 @@
       frais: value("personal-tax-frais"),
       previous: value("personal-tax-previous")
     });
-    const refresh = () => renderResult(result, calculate(readInput(), rates), commune, rates);
+    // Repères de la commune (historique des taux, comparaisons, dépenses) : remplis par app.js, au fil des réponses.
+    const lib = typeof window !== "undefined" && window.CitoyenLib ? window.CitoyenLib : null;
+    const freshContext = () => ({ revalorisation: lib ? lib.REVALORISATION : {}, history: [], comparaisons: [], comparaisonsStatus: "chargement", depenses: null, depensesStatus: "chargement" });
+    let context = freshContext();
+    const refresh = () => renderResult(result, calculate(readInput(), rates), commune, rates, context);
 
     if (yearSelect) yearSelect.addEventListener("change", () => { yearTouched = true; });
 
     window.addEventListener("citoyen:commune-selected", (event) => {
       commune = event.detail && event.detail.commune ? event.detail.commune : null;
       rates = null;
+      context = freshContext();
       if (communeName) communeName.textContent = commune ? commune.nom + " (" + commune.code + ")" : "Aucune commune sélectionnée";
       if (communeStatus) communeStatus.textContent = commune ? "Commune sélectionnée" : "Choisissez d’abord une commune";
       if (rateYear) rateYear.textContent = "Chargement des taux DGFiP…";
@@ -377,12 +644,36 @@
         publicRates.appendChild(article);
       });
       publicRates.appendChild(el("p", "personal-tax-rate-source", "Année des taux : " + (rates.year || "non précisée") + " (DGFiP)."));
+      // Évolution sur les exercices servis par la DGFiP (foncier bâti) ; « Non publié » si absent, jamais 0.
+      const history = Array.isArray(rates.history) ? rates.history : [];
+      if (history.length > 1) {
+        const wrap = el("div", "tax-history-wrap");
+        const table = el("table", "tax-history");
+        table.appendChild(el("caption", null, "Taux de foncier bâti par année (DGFiP)"));
+        const head = el("tr");
+        ["Année", "Commune", "Intercommunalité", "Ordures ménagères (taux plein)", "Taux global"].forEach((h) => { const th = el("th", null, h); th.scope = "col"; head.appendChild(th); });
+        const thead = el("thead");
+        thead.appendChild(head);
+        const tbody = el("tbody");
+        history.slice().reverse().forEach((h) => {
+          const tr = el("tr");
+          const th = el("th", null, h.year);
+          th.scope = "row";
+          tr.appendChild(th);
+          ["commune", "interco", "teom", "global"].forEach((k) => tr.appendChild(el("td", null, fmt(h[k]))));
+          tbody.appendChild(tr);
+        });
+        table.append(thead, tbody);
+        wrap.appendChild(table);
+        publicRates.appendChild(wrap);
+      }
     }
 
     window.addEventListener("citoyen:tax-rates-loaded", (event) => {
       const detail = event.detail || {};
       if (!commune || !detail.commune || detail.commune.code !== commune.code) return;
       rates = detail.rates || null;
+      context.history = rates && Array.isArray(rates.history) ? rates.history : [];
       if (rateYear) rateYear.textContent = rates && rates.year
         ? "Taux officiels DGFiP pour " + rates.year + (rates.epci ? " · " + rates.epci : "")
         : "Aucun taux officiel disponible.";
@@ -392,6 +683,15 @@
         yearSelect.value = String(rates.year);
       }
       showPublicRates();
+      if (!result.hidden) refresh();
+    });
+
+    // Comparaisons (DGFiP) et dépenses (OFGL) de la commune, envoyées par app.js : { commune, part, value }.
+    window.addEventListener("citoyen:tax-context-loaded", (event) => {
+      const detail = event.detail || {};
+      if (!commune || !detail.commune || detail.commune.code !== commune.code) return;
+      if (detail.part === "comparaisons") { context.comparaisons = Array.isArray(detail.value) ? detail.value : []; context.comparaisonsStatus = "recu"; }
+      if (detail.part === "depenses") { context.depenses = detail.value || null; context.depensesStatus = "recu"; }
       if (!result.hidden) refresh();
     });
 
@@ -408,6 +708,6 @@
     });
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { parseAmount, calculate, describe, columnRates, COLUMNS, TOLERANCE };
+  if (typeof module === "object" && module.exports) module.exports = { parseAmount, calculate, describe, columnRates, COLUMNS, TOLERANCE, explainChange, changeLines, rateSteps, rateStepsText, situer, compareText, shareCommune };
   if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", init);
 })();

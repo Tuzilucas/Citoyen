@@ -22,9 +22,9 @@
       "impots-locaux", "inflation", "interets-d-emprunt", "investissement", "mandat-de-paiement",
       "montant-par-habitant", "nomenclature-comptable-m14-m57", "population-de-reference",
       "produit-interieur-brut-pib", "recettes-d-investissement", "recettes-de-fonctionnement",
-      "recettes-fiscales", "remboursement-du-capital", "solde-budgetaire", "stock-et-flux",
+      "recettes-fiscales", "remboursement-du-capital", "revalorisation-forfaitaire-des-valeurs-locatives", "solde-budgetaire", "stock-et-flux",
       "strate-demographique", "subvention", "taux-d-epargne-brute", "transfert-entre-administrations",
-      "valeur-nominale-euros-courants"]
+      "valeur-locative-cadastrale", "valeur-nominale-euros-courants"]
   };
   function pageFor(id) {
     for (var page in PAGES) {
