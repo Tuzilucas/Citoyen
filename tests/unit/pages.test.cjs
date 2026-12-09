@@ -140,7 +140,7 @@ test("Contenu déplacé : chaque page porte ses sections, l'accueil reste court"
   assert.ok(html["commune.html"].includes("Lire une moyenne de strate"), "note de lecture de la strate et ses sources");
   assert.ok(html["commune.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux conservée sur « Ma commune »");
   assert.ok(html["taxe-fonciere.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux sur « Ma taxe foncière »");
-  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 50, "50 définitions (dont valeur locative cadastrale et revalorisation forfaitaire, 09/12/2026)");
+  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 51, "51 définitions (dont valeur locative cadastrale, revalorisation forfaitaire et attribution de compensation, 09/12/2026)");
   // Accueil : trois grandes portes et un lien secondaire « Vérifier un chiffre entendu ».
   const portes = bloc(html["index.html"], '<div class="territory-grid">', "</section>");
   assert.deepEqual([...portes.matchAll(/class="button [^"]+" href="([^"]+)"/g)].map((m) => m[1]), ["commune.html", "taxe-fonciere.html", "dette.html"]);

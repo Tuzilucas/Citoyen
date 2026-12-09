@@ -11,7 +11,7 @@
     "verifier.html": ["verifier"],
     "en-savoir-plus.html": ["explorer", "glossaire", "methode", "limites",
       // Définitions du glossaire (une ancre par terme).
-      "annuite-de-la-dette", "autofinancement", "budget-annexe", "budget-principal",
+      "annuite-de-la-dette", "attribution-de-compensation", "autofinancement", "budget-annexe", "budget-principal",
       "capacite-d-autofinancement-caf", "capacite-de-desendettement", "charges-depenses-de-fonctionnement",
       "charges-financieres", "compte-administratif-compte-financier-unique", "comptes-consolides",
       "credits-votes", "deficit-public", "depenses-d-equipement", "depenses-d-investissement", "dette-brute",

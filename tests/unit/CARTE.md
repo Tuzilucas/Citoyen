@@ -12,6 +12,7 @@ Tests unitaires (fonctions pures).<!--a-->
 |---|---|
 | `citoyen-lib.test.cjs` | Tests unitaires des fonctions pures : node --test tests/unit<!--a--> |
 | `compteur.test.cjs` | Compteur de visites du pied de page (assets/js/compteur.js) : chemins, lecture des totaux GoatCounter, intégration dans chaque page, comportement en cas d’erreur. |
+| `demandes-commune.test.cjs` | Tests d’acceptation des demandes du 09/12/2026 (étiquettes « demande:… ») : commune sur plusieurs années, intercommunalité, année de l’avis par défaut, fiche « en 5 chiffres ». |
 | `donnees.test.mjs` | Registre des sources (API réellement appelées, fréquence, dernière version), socle (statut d’ingestion, empreintes, contrôles bloquants du script Python) et titre des cartes. |
 | `indicateurs-qualite.test.cjs` | Statut de vérification, limites et dates de chaque indicateur de la fiche communale (fonction commune à toutes les communes, fiches de référence, identifiants affichés). |
 | `licences.test.cjs` | Licences des sources (vérifiées le 07/12/2026) et mentions de source exactes exigées par ces licences.<!--a--> |

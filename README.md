@@ -22,8 +22,8 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | Page | Contenu |
 |---|---|
 | `index.html` (accueil) | Titre, recherche de commune, lien secondaire « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes (Ma commune, Ma taxe foncière, la dette de la France). |
-| `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale`), comparaison avec la strate (`#comparaison-strate`). |
-| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
+| `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale` : la commune sur plusieurs années, « <Commune> en 5 chiffres » à partager, chiffres clés, tableau annuel, « Votre intercommunalité »), comparaison avec la strate (`#comparaison-strate`). |
+| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune et de l’intercommunalité), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
@@ -120,6 +120,37 @@ Le grand tableau des taux par bénéficiaire et le tableau des taux par année s
 `readDepenses`, `REVALORISATION`) et `taxe-fonciere.js` (`explainChange`, `changeLines`, `situer`, `compareText`,
 `shareCommune`), testées par `tests/unit/taxe-reperes.test.cjs` ; parcours de l’avis 2026 de Fameck dans la recette
 (`TAXE-REPERES`, 320, 390 et 1280 px). Aucun nouveau domaine : la CSP est inchangée.
+
+### Demandes du 9 décembre 2026 : tracer l’argent payé, pages lisibles
+
+- **La commune sur plusieurs années** (`commune.html`, `#commune-tendance`, en haut de l’analyse) : une phrase simple
+  (« La dette de Fameck a augmenté de 2,0 % entre 2020 et 2025 (euros courants). »), puis quatre petits graphiques en
+  barres (dette en fin d’année, dépenses d’investissement, épargne brute, recettes de fonctionnement) sur les cinq
+  dernières années d’écart, avec la phrase de chaque série ; montants année par année repliés. L’OFGL sert les exercices
+  2018 à 2025 (vérifié dans l’API le 09/12/2026) : les six derniers (2020 à 2025) sont retenus. Euros courants, dits
+  comme tels. Aucun appel de plus : les lignes déjà reçues pour la fiche standard suffisent (`communeTrend`).
+- **Votre intercommunalité** (`commune.html`, `#commune-epci`) et **« À quoi servent vos € versés à
+  l’intercommunalité »** (5e réponse de l’outil de la taxe foncière) : jeu OFGL « Comptes des groupements à fiscalité
+  propre 2018-2025 » (`ofgl-base-gfp`, Licence Ouverte v2.0), un seul appel filtré sur le code SIREN de
+  l’intercommunalité, le budget principal et neuf agrégats (sept postes de dépenses, total, encours de dette). Le code
+  vient des lignes OFGL de la commune (`epci_code`, intercommunalité au 1er janvier 2025, comme les comptes) ; si elle
+  a changé au 1er janvier 2026 (socle DGCL : Fameck est dans CA Thionville Fensch Agglomération), la page le dit. Même
+  règle que pour la commune : répartition proportionnelle, approximation signalée, l’impôt n’est affecté à aucune
+  dépense ; les attributions de compensation reversées aux communes sont déduites des recettes par l’OFGL et ne sont
+  pas des dépenses (nouvelle entrée du glossaire). `data.ofgl.fr` était déjà autorisé par la CSP.
+- **Année de l’avis par défaut** (`taxe-fonciere.html`) : celle de l’avis en cours, et non plus celle des derniers taux
+  publiés. Règle (`defaultAvisYear`) : l’avis de l’année N arrive fin août ou en septembre de l’année N ; à partir du
+  1er septembre, l’année du calendrier (2026 le 9 décembre 2026) ; de janvier à août, l’année précédente.
+- **« <Commune> en 5 chiffres »** (`commune.html`, `#commune-fiche`) : dette par habitant, épargne brute,
+  investissement par habitant (OFGL, dernier exercice), taux de foncier bâti voté par la commune (DGFiP, comptes
+  individuels), population municipale (DGCL, 1er janvier 2026), chacun avec son année et sa source ; un chiffre absent
+  est dit « Non disponible » et n’entre ni dans le texte ni dans l’image. « Copier le texte » : texte prêt à coller,
+  terminé par le lien `commune.html?commune=<INSEE>`. « Télécharger l’image » : PNG 1080 × 1080 dessiné dans le
+  navigateur (`<canvas>`, polices et couleurs du site, sources et adresse du site), sans service tiers.
+
+Fonctions pures dans `citoyen-lib.js` (`communeTrend`, `epciOfCommune`, `buildEpciParams`, `readEpci`, `ficheCommune`,
+`ficheTexte`) et `taxe-fonciere.js` (`defaultAvisYear`), testées par `tests/unit/demandes-commune.test.cjs` ; parcours
+dans la recette (`DEMANDE-*`, `TAXE-REPERES`), réponses OFGL et DGFiP simulées.
 
 ## Tests
 

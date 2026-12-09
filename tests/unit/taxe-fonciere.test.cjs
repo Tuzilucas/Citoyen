@@ -193,13 +193,17 @@ test("Aucun mot de verdict dans l'outil ni dans ses phrases de résultat", () =>
   for (const r of cas) assert.ok(!verdict.test(texte(r)));
 });
 
-test("commune tax rates are displayed from the DGFiP payload and the year follows the source", () => {
+// Depuis le 09/12/2026 (décision du propriétaire), l'année de l'avis proposée est celle de l'avis en cours et ne suit
+// plus l'année des derniers taux publiés (voir tests/unit/demandes-commune.test.cjs, demande:taxe-annee-par-defaut).
+test("commune tax rates are displayed from the DGFiP payload; the year of the notice no longer follows the rates", () => {
   const source = fs.readFileSync(path.join(__dirname, "../../assets/js/taxe-fonciere.js"), "utf8");
   assert.match(source, /function showPublicRates\(\)/);
   assert.match(source, /Taux voté par la commune/);
   assert.match(source, /Taux global bâti/);
   assert.match(source, /rates\.teom/);
-  assert.match(source, /yearSelect\.value = String\(rates\.year\)/);
+  assert.ok(!/yearSelect\.value = String\(rates\.year\)/.test(source));
+  assert.match(source, /yearSelect\.value = year;/);
+  assert.match(source, /const year = defaultAvisYear\(new Date\(\)\);/);
 });
 
 test("Formulaire : libellés de l'avis, seul le montant est obligatoire, schéma simplifié", () => {
