@@ -369,7 +369,7 @@ async function overflow(page) {
     status: /format inattendu/.test(text) && !/Aucune ligne/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(-260) + " ; erreurs JS=" + log.pageErrors.length
   }));
   await communeCase("COM-FORMAT", "Champ OFGL renommé → alerte « format inattendu » visible, aucun montant inventé", "Fameck", { geo: "fameck", ofgl: "renamed_amount" }, async ({ text, log }) => ({
-    status: /Format inattendu/.test(text) && /champs attendus absents : montant/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 260)
+    status: /Format inattendu/.test(text) && /champs attendus absents\s:\smontant/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 260)
   }));
   await communeCase("COM-GEO-DOWN", "Indisponibilité geo.api.gouv.fr : relais par le référentiel local", "Fameck", { geoFail: true }, async ({ text }) => ({
     status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /57206/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
