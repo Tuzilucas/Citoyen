@@ -36,7 +36,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `carte.json` | Données JSON<!--a--> |
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL) et comparaison avec la strate (DGFiP). |
 | `dette.html` | Page « Dette publique » : dette de Maastricht trimestrielle (INSEE) et sa répartition par administration. |
-| `en-savoir-plus.html` | Page « En savoir plus » : données brutes, glossaire (48 définitions), méthode et limites actuelles. |
+| `en-savoir-plus.html` | Page « En savoir plus » : données brutes, glossaire (50 définitions), méthode et limites actuelles. |
 | `google4f0190cbdc2a66a9.html` | Fichier de vérification Google Search Console (fourni par Lucas, contenu imposé par Google, ne pas modifier ni supprimer). |
 | `index.html` | Accueil : titre, recherche de commune, lien « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes ; redirige les anciennes ancres de la page unique. |
 | `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |

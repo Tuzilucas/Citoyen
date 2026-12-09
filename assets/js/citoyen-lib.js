@@ -274,7 +274,8 @@
 
   function buildTauxParams(inseeCode) {
     if (!isInseeCode(inseeCode)) throw new Error("Code INSEE invalide");
-    return new URLSearchParams({ where: 'insee_com="' + String(inseeCode).toUpperCase() + '"', order_by: "exercice desc", limit: "1" });
+    // Toutes les années servies (2021 à 2025 le 09/12/2026) : la plus récente sert à l'avis, les autres à l'historique.
+    return new URLSearchParams({ where: 'insee_com="' + String(inseeCode).toUpperCase() + '"', order_by: "exercice desc", limit: "10" });
   }
 
   // Taux publiés seulement : null si absent, undefined si la taxe n'a pas cette composante (« sans objet »).
@@ -289,6 +290,106 @@
       teom: num(record, "taux_plein_teom"),
       thMajoration: record.ind_majothrs === "OUI" ? num(record, "thsurtaxrstau") : undefined
     };
+  }
+
+  // Historique des taux de foncier bâti d'une commune (une ligne par exercice, du plus ancien au plus récent) ;
+  // null quand un taux n'est pas publié, jamais 0 par défaut. Les lignes d'une autre commune sont écartées.
+  function readTauxHistory(records, inseeCode) {
+    const byYear = new Map();
+    (Array.isArray(records) ? records : []).forEach((r) => {
+      if (!r || typeof r !== "object" || !r.exercice) return;
+      if (inseeCode && r.insee_com !== undefined && String(r.insee_com).toUpperCase() !== String(inseeCode).toUpperCase()) return;
+      const year = String(r.exercice);
+      if (byYear.has(year)) return;
+      byYear.set(year, { year, commune: num(r, "e12vote"), interco: num(r, "e32vote"), teom: num(r, "taux_plein_teom"), global: num(r, "taux_global_tfb") });
+    });
+    return [...byYear.values()].sort((a, b) => a.year.localeCompare(b.year));
+  }
+
+  // Revalorisation forfaitaire annuelle des valeurs locatives cadastrales des locaux d'habitation (CGI, art.
+  // 1518 bis), en %. Copie de data/indicators/revalorisation-valeurs-locatives.json (identité vérifiée par
+  // tests/unit/taxe-reperes.test.cjs) : seules les années consignées avec une source officielle y figurent.
+  const REVALORISATION = {
+    "2023": 7.1,
+    "2024": 3.9,
+    "2025": 1.7,
+    "2026": 0.8
+  };
+
+  // Position d'une valeur parmi des communes (agrégats Opendatasoft : deux requêtes légères, aucune liste
+  // de communes téléchargée). « stats » : effectif, minimum, maximum, médiane ; « tranches » : nombre de
+  // communes sous la valeur, à la valeur et au-dessus.
+  function buildRepartitionParams(field, where, value) {
+    if (!/^[a-z0-9_]+$/.test(field) || typeof value !== "number" || !Number.isFinite(value)) throw new Error("Paramètres de répartition invalides");
+    const filtre = where + " and " + field + " is not null";
+    return {
+      stats: new URLSearchParams({ select: "count(*) as n, min(" + field + ") as mini, max(" + field + ") as maxi, median(" + field + ") as mediane", where: filtre, limit: "1" }),
+      tranches: new URLSearchParams({ select: "count(*) as n", group_by: "range(" + field + ", *, " + value + ", " + (value + 0.000001).toFixed(7) + ", *) as tranche", where: filtre, limit: "10" })
+    };
+  }
+
+  // Lecture des deux réponses : null si l'une manque ou si les tranches ne retombent pas sur l'effectif.
+  function readRepartition(statsPayload, tranchesPayload) {
+    const s = statsPayload && Array.isArray(statsPayload.results) ? statsPayload.results[0] : null;
+    const t = tranchesPayload && Array.isArray(tranchesPayload.results) ? tranchesPayload.results : null;
+    if (!s || !t) return null;
+    const n = num(s, "n");
+    const out = { n, min: num(s, "mini"), max: num(s, "maxi"), median: num(s, "mediane"), below: 0, equal: 0, above: 0 };
+    if (!n || out.min === null || out.max === null) return null;
+    for (const row of t) {
+      const label = typeof (row && row.tranche) === "string" ? row.tranche : "";
+      const count = num(row, "n");
+      if (count === null) return null;
+      if (/^\[\s*\*/.test(label)) out.below += count;
+      else if (/\*\s*\[$/.test(label)) out.above += count;
+      else if (/^\[/.test(label)) out.equal += count;
+      else return null;
+    }
+    return out.below + out.equal + out.above === n ? out : null;
+  }
+
+  // Dépenses réelles du budget principal d'une commune, par grande nature (agrégats OFGL). Les sept postes
+  // retombent sur « Dépenses totales » de l'OFGL (vérifié sur Fameck, exercices 2024 et 2025, le 09/12/2026).
+  const DEPENSES_POSTES = [
+    ["personnel", "Frais de personnel", "Personnel (salaires et charges)"],
+    ["achats", "Achats et charges externes", "Achats, énergie, entretien, prestations"],
+    ["intervention", "Dépenses d'intervention", "Subventions, aides et participations versées"],
+    ["interets", "Charges financières", "Intérêts de la dette"],
+    ["autresFonct", "Autres dépenses de fonctionnement", "Autres dépenses courantes"],
+    ["investissement", "Dépenses d'investissement hors remb", "Investissement (travaux, équipements)"],
+    ["capital", "Remboursements d'emprunts hors GAD", "Remboursement du capital de la dette"]
+  ];
+  const DEPENSES_TOTAL = "Dépenses totales";
+
+  function buildDepensesParams(inseeCode) {
+    if (!isInseeCode(inseeCode)) throw new Error("Code INSEE invalide");
+    const f = OFGL.fields;
+    const noms = DEPENSES_POSTES.map((p) => p[1]).concat(DEPENSES_TOTAL).map((n) => '"' + n.replace(/"/g, "") + '"').join(", ");
+    return new URLSearchParams({
+      select: f.year + ", " + f.aggregate + ", " + f.amount[0],
+      where: f.insee + '="' + String(inseeCode).toUpperCase() + '" AND ' + f.budgetType + '="' + OFGL.mainBudgetCode + '" AND ' + f.aggregate + " in (" + noms + ")",
+      order_by: f.year + " DESC, " + f.aggregate,
+      limit: "16"
+    });
+  }
+
+  // Dernier exercice reçu : chaque poste et sa part dans la somme des postes. Incomplet (complete: false,
+  // aucune part) si un poste manque ou si la somme s'écarte de plus de 1 % du total publié.
+  function readDepenses(rows) {
+    const f = OFGL.fields;
+    const list = Array.isArray(rows) ? rows : [];
+    const years = [...new Set(list.map((r) => Number(r && r[f.year])).filter(Number.isFinite))].sort((a, b) => b - a);
+    if (!years.length) return null;
+    const year = years[0];
+    const ofYear = list.filter((r) => Number(r[f.year]) === year);
+    const amountOf = (name) => { const row = ofYear.find((r) => normalizeText(r[f.aggregate]) === normalizeText(name)); return row ? pickAmount(row) : null; };
+    const postes = DEPENSES_POSTES.map(([key, agregat, label]) => ({ key, agregat, label, amount: amountOf(agregat) }));
+    const total = amountOf(DEPENSES_TOTAL);
+    const missing = postes.filter((p) => p.amount === null).map((p) => p.agregat);
+    const sum = postes.reduce((s, p) => s + (p.amount || 0), 0);
+    const coherent = !missing.length && sum > 0 && postes.every((p) => p.amount >= 0) && (total === null || Math.abs(sum - total) <= Math.abs(total) * 0.01);
+    if (coherent) postes.forEach((p) => { p.share = p.amount / sum * 100; });
+    return { year: String(year), total, sum, postes, missing, complete: coherent };
   }
 
   // Fiche financière standard d'une commune, sur le modèle de la fiche pilote de Fameck (schéma 1.1.0 :
@@ -591,5 +692,5 @@
     return "unknown";
   }
 
-  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
+  return { checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic };
 });

@@ -9,6 +9,7 @@ vient du dépôt d’origine et n’est pas dans ce dépôt).
 
 | Date | Jeu | Version ou période | Changement | Contrôle | Commit |
 |---|---|---|---|---|---|
+| 09/12/2026 | `indicators/revalorisation-valeurs-locatives.json`, `sources.json` | 2023 à 2026 | Ajout : revalorisation forfaitaire nationale des valeurs locatives (2026 : 1,008 soit +0,8 %, impots.gouv.fr et notice 1259 COM 2026 ; 2023 à 2025 : +7,1 %, +3,9 %, +1,7 %, note DGCL du REI 2025), citations et empreintes consignées ; usages OFGL et DGFiP de la page taxe décrits dans le registre. | `tests/unit/taxe-reperes.test.cjs` | branche `claude/taxe-utile-2026-12-09` |
 | 09/12/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 | Visa de publication de Lucas consigné (statut et page « Dette publique »). | rapprochement INSEE 13/13 + visa écrit | cette PR |
 | 09/12/2026 | `sources.json` | — | Licence de geo.api.gouv.fr : recherche faite (fiche data.gouv.fr, documentation, dépôt du code) ; aucune licence nommée pour les données, statut « Non établi » précisé. | relecture des pages officielles | cette PR |
 | 09/12/2026 | `indicators/dette-publique-composition-2026-T2.json` | T2 2026 (INSEE, 29/09/2026) | Aucun chiffre changé. Rapprochement automatique avec le fichier de données complémentaires de la publication n° 239 (empreinte consignée) : 13 valeurs sur 13 identiques ; visa humain en attente. | `tests/unit/regles-claude.test.mjs` | branche `wt/donnees` |

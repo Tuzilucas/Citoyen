@@ -23,7 +23,7 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 |---|---|
 | `index.html` (accueil) | Titre, recherche de commune, lien secondaire « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes (Ma commune, Ma taxe foncière, la dette de la France). |
 | `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale`), comparaison avec la strate (`#comparaison-strate`). |
-| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle`), taux par bénéficiaire (`#taux-fonciers`). |
+| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
@@ -92,6 +92,34 @@ L’outil « Comprendre ma taxe foncière » (refait le 7 décembre 2026) répon
 - **Règles de calcul, colonne par colonne et dans cet ordre** : 1) cotisation recopiée de l’avis ; 2) sinon « Base » × taux publié par la DGFiP ; 3) sinon part du montant non recopié répartie selon les taux publiés, avec une base estimée = montant ÷ Σ taux × (1 + frais). Frais de gestion de l’État (art. 1641 du CGI) : 3 % commune, intercommunalité, GEMAPI ; 8 % syndicats, ordures ménagères, TASA ; 9 % taxes spéciales. Un taux non publié est signalé et n’est jamais compté comme zéro.
 - **Contrôle** (base et cotisation communale saisies) : « Base » × taux voté publié comparé à la cotisation, à ± 1 € (arrondis de l’avis) : « conforme au taux voté » ou « écart de N €, à vérifier » avec les causes possibles (harmonisation des taux, locaux professionnels, année différente). Si l’année de l’avis diffère de celle des taux, le contrôle n’est pas fait. Aucun verdict sur le niveau de la taxe.
 - Les montants saisis restent dans le navigateur ; le résultat cite la source des taux (DGFiP, « Fiscalité locale des particuliers », exercice et date de consultation). Calculs testés dans `tests/unit/taxe-fonciere.test.cjs`, parcours complet (Fameck, 320 px, clair et sombre) dans la recette (`TAXE-CLAIR`, `TAXE-SOMBRE`). Page dédiée : `taxe-fonciere.html`.
+
+### Repères ajoutés le 9 décembre 2026 (retour de Lucas : « redécouper mes chiffres n’apprend rien »)
+
+Le résultat répond désormais à quatre questions, en phrases courtes, détails repliés (`<details>`) :
+
+1. **Où va votre argent ?** (la barre ci-dessus ; méthode et écart repliés sous « Comment ce partage est calculé »).
+2. **Pourquoi votre impôt change** (montant de l’an dernier saisi) : impôt de l’an dernier × revalorisation forfaitaire
+   nationale de l’année (CGI, art. 1518 bis ; 2023 +7,1 %, 2024 +3,9 %, 2025 +1,7 %, 2026 +0,8 %, sources officielles
+   dans `data/indicators/revalorisation-valeurs-locatives.json` et `data/sources.json`) ; puis, pour la commune,
+   l’intercommunalité et les ordures ménagères, « Base » × écart de taux entre les deux années, frais compris (taux de
+   l’année tiré de la DGFiP, ou à défaut de l’avis : cotisation ÷ base) ; le reste n’est pas attribué. Pour une année
+   sans pourcentage consigné, la page dit que la décomposition est impossible. Le taux de la commune est aussi donné
+   sur plusieurs années (DGFiP, exercices 2021 à 2025 servis par l’API le 09/12/2026).
+3. **Le taux de la commune, comparé** : position parmi les communes du département (taux communal et taux global,
+   « Fiscalité locale des particuliers ») et parmi les communes de la même strate en France (taux voté des comptes
+   individuels 2025), en dixièmes, avec médiane, minimum et maximum. Deux agrégats Opendatasoft par comparaison
+   (`select=count/min/max/median`, `group_by=range(...)`) : aucune liste de communes n’est téléchargée. Situer, pas juger.
+4. **À quoi servent vos € de la part « Commune »** : la cotisation « Commune » répartie selon sept postes de dépenses
+   du budget principal (OFGL, dernier exercice : personnel, achats et charges externes, dépenses d’intervention,
+   intérêts, autres dépenses courantes, investissement hors remboursements, remboursement du capital), dont la somme
+   retombe sur « Dépenses totales » de l’OFGL (à 1 % près, sinon rien n’est affiché). Approximation proportionnelle,
+   dite comme telle : l’impôt n’est affecté à aucune dépense.
+
+Le grand tableau des taux par bénéficiaire et le tableau des taux par année sont repliés. Fonctions pures dans
+`citoyen-lib.js` (`readTauxHistory`, `buildRepartitionParams`, `readRepartition`, `buildDepensesParams`,
+`readDepenses`, `REVALORISATION`) et `taxe-fonciere.js` (`explainChange`, `changeLines`, `situer`, `compareText`,
+`shareCommune`), testées par `tests/unit/taxe-reperes.test.cjs` ; parcours de l’avis 2026 de Fameck dans la recette
+(`TAXE-REPERES`, 320, 390 et 1280 px). Aucun nouveau domaine : la CSP est inchangée.
 
 ## Tests
 

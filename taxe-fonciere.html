@@ -6,7 +6,7 @@
   <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
        GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta name="description" content="Comprendre votre avis de taxe foncière : qui perçoit quoi, pourquoi il augmente (revalorisation nationale ou taux votés), le taux de votre commune comparé et l’usage de vos euros.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Information citoyenne">
   <meta property="og:title" content="Ma taxe foncière — Information citoyenne">
-  <meta property="og:description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta property="og:description" content="Comprendre votre avis de taxe foncière : qui perçoit quoi, pourquoi il augmente (revalorisation nationale ou taux votés), le taux de votre commune comparé et l’usage de vos euros.">
   <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/taxe-fonciere.html">
   <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
   <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ma taxe foncière — Information citoyenne">
-  <meta name="twitter:description" content="Comprendre votre avis de taxe foncière : où va votre argent, qui perçoit quoi (commune, intercommunalité, syndicats) et les taux votés publiés par la DGFiP.">
+  <meta name="twitter:description" content="Comprendre votre avis de taxe foncière : qui perçoit quoi, pourquoi il augmente (revalorisation nationale ou taux votés), le taux de votre commune comparé et l’usage de vos euros.">
   <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
   <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
   <!-- Services publics interrogés lors d’une recherche de commune : connexion ouverte à l’avance. -->
@@ -66,7 +66,7 @@
     <section id="communes" class="hero page-hero" aria-labelledby="page-title">
       <p class="eyebrow">Échelle locale</p>
       <h1 id="page-title">Ma taxe foncière</h1>
-      <p class="hero-copy">Qui perçoit quoi sur l’avis : commune, intercommunalité, syndicats. Recopiez un ou deux chiffres de votre avis : vous verrez où va votre argent.</p>
+      <p class="hero-copy">Recopiez le montant de votre avis : vous verrez qui reçoit votre argent, pourquoi il change d’une année à l’autre, comment se situe le taux de votre commune et à quoi servent vos euros.</p>
       <form id="commune-form" class="commune-form">
         <label for="commune-query">Nom, code postal ou code INSEE</label>
         <div class="commune-search-row">
@@ -84,7 +84,7 @@
           <div><p class="eyebrow">Votre avis d’imposition</p><h2 id="personal-tax-title">Comprendre ma taxe foncière</h2></div>
           <span class="status status-review" id="personal-tax-commune-status">Choisissez une commune</span>
         </div>
-        <p class="personal-tax-intro">Recopiez un ou deux chiffres de votre avis : vous verrez où va votre argent.</p>
+        <p class="personal-tax-intro">Un seul chiffre obligatoire : le montant de votre impôt. La « Base », les cotisations et le montant de l’an dernier rendent les réponses plus précises.</p>
         <div class="personal-tax-selected" aria-live="polite">
           <span>Commune sélectionnée</span>
           <strong id="personal-tax-commune">Aucune commune sélectionnée</strong>
@@ -140,7 +140,7 @@
               <div><label for="personal-tax-previous">Montant de votre impôt l’an dernier (€)</label><input id="personal-tax-previous" name="previous" type="text" inputmode="decimal" autocomplete="off"></div>
             </div>
           </details>
-          <button class="button button-primary personal-tax-submit" type="submit">Voir où va mon argent</button>
+          <button class="button button-primary personal-tax-submit" type="submit">Voir les réponses</button>
           <p class="form-hint">Vos montants restent dans votre navigateur : ils ne sont ni enregistrés ni envoyés.</p>
         </form>
         <div id="personal-tax-result" class="personal-tax-result" aria-live="polite" tabindex="-1" hidden></div>
@@ -151,11 +151,14 @@
             <li>Ordre de calcul : vos cotisations recopiées ; sinon votre « Base » × taux publiés ; sinon votre montant réparti selon les taux publiés (base estimée = montant ÷ somme des taux majorés des frais).</li>
             <li>Frais de gestion de l’État, sur les cotisations : 3 % commune, intercommunalité et GEMAPI ; 8 % syndicats, ordures ménagères et taxe additionnelle spéciale annuelle (TASA, Île-de-France) ; 9 % taxes spéciales (<a href="https://bofip.impots.gouv.fr/bofip/5995-PGP.html/identifiant=BOI-IF-AUT-40-20211220" target="_blank" rel="noopener noreferrer">BOFiP<span class="visually-hidden"> (nouvel onglet)</span></a>).</li>
             <li>Taux publiés : taux votés (DGFiP). Après une fusion de communes ou d’intercommunalités, le taux de l’avis peut différer un temps ; la taxe ordures ménagères peut avoir plusieurs taux selon la zone.</li>
+            <li>Pourquoi votre impôt change : impôt de l’an dernier × revalorisation nationale de l’année (source officielle consignée, 2023 à 2026) ; puis, pour la commune, l’intercommunalité et les ordures ménagères, « Base » × écart de taux entre les deux années, frais de gestion compris ; le reste n’est pas attribué.</li>
+            <li>Comparaison : nombre de communes du département (et de même taille en France) dont le taux est plus bas ou plus haut, d’après les taux publiés par la DGFiP pour toutes les communes.</li>
+            <li>À quoi servent vos € : votre cotisation « Commune » répartie comme les dépenses du budget principal de la commune (OFGL, dernier exercice). C’est une proportion, pas une affectation : l’impôt n’est affecté à aucune dépense.</li>
             <li>Cet outil ne juge pas le niveau de votre taxe : il ne connaît ni votre bien ni vos exonérations. <a href="https://www.impots.gouv.fr/particulier/questions/je-souhaite-contester-le-montant-de-ma-taxe-fonciere-comment-faire" target="_blank" rel="noopener noreferrer">Contester sa taxe foncière<span class="visually-hidden"> (nouvel onglet)</span></a>.</li>
           </ul>
         </details>
         <details class="municipal-source-note personal-tax-public">
-          <summary>Taux publiés pour votre commune</summary>
+          <summary>Taux publiés pour votre commune, année par année</summary>
           <div id="personal-tax-public-rates" class="personal-tax-rate-grid" aria-live="polite">
             <p class="personal-tax-empty">Sélectionnez une commune pour afficher ses taux.</p>
           </div>
@@ -167,11 +170,11 @@
       <div class="section-heading">
         <div><h2 id="taux-title">Sur l’avis de taxe foncière : qui reçoit quoi</h2></div>
       </div>
-      <div id="taux-content" aria-live="polite"><p>Choisissez une commune pour afficher les taux de chaque bénéficiaire.</p></div>
-      <div class="municipal-source-note">
-        <strong>Sources des taux</strong>
+      <details class="municipal-source-note taux-details">
+        <summary>Voir le tableau des taux par bénéficiaire</summary>
+        <div id="taux-content" aria-live="polite"><p>Choisissez une commune pour afficher les taux de chaque bénéficiaire.</p></div>
         <p>Sources : <a href="https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-directe-locale/principes-generaux-de-la-fiscalite-directe-locale" target="_blank" rel="noopener noreferrer">principes de la fiscalité directe locale ↗<span class="visually-hidden"> (nouvel onglet)</span></a> · <a href="https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/" target="_blank" rel="noopener noreferrer">DGFiP — taux de fiscalité locale des particuliers ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
-      </div>
+      </details>
     </section>
   </main>
   <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>

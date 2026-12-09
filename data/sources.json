@@ -63,7 +63,7 @@
       "notes": "Ne pas assimiler les agrégats à des écritures comptables détaillées.",
       "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/information/",
       "license_checked_on": "2026-12-07",
-      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes.",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes ; page Ma taxe foncière : sept agrégats de dépenses du dernier exercice (budget principal) pour répartir en proportion la cotisation « Commune ».",
       "publication_frequency": "annuelle : un exercice comptable de plus chaque année ; dates de mise à jour du jeu à lire dans ses métadonnées (non relevées ici)",
       "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour Fameck au 23/10/2026)"
     },
@@ -129,7 +129,7 @@
       "notes": "Jusqu'au 09/12/2026, ce registre indiquait « fichier non récupéré » alors que le site lit l'API en direct. La fiche de Fameck a été consultée par l'API le 23/10/2026 (tests/e2e/audit.spec.cjs).",
       "license_proof_url": "https://www.data.gouv.fr/datasets/comptes-individuels-des-communes-fichier-global-2025",
       "license_checked_on": "2026-12-07",
-      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, DGFIP.endpoint) : comparaison avec la strate et impôts locaux de la page « Ma commune ».",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, DGFIP.endpoint) : comparaison avec la strate et impôts locaux de la page « Ma commune » ; page Ma taxe foncière : deux agrégats légers sur le taux de foncier bâti des communes de la même strate (champs nomsst1, nomsst2, tfb).",
       "publication_frequency": "annuelle : un jeu par exercice (le nom du jeu porte l'exercice ; passer au jeu suivant demande de changer l'adresse dans citoyen-lib.js)",
       "latest_version_used": "exercice 2025"
     },
@@ -367,7 +367,7 @@
       "validation_method": "Lecture automatique de l'API au choix de la commune ; aucune vérification à la main consignée.",
       "file_sha256": null,
       "notes": "Métadonnées du jeu : dernière modification le 21/05/2026.",
-      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, TAUX.endpoint) : taux par bénéficiaire et outil « Comprendre ma taxe foncière ».",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, TAUX.endpoint) : taux par bénéficiaire et historique des exercices servis (2021 à 2025 le 09/12/2026), outil « Comprendre ma taxe foncière » ; sur la page Ma taxe foncière, deux agrégats légers par taux (effectif, minimum, maximum, médiane, communes au-dessous et au-dessus) pour situer la commune dans son département.",
       "publication_frequency": "annuelle (taux de l'année ; dernière modification du jeu relevée : 21/05/2026)",
       "latest_version_used": "exercice le plus récent servi par l'API"
     },
@@ -403,6 +403,42 @@
       "site_usage": "Appelée en direct par le navigateur à chaque recherche de commune ; lue aussi par le script du socle.",
       "publication_frequency": "non documentée (référentiel tenu à jour par le service)",
       "latest_version_used": "référentiel courant au moment de la recherche"
+    },
+    {
+      "source_id": "revalorisation-valeurs-locatives",
+      "exact_name": "Coefficient de revalorisation forfaitaire des valeurs locatives cadastrales (CGI, art. 1518 bis)",
+      "producer": "DGFiP (impots.gouv.fr) et DGCL (collectivites-locales.gouv.fr)",
+      "administrative_level": "national",
+      "entity_id": "FR",
+      "category": "fiscalite_locale_parametre_national",
+      "description": "Hausse annuelle, la même pour toute la France, des valeurs locatives des locaux d'habitation : 2026 (+0,8 %, coefficient 1,008), 2025 (+1,7 %), 2024 (+3,9 %), 2023 (+7,1 %). Sert à séparer, sur la page Ma taxe foncière, la hausse due à la loi de celle due aux taux votés.",
+      "official_page_url": "https://www.impots.gouv.fr/particulier/questions/comment-est-calculee-ma-taxe-fonciere-pourquoi-t-elle-augmente-en-2026",
+      "download_or_api_url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Taux%20de%20fiscalit%C3%A9%20directe%20locale%20vot%C3%A9s%20par%20les%20collectivit%C3%A9s/2025/Note%20analyse%20REI_2025.pdf",
+      "format": "page HTML et PDF ; transcription dans data/indicators/revalorisation-valeurs-locatives.json",
+      "license_and_obligations": "Non établi au 2026-12-09 : les pages consultées (impots.gouv.fr, collectivites-locales.gouv.fr) ne nomment pas de licence pour leur texte ; le site ne reprend que quatre pourcentages fixés en application de la loi, chacun cité avec sa source et sa date de consultation.",
+      "license_proof_url": null,
+      "license_checked_on": "2026-12-09",
+      "available_vintages": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "publication_date": "2026-09-03",
+      "consultation_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "official_identifier": "année d'imposition",
+      "fameck_present": false,
+      "detail_level": "national (un pourcentage par année)",
+      "retrieval_status": "transcription_manuelle_depuis_source_officielle",
+      "validation_status": "transcrit_depuis_source_officielle_citation_consignee",
+      "known_limitations": "Années antérieures à 2023 non consignées : la décomposition de la hausse n'est pas faite pour ces avis. 2023 à 2025 : pourcentage arrondi au dixième publié par la DGCL (note d'analyse du REI 2025), coefficient à trois décimales non consulté. Locaux professionnels : autre règle (art. 1518 ter), non couverte. 2027 : non publié au 09/12/2026.",
+      "validation_method": "Citation relevée dans chaque document (data/indicators/revalorisation-valeurs-locatives.json, empreintes des PDF) ; 2026 confirmé par deux sources officielles.",
+      "file_sha256": "f6de823d5df39eed33f57f8e77eca6c1bf9b2af9bc2a50de5ba7025b864ec837",
+      "notes": "Empreinte : note d'analyse du REI 2025 (DGCL, PDF créé le 11/05/2026). Notice 1259 COM 2026 : 5273c5ccf7c530b79852a156b6666e8f2051baef7eaedf1d2bce5903124bee06.",
+      "site_usage": "Copié dans assets/js/citoyen-lib.js (REVALORISATION) ; page Ma taxe foncière, bloc « Pourquoi votre impôt change ».",
+      "publication_frequency": "annuelle (coefficient connu après l'indice de novembre de l'année précédente)",
+      "latest_version_used": "année d'imposition 2026"
     }
   ]
 }

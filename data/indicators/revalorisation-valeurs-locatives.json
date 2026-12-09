@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "revalorisation-forfaitaire-valeurs-locatives",
+  "title": "Revalorisation forfaitaire annuelle des valeurs locatives cadastrales (locaux d'habitation)",
+  "legal_basis": "Code général des impôts, article 1518 bis : depuis 2018, coefficient égal à 1 + l'évolution de l'indice des prix à la consommation harmonisé (IPCH) entre novembre N-2 et novembre N-1, arrondi à trois décimales ; la même hausse pour toute la France. Les locaux professionnels (article 1498) suivent une autre règle (article 1518 ter) et ne sont pas couverts.",
+  "unit": "% d'augmentation des valeurs locatives par rapport à l'année précédente",
+  "status": "transcrit_depuis_source_officielle",
+  "consultation_date": "2026-12-09",
+  "observations": [
+    {
+      "year": 2026,
+      "percent": 0.8,
+      "coefficient": 1.008,
+      "official_wording": "le coefficient de revalorisation est fixé à 1,008, soit une augmentation forfaitaire de 0,8 %",
+      "sources": [
+        {
+          "producer": "DGFiP (impots.gouv.fr)",
+          "title": "Comment est calculée ma taxe foncière ? Pourquoi a-t-elle augmenté en 2026 ?",
+          "url": "https://www.impots.gouv.fr/particulier/questions/comment-est-calculee-ma-taxe-fonciere-pourquoi-t-elle-augmente-en-2026",
+          "page_date": "modifiée le 2026-09-03",
+          "consulted_on": "2026-12-09"
+        },
+        {
+          "producer": "DGFiP / DGCL (collectivites-locales.gouv.fr)",
+          "title": "Notice de l'état 1259 COM 2026",
+          "url": "https://www.collectivites-locales.gouv.fr/files/files/2.%20G%C3%A9rer%20les%20finances%20publiques%20locales/3.%20La%20fiscalit%C3%A9%20locale/Fiscalit%C3%A9%20directe%20locale/D%C3%A9mat%C3%A9rialisation/Notice_1259com_2026.pdf",
+          "quote": "le coefficient de revalorisation appliqué aux valeurs locatives de 2026 est fixé à 1,008",
+          "file_sha256": "5273c5ccf7c530b79852a156b6666e8f2051baef7eaedf1d2bce5903124bee06",
+          "consulted_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "percent": 1.7,
+      "coefficient": null,
+      "official_wording": "revalorisation annuelle des valeurs locatives cadastrales qui s'établit à 1,7 %",
+      "sources": [
+        {
+          "producer": "DGCL (collectivites-locales.gouv.fr)",
+          "title": "Les taux de fiscalité directe locale votés en 2025 — note d'analyse du REI 2025",
+          "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Taux%20de%20fiscalit%C3%A9%20directe%20locale%20vot%C3%A9s%20par%20les%20collectivit%C3%A9s/2025/Note%20analyse%20REI_2025.pdf",
+          "file_sha256": "f6de823d5df39eed33f57f8e77eca6c1bf9b2af9bc2a50de5ba7025b864ec837",
+          "consulted_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "percent": 3.9,
+      "coefficient": null,
+      "official_wording": "ce coefficient est en baisse par rapport à 2024 (+3,9 %) et 2023 (+7,1 %)",
+      "sources": [
+        {
+          "producer": "DGCL (collectivites-locales.gouv.fr)",
+          "title": "Les taux de fiscalité directe locale votés en 2025 — note d'analyse du REI 2025",
+          "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Taux%20de%20fiscalit%C3%A9%20directe%20locale%20vot%C3%A9s%20par%20les%20collectivit%C3%A9s/2025/Note%20analyse%20REI_2025.pdf",
+          "file_sha256": "f6de823d5df39eed33f57f8e77eca6c1bf9b2af9bc2a50de5ba7025b864ec837",
+          "consulted_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "percent": 7.1,
+      "coefficient": null,
+      "official_wording": "ce coefficient est en baisse par rapport à 2024 (+3,9 %) et 2023 (+7,1 %)",
+      "sources": [
+        {
+          "producer": "DGCL (collectivites-locales.gouv.fr)",
+          "title": "Les taux de fiscalité directe locale votés en 2025 — note d'analyse du REI 2025",
+          "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Taux%20de%20fiscalit%C3%A9%20directe%20locale%20vot%C3%A9s%20par%20les%20collectivit%C3%A9s/2025/Note%20analyse%20REI_2025.pdf",
+          "file_sha256": "f6de823d5df39eed33f57f8e77eca6c1bf9b2af9bc2a50de5ba7025b864ec837",
+          "consulted_on": "2026-12-09"
+        }
+      ]
+    }
+  ],
+  "not_recorded": "Années antérieures à 2023 : non consignées (aucune page officielle consultée le 09/12/2026 ne les donne). Le site ne décompose pas la hausse d'un avis de ces années. Les coefficients 2023 à 2025 sont exprimés en pourcentage arrondi au dixième, tel que publié par la DGCL ; le coefficient à trois décimales n'a pas été consulté.",
+  "site_usage": "Copie dans assets/js/citoyen-lib.js (REVALORISATION), identité vérifiée par tests/unit/taxe-reperes.test.cjs ; sert à la décomposition « Pourquoi mon impôt change » de la page Ma taxe foncière."
+}

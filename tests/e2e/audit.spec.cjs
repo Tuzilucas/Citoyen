@@ -101,17 +101,44 @@ const DGFIP = {
 };
 
 // Simulation des taux par bénéficiaire (DGFiP, fiscalité locale des particuliers) : valeurs réelles de
-// Fameck pour 2025, relevées le 23/10/2026.
+// Fameck pour 2025, relevées le 23/10/2026, puis les exercices 2024 à 2021 (historique relevé le 09/12/2026).
 const TAUX = {
-  fameck: { status: 200, body: { total_count: 1, results: [{
-    exercice: "2025", q03: "CA du Val de Fensch", b12vote: 100, b22: 0, b32vote: 10.87, b12tafnb: 0, b32tafnb: 37.6, b32mgptafnb: 0,
+  fameck: { status: 200, body: { total_count: 5, results: [{
+    exercice: "2025", dep: "57", q03: "CA du Val de Fensch", b12vote: 100, b22: 0, b32vote: 10.87, b12tafnb: 0, b32tafnb: 37.6, b32mgptafnb: 0,
     b52: 0.149, b52a: 0, b52ggemapi: 1.83, taux_global_tfnb: 150.45, e12vote: 27.85, e22: 0, e32vote: 5, e52: 0.111, e52a: 0,
     e52tasa: 0, e52ggemapi: 0.441, taux_global_tfb: 33.4, taux_plein_teom: 9.67, h12vote: 14.01, h22: 0, h32vote: 8.92,
     h52: 0.115, h52a: 0, h52ggemapi: 0.58, taux_global_th: 23.63, ind_majothrs: "NON", thsurtaxrstau: null, insee_com: "57206"
-  }] } },
+  },
+  { exercice: "2024", dep: "57", insee_com: "57206", e12vote: 27.85, e32vote: 5, taux_plein_teom: 9.67, taux_global_tfb: 33.38 },
+  { exercice: "2023", dep: "57", insee_com: "57206", e12vote: 27.85, e32vote: 2.06, taux_plein_teom: 9.67, taux_global_tfb: 30.46 },
+  { exercice: "2022", dep: "57", insee_com: "57206", e12vote: 26.35, e32vote: 2.06, taux_plein_teom: 9.67, taux_global_tfb: 28.91 },
+  { exercice: "2021", dep: "57", insee_com: "57206", e12vote: 26.35, e32vote: 2.06, taux_plein_teom: 9.67, taux_global_tfb: 28.89 }] } },
   error: { status: 503, body: { error: "service indisponible" } },
   empty: { status: 200, body: { total_count: 0, results: [] } }
 };
+
+// Agrégats Opendatasoft (page « Ma taxe foncière ») : réponses réelles relevées le 09/12/2026 pour Fameck —
+// taux de la commune et taux global parmi les 725 communes de Moselle (2025), taux de la commune parmi les 561
+// communes de 10 000 à 20 000 habitants en intercommunalité à fiscalité professionnelle unique (comptes 2025).
+const AGREGATS = {
+  e12vote: { stats: { n: 725, mini: 9.53, maxi: 65.62, mediane: 26.113333333333333 }, tranches: [["[*, 27.85[", 489], ["[27.85, 27.850001[", 1], ["[27.850001, *[", 235]] },
+  taux_global_tfb: { stats: { n: 725, mini: 12.78, maxi: 69.54, mediane: 28.84125 }, tranches: [["[*, 33.4[", 589], ["[33.4, 33.400001[", 2], ["[33.400001, *[", 134]] },
+  tfb: { stats: { n: 561, mini: 10, maxi: 72.81, mediane: 42.18 }, tranches: [["[*, 27.85[", 43], ["[27.85, 27.850001[", 1], ["[27.850001, *[", 517]] }
+};
+function agregat(url) {
+  const u = new URL(url);
+  const select = u.searchParams.get("select") || "";
+  const field = Object.keys(AGREGATS).find((f) => select.includes("(" + f + ")") || (u.searchParams.get("group_by") || "").startsWith("range(" + f + ","));
+  if (!field) return null;
+  const a = AGREGATS[field];
+  return u.searchParams.get("group_by") ? { total_count: 3, results: a.tranches.map(([tranche, n]) => ({ tranche, n })) } : { total_count: a.stats.n, results: [a.stats] };
+}
+// Dépenses du budget principal de Fameck, exercice 2025 (OFGL, relevées le 09/12/2026) : sept postes et total.
+const DEPENSES_FAMECK = { total_count: 8, results: [
+  ["Achats et charges externes", 2917650.88], ["Autres dépenses de fonctionnement", 327514.749999998], ["Charges financières", 197547.52],
+  ["Dépenses d'intervention", 1716898.93], ["Dépenses d'investissement hors remb", 2445110.34], ["Dépenses totales", 15153453.36],
+  ["Frais de personnel", 6630096.66], ["Remboursements d'emprunts hors GAD", 918634.28]
+].map(([agregat, montant]) => ({ exer: "2025", agregat, montant })) };
 
 async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
@@ -138,11 +165,19 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
       const key = typeof geo === "function" ? geo(url) : geo;
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(GEO[key]) });
     }
+    if (url.startsWith("https://data.ofgl.fr/") && /agregat\+in\+|agregat%20in%20/.test(url)) {
+      log.ofglUrls.push(decodeURIComponent(url));
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(DEPENSES_FAMECK) });
+    }
     if (url.startsWith("https://data.ofgl.fr/")) {
       log.ofglUrls.push(decodeURIComponent(url));
       const s = OFGL[typeof ofgl === "function" ? ofgl(url) : ofgl];
       if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
       return route.fulfill({ status: s.status, contentType: "application/json", body: s.rawBody || JSON.stringify(s.body) });
+    }
+    if (url.startsWith("https://data.economie.gouv.fr/") && /group_by=|select=count/.test(url)) {
+      const body = agregat(url);
+      return route.fulfill({ status: body ? 200 : 400, contentType: "application/json", body: JSON.stringify(body || { error: "agrégat non simulé" }) });
     }
     if (url.startsWith("https://data.economie.gouv.fr/") && url.includes("fiscalite-locale-des-particuliers")) {
       const s = TAUX[dgfip] || TAUX.fameck;
@@ -778,6 +813,52 @@ async function overflow(page) {
       ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(bar).slice(0, 260) + " ; contrôle=" + controlOk + " ; cibles < 44 px : " + (small.join(", ") || "aucune")
         + " ; contraste : " + (low.join(" | ") || "aucun texte sous 4,5:1") + ` ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; erreurs=${log.pageErrors.length}`);
     await page.locator("#taxe-personnelle").screenshot({ path: path.join(OUT, "taxe-fonciere-320-" + colorScheme + ".png") });
+    await context.close();
+  }
+
+  // 9 bis. Repères de la taxe foncière (avis 2026 de Fameck transmis par Lucas, réponses DGFiP et OFGL simulées) :
+  //        pourquoi l'impôt change, taux comparé (département et strate), usage des € de la commune ; détails
+  //        repliés ; 320, 390 et 1280 px sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1 (détails ouverts).
+  for (const [width, colorScheme] of [[390, "light"], [1280, "light"], [320, "dark"]]) {
+    const { context, page, log } = await newPage(browser, { width, height: 900 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", dgfip: "fameck", colorScheme });
+    await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Taux officiels DGFiP pour 2025/.test(document.getElementById("personal-tax-rate-year").textContent), null, { timeout: 15000 }).catch(() => null);
+    await page.fill("#personal-tax-total", "938");
+    await page.fill("#personal-tax-base", "1858");
+    await page.selectOption("#personal-tax-year", "2026");
+    await page.click(".personal-tax-details summary");
+    for (const [id, v] of [["commune-amount", "555"], ["epci-amount", "93"], ["teom", "212"], ["tse", "2"], ["gemapi", "6"], ["frais", "38"], ["previous", "875"]]) await page.fill("#personal-tax-" + id, v);
+    await page.click("#personal-tax-form button[type=submit]");
+    await page.waitForFunction(() => /communes sur 10/.test(document.getElementById("personal-tax-result").textContent) && /Personnel/.test(document.getElementById("personal-tax-result").textContent), null, { timeout: 15000 }).catch(() => null);
+    const answers = await page.$$eval("#personal-tax-result .tax-answer", (sections) => sections.map((sec) => ({
+      title: sec.querySelector("h4").textContent,
+      visible: [...sec.querySelectorAll(":scope > p, :scope > ul")].map((x) => x.textContent.replace(/\s+/g, " ").replace(/[  ]/g, " ").trim()).join(" | ")
+    })));
+    fs.writeFileSync(path.join(OUT, `taxe-reperes-${width}.json`), JSON.stringify(answers, null, 2));
+    const byTitle = (re) => (answers.find((a) => re.test(a.title)) || { visible: "" }).visible;
+    const change = byTitle(/Pourquoi/), compare = byTitle(/comparé/), use = byTitle(/À quoi servent/);
+    const contentOk = answers.length === 4
+      && /Votre impôt passe de 875 € à 938 € : \+63 € \(\+7,2 %\)/.test(change) && /≈ \+7 € : revalorisation forfaitaire des valeurs locatives \(\+0,8 % en 2026\)/.test(change)
+      && /≈ \+39 € : hausse du taux de la commune : 27,85 % en 2025/.test(change) && /26,35 % en 2021 et 2022, puis 27,85 % depuis 2023/.test(change)
+      && /plus élevé que celui d’environ 7 communes sur 10 du département \(Moselle\) : 489 sur 725 ont un taux plus bas/.test(compare)
+      && /Le taux global 2025 \(33,40 %\) est plus élevé que celui d’environ 8 communes sur 10/.test(compare)
+      && /plus bas que celui d’environ 9 communes sur 10 de même taille en France \(de 10 000 à 20 000 habitants, même type d’intercommunalité\) : 517 sur 561 ont un taux plus haut/.test(compare)
+      && /Vos 555 € versés à Fameck, répartis comme ses dépenses 2025 \(approximation\)/.test(use) && /Personnel \(salaires et charges\)≈ 243 €44 %/.test(use)
+      && /Approximation proportionnelle/.test(use)
+      && !/\b(trop cher|excessi\w*|vrai|faux|exacte)\b/i.test(change + compare + use);
+    // Le tableau complet des taux est replié ; les détails des réponses aussi.
+    const folded = await page.evaluate(() => ({ taux: !document.querySelector("#taux-fonciers details").open, more: [...document.querySelectorAll("#personal-tax-result details")].every((d) => !d.open), n: document.querySelectorAll("#personal-tax-result details").length }));
+    await page.screenshot({ path: path.join(OUT, `taxe-reperes-${width}-${colorScheme}.png`), fullPage: true });
+    await page.$$eval("#personal-tax-result details, .personal-tax-public, #taux-fonciers details", (ds) => ds.forEach((d) => { d.open = true; }));
+    const small = await page.$$eval("#personal-tax-result summary, #personal-tax-result a, .personal-tax-public summary, #taux-fonciers summary",
+      (els) => els.filter((e) => e.offsetParent !== null && e.tagName === "SUMMARY" && e.getBoundingClientRect().height < 44).map((e) => e.textContent.slice(0, 30) + "=" + Math.round(e.getBoundingClientRect().height)));
+    const low = await contrastIssues(page, "#taxe-personnelle, #taux-fonciers");
+    const ov = await overflow(page);
+    const ok = contentOk && folded.taux && folded.more && folded.n >= 4 && !small.length && !low.length && ov.scrollWidth <= ov.vw && !log.pageErrors.length && !log.console.length;
+    record("TAXE-REPERES", "Avis 2026 de Fameck : hausse décomposée (revalorisation 0,8 %, taux communal), taux situé (département, strate), € de la commune répartis en proportion ; détails repliés ; sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1", width + " " + colorScheme,
+      ok ? "VALIDÉ" : "ÉCHOUÉ", `contenu=${contentOk} ; replié=${JSON.stringify(folded)} ; cibles < 44 px : ${small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"} ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; console=${log.console.join(" | ") || "aucune"} ; ` + (contentOk ? "" : JSON.stringify(answers).slice(0, 900)));
     await context.close();
   }
 

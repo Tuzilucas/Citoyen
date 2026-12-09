@@ -862,7 +862,11 @@
         container.replaceChildren(paragraph("La DGFiP ne publie pas de taux pour cette commune. Ce n’est pas un taux nul : la donnée n’existe pas.", "commune-method-note"));
         return;
       }
-      renderTaux(container, commune, lib.readTaux(payload.results[0]));
+      const rates = lib.readTaux(payload.results[0]);
+      rates.history = lib.readTauxHistory(payload.results, commune.code);
+      // Page « Ma taxe foncière » : repères de la commune (comparaisons et dépenses), chargés à part.
+      if (document.body && document.body.dataset.page === "taxe-fonciere") loadTaxeContexte(commune, rates, payload.results[0], signal);
+      renderTaux(container, commune, rates);
       const alertTaux = formatAlert("La DGFiP", lib.checkTauxFormat(payload.results[0]));
       if (alertTaux) container.prepend(alertTaux);
       requestAnimationFrame(restoreAnchor);
@@ -871,6 +875,59 @@
       window.dispatchEvent(new CustomEvent("citoyen:tax-rates-loaded", { detail: { commune, rates: null } }));
       container.replaceChildren(paragraph(unavailableText(error, "Le service de la DGFiP", "Aucun taux n’est affiché."), "commune-method-note"));
     }
+  }
+
+  // Repères de la page « Ma taxe foncière » : position du taux de la commune parmi les communes de son
+  // département et de sa strate (agrégats DGFiP, deux petites requêtes par comparaison) et dépenses de la
+  // commune (OFGL, dernier exercice). Chaque partie est envoyée à taxe-fonciere.js dès qu'elle est prête ;
+  // une partie en échec est envoyée vide : la page dit alors que la donnée manque, sans rien supposer.
+  function sendTaxContext(commune, part, value) {
+    window.dispatchEvent(new CustomEvent("citoyen:tax-context-loaded", { detail: { commune, part, value } }));
+  }
+
+  async function repartition(endpoint, field, where, value, signal) {
+    const p = lib.buildRepartitionParams(field, where, value);
+    const [stats, tranches] = await Promise.all([
+      fetchJson(endpoint + "?" + p.stats.toString(), "dgfip", signal),
+      fetchJson(endpoint + "?" + p.tranches.toString(), "dgfip", signal)
+    ]);
+    return lib.readRepartition(stats, tranches);
+  }
+
+  async function loadTaxeContexte(commune, rates, record, signal) {
+    const quoted = (v) => '"' + String(v).replace(/"/g, "") + '"';
+    const comparaisons = (async () => {
+      const out = [];
+      const socle = await loadSocleCommune(commune).catch(() => null);
+      const dep = record && record.dep ? String(record.dep) : commune.codeDepartement;
+      const depName = socle && socle.department_name ? socle.department_name : null;
+      const scope = depName ? "du département (" + depName + ")" : "du département " + dep;
+      const communeRate = rates.rows[0] ? rates.rows[0].tfb : null;
+      const where = "dep=" + quoted(dep) + " and exercice=" + quoted(rates.year);
+      if (dep && rates.year && typeof communeRate === "number") {
+        const rep = await repartition(lib.TAUX.endpoint, "e12vote", where, communeRate, signal).catch(() => null);
+        if (rep) out.push({ id: "departement", subject: "Le taux de la commune en " + rates.year, value: communeRate, scope, rep });
+      }
+      if (dep && rates.year && rates.global && typeof rates.global.tfb === "number") {
+        const rep = await repartition(lib.TAUX.endpoint, "taux_global_tfb", where, rates.global.tfb, signal).catch(() => null);
+        if (rep) out.push({ id: "global", subject: "Le taux global " + rates.year, value: rates.global.tfb, scope, rep });
+      }
+      if (lib.dgfipKey(commune.code)) {
+        const fiche = await fetchJson(lib.DGFIP.endpoint + "?" + lib.buildDgfipParams(commune.code).toString(), "dgfip", signal).catch(() => null);
+        const f = fiche && Array.isArray(fiche.results) && fiche.results.length === 1 ? fiche.results[0] : null;
+        if (f && typeof f.tfb === "number" && f.nomsst1 && f.nomsst2) {
+          const rep = await repartition(lib.DGFIP.endpoint, "tfb", "nomsst1=" + quoted(f.nomsst1) + " and nomsst2=" + quoted(f.nomsst2), f.tfb, signal).catch(() => null);
+          if (rep) out.push({ id: "strate", subject: "Le taux de la commune en " + (f.an || "2025"), value: f.tfb, scope: "de même taille en France (" + String(f.nomsst1).replace(/^communes /, "").replace(/ hab$/, " habitants") + ", même type d’intercommunalité)", rep });
+        }
+      }
+      return out;
+    })();
+    const depenses = fetchJson(lib.OFGL.endpoint + "?" + lib.buildDepensesParams(commune.code).toString(), "ofgl", signal)
+      .then((payload) => (payload && Array.isArray(payload.results) ? lib.readDepenses(payload.results) : null))
+      .catch(() => null);
+    depenses.then((value) => { if (!(signal && signal.aborted)) sendTaxContext(commune, "depenses", value); });
+    comparaisons.then((value) => { if (!(signal && signal.aborted)) sendTaxContext(commune, "comparaisons", value); })
+      .catch(() => { if (!(signal && signal.aborted)) sendTaxContext(commune, "comparaisons", []); });
   }
 
   async function loadCommuneCard(card, commune, signal) {
