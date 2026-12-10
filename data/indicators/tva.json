@@ -1,0 +1,939 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "tva-france",
+  "title": "La TVA en France : montant annuel, répartition entre bénéficiaires, taux",
+  "entity_id": "FR",
+  "unit": "milliards d'euros courants (Md€)",
+  "perimetre": {
+    "serie_tva": "Comptabilité nationale (INSEE) : TVA de l'ensemble des administrations publiques, champ France.",
+    "repartition": "Comptabilité budgétaire de l'État (annexe au PLF 2026) : TVA encaissée, remboursements, puis TVA nette partagée entre l'État, la sécurité sociale, les collectivités territoriales et l'audiovisuel public."
+  },
+  "sources": {
+    "insee": {
+      "producer": "INSEE",
+      "publication_title": "Impôts — données annuelles de 1995 à 2025 (chiffres-clés)",
+      "collection": "Comptes nationaux annuels, base 2020",
+      "publication_date": "2026-08-28",
+      "url": "https://www.insee.fr/fr/statistiques/2381408",
+      "file_url": "https://www.insee.fr/fr/statistiques/fichier/2381408/econ-fin-pub-impots-categ.xlsx",
+      "retrieved_on": "2026-12-10",
+      "license": "Licence Ouverte / Open Licence 2.0 (Etalab), selon les mentions légales de l'INSEE : mention « Source : Insee », date de dernière mise à jour des données, ne pas altérer le sens des informations",
+      "license_proof_url": "https://www.insee.fr/fr/information/2008466",
+      "file_sha256": "9952a896712f788b098631a3e665ab7421f22baf1fc090342ae3c62042a8df54",
+      "note_de_lecture": "Lecture : en 2025, la TVA est de 208,8 milliards d’euros."
+    },
+    "voies_et_moyens": {
+      "producer": "Ministère de l'Économie et des Finances (direction du Budget, DGFiP) — annexe au projet de loi de finances",
+      "publication_title": "Évaluation des voies et moyens, annexe au projet de loi de finances pour 2026, tome I « Recettes »",
+      "publication_date": "2025-10-14",
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087930/file/PLF%202026%20-%20V%26M%20TI%20-%20Evaluations%20des%20recettes.pdf",
+      "hebergement": "Document budgétaire déposé au Parlement, publié par l'Assemblée nationale (date : date de création du PDF)",
+      "pages_pdf": {
+        "encadre_methodologique": 31,
+        "tableau_tva": 33
+      },
+      "retrieved_on": "2026-12-10",
+      "license": "Non établi au 2026-12-10 : document budgétaire public annexé au projet de loi de finances, dont les informations publiques sont présumées réutilisables (code des relations entre le public et l'administration, art. L. 321-1 et L. 322-1 : sans altération ni dénaturation, avec mention de la source et de la date) ; texte des articles non consulté en ligne (Légifrance inaccessible depuis l'environnement de travail). Le site ne reprend que des montants et de courtes citations, avec la source et la date.",
+      "license_checked_on": "2026-12-10",
+      "license_proof_url": null,
+      "file_sha256": "4703605df8bfd1b4a20b1889839ebc1ea5a9b434eb4460eb2b40749e107371a0"
+    }
+  },
+  "publication_approval": {
+    "basis": "Demande de Lucas du 10/12/2026 (« Ajoute toute une section tva ») et décision du 09/12/2026 : les données des sources officielles sont considérées comme fiables ; publication après rapprochement machine de chaque valeur avec le fichier officiel.",
+    "approved_on": "2026-12-10",
+    "approved_by": "Lucas, propriétaire du projet (décisions citées)"
+  },
+  "serie_tva": {
+    "periode": "1995-2025",
+    "valeurs": [
+      {
+        "annee": 1995,
+        "statut": "définitif",
+        "valeur_du_fichier": 89.5833,
+        "value_md_eur": 89.6
+      },
+      {
+        "annee": 1996,
+        "statut": "définitif",
+        "valeur_du_fichier": 96.3419,
+        "value_md_eur": 96.3
+      },
+      {
+        "annee": 1997,
+        "statut": "définitif",
+        "valeur_du_fichier": 99.1587,
+        "value_md_eur": 99.2
+      },
+      {
+        "annee": 1998,
+        "statut": "définitif",
+        "valeur_du_fichier": 102.0457,
+        "value_md_eur": 102.0
+      },
+      {
+        "annee": 1999,
+        "statut": "définitif",
+        "valeur_du_fichier": 106.1451,
+        "value_md_eur": 106.1
+      },
+      {
+        "annee": 2000,
+        "statut": "définitif",
+        "valeur_du_fichier": 107.3327,
+        "value_md_eur": 107.3
+      },
+      {
+        "annee": 2001,
+        "statut": "définitif",
+        "valeur_du_fichier": 108.7514,
+        "value_md_eur": 108.8
+      },
+      {
+        "annee": 2002,
+        "statut": "définitif",
+        "valeur_du_fichier": 110.5804,
+        "value_md_eur": 110.6
+      },
+      {
+        "annee": 2003,
+        "statut": "définitif",
+        "valeur_du_fichier": 113.7493,
+        "value_md_eur": 113.7
+      },
+      {
+        "annee": 2004,
+        "statut": "définitif",
+        "valeur_du_fichier": 120.323,
+        "value_md_eur": 120.3
+      },
+      {
+        "annee": 2005,
+        "statut": "définitif",
+        "valeur_du_fichier": 126.7224,
+        "value_md_eur": 126.7
+      },
+      {
+        "annee": 2006,
+        "statut": "définitif",
+        "valeur_du_fichier": 131.781,
+        "value_md_eur": 131.8
+      },
+      {
+        "annee": 2007,
+        "statut": "définitif",
+        "valeur_du_fichier": 136.674,
+        "value_md_eur": 136.7
+      },
+      {
+        "annee": 2008,
+        "statut": "définitif",
+        "valeur_du_fichier": 137.8055,
+        "value_md_eur": 137.8
+      },
+      {
+        "annee": 2009,
+        "statut": "définitif",
+        "valeur_du_fichier": 130.5801,
+        "value_md_eur": 130.6
+      },
+      {
+        "annee": 2010,
+        "statut": "définitif",
+        "valeur_du_fichier": 135.8331,
+        "value_md_eur": 135.8
+      },
+      {
+        "annee": 2011,
+        "statut": "définitif",
+        "valeur_du_fichier": 140.8481,
+        "value_md_eur": 140.8
+      },
+      {
+        "annee": 2012,
+        "statut": "définitif",
+        "valeur_du_fichier": 142.8391,
+        "value_md_eur": 142.8
+      },
+      {
+        "annee": 2013,
+        "statut": "définitif",
+        "valeur_du_fichier": 144.918,
+        "value_md_eur": 144.9
+      },
+      {
+        "annee": 2014,
+        "statut": "définitif",
+        "valeur_du_fichier": 148.922,
+        "value_md_eur": 148.9
+      },
+      {
+        "annee": 2015,
+        "statut": "définitif",
+        "valeur_du_fichier": 152.167,
+        "value_md_eur": 152.2
+      },
+      {
+        "annee": 2016,
+        "statut": "définitif",
+        "valeur_du_fichier": 154.967,
+        "value_md_eur": 155.0
+      },
+      {
+        "annee": 2017,
+        "statut": "définitif",
+        "valeur_du_fichier": 162.452,
+        "value_md_eur": 162.5
+      },
+      {
+        "annee": 2018,
+        "statut": "définitif",
+        "valeur_du_fichier": 168.177,
+        "value_md_eur": 168.2
+      },
+      {
+        "annee": 2019,
+        "statut": "définitif",
+        "valeur_du_fichier": 174.424,
+        "value_md_eur": 174.4
+      },
+      {
+        "annee": 2020,
+        "statut": "définitif",
+        "valeur_du_fichier": 162.09,
+        "value_md_eur": 162.1
+      },
+      {
+        "annee": 2021,
+        "statut": "définitif",
+        "valeur_du_fichier": 185.35,
+        "value_md_eur": 185.3
+      },
+      {
+        "annee": 2022,
+        "statut": "définitif",
+        "valeur_du_fichier": 199.272,
+        "value_md_eur": 199.3
+      },
+      {
+        "annee": 2023,
+        "statut": "définitif",
+        "valeur_du_fichier": 206.312,
+        "value_md_eur": 206.3
+      },
+      {
+        "annee": 2024,
+        "statut": "semi-définitif",
+        "valeur_du_fichier": 207.753,
+        "value_md_eur": 207.8
+      },
+      {
+        "annee": 2025,
+        "statut": "provisoire",
+        "valeur_du_fichier": 208.821,
+        "value_md_eur": 208.8
+      }
+    ]
+  },
+  "impots_2025": [
+    {
+      "id": "tva",
+      "libelle_officiel": "Taxe sur la valeur ajoutée (TVA)",
+      "libelle_simple": "TVA",
+      "valeur_du_fichier": 208.821,
+      "value_md_eur": 208.8
+    },
+    {
+      "id": "csg",
+      "libelle_officiel": "contribution sociale généralisée (CSG)1",
+      "libelle_simple": "CSG (contribution sociale généralisée)",
+      "valeur_du_fichier": 156.583,
+      "value_md_eur": 156.6
+    },
+    {
+      "id": "impot-revenu",
+      "libelle_officiel": "impôt sur le revenu des personnes physiques (IRPP), avant crédits d'impôt",
+      "libelle_simple": "Impôt sur le revenu (avant crédits d'impôt)",
+      "valeur_du_fichier": 103.626,
+      "value_md_eur": 103.6
+    },
+    {
+      "id": "impot-societes",
+      "libelle_officiel": "impôt sur les sociétés (IS), avant crédits d'impôt",
+      "libelle_simple": "Impôt sur les sociétés (avant crédits d'impôt)",
+      "valeur_du_fichier": 69.473,
+      "value_md_eur": 69.5
+    },
+    {
+      "id": "taxe-fonciere",
+      "libelle_officiel": "taxe foncière",
+      "libelle_simple": "Taxe foncière",
+      "valeur_du_fichier": 44.179,
+      "value_md_eur": 44.2
+    },
+    {
+      "id": "ticpe",
+      "libelle_officiel": "accises sur les produits énergétiques (TICPE)",
+      "libelle_simple": "Taxe sur les carburants et l'énergie (TICPE)",
+      "valeur_du_fichier": 30.457,
+      "value_md_eur": 30.5
+    }
+  ],
+  "repartition": {
+    "annee": 2024,
+    "nature": "exécution (montants réellement encaissés et transférés)",
+    "tableau_officiel": [
+      {
+        "id": "brute",
+        "libelle_officiel": "TVA brute totale (en comptabilité budgétaire)",
+        "libelle_simple": "TVA encaissée (brute)",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": 289.2
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": 288.2
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": 294.6
+          }
+        ]
+      },
+      {
+        "id": "remboursements",
+        "libelle_officiel": "Remboursements et dégrèvements",
+        "libelle_simple": "Remboursements aux entreprises",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": -78.5
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": -78.2
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": -79.3
+          }
+        ]
+      },
+      {
+        "id": "nette",
+        "libelle_officiel": "TVA nette totale (en comptabilité budgétaire)",
+        "libelle_simple": "TVA nette",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": 210.7
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": 210.0
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": 215.4
+          }
+        ]
+      },
+      {
+        "id": "securite-sociale",
+        "libelle_officiel": "Transferts à la sécurité sociale",
+        "libelle_simple": "Sécurité sociale",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": -57.9
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": -56.4
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": -54.8
+          }
+        ]
+      },
+      {
+        "id": "collectivites",
+        "libelle_officiel": "Transferts aux collectivités territoriales",
+        "libelle_simple": "Collectivités locales (régions, départements, communes et intercommunalités)",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": -52.1
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": -52.7
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": -47.5
+          }
+        ]
+      },
+      {
+        "id": "audiovisuel",
+        "libelle_officiel": "Compensation audiovisuel public",
+        "libelle_simple": "Audiovisuel public",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": -4.0
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": -4.0
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": -3.9
+          }
+        ]
+      },
+      {
+        "id": "etat",
+        "libelle_officiel": "TVA nette État (en comptabilité budgétaire)",
+        "libelle_simple": "État",
+        "valeurs": [
+          {
+            "annee": 2024,
+            "nature": "exécution",
+            "value_md_eur": 96.8
+          },
+          {
+            "annee": 2025,
+            "nature": "prévision",
+            "value_md_eur": 96.9
+          },
+          {
+            "annee": 2026,
+            "nature": "prévision",
+            "value_md_eur": 109.1
+          }
+        ]
+      }
+    ],
+    "destinations": [
+      {
+        "id": "etat",
+        "libelle_simple": "État",
+        "value_md_eur": 96.8,
+        "part_pourcent": 45.9,
+        "sur_100_eur": 46
+      },
+      {
+        "id": "securite-sociale",
+        "libelle_simple": "Sécurité sociale",
+        "value_md_eur": 57.9,
+        "part_pourcent": 27.5,
+        "sur_100_eur": 27
+      },
+      {
+        "id": "collectivites",
+        "libelle_simple": "Collectivités locales (régions, départements, communes et intercommunalités)",
+        "value_md_eur": 52.1,
+        "part_pourcent": 24.7,
+        "sur_100_eur": 25
+      },
+      {
+        "id": "audiovisuel",
+        "libelle_simple": "Audiovisuel public",
+        "value_md_eur": 4.0,
+        "part_pourcent": 1.9,
+        "sur_100_eur": 2
+      }
+    ],
+    "somme_des_destinations_md_eur": 210.8,
+    "note_arrondi": "Montants publiés au dixième : la somme des quatre destinations fait 210,8 Md€ pour une TVA nette de 210,7 Md€."
+  },
+  "taux": [
+    {
+      "taux": 20,
+      "nom": "taux normal",
+      "citation": "le taux normal à 20 % s’applique par défaut",
+      "exemples": "Par défaut : tout achat qui ne relève pas d'un autre taux."
+    },
+    {
+      "taux": 10,
+      "nom": "taux intermédiaire",
+      "citation": "le taux intermédiaire à 10 % s’applique notamment à la restauration sur place et à emporter (hors alcool), les transports, la rénovation immobilière, les médicaments non remboursables",
+      "exemples": "Restaurant et vente à emporter (hors alcool), transports, travaux de rénovation, médicaments non remboursables."
+    },
+    {
+      "taux": 5.5,
+      "nom": "taux réduit",
+      "citation": "le taux réduit à 5,5 % concerne essentiellement les produits alimentaires, mais, aussi, les livres, la rénovation thermique et les places de cinéma",
+      "exemples": "Produits alimentaires, livres, rénovation thermique, places de cinéma."
+    },
+    {
+      "taux": 2.1,
+      "nom": "taux super-réduit",
+      "citation": "le taux super-réduit à 2,1 % porte sur un nombre limité de produits, principalement les médicaments remboursables et la presse",
+      "exemples": "Médicaments remboursables, presse."
+    }
+  ],
+  "citations": {
+    "assiette": "En moyenne récente, la TVA repose pour environ trois cinquièmes sur les dépenses de consommation des ménages et, pour le reste, sur l’investissement (notamment celui des ménages et des administrations publiques) et les consommations intermédiaires non déductibles (pour un cinquième chacun environ).",
+    "nette": "Les recettes budgétaires nettes de TVA sont le résultat de la différence entre recettes budgétaires brutes et remboursements et dégrèvements de TVA",
+    "versement": "Chaque mois, l’entreprise calcule la TVA collectée sur les ventes du mois échu précédent.",
+    "exoneres": "Toutes les ventes et les prestations de services réalisées en France sont soumises à la TVA, à part celles qui sont exonérées (certains services financiers par exemple)."
+  },
+  "calculs": {
+    "formule_tva_dans_un_prix": "TVA contenue dans un prix TTC = prix TTC × taux ÷ (100 + taux) ; exemple : 120 € TTC à 20 % contiennent 20 € de TVA.",
+    "formule_part": "part = montant de la destination ÷ TVA nette × 100",
+    "multiplication_depuis_debut": {
+      "de": 1995,
+      "a": 2025,
+      "rapport": 2.33
+    },
+    "evolution_depuis_2020_pourcent": 28.8,
+    "remboursements_sur_brute_pourcent": 27.1
+  },
+  "raw_check": {
+    "machine_checked": true,
+    "checked_on": "2026-12-10",
+    "methode": "Chaque valeur du jeu est relue dans le fichier officiel (cellule du XLSX arrondie au dixième ; nombre imprimé dans le tableau du PDF) ; les citations sont recherchées mot pour mot dans le texte du PDF.",
+    "observations_compared": 58,
+    "observations_matching": 58,
+    "comparisons": [
+      {
+        "source": "insee",
+        "champ": "serie_tva.1995",
+        "valeur_du_fichier_arrondie": 89.6,
+        "valeur_du_site": 89.6,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.1996",
+        "valeur_du_fichier_arrondie": 96.3,
+        "valeur_du_site": 96.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.1997",
+        "valeur_du_fichier_arrondie": 99.2,
+        "valeur_du_site": 99.2,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.1998",
+        "valeur_du_fichier_arrondie": 102.0,
+        "valeur_du_site": 102.0,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.1999",
+        "valeur_du_fichier_arrondie": 106.1,
+        "valeur_du_site": 106.1,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2000",
+        "valeur_du_fichier_arrondie": 107.3,
+        "valeur_du_site": 107.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2001",
+        "valeur_du_fichier_arrondie": 108.8,
+        "valeur_du_site": 108.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2002",
+        "valeur_du_fichier_arrondie": 110.6,
+        "valeur_du_site": 110.6,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2003",
+        "valeur_du_fichier_arrondie": 113.7,
+        "valeur_du_site": 113.7,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2004",
+        "valeur_du_fichier_arrondie": 120.3,
+        "valeur_du_site": 120.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2005",
+        "valeur_du_fichier_arrondie": 126.7,
+        "valeur_du_site": 126.7,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2006",
+        "valeur_du_fichier_arrondie": 131.8,
+        "valeur_du_site": 131.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2007",
+        "valeur_du_fichier_arrondie": 136.7,
+        "valeur_du_site": 136.7,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2008",
+        "valeur_du_fichier_arrondie": 137.8,
+        "valeur_du_site": 137.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2009",
+        "valeur_du_fichier_arrondie": 130.6,
+        "valeur_du_site": 130.6,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2010",
+        "valeur_du_fichier_arrondie": 135.8,
+        "valeur_du_site": 135.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2011",
+        "valeur_du_fichier_arrondie": 140.8,
+        "valeur_du_site": 140.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2012",
+        "valeur_du_fichier_arrondie": 142.8,
+        "valeur_du_site": 142.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2013",
+        "valeur_du_fichier_arrondie": 144.9,
+        "valeur_du_site": 144.9,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2014",
+        "valeur_du_fichier_arrondie": 148.9,
+        "valeur_du_site": 148.9,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2015",
+        "valeur_du_fichier_arrondie": 152.2,
+        "valeur_du_site": 152.2,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2016",
+        "valeur_du_fichier_arrondie": 155.0,
+        "valeur_du_site": 155.0,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2017",
+        "valeur_du_fichier_arrondie": 162.5,
+        "valeur_du_site": 162.5,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2018",
+        "valeur_du_fichier_arrondie": 168.2,
+        "valeur_du_site": 168.2,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2019",
+        "valeur_du_fichier_arrondie": 174.4,
+        "valeur_du_site": 174.4,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2020",
+        "valeur_du_fichier_arrondie": 162.1,
+        "valeur_du_site": 162.1,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2021",
+        "valeur_du_fichier_arrondie": 185.3,
+        "valeur_du_site": 185.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2022",
+        "valeur_du_fichier_arrondie": 199.3,
+        "valeur_du_site": 199.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2023",
+        "valeur_du_fichier_arrondie": 206.3,
+        "valeur_du_site": 206.3,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2024",
+        "valeur_du_fichier_arrondie": 207.8,
+        "valeur_du_site": 207.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "serie_tva.2025",
+        "valeur_du_fichier_arrondie": 208.8,
+        "valeur_du_site": 208.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.tva",
+        "valeur_du_fichier_arrondie": 208.8,
+        "valeur_du_site": 208.8,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.csg",
+        "valeur_du_fichier_arrondie": 156.6,
+        "valeur_du_site": 156.6,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.impot-revenu",
+        "valeur_du_fichier_arrondie": 103.6,
+        "valeur_du_site": 103.6,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.impot-societes",
+        "valeur_du_fichier_arrondie": 69.5,
+        "valeur_du_site": 69.5,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.taxe-fonciere",
+        "valeur_du_fichier_arrondie": 44.2,
+        "valeur_du_site": 44.2,
+        "concorde": true
+      },
+      {
+        "source": "insee",
+        "champ": "impots_2025.ticpe",
+        "valeur_du_fichier_arrondie": 30.5,
+        "valeur_du_site": 30.5,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.brute.2024",
+        "valeur_du_fichier_arrondie": 289.2,
+        "valeur_du_site": 289.2,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.brute.2025",
+        "valeur_du_fichier_arrondie": 288.2,
+        "valeur_du_site": 288.2,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.brute.2026",
+        "valeur_du_fichier_arrondie": 294.6,
+        "valeur_du_site": 294.6,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.remboursements.2024",
+        "valeur_du_fichier_arrondie": -78.5,
+        "valeur_du_site": -78.5,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.remboursements.2025",
+        "valeur_du_fichier_arrondie": -78.2,
+        "valeur_du_site": -78.2,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.remboursements.2026",
+        "valeur_du_fichier_arrondie": -79.3,
+        "valeur_du_site": -79.3,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.nette.2024",
+        "valeur_du_fichier_arrondie": 210.7,
+        "valeur_du_site": 210.7,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.nette.2025",
+        "valeur_du_fichier_arrondie": 210.0,
+        "valeur_du_site": 210.0,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.nette.2026",
+        "valeur_du_fichier_arrondie": 215.4,
+        "valeur_du_site": 215.4,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.securite-sociale.2024",
+        "valeur_du_fichier_arrondie": -57.9,
+        "valeur_du_site": -57.9,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.securite-sociale.2025",
+        "valeur_du_fichier_arrondie": -56.4,
+        "valeur_du_site": -56.4,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.securite-sociale.2026",
+        "valeur_du_fichier_arrondie": -54.8,
+        "valeur_du_site": -54.8,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.collectivites.2024",
+        "valeur_du_fichier_arrondie": -52.1,
+        "valeur_du_site": -52.1,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.collectivites.2025",
+        "valeur_du_fichier_arrondie": -52.7,
+        "valeur_du_site": -52.7,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.collectivites.2026",
+        "valeur_du_fichier_arrondie": -47.5,
+        "valeur_du_site": -47.5,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.audiovisuel.2024",
+        "valeur_du_fichier_arrondie": -4.0,
+        "valeur_du_site": -4.0,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.audiovisuel.2025",
+        "valeur_du_fichier_arrondie": -4.0,
+        "valeur_du_site": -4.0,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.audiovisuel.2026",
+        "valeur_du_fichier_arrondie": -3.9,
+        "valeur_du_site": -3.9,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.etat.2024",
+        "valeur_du_fichier_arrondie": 96.8,
+        "valeur_du_site": 96.8,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.etat.2025",
+        "valeur_du_fichier_arrondie": 96.9,
+        "valeur_du_site": 96.9,
+        "concorde": true
+      },
+      {
+        "source": "voies_et_moyens",
+        "champ": "tableau.etat.2026",
+        "valeur_du_fichier_arrondie": 109.1,
+        "valeur_du_site": 109.1,
+        "concorde": true
+      }
+    ]
+  },
+  "caveats": [
+    "Deux comptabilités différentes : le montant annuel vient des comptes nationaux de l'INSEE (208,8 Md€ en 2025) et la répartition du budget de l'État (TVA nette de 210,7 Md€ en 2024). Les deux chiffres ne se comparent pas directement.",
+    "Euros courants : les montants ne sont pas corrigés de l'inflation.",
+    "La répartition est celle de 2024 (exécution) ; les années 2025 et 2026 de l'annexe sont des prévisions, affichées comme telles.",
+    "Le calculateur donne un ordre de grandeur : il applique un seul taux par catégorie de dépense. Certaines dépenses ne supportent pas de TVA.",
+    "La part d'un euro de TVA versée à chaque bénéficiaire est une moyenne nationale ; aucun impôt n'est réservé à une dépense précise."
+  ]
+}

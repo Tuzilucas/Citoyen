@@ -39,6 +39,7 @@ const PAGES = [
   { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/, apercu: "apercu-commune.png" },
   { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/, apercu: "apercu-taxe-fonciere.png" },
   { name: "depenses", file: "depenses-publiques.html", menu: "Dépenses publiques", title: /^Où vont 1 000 € d’argent public/, apercu: "apercu-depenses-publiques.png" },
+  { name: "tva", file: "tva.html", menu: "TVA", title: /^La TVA : ce que vous payez, où elle va/, apercu: "apercu-tva.png" },
   { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/, apercu: "apercu-dette.png" },
   { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/, apercu: "apercu-verifier.png" },
   { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/, apercu: "apercu-en-savoir-plus.png" },
@@ -970,6 +971,36 @@ async function overflow(page) {
     ok = ok && verifier && /^Information citoyenne/.test(home.title) && home.brand === "page" && !log.pageErrors.length;
     record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dépenses publiques → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
       ok ? "VALIDÉ" : "ÉCHOUÉ", visited.join(" ; ") + ` ; vérifier=${verifier} ; accueil=${JSON.stringify(home)}`);
+    await context.close();
+  }
+
+  // Page « La TVA » (demande du 10/12/2026) : calculateur dans le navigateur, sans requête, barres dessinées.
+  for (const width of [320, 1280]) {
+    const { context, page, log } = await newPage(browser, { width, height: 900 });
+    await page.goto(BASE + "tva.html", { waitUntil: "networkidle" });
+    const avant = log.external.length;
+    await page.click("#tva-form button[type=submit]");
+    const vide = await page.evaluate(() => ({ erreur: document.querySelector(".tva-erreur").textContent, visible: !document.querySelector(".tva-erreur").hidden, reponse: !document.querySelector(".tva-reponse").hidden }));
+    // 211 € à 5,5 % → 11 € ; 110 € à 10 % → 10 € ; 240 € à 20 % → 40 € : 61 € par mois, 732 € par an.
+    await page.fill("#tva-taux-5-5", "211");
+    await page.fill("#tva-taux-10", "110");
+    await page.fill("#tva-taux-20", "240");
+    await page.click("#tva-form button[type=submit]");
+    const r = await page.evaluate(() => ({
+      mois: document.querySelector(".tva-mois").textContent,
+      an: [...document.querySelectorAll(".tva-an")].map((n) => n.textContent),
+      dest: [...document.querySelectorAll(".tva-calc-destinations li")].map((li) => li.textContent.replace(/\s+/g, " ").trim()),
+      erreur: !document.querySelector(".tva-erreur").hidden,
+      barres: [...document.querySelectorAll("[data-barres] .depenses-barre > span")].map((b) => parseFloat(b.style.width) || 0),
+      ov: document.documentElement.scrollWidth <= window.innerWidth
+    }));
+    const n = (t) => t.replace(/[\u00a0\u202f]/g, " ");
+    const ok = vide.visible && /au moins une dépense/.test(vide.erreur) && !vide.reponse && n(r.mois) === "61 €" && r.an.every((a) => n(a) === "732 €") &&
+      /État ≈ 336 €/.test(n(r.dest.join(" | "))) && !r.erreur && r.barres.length > 0 && r.barres.every((b) => b > 0 && b <= 100) && r.barres.some((b) => b === 100) &&
+      r.ov && log.external.length === avant && !log.pageErrors.length && !log.console.length;
+    await page.screenshot({ path: path.join(OUT, `tva-${width}.png`), fullPage: true });
+    record("TVA-CALCULATEUR", "Page « La TVA » : saisie vide refusée, 211 € à 5,5 %, 110 € à 10 % et 240 € à 20 % par mois → 61 € de TVA par mois, 732 € par an, partagés selon 2024 ; aucune requête ; barres dessinées", String(width),
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify({ vide, r: { ...r, barres: r.barres.length } }) + " ; requêtes externes=" + (log.external.length - avant) + " ; console=" + log.console.join(" | "));
     await context.close();
   }
 

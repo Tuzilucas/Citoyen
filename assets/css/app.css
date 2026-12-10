@@ -2725,3 +2725,29 @@ button:disabled,
 .epci-debt {
   margin: var(--space-2) 0;
 }
+
+/* Page « La TVA » (10/12/2026) : calculateur, partage, quatre taux, étapes, tableaux. Listes à barres : .depenses-*. */
+.tva-intro { max-width: 46rem; }
+.tva-form { max-width: 46rem; }
+.tva-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tva-aide { display: block; margin-top: .3rem; color: var(--color-muted); font-size: var(--text-sm); }
+.tva-resultat { max-width: 46rem; margin-top: var(--space-4); }
+.tva-reponse[hidden], .tva-erreur[hidden] { display: none; }
+.tva-erreur { font-weight: 700; color: var(--color-error); }
+.tva-calc-destinations { display: grid; gap: .2rem; margin: .4rem 0 var(--space-3); padding: 0; list-style: none; }
+.tva-calc-destinations li { display: flex; justify-content: space-between; gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--color-line); }
+.tva-calc-dest-montant { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tva-taux-cartes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tva-taux h3 { font-size: 2rem; }
+.tva-etapes { max-width: 46rem; margin: 0 0 var(--space-3); padding-left: 1.1rem; }
+.tva-etapes li { margin: .45rem 0; }
+.tva-table { width: 100%; border-collapse: collapse; font-size: var(--text-body-sm); font-variant-numeric: tabular-nums; }
+.tva-table th, .tva-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--color-line); text-align: right; }
+.tva-table th[scope="row"], .tva-table thead th:first-child { text-align: left; }
+.tva-table caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+@media (max-width: 979px) {
+  .tva-taux-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 619px) {
+  .tva-fields, .tva-taux-cartes { grid-template-columns: minmax(0, 1fr); }
+}

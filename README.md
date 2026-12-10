@@ -27,13 +27,14 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale` : la commune sur plusieurs années, « <Commune> en 5 chiffres » à partager, chiffres clés, tableau annuel, « Votre intercommunalité »), comparaison avec la strate (`#comparaison-strate`). |
 | `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune et de l’intercommunalité), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
 | `depenses-publiques.html` | « Où vont 1 000 € d’argent public » (9 décembre 2026) : réponse en une phrase et liste « sur 1 000 € » par grande fonction (`#mille-euros`), détails repliés (total, % du PIB, sous-fonctions, limites, source), liens vers la dette et « Ma taxe foncière » (`#liens-depenses`). |
+| `tva.html` | « La TVA : ce que vous payez, où elle va » (10 décembre 2026) : principaux impôts 2025 (`#tva-en-bref`), calculateur « Combien de TVA payez-vous ? » (`#calculateur`), partage de 100 € de TVA (`#ou-va-la-tva`), quatre taux (`#taux`), qui la paie et qui la verse (`#comment-ca-marche`), TVA de 1995 à 2025 (`#evolution`), liens vers la dépense publique et « Ma commune » (`#liens-tva`). |
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
 | `a-propos.html` | Projet (`#projet`), méthode en bref, contact et presse (`#contact`), signaler une erreur (`#signaler` : courriel et issues GitHub), mentions légales (`#mentions-legales`) et données personnelles. |
 | `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 
-- Menu commun : Ma commune · Ma taxe foncière · Dépenses publiques · Dette publique · En savoir plus · À propos ; la page courante porte
+- Menu commun : Ma commune · Ma taxe foncière · Dépenses publiques · TVA · Dette publique · En savoir plus · À propos ; la page courante porte
   `aria-current="page"`. Le pied de page mène à toutes les pages.
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
@@ -95,6 +96,27 @@ organismes, collectivités locales, sécurité sociale) en 2025, consolidée, r�
   égale au total, chaque valeur affichée (marquée `data-champ`) égale au jeu, rapprochement complet, source datée et
   liée. Mise à jour annuelle : retélécharger les trois fichiers depuis les pages INSEE consignées dans le script,
   changer l’année, relancer le script avec `--ecrire`, puis la page.
+
+## La TVA (10 décembre 2026)
+
+Page `tva.html`, demandée par Lucas (« Ajoute toute une section tva ») : ce que la TVA rapporte, ce que chacun en paie,
+qui la reçoit, en langage simple.
+
+- Données : INSEE, « Impôts — données annuelles de 1995 à 2025 » (comptes nationaux annuels base 2020, paru le
+  28 août 2026, fichier `econ-fin-pub-impots-categ.xlsx` consulté le 10 décembre 2026, Licence Ouverte 2.0) : TVA de
+  1995 à 2025 (208,8 Md€ en 2025, provisoire) et cinq autres impôts 2025. Annexe au PLF 2026 « Évaluation des voies et
+  moyens », tome I (PDF, p. 31 et 33) : tableau de passage TVA brute → TVA nette → part de l’État (exécution 2024,
+  prévisions 2025 et 2026), quatre taux et assiette (citations de l’encadré méthodologique). Licence de l’annexe :
+  « Non établi » (Légifrance inaccessible le 10/12/2026 pour vérifier le régime des informations publiques).
+- Jeu : `data/indicators/tva.json`, produit et rapproché par `scripts/tva.py` (openpyxl, pdftotext) : 58 valeurs sur
+  58 identiques aux fichiers ; citations retrouvées mot pour mot. Le partage « sur 100 € » est celui de 2024
+  (exécution), jamais une prévision.
+- Calculateur (`assets/js/tva.js`) : TVA comprise dans un prix = prix × taux ÷ (100 + taux), sur quatre catégories de
+  dépenses mensuelles, puis partage du total annuel selon les parts 2024 ; rien n’est envoyé ni enregistré.
+- Deux comptabilités distinguées sur la page : comptes nationaux (INSEE) pour le montant annuel, comptabilité
+  budgétaire de l’État pour le partage.
+- Contrôle : `tests/unit/tva.test.cjs` (étiquette `demande:section-tva`). Mise à jour : §2.5 de
+  `RUNBOOK_MAINTENANCE.md`.
 
 ## État du prototype
 

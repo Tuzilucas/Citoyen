@@ -16,7 +16,7 @@ const lib = require(join(root, "assets/js/citoyen-lib.js"));
 
 // Une page par porte (7 décembre 2026), plus « À propos » (9 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
 // toutes les pages quand la règle vaut pour tout le site.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "tva.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 // Page d'erreur de GitHub Pages : hors navigation, liens absolus (contrôlée dans tests/unit/pages.test.cjs).
 const PAGE_404 = "404.html";
 const page = Object.fromEntries(PAGES.map((f) => [f, lire(f)]));
@@ -118,13 +118,13 @@ test("Licences consignées pour chaque source ; les montants personnels ne quitt
 test("Aucune analyse générée par IA publiée automatiquement : aucun appel à un service d'IA", () => {
   // regle:regles-non-negociables-ne-jamais-publier-automatiquement-une-an
   const ia = /openai|anthropic|api\.mistral|generativelanguage|huggingface|chatgpt|claude\.ai/i;
-  for (const f of [...PAGES, "assets/js/app.js", "assets/js/citoyen-lib.js", "assets/js/taxe-fonciere.js", "assets/js/anciennes-ancres.js"])
+  for (const f of [...PAGES, "assets/js/app.js", "assets/js/citoyen-lib.js", "assets/js/taxe-fonciere.js", "assets/js/anciennes-ancres.js", "assets/js/tva.js"])
     assert.ok(!ia.test(lire(f)), f);
 });
 
-test("Architecture : sept pages, une par porte (dont « Dépenses publiques »), plus « À propos » et la page 404, styles, polices et scripts aux emplacements décrits", () => {
-  // regle:architecture-sept-pages-une-par-porte-index-html-accu
-  assert.ok(PAGES.includes("depenses-publiques.html"));
+test("Architecture : huit pages, une par porte (dont « Dépenses publiques » et « TVA »), plus « À propos » et la page 404, styles, polices et scripts aux emplacements décrits", () => {
+  // regle:architecture-huit-pages-une-par-porte-index-html-accu
+  assert.ok(PAGES.includes("depenses-publiques.html") && PAGES.includes("tva.html"));
   assert.ok(existsSync(join(root, "assets/css/app.css")));
   assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
   // Seul autre fichier HTML admis : le fichier de vérification Google Search Console (contenu imposé par Google).

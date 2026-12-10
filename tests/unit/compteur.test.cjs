@@ -8,7 +8,7 @@ const path = require("node:path");
 const compteur = require("../../assets/js/compteur.js");
 
 const root = path.join(__dirname, "..", "..");
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "tva.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 
 test("compteur dédié : une seule adresse, le total du site (jamais de 404)", () => {
   assert.equal(compteur.urlTotal("citoyen"), "https://citoyen.goatcounter.com/counter/TOTAL.json");

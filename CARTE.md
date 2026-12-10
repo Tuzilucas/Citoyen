@@ -38,13 +38,14 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `commune.html` | Page « Ma commune » : recherche, analyse détaillée de la commune (OFGL : plusieurs années, 5 chiffres à partager, intercommunalité) et comparaison avec la strate (DGFiP). |
 | `depenses-publiques.html` | Page « Où vont 1 000 € d’argent public » : dépense publique 2025 par grande fonction (COFOG, INSEE), ramenée à 1 000 €, détails repliés, liens vers la dette et la taxe foncière. |
 | `dette.html` | Page « Dette publique » : dette de Maastricht trimestrielle (INSEE) et sa répartition par administration. |
-| `en-savoir-plus.html` | Page « En savoir plus » : données brutes, glossaire (53 définitions), méthode et limites actuelles. |
+| `en-savoir-plus.html` | Page « En savoir plus » : données brutes, glossaire (57 définitions), méthode et limites actuelles. |
 | `google4f0190cbdc2a66a9.html` | Fichier de vérification Google Search Console (fourni par Lucas, contenu imposé par Google, ne pas modifier ni supprimer). |
 | `index.html` | Accueil : titre, recherche de commune, lien « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes ; redirige les anciennes ancres de la page unique. |
 | `package-lock.json` | Versions exactes des dépendances de test (Playwright), générées par npm ; ne pas modifier à la main. |
 | `package.json` | Site statique Information citoyenne — tests uniquement (aucune étape de construction).<!--a--> |
 | `sitemap.xml` | Plan du site : adresses canoniques absolues de toutes les pages publiques, à soumettre dans Search Console (contrôlé par `tests/unit/pages.test.cjs`). |
 | `taxe-fonciere.html` | Page « Ma taxe foncière » : recherche, outil « Comprendre ma taxe foncière » et taux par bénéficiaire (DGFiP). |
+| `tva.html` | Page « La TVA : ce que vous payez, où elle va » : principaux impôts 2025, calculateur, partage de 100 € de TVA (2024), quatre taux, qui la paie, TVA de 1995 à 2025 (INSEE, annexe au PLF 2026). |
 | `verifier.html` | Page « Vérifier un chiffre entendu » : comparaison d’une affirmation à la donnée officielle, sans verdict. |
 
 ## Contenu décrit ici

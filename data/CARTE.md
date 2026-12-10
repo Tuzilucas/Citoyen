@@ -238,5 +238,6 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `indicators/dette-publique-composition-2026-T2.json` | Composition de la dette publique au T2 2026 par sous-secteur (INSEE), avec la preuve du rapprochement avec le fichier de données complémentaires. |
 | `indicators/dette-publique-france.json` | Dette publique trimestrielle au sens de Maastricht (INSEE, 12 trimestres), rapprochée du XLSX officiel. |
 | `indicators/revalorisation-valeurs-locatives.json` | Revalorisation forfaitaire nationale des valeurs locatives (CGI, art. 1518 bis), 2023 à 2026, avec citation, URL officielle, empreinte et date de consultation ; copiée dans `citoyen-lib.js` (`REVALORISATION`). |
+| `indicators/tva.json` | La TVA : série 1995-2025 et cinq autres impôts 2025 (INSEE), passage TVA brute → nette → État (annexe au PLF 2026), taux, citations, rapprochement 58/58 (produit par `scripts/tva.py`). |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->
