@@ -25,11 +25,11 @@ Responsable : **L** = Lucas, **C** = assistant (Claude ou autre), **J** = jurist
 | Action | Information citoyenne | Pièces à l'appui | Resp. | État |
 |---|---|---|---|---|
 | Audit fonctionnel complet | Parcours de chaque page (recherche, calculateurs, rapport, partage) | Parcours de chaque page | C | à faire |
-| Vérifier calculs et données | Rapprocher chaque valeur publiée de son fichier officiel (déjà fait pour la TVA : 58/58) | — | C | en cours |
-| Contrôler propositions et justificatifs | — | Chaque proposition a une source vérifiable (KI-004 : programmes partiels) | C, L | à faire |
+| Vérifier calculs et données | Chaque nombre écrit dans les pages est recensé avec sa source et vérifié par un test (`tests/unit/valeurs-publiees.test.cjs`) ; frais de gestion BOFiP inscrits au registre | — | C | fait (10/12) |
+| Contrôler propositions et justificatifs | — | 2 555 propositions publiées, toutes avec un justificatif qui renvoie à une adresse (aucun lien absent des données) ; 13 relues à la main | C, L | mesuré |
 | Synchroniser site et données ouvertes | Données de la page = fichiers `data/` | Site = jeu data.gouv.fr | C | à faire |
 | Vérifier automatisations et alertes | Sentinelle (signalements attendus après le 03/01/2027) | Collectes planifiées, alertes (KI-010 : arrêt après 60 jours sans activité) | C, L | à faire |
-| Relecture juridique | Mentions légales | `docs/PRIVACY_AND_LEGAL_REVIEW.md` (présomption d'innocence, diffamation, droit de réponse, RGPD art. 9 et 10) | J, L | à faire |
+| Relecture juridique | Mentions légales | `docs/PRIVACY_AND_LEGAL_REVIEW.md` (présomption d'innocence, diffamation, droit de réponse, RGPD art. 9 et 10). **Anomalie P1** : 10 procédures sur 38 et 30 étapes sur 77 publiées sur un seul média, sans document officiel, alors que la règle 4 de `docs/JUDICIAL_POLICY.md` demande une corroboration pour toute information grave (liste : `docs/KNOWN_ISSUES.md`, KI-022) | J, L | décision de Lucas attendue |
 | Corriger les anomalies avérées seulement | `ERROR_LOG.md` | `ERROR_LOG.md`, `docs/KNOWN_ISSUES.md` | C | en continu |
 
 ### Phase 2 : stabilisation (P1, jours 16 à 30, du 25/12/2026 au 08/01/2027)
@@ -75,9 +75,9 @@ Une valeur n'est inscrite que mesurée, avec sa date et sa preuve. Tant qu'elle 
 
 | KPI | Cible | Information citoyenne | Pièces à l'appui | Mesuré le |
 |---|---|---|---|---|
-| Valeurs publiées contrôlées | 100 % | à mesurer (TVA : 58/58 le 10/12/2026) | à mesurer | |
-| Propositions avec justificatifs | 100 % | sans objet | à mesurer | |
-| Procédures judiciaires relues | 100 % | sans objet | à mesurer | |
+| Valeurs publiées contrôlées | 100 % | 100 % des nombres écrits dans les pages recensés et testés (TVA 58/58 et dépenses rapprochées du fichier officiel ; dette, revalorisation, frais de gestion) ; comptes communaux lus en direct (OFGL, DGFiP) avec contrôle de format | sans objet (données textuelles) | 10/12/2026 |
+| Propositions avec justificatifs | 100 % | sans objet | 100 % (2 555/2 555 ; 13 relues à la main) | 10/12/2026 |
+| Procédures judiciaires relues | 100 % | sans objet | statut « corroboré » : 9/38 procédures, 7/77 étapes ; au moins deux médias ou un document officiel : 28/38 et 47/77 | 10/12/2026 |
 | Collectes en erreur détectées | 100 % | à mesurer (sentinelle) | à mesurer | |
 | Synchronisation des publications | 100 % | à mesurer | à mesurer | |
 | Anomalies bloquantes | 0 | 0 connue (tests : 334 réussis le 10/12/2026) | à mesurer | |
@@ -108,4 +108,5 @@ Une valeur n'est inscrite que mesurée, avec sa date et sa preuve. Tant qu'elle 
 | Date | Phase | Fait | Preuve |
 |---|---|---|---|
 | 10/12/2026 | — | Plan adopté par Lucas ; document central créé. | ce fichier |
+| 10/12/2026 | 1 | Information citoyenne : contrôle de toutes les valeurs écrites dans les pages ; source BOFiP des frais de gestion inscrite. Pièces à l'appui : justificatifs mesurés (100 %) ; procédures sur un seul média relevées (KI-022), décision de Lucas attendue. | `tests/unit/valeurs-publiees.test.cjs`, `data/sources.json`, `docs/KNOWN_ISSUES.md` de Pièces à l'appui |
 | 10/12/2026 | avant le plan | Information citoyenne : recherche par nom ou code postal (INC-2026-12-10-02), rapport PDF, lecture en fiches, partage (PR #31) ; page TVA (PR #28) ; compteur `citoyen-info` (PR #29). | PR #28, #29, #31 |
