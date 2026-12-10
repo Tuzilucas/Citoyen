@@ -1,5 +1,5 @@
 "use strict";
-// Compteur de visites du pied de page (assets/js/compteur.js) : chemins, lecture des totaux GoatCounter,
+// Compteur de visites du pied de page (assets/js/compteur.js) : compteur dédié, lecture du total GoatCounter,
 // intégration dans chaque page, comportement en cas d'erreur.
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -10,11 +10,10 @@ const compteur = require("../../assets/js/compteur.js");
 const root = path.join(__dirname, "..", "..");
 const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 
-test("les chemins comptés sont ceux des pages publiques du sitemap", () => {
-  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-  const locs = [...sitemap.matchAll(/<loc>https:\/\/tuzilucas\.github\.io(\/Citoyen\/[^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual([...compteur.CHEMINS].sort(), locs.sort());
-  assert.equal(compteur.urlCompteur("/Citoyen/"), "https://observatoire2027.goatcounter.com/counter/%2FCitoyen%2F.json");
+test("compteur dédié : une seule adresse, le total du site (jamais de 404)", () => {
+  assert.equal(compteur.urlTotal("citoyen"), "https://citoyen.goatcounter.com/counter/TOTAL.json");
+  assert.equal(typeof compteur.SITE, "string");
+  assert.match(compteur.SITE, /^$|^[a-z0-9-]+$/);
 });
 
 test("lecture et mise en forme des totaux", () => {
@@ -29,14 +28,43 @@ test("lecture et mise en forme des totaux", () => {
 
 const reponse = (status, corps) => ({ status, ok: status >= 200 && status < 300, json: async () => corps });
 
-test("total : somme des pages, une page jamais vue (404) compte 0", async () => {
-  const fetchSimule = async (url) => (url.includes("dette") ? reponse(404, {}) : reponse(200, { count: "1,000" }));
-  assert.equal(await compteur.total(fetchSimule), 7000);
+test("total : une seule demande, sur TOTAL.json du compteur dédié", async () => {
+  const urls = [];
+  const fetchSimule = async (url) => (urls.push(url), reponse(200, { count: "8,000" }));
+  assert.equal(await compteur.total(fetchSimule, "citoyen"), 8000);
+  assert.deepEqual(urls, ["https://citoyen.goatcounter.com/counter/TOTAL.json"]);
 });
 
 test("total : une erreur ou un format inattendu rend le total inconnu (rien n'est affiché)", async () => {
-  await assert.rejects(compteur.total(async () => reponse(403, {})), /HTTP 403/);
-  await assert.rejects(compteur.total(async () => reponse(200, { autre: 1 })), /format inattendu/);
+  await assert.rejects(compteur.total(async () => reponse(403, {}), "citoyen"), /HTTP 403/);
+  await assert.rejects(compteur.total(async () => reponse(404, {}), "citoyen"), /HTTP 404/);
+  await assert.rejects(compteur.total(async () => reponse(200, { autre: 1 }), "citoyen"), /format inattendu/);
+  await assert.rejects(compteur.total(async () => reponse(200, { count: "1" }), "x.evil.com/"), /non configuré/);
+});
+
+function pageSimulee() {
+  const compte = { textContent: "" };
+  const boite = { hidden: true, querySelector: () => compte };
+  const urls = [];
+  return {
+    boite, compte, urls,
+    root: { document: { querySelectorAll: () => [boite] }, fetch: async (url) => (urls.push(url), reponse(200, { count: "1,234" })) }
+  };
+}
+
+test("afficher : compteur non configuré → aucune demande, compteur caché", async () => {
+  const p = pageSimulee();
+  await compteur.afficher(p.root, "");
+  assert.deepEqual(p.urls, []);
+  assert.equal(p.boite.hidden, true);
+});
+
+test("afficher : compteur configuré → total affiché en pied de page", async () => {
+  const p = pageSimulee();
+  await compteur.afficher(p.root, "citoyen");
+  assert.equal(p.urls.length, 1);
+  assert.equal(p.boite.hidden, false);
+  assert.equal(p.compte.textContent, "1\u202f234");
 });
 
 for (const f of PAGES) {

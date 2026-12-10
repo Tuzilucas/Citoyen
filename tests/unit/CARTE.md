@@ -19,8 +19,6 @@ Tests unitaires (fonctions pures).<!--a-->
 | `indicateurs-qualite.test.cjs` | Statut de vérification, limites et dates de chaque indicateur de la fiche communale (fonction commune à toutes les communes, fiches de référence, identifiants affichés). |
 | `licences.test.cjs` | Licences des sources (vérifiées le 07/12/2026) et mentions de source exactes exigées par ces licences.<!--a--> |
 | `pages.test.cjs` | Une page par porte : six pages (h1, titre, description, canonique, Open Graph), en-tête et pied communs, aria-current, scripts utiles, liens internes et redirection des anciennes ancres. |
-| `pages.test.cjs` | Une page par porte : six pages (h1, titre, description, canonique, Open Graph), en-tête et pied communs, aria-current, scripts utiles, liens internes et redirection des anciennes ancres. |
-| `pages.test.cjs` | Une page par porte : six pages (h1, titre, description, canonique, Open Graph), en-tête et pied communs, aria-current, scripts utiles, liens internes et redirection des anciennes ancres. |
 | `recherche-legere.test.cjs` | Recherche de secours découpée : poids des fichiers, mêmes résultats que l’ancien index unique |
 | `regles-claude.test.mjs` | Règles de CLAUDE.md vérifiées automatiquement ; chaque test porte l'étiquette `regle:<identifiant>` lue par la porte livraison-coordonnee. |
 | `sentinelle.test.mjs` | Sentinelle des sources (scripts/sentinelle.mjs) : réponses simulées, aucun accès réseau dans ces tests.<!--a--> |

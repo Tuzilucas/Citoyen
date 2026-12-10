@@ -20,7 +20,9 @@ test("demande:ou-vont-1000-euros — la page existe, au menu, au plan du site et
   assert.match(h, /<h1 id="page-title">Où vont 1&nbsp;000&nbsp;€ d’argent public<\/h1>/);
   assert.match(h, /<a href="depenses-publiques\.html" aria-current="page">Dépenses publiques<\/a>/);
   assert.ok(lire("sitemap.xml").includes("https://tuzilucas.github.io/Citoyen/depenses-publiques.html"));
-  assert.ok(require(path.join(root, "assets/js/compteur.js")).CHEMINS.includes("/Citoyen/depenses-publiques.html"));
+  // Compteur : le total du compteur dédié couvre toutes les pages ; la page charge le script et porte le bloc.
+  assert.match(h, /<script src="assets\/js\/compteur\.js" defer><\/script>/);
+  assert.match(h, /<p class="visit-counter" hidden>/);
   assert.ok(lire("404.html").includes('href="/Citoyen/depenses-publiques.html"'));
   // Liens croisés : intérêts de la dette (échelle nationale) et taxe foncière (échelle locale).
   assert.match(h, /href="dette\.html#indicateur-dette"/);

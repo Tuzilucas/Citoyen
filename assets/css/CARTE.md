@@ -11,7 +11,5 @@ Feuilles de style.<!--a-->
 | Fichier | Description |
 |---|---|
 | `app.css` | Information citoyenne — feuille de style unique.<!--a--> |
-| `app.css` | Information citoyenne — feuille de style unique.<!--a--> |
-| `app.css` | Information citoyenne — feuille de style unique.<!--a--> |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "a26e18b1d38f04ada62feec6719d52a8e5275f1fba8082f6d3b6304266d816a4",
+  "source_sha256": "8a9f85c136b0d67a7a8aacd97aecb5aa78957c5a4626711300b08b0d1e1fc494",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -73,7 +73,7 @@
       "id": "regles-non-negociables-ne-pas-afficher-de-chiffre-financier-com",
       "section": "Règles non négociables",
       "ligne": 11,
-      "texte": "Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source.",
+      "texte": "Ne pas afficher de chiffre financier comme réel avant validation humaine contre sa source. Exception décidée par Lucas",
       "controle": "humaine",
       "testee": false,
       "couverte": false,
@@ -82,7 +82,7 @@
     {
       "id": "regles-non-negociables-preserver-les-fichiers-bruts-et-les-libe",
       "section": "Règles non négociables",
-      "ligne": 12,
+      "ligne": 14,
       "texte": "Préserver les fichiers bruts et les libellés officiels. Séparer brut, normalisé et calculé.",
       "controle": null,
       "testee": true,
@@ -92,7 +92,7 @@
     {
       "id": "regles-non-negociables-chaque-indicateur-doit-exposer-periode-p",
       "section": "Règles non négociables",
-      "ligne": 13,
+      "ligne": 15,
       "texte": "Chaque indicateur doit exposer période, périmètre, unité, statut, source, formule, limites et date de vérification.",
       "controle": "humaine",
       "testee": false,
@@ -102,7 +102,7 @@
     {
       "id": "regles-non-negociables-aucun-score-politique-classement-de-coll",
       "section": "Règles non négociables",
-      "ligne": 14,
+      "ligne": 16,
       "texte": "Aucun score politique, classement de collectivités, accusation ou conclusion de qualité de gestion.",
       "controle": "neutralite",
       "testee": true,
@@ -112,7 +112,7 @@
     {
       "id": "regles-non-negociables-distinguer-budget-vote-execution-paiemen",
       "section": "Règles non négociables",
-      "ligne": 15,
+      "ligne": 17,
       "texte": "Distinguer budget voté, exécution, paiement, stock/flux, budget principal/annexes et commune/EPCI.",
       "controle": null,
       "testee": true,
@@ -122,7 +122,7 @@
     {
       "id": "regles-non-negociables-verifier-les-licences-avant-reutilisatio",
       "section": "Règles non négociables",
-      "ligne": 16,
+      "ligne": 18,
       "texte": "Vérifier les licences avant réutilisation et ne jamais publier de données personnelles non nécessaires.",
       "controle": null,
       "testee": true,
@@ -132,7 +132,7 @@
     {
       "id": "regles-non-negociables-ne-jamais-publier-automatiquement-une-an",
       "section": "Règles non négociables",
-      "ligne": 17,
+      "ligne": 19,
       "texte": "Ne jamais publier automatiquement une analyse générée par IA sans validation humaine.",
       "controle": "attribution",
       "testee": true,
@@ -142,7 +142,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-lire-ce-fichier-agents-md-readme-md-et-a",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 20,
+      "ligne": 22,
       "texte": "Lire ce fichier, `AGENTS.md`, `README.md` et `AUDIT-TECHNIQUE.md` avant chaque tâche.",
       "controle": "humaine",
       "testee": false,
@@ -152,7 +152,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-commencer-par-inspecter-l-arborescence-l",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 21,
+      "ligne": 23,
       "texte": "Commencer par inspecter l'arborescence, le statut Git et les fichiers déjà présents.",
       "controle": "humaine",
       "testee": false,
@@ -162,7 +162,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-travailler-par-petites-etapes-coherentes",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 22,
+      "ligne": 24,
       "texte": "Travailler par petites étapes cohérentes et documenter les décisions.",
       "controle": "humaine",
       "testee": false,
@@ -172,7 +172,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-ne-pas-ecraser-de-travail-existant-ni-re",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 23,
+      "ligne": 25,
       "texte": "Ne pas écraser de travail existant ni réécrire l'architecture sans justification.",
       "controle": "humaine",
       "testee": false,
@@ -182,7 +182,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-les-decisions-doivent-etre-enregistrees",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 24,
+      "ligne": 26,
       "texte": "Les décisions doivent être enregistrées dans la documentation pour qu'un autre assistant puisse reprendre sans contexte de conversation.",
       "controle": "processus",
       "testee": false,
@@ -192,7 +192,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-dans-chaque-compte-rendu-fichiers-modifi",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 25,
+      "ligne": 27,
       "texte": "Dans chaque compte rendu : fichiers modifiés, vérifications/tests exécutés, résultats, limites et prochaine action.",
       "controle": "humaine",
       "testee": false,
@@ -202,7 +202,7 @@
     {
       "id": "collaboration-chatgpt-claude-code-si-une-information-manque-la-marquer-non",
       "section": "Collaboration ChatGPT / Claude Code",
-      "ligne": 26,
+      "ligne": 28,
       "texte": "Si une information manque, la marquer « non vérifiée » et créer une tâche de recherche au lieu de la deviner.",
       "controle": "humaine",
       "testee": false,
@@ -210,10 +210,10 @@
       "bloquante": false
     },
     {
-      "id": "architecture-six-pages-une-par-porte-index-html-accue",
+      "id": "architecture-sept-pages-une-par-porte-index-html-accu",
       "section": "Architecture",
-      "ligne": 30,
-      "texte": "Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
+      "ligne": 32,
+      "texte": "Sept pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `depenses-publiques.html` (où vont 1 000 € d’argent public, INSEE), `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
       "controle": null,
       "testee": true,
       "couverte": true,
@@ -222,7 +222,7 @@
     {
       "id": "architecture-assets-js-citoyen-lib-js-fonctions-pures",
       "section": "Architecture",
-      "ligne": 31,
+      "ligne": 33,
       "texte": "`assets/js/citoyen-lib.js` : fonctions pures partagées par le navigateur et les tests (aucun accès au DOM ni au réseau), dont `buildCommuneDataset`, qui produit la fiche standard de chaque commune.",
       "controle": "construction",
       "testee": true,
@@ -232,7 +232,7 @@
     {
       "id": "architecture-assets-js-app-js-comportement-d-interfac",
       "section": "Architecture",
-      "ligne": 32,
+      "ligne": 34,
       "texte": "`assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » (les montants saisis restent dans le navigateur).",
       "controle": null,
       "testee": true,
@@ -242,7 +242,7 @@
     {
       "id": "architecture-data-entities-json-et-data-entities-socl",
       "section": "Architecture",
-      "ligne": 33,
+      "ligne": 35,
       "texte": "`data/entities.json` et `data/entities/` : socle commun de toutes les communes ; `data/communes/finances/` : fiches de référence ; `data/indicators/` : indicateurs nationaux ; `data/sources.json` : registre des sources et de leur statut de vérification.",
       "controle": "donnees",
       "testee": true,
@@ -252,7 +252,7 @@
     {
       "id": "architecture-scripts-socle-construction-du-socle-cons",
       "section": "Architecture",
-      "ligne": 34,
+      "ligne": 36,
       "texte": "`scripts/socle/` : construction du socle (`construire-socle.py`) et des fiches (`fiche-commune.cjs <code INSEE>`).",
       "controle": "construction",
       "testee": true,
@@ -262,7 +262,7 @@
     {
       "id": "architecture-les-fichiers-servis-au-navigateur-sont-p",
       "section": "Architecture",
-      "ligne": 35,
+      "ligne": 37,
       "texte": "Les fichiers servis au navigateur sont publics : aucun secret, clé privée ni outil interne dans ce dépôt public.",
       "controle": "descriptif",
       "testee": false,
@@ -272,7 +272,7 @@
     {
       "id": "controles-obligatoires-avant-publication-verifier-les-liens-et-la-source-original",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 38,
+      "ligne": 40,
       "texte": "Vérifier les liens et la source originale.",
       "controle": "humaine",
       "testee": false,
@@ -282,7 +282,7 @@
     {
       "id": "controles-obligatoires-avant-publication-controler-les-identifiants-officiels-l-e",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 39,
+      "ligne": 41,
       "texte": "Contrôler les identifiants officiels, l'exercice, le périmètre et la licence.",
       "controle": "humaine",
       "testee": false,
@@ -292,7 +292,7 @@
     {
       "id": "controles-obligatoires-avant-publication-tester-valeurs-nulles-zeros-valeurs-nega",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 40,
+      "ligne": 42,
       "texte": "Tester valeurs nulles, zéros, valeurs négatives, doublons et changements de schéma.",
       "controle": null,
       "testee": true,
@@ -302,7 +302,7 @@
     {
       "id": "controles-obligatoires-avant-publication-documenter-les-transformations-et-tester",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 41,
+      "ligne": 43,
       "texte": "Documenter les transformations et tester chaque formule.",
       "controle": "humaine",
       "testee": false,
@@ -312,7 +312,7 @@
     {
       "id": "controles-obligatoires-avant-publication-effectuer-une-revue-humaine",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 42,
+      "ligne": 44,
       "texte": "Effectuer une revue humaine.",
       "controle": "humaine",
       "testee": false,
@@ -322,7 +322,7 @@
     {
       "id": "controles-obligatoires-avant-publication-mettre-a-jour-les-journaux-de-sources-et",
       "section": "Contrôles obligatoires avant publication",
-      "ligne": 43,
+      "ligne": 45,
       "texte": "Mettre à jour les journaux de sources et de corrections.",
       "controle": "humaine",
       "testee": false,
@@ -332,7 +332,7 @@
     {
       "id": "commandes-npm-run-test-unit-fonctions-pures-de-ass",
       "section": "Commandes",
-      "ligne": 47,
+      "ligne": 49,
       "texte": "`npm run test:unit` : fonctions pures de `assets/js/citoyen-lib.js` et cohérence des JSON (Node 22, aucune dépendance).",
       "controle": null,
       "testee": true,
@@ -342,7 +342,7 @@
     {
       "id": "commandes-npm-run-test-e2e-recette-playwright-320",
       "section": "Commandes",
-      "ligne": 48,
+      "ligne": 50,
       "texte": "`npm run test:e2e` : recette Playwright (320 à 1440 px) ; geo.api.gouv.fr, data.ofgl.fr et la DGFiP reçoivent des réponses simulées : ces tests vérifient le comportement du code, pas l'exactitude des données officielles.",
       "controle": null,
       "testee": true,
@@ -352,7 +352,7 @@
     {
       "id": "commandes-npm-test-les-deux-suites-npm-run-check-v",
       "section": "Commandes",
-      "ligne": 49,
+      "ligne": 51,
       "texte": "`npm test` : les deux suites ; `npm run check` : vérification rapide (cartes des dossiers).",
       "controle": null,
       "testee": true,
@@ -362,7 +362,7 @@
     {
       "id": "commandes-le-workflow-github-workflows-tests-yml-s",
       "section": "Commandes",
-      "ligne": 50,
+      "ligne": 52,
       "texte": "Le workflow `.github/workflows/tests.yml` se déclenche sur les pull requests et à la main, jamais à chaque push ; il exécute les tests unitaires et end-to-end Chromium et ne publie pas le site.",
       "controle": null,
       "testee": true,
@@ -372,7 +372,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-l-interface-doit-etre-comprehensible-san",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 53,
+      "ligne": 55,
       "texte": "L'interface doit être compréhensible sans connaissance comptable : une idée par bloc, définitions simples, unités et périodes visibles.",
       "controle": "humaine",
       "testee": false,
@@ -382,7 +382,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-les-donnees-brutes-officielles-doivent-r",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 54,
+      "ligne": 56,
       "texte": "Les données brutes officielles doivent rester accessibles en un clic depuis chaque indicateur, avec lien, format, licence et statut de récupération.",
       "controle": "humaine",
       "testee": false,
@@ -392,7 +392,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-presenter-separement-valeur-officielle-s",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 55,
+      "ligne": 57,
       "texte": "Présenter séparément valeur officielle source, valeur normalisée et indicateurs calculés.",
       "controle": "donnees",
       "testee": true,
@@ -402,7 +402,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-ne-jamais-comparer-dette-encours-avec-de",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 56,
+      "ligne": 58,
       "texte": "Ne jamais comparer dette/encours avec dépense annuelle, budget voté avec exécution, ni euros courants avec euros constants sans le signaler.",
       "controle": null,
       "testee": true,
@@ -412,7 +412,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-ne-jamais-afficher-vrai-ou-faux-si-le-pe",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 57,
+      "ligne": 59,
       "texte": "Ne jamais afficher « vrai » ou « faux » si le périmètre, la période, l'unité ou la définition ne concordent pas.",
       "controle": "affichage",
       "testee": true,
@@ -422,7 +422,7 @@
     {
       "id": "exigences-ux-et-verification-citoyenne-toute-donnee-transcrite-mais-non-rapproc",
       "section": "Exigences UX et vérification citoyenne",
-      "ligne": 58,
+      "ligne": 60,
       "texte": "Toute donnée transcrite mais non rapprochée du fichier brut doit afficher ce statut clairement.",
       "controle": "affichage",
       "testee": true,
@@ -432,7 +432,7 @@
     {
       "id": "direction-visuelle-le-panneau-couleur-signature-indigo-4b2fd8-a493ff-e",
       "section": "Direction visuelle « Le panneau »",
-      "ligne": 62,
+      "ligne": 64,
       "texte": "Couleur signature indigo (`#4b2fd8`, `#a493ff` en sombre), lilas pour les bandes et panneaux, une seule bande sombre, cartes arrondies à ombre légère, surtitres en casse normale.",
       "controle": null,
       "testee": true,
@@ -442,7 +442,7 @@
     {
       "id": "direction-visuelle-le-panneau-titres-et-grands-chiffres-en-archivo-tex",
       "section": "Direction visuelle « Le panneau »",
-      "ligne": 63,
+      "ligne": 65,
       "texte": "Titres et grands chiffres en Archivo, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).",
       "controle": "donnees",
       "testee": true,
@@ -452,7 +452,7 @@
     {
       "id": "direction-visuelle-le-panneau-aucun-symbole-national-politique-ou-reli",
       "section": "Direction visuelle « Le panneau »",
-      "ligne": 64,
+      "ligne": 66,
       "texte": "Aucun symbole national, politique ou religieux : le logo (décrit dans `README.md`, sur carré indigo) remplace l'ancien emblème à croix de Lorraine ; les illustrations sont recolorées dans la même palette.",
       "controle": "humaine",
       "testee": false,
@@ -462,7 +462,7 @@
     {
       "id": "direction-visuelle-le-panneau-les-etats-de-validation-restent-explicit",
       "section": "Direction visuelle « Le panneau »",
-      "ligne": 65,
+      "ligne": 67,
       "texte": "Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.",
       "controle": "humaine",
       "testee": false,
@@ -470,11 +470,21 @@
       "bloquante": false
     },
     {
+      "id": "direction-visuelle-le-panneau-photos-de-l-accueil-09-12-2026-provisoir",
+      "section": "Direction visuelle « Le panneau »",
+      "ligne": 68,
+      "texte": "Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP",
+      "controle": null,
+      "testee": true,
+      "couverte": true,
+      "bloquante": true
+    },
+    {
       "id": "direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est",
       "section": "Direction visuelle « Le panneau »",
-      "ligne": 66,
-      "texte": "L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630 par page (`assets/img/apercu-<page>.png`, moins de 120 Ko), généré par `scripts/apercus.mjs` (texte, formes, logo et polices du site, sans photo), les réseaux n'affichant pas d'aperçu SVG. Toute nouvelle page reçoit la sienne.",
-      "controle": "affichage",
+      "ligne": 71,
+      "texte": "L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630",
+      "controle": null,
       "testee": true,
       "couverte": true,
       "bloquante": true
@@ -482,7 +492,7 @@
     {
       "id": "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 70,
+      "ligne": 77,
       "texte": "Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement (skill `cartographier`). `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).",
       "controle": "processus",
       "testee": false,
@@ -492,7 +502,7 @@
     {
       "id": "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 71,
+      "ligne": 78,
       "texte": "Assistants (Claude, ChatGPT ou autre), décisions de Lucas du 25/11/2026 : jamais de commit direct sur `main`, toujours une branche puis une Pull Request ; chaque commit d'un assistant porte une ligne `Co-Authored-By:` à son nom (ex. `Co-Authored-By: ChatGPT <noreply@openai.com>`) ; GitHub Actions limité à des contrôles légers sur les PR (quota de minutes limité). Consignes pour les autres assistants : `AGENTS.md`.",
       "controle": "processus",
       "testee": false,
@@ -502,7 +512,7 @@
     {
       "id": "socle-commun-structure-projet-ce-projet-suit-le-socle-de-tuzilucas-str",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 72,
+      "ligne": 79,
       "texte": "Ce projet suit le socle de `Tuzilucas/STRUCTURE-PROJET` : version et modèle dans `.claude/socle.json` (modèle : `plateforme-info`, dossier du moule : `plateforme info/`).",
       "controle": "version",
       "testee": true,
@@ -512,7 +522,7 @@
     {
       "id": "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 73,
+      "ligne": 80,
       "texte": "Vérifier : `npm run check` (rapide) puis `npm test` avant chaque poussée ; ce dépôt n'a pas de crochet pre-push : la vérification se lance à la main. Tout projet se valide aussi par `livraison-coordonnee` (`node scripts/valider.mjs <dossier>`).",
       "controle": "humaine",
       "testee": false,
@@ -522,7 +532,7 @@
     {
       "id": "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 74,
+      "ligne": 81,
       "texte": "Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).",
       "controle": "processus",
       "testee": false,
@@ -530,9 +540,19 @@
       "bloquante": false
     },
     {
+      "id": "socle-commun-structure-projet-sentinelle-des-sources-scripts-sentinell",
+      "section": "Socle commun (STRUCTURE-PROJET)",
+      "ligne": 82,
+      "texte": "Sentinelle des sources (`scripts/sentinelle.mjs`, workflow mensuel `sentinelle.yml`, codes 0 rien / 10 changement / 20 erreur) ; mise à jour d'un jeu : skill `mise-a-jour-donnees` ; avant publication : skill `pret-a-publier`.",
+      "controle": "donnees",
+      "testee": true,
+      "couverte": true,
+      "bloquante": true
+    },
+    {
       "id": "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 75,
+      "ligne": 83,
       "texte": "Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).",
       "controle": "humaine",
       "testee": false,
@@ -542,7 +562,7 @@
     {
       "id": "socle-commun-structure-projet-relecture-de-securite-agent-security-rev",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 76,
+      "ligne": 84,
       "texte": "Relecture de sécurité : agent `security-reviewer`.",
       "controle": "humaine",
       "testee": false,
@@ -552,7 +572,7 @@
     {
       "id": "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 77,
+      "ligne": 85,
       "texte": "Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.",
       "controle": "humaine",
       "testee": false,
@@ -563,30 +583,30 @@
   "non_couvertes": [],
   "revues_humaines": [
     "regles-non-negociables-ne-pas-afficher-de-chiffre-financier-com (ligne 11)",
-    "regles-non-negociables-chaque-indicateur-doit-exposer-periode-p (ligne 13)",
-    "collaboration-chatgpt-claude-code-lire-ce-fichier-agents-md-readme-md-et-a (ligne 20)",
-    "collaboration-chatgpt-claude-code-commencer-par-inspecter-l-arborescence-l (ligne 21)",
-    "collaboration-chatgpt-claude-code-travailler-par-petites-etapes-coherentes (ligne 22)",
-    "collaboration-chatgpt-claude-code-ne-pas-ecraser-de-travail-existant-ni-re (ligne 23)",
-    "collaboration-chatgpt-claude-code-les-decisions-doivent-etre-enregistrees (ligne 24)",
-    "collaboration-chatgpt-claude-code-dans-chaque-compte-rendu-fichiers-modifi (ligne 25)",
-    "collaboration-chatgpt-claude-code-si-une-information-manque-la-marquer-non (ligne 26)",
-    "architecture-les-fichiers-servis-au-navigateur-sont-p (ligne 35)",
-    "controles-obligatoires-avant-publication-verifier-les-liens-et-la-source-original (ligne 38)",
-    "controles-obligatoires-avant-publication-controler-les-identifiants-officiels-l-e (ligne 39)",
-    "controles-obligatoires-avant-publication-documenter-les-transformations-et-tester (ligne 41)",
-    "controles-obligatoires-avant-publication-effectuer-une-revue-humaine (ligne 42)",
-    "controles-obligatoires-avant-publication-mettre-a-jour-les-journaux-de-sources-et (ligne 43)",
-    "exigences-ux-et-verification-citoyenne-l-interface-doit-etre-comprehensible-san (ligne 53)",
-    "exigences-ux-et-verification-citoyenne-les-donnees-brutes-officielles-doivent-r (ligne 54)",
-    "direction-visuelle-le-panneau-aucun-symbole-national-politique-ou-reli (ligne 64)",
-    "direction-visuelle-le-panneau-les-etats-de-validation-restent-explicit (ligne 65)",
-    "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha (ligne 70)",
-    "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis (ligne 71)",
-    "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t (ligne 73)",
-    "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan (ligne 74)",
-    "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str (ligne 75)",
-    "socle-commun-structure-projet-relecture-de-securite-agent-security-rev (ligne 76)",
-    "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual (ligne 77)"
+    "regles-non-negociables-chaque-indicateur-doit-exposer-periode-p (ligne 15)",
+    "collaboration-chatgpt-claude-code-lire-ce-fichier-agents-md-readme-md-et-a (ligne 22)",
+    "collaboration-chatgpt-claude-code-commencer-par-inspecter-l-arborescence-l (ligne 23)",
+    "collaboration-chatgpt-claude-code-travailler-par-petites-etapes-coherentes (ligne 24)",
+    "collaboration-chatgpt-claude-code-ne-pas-ecraser-de-travail-existant-ni-re (ligne 25)",
+    "collaboration-chatgpt-claude-code-les-decisions-doivent-etre-enregistrees (ligne 26)",
+    "collaboration-chatgpt-claude-code-dans-chaque-compte-rendu-fichiers-modifi (ligne 27)",
+    "collaboration-chatgpt-claude-code-si-une-information-manque-la-marquer-non (ligne 28)",
+    "architecture-les-fichiers-servis-au-navigateur-sont-p (ligne 37)",
+    "controles-obligatoires-avant-publication-verifier-les-liens-et-la-source-original (ligne 40)",
+    "controles-obligatoires-avant-publication-controler-les-identifiants-officiels-l-e (ligne 41)",
+    "controles-obligatoires-avant-publication-documenter-les-transformations-et-tester (ligne 43)",
+    "controles-obligatoires-avant-publication-effectuer-une-revue-humaine (ligne 44)",
+    "controles-obligatoires-avant-publication-mettre-a-jour-les-journaux-de-sources-et (ligne 45)",
+    "exigences-ux-et-verification-citoyenne-l-interface-doit-etre-comprehensible-san (ligne 55)",
+    "exigences-ux-et-verification-citoyenne-les-donnees-brutes-officielles-doivent-r (ligne 56)",
+    "direction-visuelle-le-panneau-aucun-symbole-national-politique-ou-reli (ligne 66)",
+    "direction-visuelle-le-panneau-les-etats-de-validation-restent-explicit (ligne 67)",
+    "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha (ligne 77)",
+    "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis (ligne 78)",
+    "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t (ligne 80)",
+    "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan (ligne 81)",
+    "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str (ligne 83)",
+    "socle-commun-structure-projet-relecture-de-securite-agent-security-rev (ligne 84)",
+    "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual (ligne 85)"
   ]
 }

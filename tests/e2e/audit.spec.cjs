@@ -44,7 +44,7 @@ const PAGES = [
   { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/, apercu: "apercu-en-savoir-plus.png" },
   { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/, apercu: "apercu-a-propos.png" }
 ];
-const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: "https://observatoire2027.goatcounter.com/counter/" };
+const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: ".goatcounter.com/counter/" };
 // Année de l'avis proposée par défaut (règle de assets/js/taxe-fonciere.js, demande du 09/12/2026).
 const ANNEE_AVIS = require(path.join(ROOT, "assets/js/taxe-fonciere.js")).defaultAvisYear(new Date());
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
@@ -211,8 +211,9 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
     // éventuel est refusé et resterait visible dans log.failed.
-    // Totaux publics lus par le compteur du pied de page (assets/js/compteur.js) : 1 000 vues simulées par page.
-    if (url.startsWith(GOATCOUNTER.totaux)) {
+    // Total public lu par le compteur du pied de page (assets/js/compteur.js), sur n’importe quel compteur GoatCounter :
+    // compté dans log.totaux (doit rester à 0 tant que le compteur dédié n’est pas configuré).
+    if (url.includes(GOATCOUNTER.totaux)) {
       log.totaux.push(url);
       return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ count: "1,000" }) });
     }
@@ -936,8 +937,10 @@ async function overflow(page) {
         (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
       record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
         state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
-      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites visible en pied de page, total des 8 pages lu dans GoatCounter (simulé)", "320 " + colorScheme,
-        state.compteur.length === 1 && state.compteur[0].visible && state.compteur[0].texte.includes("8\u202f000") && log.totaux.length === 8 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
+      // Compteur dédié pas encore créé (SITE vide dans compteur.js) : aucune demande de total, compteur caché,
+      // donc aucune erreur 404 dans la console. L'affichage avec un compteur configuré est couvert par compteur.test.cjs.
+      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites présent en pied de page, caché et sans aucune demande tant que le compteur dédié n'est pas configuré", "320 " + colorScheme,
+        state.compteur.length === 1 && !state.compteur[0].visible && log.totaux.length === 0 && !log.console.some((c) => /404/.test(c)) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
