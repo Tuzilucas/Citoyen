@@ -1216,10 +1216,10 @@ select,
   border-radius: var(--radius-xl);
   background: var(--color-lilac);
 }
-.municipal-readout > strong {
+.municipal-readout .readout-title {
+  margin: 0 0 var(--space-2);
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 700;
   color: var(--color-heading);
 }
 .municipal-readout p {
@@ -1228,6 +1228,91 @@ select,
 .municipal-readout ul {
   margin: var(--space-2) 0;
   padding-left: 1.25rem;
+}
+.readout-intro {
+  max-width: 62ch;
+}
+.readout-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+.readout-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4);
+  border: var(--rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+.readout-card h4 {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.municipal-readout .readout-value {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+.municipal-readout .readout-detail {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+}
+.municipal-readout .readout-what {
+  margin: var(--space-2) 0 0;
+}
+.readout-more {
+  margin-top: var(--space-2);
+}
+.readout-more summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-link);
+}
+.readout-subtitle {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 1.05rem;
+  color: var(--color-heading);
+}
+.municipal-readout .readout-changes {
+  list-style: none;
+  padding-left: 0;
+}
+.readout-changes li {
+  position: relative;
+  margin: var(--space-1) 0;
+  padding-left: 1.75rem;
+}
+.readout-changes li::before {
+  position: absolute;
+  left: 0;
+  width: 1.25rem;
+  text-align: center;
+  font-weight: 700;
+}
+.readout-changes li.is-up::before {
+  content: "↗";
+}
+.readout-changes li.is-down::before {
+  content: "↘";
+}
+.readout-changes li.is-flat::before {
+  content: "→";
+}
+.readout-changes li.is-na::before {
+  content: "·";
 }
 .municipal-analysis-note,
 .municipal-readout .municipal-analysis-note {
@@ -2765,4 +2850,79 @@ button:disabled,
 @media (max-width: 619px) {
   .tva-ligne { grid-template-columns: minmax(0, 1fr) auto; }
   .tva-ligne-type { grid-column: 1 / -1; }
+}
+
+/* Rapport PDF (bouton « Télécharger le rapport complet (PDF) » de Ma commune) : impression de la page sans le menu,
+   la recherche ni les boutons ; adresse écrite après chaque lien externe ; fiches gardées entières. */
+.print-only {
+  display: none;
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  #commune-form,
+  #commune-result,
+  .hero-copy,
+  .button,
+  .strata-next,
+  .share-card,
+  .readout-more summary {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .report-head {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .report-head-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+  .readout-card,
+  .municipal-calculation,
+  tr {
+    break-inside: avoid;
+  }
+  .readout-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Partage d'une section (« Partager cette partie »), sous le titre de chaque section. */
+.share-card {
+  margin: 0 0 var(--space-3);
+}
+.share-card > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-link);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+}
+.share-card .share-links {
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.share-card .share-status:empty {
+  display: none;
+}
+.readout-more summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.25rem;
+  font-weight: 700;
+}
+.readout-more[open] summary::before {
+  content: "−";
 }

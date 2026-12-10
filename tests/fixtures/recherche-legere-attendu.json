@@ -1,5 +1,5 @@
 {
- "description": "Résultats de la recherche de secours calculés le 09/12/2026 avec l’ancien index unique data/entities/recherche.json (1,4 Mo), avant son découpage : la recherche découpée doit donner les mêmes.",
+ "description": "Résultats de la recherche de secours calculés le 09/12/2026 avec l’ancien index unique data/entities/recherche.json (1,4 Mo), avant son découpage : la recherche découpée doit donner les mêmes. Mise à jour du 10/12/2026 : les recherches à 5 chiffres sont des codes postaux seulement (type postal), résultats recalculés sur l’index complet réuni.",
  "cas": [
   {
    "requete": "Fameck",
@@ -2430,19 +2430,8 @@
   },
   {
    "requete": "57290",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Hampont",
-     "code": "57290",
-     "codeDepartement": "57",
-     "codesPostaux": [
-      "57170"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Fameck",
      "code": "57206",
@@ -2469,7 +2458,7 @@
   },
   {
    "requete": "75001",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Paris",
@@ -2506,7 +2495,7 @@
   },
   {
    "requete": "20000",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Ajaccio",
@@ -2525,7 +2514,7 @@
   },
   {
    "requete": "20090",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Ajaccio",
@@ -2544,19 +2533,8 @@
   },
   {
    "requete": "13100",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Saint-Rémy-de-Provence",
-     "code": "13100",
-     "codeDepartement": "13",
-     "codesPostaux": [
-      "13210"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Aix-en-Provence",
      "code": "13001",
@@ -2620,7 +2598,7 @@
   },
   {
    "requete": "97400",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Saint-Denis",
@@ -2639,19 +2617,8 @@
   },
   {
    "requete": "01400",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Seillonnaz",
-     "code": "01400",
-     "codeDepartement": "01",
-     "codesPostaux": [
-      "01470"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "L'Abergement-Clémenciat",
      "code": "01001",
@@ -2750,12 +2717,23 @@
      "matchedBy": [
       "codePostal"
      ]
+    },
+    {
+     "nom": "Sulignat",
+     "code": "01412",
+     "codeDepartement": "01",
+     "codesPostaux": [
+      "01400"
+     ],
+     "matchedBy": [
+      "codePostal"
+     ]
     }
    ]
   },
   {
    "requete": "42620",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Saint-Pierre-Laval",
@@ -2783,19 +2761,8 @@
   },
   {
    "requete": "05110",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Puy-Saint-Vincent",
-     "code": "05110",
-     "codeDepartement": "05",
-     "codesPostaux": [
-      "05290"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Claret",
      "code": "04058",
@@ -2888,7 +2855,7 @@
   },
   {
    "requete": "06260",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "La Rochette",
@@ -3004,7 +2971,7 @@
   },
   {
    "requete": "48250",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Laveyrune",
@@ -3056,7 +3023,7 @@
   },
   {
    "requete": "43450",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
     {
      "nom": "Leyvaux",
@@ -3139,19 +3106,8 @@
   },
   {
    "requete": "01090",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Châtenay",
-     "code": "01090",
-     "codeDepartement": "01",
-     "codesPostaux": [
-      "01320"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Francheleins",
      "code": "01165",
@@ -3222,19 +3178,8 @@
   },
   {
    "requete": "01100",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Cheignieu-la-Balme",
-     "code": "01100",
-     "codeDepartement": "01",
-     "codesPostaux": [
-      "01510"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Apremont",
      "code": "01011",
@@ -3316,12 +3261,12 @@
   },
   {
    "requete": "99999",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": []
   },
   {
    "requete": "00000",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": []
   },
   {
@@ -3382,38 +3327,13 @@
   },
   {
    "requete": "57206",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "Fameck",
-     "code": "57206",
-     "codeDepartement": "57",
-     "codesPostaux": [
-      "57290"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "97411",
-   "type": "postal-or-insee",
+   "type": "postal",
    "resultat": [
-    {
-     "nom": "Saint-Denis",
-     "code": "97411",
-     "codeDepartement": "974",
-     "codesPostaux": [
-      "97400",
-      "97417",
-      "97490"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    },
     {
      "nom": "Saint-Paul",
      "code": "97415",
@@ -3434,131 +3354,28 @@
   },
   {
    "requete": "97608",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "Dzaoudzi",
-     "code": "97608",
-     "codeDepartement": "976",
-     "codesPostaux": [
-      "97615"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "75056",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "Paris",
-     "code": "75056",
-     "codeDepartement": "75",
-     "codesPostaux": [
-      "75001",
-      "75002",
-      "75003",
-      "75004",
-      "75005",
-      "75006",
-      "75007",
-      "75008",
-      "75009",
-      "75010",
-      "75011",
-      "75012",
-      "75013",
-      "75014",
-      "75015",
-      "75016",
-      "75017",
-      "75018",
-      "75019",
-      "75020",
-      "75116"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "13055",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "Marseille",
-     "code": "13055",
-     "codeDepartement": "13",
-     "codesPostaux": [
-      "13001",
-      "13002",
-      "13003",
-      "13004",
-      "13005",
-      "13006",
-      "13007",
-      "13008",
-      "13009",
-      "13010",
-      "13011",
-      "13012",
-      "13013",
-      "13014",
-      "13015",
-      "13016"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "69123",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "Lyon",
-     "code": "69123",
-     "codeDepartement": "69",
-     "codesPostaux": [
-      "69001",
-      "69002",
-      "69003",
-      "69004",
-      "69005",
-      "69006",
-      "69007",
-      "69008",
-      "69009"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "01001",
-   "type": "postal-or-insee",
-   "resultat": [
-    {
-     "nom": "L'Abergement-Clémenciat",
-     "code": "01001",
-     "codeDepartement": "01",
-     "codesPostaux": [
-      "01400"
-     ],
-     "matchedBy": [
-      "code"
-     ]
-    }
-   ]
+   "type": "postal",
+   "resultat": []
   },
   {
    "requete": "2B999",

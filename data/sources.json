@@ -411,7 +411,7 @@
       "administrative_level": "commune",
       "entity_id": "toutes_communes",
       "category": "referentiel_geographique",
-      "description": "Recherche de commune par nom, code postal ou code INSEE ; codes postaux du socle commun.",
+      "description": "Recherche de commune par nom ou code postal (le code INSEE sert seulement à rouvrir une adresse ?commune=) ; codes postaux du socle commun.",
       "official_page_url": "https://geo.api.gouv.fr/decoupage-administratif",
       "download_or_api_url": "https://geo.api.gouv.fr/communes",
       "format": "API JSON",

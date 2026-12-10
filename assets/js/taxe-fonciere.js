@@ -675,7 +675,8 @@
       commune = event.detail && event.detail.commune ? event.detail.commune : null;
       rates = null;
       context = freshContext();
-      if (communeName) communeName.textContent = commune ? commune.nom + " (" + commune.code + ")" : "Aucune commune sélectionnée";
+      // Code postal affiché (le code INSEE n'est plus montré : décision de Lucas du 10/12/2026).
+      if (communeName) communeName.textContent = commune ? commune.nom + (commune.codesPostaux && commune.codesPostaux.length ? " (" + commune.codesPostaux[0] + ")" : "") : "Aucune commune sélectionnée";
       if (communeStatus) communeStatus.textContent = commune ? "Commune sélectionnée" : "Choisissez d’abord une commune";
       if (rateYear) rateYear.textContent = "Chargement des taux DGFiP…";
       showPublicRates();

@@ -10,8 +10,9 @@ test("classifyCommuneQuery distingue nom, codes complets, partiels et vides", ()
   assert.deepEqual(lib.classifyCommuneQuery("   "), { type: "empty", value: "" });
   assert.equal(lib.classifyCommuneQuery("Fameck").type, "name");
   assert.equal(lib.classifyCommuneQuery("Saint-Étienne").type, "name");
-  assert.deepEqual(lib.classifyCommuneQuery(" 57290 "), { type: "postal-or-insee", value: "57290" });
-  assert.deepEqual(lib.classifyCommuneQuery("2a004"), { type: "insee", value: "2A004" });
+  // Décision de Lucas du 10/12/2026 : recherche par nom ou code postal seulement, jamais par code INSEE saisi.
+  assert.deepEqual(lib.classifyCommuneQuery(" 57290 "), { type: "postal", value: "57290" });
+  assert.equal(lib.classifyCommuneQuery("2a004").type, "invalid-code");
   assert.equal(lib.classifyCommuneQuery("5729").type, "partial-code");
   assert.equal(lib.classifyCommuneQuery("572900").type, "invalid-code");
 });
@@ -197,8 +198,11 @@ test("Recherche de secours dans le socle et reconnaissance de toute commune", ()
   const idx = lib.assembleSocleIndex(manifest.departements.map((d) => JSON.parse(fs.readFileSync(path.join(dir, d + ".json"), "utf8"))));
   assert.equal(idx.communes.length, 34875);
   assert.deepEqual(lib.searchSocleIndex(idx, { type: "name", value: "fameck" }).map((c) => c.code), ["57206"]);
-  const byCode = lib.searchSocleIndex(idx, { type: "postal-or-insee", value: "57290" });
-  assert.ok(byCode.some((c) => c.code === "57206" && c.matchedBy.includes("codePostal")));
+  const byPostal = lib.searchSocleIndex(idx, { type: "postal", value: "57290" });
+  assert.ok(byPostal.some((c) => c.code === "57206" && c.matchedBy.includes("codePostal")));
+  // Hampont (code INSEE 57290, code postal 57170) n'apparaît plus quand on tape le code postal 57290.
+  assert.ok(!byPostal.some((c) => c.code === "57290"), "aucune commune trouvée par son code INSEE");
+  assert.ok(byPostal.every((c) => c.codesPostaux.includes("57290")));
   assert.equal(lib.searchSocleIndex(idx, { type: "insee", value: "2A004" })[0].nom, "Ajaccio");
   const isCommune = lib.communeNameSet(idx);
   assert.equal(lib.detectTopic("la dette de Lyon atteint 1 milliard", "auto", isCommune), "commune");
