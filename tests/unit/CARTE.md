@@ -13,6 +13,7 @@ Tests unitaires (fonctions pures).<!--a-->
 | `apercus.test.mjs` | Une image d’aperçu par page : PNG 1200 × 630, moins de 120 Ko, toutes différentes, balises og:image et twitter:image |
 | `citoyen-lib.test.cjs` | Tests unitaires des fonctions pures : node --test tests/unit<!--a--> |
 | `compteur.test.cjs` | Compteur de visites du pied de page (assets/js/compteur.js) : chemins, lecture des totaux GoatCounter, intégration dans chaque page, comportement en cas d’erreur. |
+| `css.test.cjs` | Feuille de styles (incident INC-2026-12-10-01) : accolades équilibrées, aucune règle imbriquée, règles de « Ma commune » et de « La TVA » hors de tout `@media`. |
 | `demandes-commune.test.cjs` | Tests d’acceptation des demandes du 09/12/2026 (étiquettes « demande:… ») : commune sur plusieurs années, intercommunalité, année de l’avis par défaut, fiche « en 5 chiffres ». |
 | `depenses-publiques.test.cjs` | Test d’acceptation `demande:ou-vont-1000-euros` : page présente, somme des fonctions = total, chaque valeur affichée égale au jeu, rapprochement complet, source datée et liée. |
 | `donnees.test.mjs` | Registre des sources (API réellement appelées, fréquence, dernière version), socle (statut d’ingestion, empreintes, contrôles bloquants du script Python) et titre des cartes. |
