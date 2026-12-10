@@ -13,7 +13,7 @@ const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html",
 test("compteur dédié : une seule adresse, le total du site (jamais de 404)", () => {
   assert.equal(compteur.urlTotal("citoyen"), "https://citoyen.goatcounter.com/counter/TOTAL.json");
   assert.equal(typeof compteur.SITE, "string");
-  assert.match(compteur.SITE, /^$|^[a-z0-9-]+$/);
+  assert.equal(compteur.SITE, "citoyen-info", "compteur dédié créé par Lucas le 10/12/2026");
 });
 
 test("lecture et mise en forme des totaux", () => {
