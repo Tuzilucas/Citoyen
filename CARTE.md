@@ -30,6 +30,7 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
 | `ERROR_LOG.md` | Journal des incidents (une ligne par incident, skill `incident-triage`) ; aucune donnée personnelle. |
 | `LICENSE` | Licence<!--a--> |
+| `PLAN_ACTION_90_JOURS.md` | Pilotage commun des deux plateformes sur 90 jours (10/12/2026 au 09/03/2027) : feuille de route, indicateurs, règles, journal ; Pièces à l'appui y renvoie |
 | `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
 | `README.md` | Information citoyenne — site public<!--a--> |
 | `RUNBOOK_MAINTENANCE.md` | Procédures de maintenance : retour à la dernière version saine, mise à jour de chaque jeu de données, changement de millésime du socle. |
