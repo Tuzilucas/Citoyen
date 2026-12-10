@@ -44,13 +44,16 @@
     return INSEE_CODE.test(String(value ?? "").toUpperCase());
   }
 
-  // Classe la saisie de recherche de commune.
+  // Classe la saisie de recherche de commune : un nom ou un code postal (décision de Lucas du 10/12/2026 : le
+  // code INSEE n'est plus cherché depuis la saisie, il faisait apparaître une autre commune dont le code INSEE
+  // est égal au code postal tapé). Le type "insee" ne sert plus qu'à rouvrir une commune depuis l'adresse
+  // (?commune=<code INSEE>).
   function classifyCommuneQuery(raw) {
     const value = String(raw ?? "").trim();
     if (!value) return { type: "empty", value: "" };
-    if (/^2[AB]\d{3}$/i.test(value)) return { type: "insee", value: value.toUpperCase() };
-    if (/^\d{5}$/.test(value)) return { type: "postal-or-insee", value };
+    if (/^\d{5}$/.test(value)) return { type: "postal", value };
     if (/^\d{1,4}$/.test(value) || /^2[AB]\d{0,2}$/i.test(value)) return { type: "partial-code", value };
+    if (/^2[AB]\d{3}$/i.test(value)) return { type: "invalid-code", value };
     if (/^\d+$/.test(value)) return { type: "invalid-code", value };
     return { type: "name", value };
   }
@@ -88,11 +91,13 @@
     const list = index && Array.isArray(index.communes) ? index.communes : [];
     const max = limit || 10;
     const toItem = ([code, nom, dep, cps]) => ({ code, nom, codeDepartement: dep, codesPostaux: cps });
-    if (kind.type === "insee" || kind.type === "postal-or-insee") {
+    if (kind.type === "insee") {
       const value = String(kind.value).toUpperCase();
-      const byCode = list.filter((c) => c[0] === value).map(toItem);
-      const byPostal = kind.type === "postal-or-insee" ? list.filter((c) => Array.isArray(c[3]) && c[3].includes(value)).map(toItem) : [];
-      return mergeCommunes([{ communes: byCode, matchedBy: "code" }, { communes: byPostal, matchedBy: "codePostal" }]).slice(0, max);
+      return mergeCommunes([{ communes: list.filter((c) => c[0] === value).map(toItem), matchedBy: "code" }]).slice(0, max);
+    }
+    if (kind.type === "postal") {
+      const value = String(kind.value);
+      return mergeCommunes([{ communes: list.filter((c) => Array.isArray(c[3]) && c[3].includes(value)).map(toItem), matchedBy: "codePostal" }]).slice(0, max);
     }
     if (kind.type !== "name") return [];
     return mergeCommunes([{ communes: rankByName(list, kind.value, max).map(toItem), matchedBy: "nom" }]);
@@ -124,10 +129,10 @@
   function socleSearchParts(manifest, kind, names, limit) {
     const deps = manifest && Array.isArray(manifest.departements) ? manifest.departements : [];
     const wanted = new Set();
-    if (kind.type === "insee" || kind.type === "postal-or-insee") {
-      const value = String(kind.value).toUpperCase();
-      wanted.add(socleDepartment(value));
-      if (kind.type === "postal-or-insee") ((manifest && manifest.codes_postaux) || {})[value.slice(0, 2)]?.forEach((d) => wanted.add(d));
+    if (kind.type === "insee") {
+      wanted.add(socleDepartment(String(kind.value).toUpperCase()));
+    } else if (kind.type === "postal") {
+      ((manifest && manifest.codes_postaux) || {})[String(kind.value).slice(0, 2)]?.forEach((d) => wanted.add(d));
     } else if (kind.type === "name") {
       if (!names || !Array.isArray(names.noms) || !Array.isArray(names.departements)) return null;
       const rows = [];
@@ -903,5 +908,24 @@
     return "unknown";
   }
 
-  return { communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
+  // Partage vers les réseaux (demande de Lucas du 10/12/2026) : simples liens de partage public de chaque réseau,
+  // ouverts dans un nouvel onglet. Aucun script ni bouton tiers chargé : rien n'est envoyé tant qu'on ne clique pas.
+  // Instagram n'a pas de lien de partage web : il passe par le partage du téléphone ou par le lien copié (app.js).
+  function shareLinks(url, title) {
+    const u = encodeURIComponent(url);
+    const t = encodeURIComponent(title);
+    const ut = encodeURIComponent(title + " " + url);
+    return [
+      { id: "facebook", label: "Facebook", href: "https://www.facebook.com/sharer/sharer.php?u=" + u },
+      { id: "x", label: "X", href: "https://x.com/intent/tweet?text=" + t + "&url=" + u },
+      { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/sharing/share-offsite/?url=" + u },
+      { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/?text=" + ut },
+      { id: "telegram", label: "Telegram", href: "https://t.me/share/url?url=" + u + "&text=" + t },
+      { id: "bluesky", label: "Bluesky", href: "https://bsky.app/intent/compose?text=" + ut },
+      { id: "reddit", label: "Reddit", href: "https://www.reddit.com/submit?url=" + u + "&title=" + t },
+      { id: "email", label: "E-mail", href: "mailto:?subject=" + t + "&body=" + u }
+    ];
+  }
+
+  return { shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
 });

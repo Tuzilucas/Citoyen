@@ -465,7 +465,7 @@ async function overflow(page) {
     status: /Format inattendu/.test(text) && /champs attendus absents\s:\smontant/.test(text) && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 260)
   }));
   await communeCase("COM-GEO-DOWN", "Indisponibilité geo.api.gouv.fr : relais par le référentiel local", "Fameck", { geoFail: true }, async ({ text }) => ({
-    status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /57206/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
+    status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /Code postal\s:\s57290/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
   }));
   // geo.api.gouv.fr muet (aucune réponse) : bascule en 4 s environ sur l'index découpé data/entities/recherche/,
   // dont seuls les fichiers utiles sont lus (manifeste, noms, département de la commune).
@@ -499,7 +499,7 @@ async function overflow(page) {
     await page.waitForTimeout(700);
     const text = (await page.textContent("#commune-result")).replace(/\s+/g, " ");
     const input = await page.inputValue("#commune-query");
-    record("COM-URL-RELOAD", "Rechargement de ?commune=57206 : recherche relancée par code INSEE", "390", /Fameck/.test(text) && input === "57206" && log.geoUrls.length === 1 && /[?&]code=57206/.test(log.geoUrls[0]) ? "VALIDÉ" : "ÉCHOUÉ", `champ=${input} ; requêtes geo=${log.geoUrls.join(" ; ")} ; ${text.slice(0, 80)}`);
+    record("COM-URL-RELOAD", "Rechargement de ?commune=57206 : recherche relancée par code INSEE, le champ affiche le nom (jamais le code INSEE)", "390", /Fameck/.test(text) && input === "Fameck" && log.geoUrls.length === 1 && /[?&]code=57206/.test(log.geoUrls[0]) ? "VALIDÉ" : "ÉCHOUÉ", `champ=${input} ; requêtes geo=${log.geoUrls.join(" ; ")} ; ${text.slice(0, 80)}`);
     const title = await page.textContent("#municipal-title");
     record("COM-URL-ANALYSE", "L’analyse communale est remplie après ouverture de l’adresse", "390", /Fameck/.test(title) ? "VALIDÉ" : "ÉCHOUÉ", title);
     await context.close();
@@ -510,11 +510,14 @@ async function overflow(page) {
   await communeCase("COM-POSTAL", "Code postal 57290 → paramètre codePostal", "57290", { geo: "fameck", ofgl: "ods_limit_error" }, async ({ log }) => ({
     status: /codePostal=57290/.test(log.geoUrls[0] || "") ? "VALIDÉ" : "ÉCHOUÉ", proof: "URL : " + (log.geoUrls[0] || "aucune")
   }));
-  await communeCase("COM-INSEE", "Nombre à 5 chiffres 57206 → interrogé comme code postal ET code INSEE", "57206", { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "ods_limit_error" }, async ({ log }) => ({
-    status: log.geoUrls.some((u) => /[?&]code=57206/.test(u)) && log.geoUrls.some((u) => /codePostal=57206/.test(u)) ? "VALIDÉ" : "ÉCHOUÉ", proof: "URLs : " + log.geoUrls.join(" ; ")
+  // Demande de Lucas du 10/12/2026 : recherche par nom ou code postal seulement. Un nombre à 5 chiffres n'est plus
+  // cherché comme code INSEE (57290 faisait apparaître Hampont, dont le code INSEE est 57290).
+  await communeCase("COM-POSTAL-SEUL", "Nombre à 5 chiffres → interrogé comme code postal seulement, jamais comme code INSEE ; un seul code affiché", "57290", { geo: "fameck", ofgl: "ods_limit_error" }, async ({ log, text }) => ({
+    status: log.geoUrls.length === 1 && /codePostal=57290/.test(log.geoUrls[0]) && !log.geoUrls.some((u) => /[?&]code=/.test(u)) && /Code postal\s:\s57290/.test(text.split("Comptes")[0]) && !/Code INSEE|57206/.test(text.split("Comptes")[0]) ? "VALIDÉ" : "ÉCHOUÉ",
+    proof: "URLs : " + log.geoUrls.join(" ; ") + " ; texte : " + text.replace(/\s+/g, " ").slice(0, 200)
   }));
-  await communeCase("COM-CORSE", "Code INSEE corse 2A004 traité comme code", "2A004", { geo: "empty" }, async ({ log }) => ({
-    status: /[?&]code=2A004/.test(log.geoUrls.join(" ")) && !/nom=2A004/.test(log.geoUrls.join(" ")) ? "VALIDÉ" : "ÉCHOUÉ", proof: "URL : " + (log.geoUrls[0] || "aucune")
+  await communeCase("COM-CORSE", "Code INSEE corse 2A004 saisi : refusé avec un message (nom ou code postal), aucune requête", "2A004", { geo: "empty" }, async ({ log, text }) => ({
+    status: !log.geoUrls.length && /Code postal incomplet ou invalide/.test(text) && /nom de la commune/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "URLs : " + (log.geoUrls.join(" ; ") || "aucune") + " ; " + text.replace(/\s+/g, " ").slice(0, 160)
   }));
   await communeCase("COM-LYON", "Lyon (9 codes postaux) lisible sur mobile", "Lyon", { geo: "lyon", ofgl: "fields_euros_par_habitant" }, async ({ ov, text }) => ({
     status: ov.scrollWidth <= ov.vw ? "VALIDÉ" : "ÉCHOUÉ", proof: `scrollWidth=${ov.scrollWidth}/${ov.vw} ; ${text.match(/Code postal[^·]*/)?.[0] || ""}`
@@ -567,7 +570,7 @@ async function overflow(page) {
     await page.press("#commune-query", "Enter");
     await page.waitForTimeout(200);
     const partial = await page.textContent("#commune-result");
-    record("COM-PARTIAL", "Code partiel « 5729 » : message explicite, aucune requête", "390", log.geoUrls.length === 0 && /5 caractères/.test(partial) ? "VALIDÉ" : "ÉCHOUÉ", partial.trim().slice(0, 120));
+    record("COM-PARTIAL", "Code partiel « 5729 » : message explicite, aucune requête", "390", log.geoUrls.length === 0 && /5 chiffres/.test(partial) ? "VALIDÉ" : "ÉCHOUÉ", partial.trim().slice(0, 120));
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(300);
@@ -614,7 +617,7 @@ async function overflow(page) {
     await page.waitForTimeout(1500);
     const text = (await page.textContent("#commune-result")).replace(/\s+/g, " ");
     const label = await page.$eval("#commune-form button", (b) => b.textContent);
-    record("COM-ABORT", "Saisie invalide pendant une recherche : recherche annulée, message conservé", "390 (simulé)", /Code incomplet/.test(text) && !/Fameck/.test(text) && label === "Rechercher" ? "VALIDÉ" : "ÉCHOUÉ", text.slice(0, 120) + " ; bouton=" + label);
+    record("COM-ABORT", "Saisie invalide pendant une recherche : recherche annulée, message conservé", "390 (simulé)", /Code postal incomplet/.test(text) && !/Fameck/.test(text) && label === "Rechercher" ? "VALIDÉ" : "ÉCHOUÉ", text.slice(0, 120) + " ; bouton=" + label);
     await context.close();
   }
 
@@ -705,6 +708,26 @@ async function overflow(page) {
     await page.locator("#analyse-communale").screenshot({ path: path.join(OUT, "commune-375.png") });
     const wrap = await page.$eval(".history-scroll", (e) => ({ sw: e.scrollWidth, cw: e.clientWidth }));
     record("FAM-TABLE-MOBILE", "Tableau annuel de la fiche standard sur mobile", "375", "À CONFIRMER", `${rows} lignes ; défilement horizontal interne ${wrap.sw}px pour ${wrap.cw}px visibles (seul le tableau défile ; titre et texte restent en place)`);
+    // Demandes de Lucas du 10/12/2026 : lecture en fiches, rapport PDF, partage par réseau et par partie.
+    const fiches = await page.$$eval("#commune-analysis .readout-card", (c) => c.map((x) => ({ titre: x.querySelector("h4").textContent, valeur: x.querySelector(".readout-value").textContent, replie: !!x.querySelector("details:not([open])") })));
+    const ov2 = await overflow(page);
+    await page.locator("#commune-analysis").screenshot({ path: path.join(OUT, "lecture-fiches-375.png") });
+    record("LECTURE-FICHES", "« Lire les comptes » en fiches : titre, montant, « À savoir » replié, sans débordement à 375 px", "375",
+      fiches.length >= 2 && fiches.every((f) => f.titre && /€/.test(f.valeur) && f.replie) && ov2.scrollWidth <= ov2.vw ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(fiches.slice(0, 3)) + ` ; fiches=${fiches.length} ; scrollWidth=${ov2.scrollWidth}/${ov2.vw}`);
+    await page.evaluate(() => { window.print = () => { window.__impression = { entete: (document.querySelector(".report-head") || {}).textContent || "", liens: [...document.querySelectorAll(".report-links a")].map((a) => a.href), fermes: document.querySelectorAll("#contenu details:not([open])").length }; }; });
+    await page.click("#commune-dataset .report-pdf");
+    const impression = await page.evaluate(() => ({ ...window.__impression, apres: document.querySelectorAll(".print-only").length }));
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    const nettoye = await page.evaluate(() => document.querySelectorAll(".print-only").length);
+    record("RAPPORT-PDF", "Rapport PDF : en-tête du rapport, blocs dépliés et liens vers le site (?commune=57206, méthode, contact) et les sources (OFGL, DGFiP, INSEE, DGCL) à l’impression, retirés après", "375",
+      /Rapport sur les finances de Fameck/.test(impression.entete) && impression.fermes === 0 && impression.liens.some((u) => u === SITE + "commune.html?commune=57206") && impression.liens.some((u) => /en-savoir-plus\.html#methode$/.test(u)) && impression.liens.some((u) => /a-propos\.html#contact$/.test(u)) && impression.liens.some((u) => /data\.ofgl\.fr/.test(u) && /57206/.test(u)) && impression.liens.some((u) => /data\.economie\.gouv\.fr/.test(u)) && impression.liens.length === 10 && nettoye === 0 ? "VALIDÉ" : "ÉCHOUÉ",
+      JSON.stringify(impression) + " ; après impression=" + nettoye);
+    await page.click("#analyse-communale > .share-card > summary");
+    await page.waitForFunction(() => document.querySelectorAll("#analyse-communale > .share-card a").length > 0, null, { timeout: 5000 }).catch(() => null);
+    const partie = await page.$$eval("#analyse-communale > .share-card a", (as) => as.map((a) => ({ t: a.textContent, h: a.href, cible: a.target })));
+    const fb = partie.find((x) => /^Facebook/.test(x.t));
+    record("PARTAGE-PARTIE", "« Partager cette partie » : Facebook, X, LinkedIn, WhatsApp, Telegram, Bluesky, Reddit (nouvel onglet) avec l’adresse de la commune et l’ancre de la section ; bouton Instagram", "375",
+      partie.length === 7 && fb && decodeURIComponent(fb.h.split("u=")[1]) === SITE + "commune.html?commune=57206#analyse-communale" && partie.every((x) => x.cible === "_blank") && (await page.isVisible("#analyse-communale > .share-card .share-instagram")) ? "VALIDÉ" : "ÉCHOUÉ", partie.map((x) => x.t.replace(" (nouvel onglet)", "")).join(", ") + " ; facebook=" + (fb ? fb.h : "absent"));
     await context.close();
   }
 
@@ -1049,8 +1072,8 @@ async function overflow(page) {
     await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
     await page.waitForFunction(() => /Fameck/.test(document.getElementById("personal-tax-commune").textContent), null, { timeout: 15000 }).catch(() => null);
     const restored = await page.evaluate(() => ({ commune: document.getElementById("personal-tax-commune").textContent, url: location.search }));
-    const ok = /Fameck \(57206\)/.test(taxe.commune) && taxe.input === "57206" && taxe.taux && /Fameck/.test(ribbon) && /Fameck/.test(title)
-      && /Fameck \(57206\)/.test(restored.commune) && restored.url === "?commune=57206" && !log.pageErrors.length;
+    const ok = /Fameck \(57290\)/.test(taxe.commune) && taxe.input === "Fameck" && taxe.taux && /Fameck/.test(ribbon) && /Fameck/.test(title)
+      && /Fameck \(57290\)/.test(restored.commune) && restored.url === "?commune=57206" && !log.pageErrors.length;
     record("NAV-COMMUNE", "Fameck choisie sur « Ma commune » reste choisie sur toutes les pages (adresse, liens, rappel de l’onglet)", "1280", ok ? "VALIDÉ" : "ÉCHOUÉ",
       steps.join(" → ") + " ; taxe=" + JSON.stringify(taxe) + " ; bandeau=" + ribbon + " ; analyse=" + title + " ; sans paramètre=" + JSON.stringify(restored));
     await context.close();
@@ -1117,14 +1140,19 @@ async function overflow(page) {
     await page.waitForFunction(() => /Fameck/.test(document.getElementById("municipal-title").textContent), null, { timeout: 15000 }).catch(() => null);
     const visible = await page.isVisible(".share-copy");
     await page.click(".share-copy");
-    await page.waitForFunction(() => /Lien copié/.test(document.querySelector(".share-status").textContent), null, { timeout: 5000 }).catch(() => null);
+    await page.waitForFunction(() => /Lien copié/.test(document.querySelector(".footer-share .share-status").textContent), null, { timeout: 5000 }).catch(() => null);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    const status = await page.textContent(".share-status");
+    const status = await page.textContent(".footer-share .share-status");
     await page.hover(".share-email");
     const mail = await page.getAttribute(".share-email", "href");
     const attendu = SITE + "commune.html?commune=57206";
     const ok = visible && copied === attendu && status.includes(attendu) && mail.startsWith("mailto:?subject=") && decodeURIComponent(mail.split("&body=")[1] || "") === attendu && !log.pageErrors.length;
     record("PARTAGE", "Copier le lien et partager par courriel : adresse de référence avec ?commune=57206, sans ancre", "390", ok ? "VALIDÉ" : "ÉCHOUÉ", `copié=${copied} ; statut=${status} ; courriel=${mail}`);
+    const reseaux = await page.$$eval(".footer-share .share-net a", (as) => as.map((a) => ({ t: a.textContent.replace(" (nouvel onglet)", ""), h: a.href })));
+    const attendus = ["Facebook", "X", "LinkedIn", "WhatsApp", "Telegram", "Bluesky", "Reddit"];
+    const toutes = reseaux.length === attendus.length && attendus.every((n, i) => reseaux[i].t === n && reseaux[i].h.includes(encodeURIComponent(attendu)));
+    record("PARTAGE-RESEAUX", "Pied de page : partage Facebook, X, LinkedIn, WhatsApp, Telegram, Bluesky, Reddit avec l’adresse de la commune, et Instagram", "390",
+      toutes && (await page.isVisible(".footer-share .share-instagram")) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(reseaux.map((r) => r.t + "=" + r.h.slice(0, 70))));
     await context.close();
   }
 

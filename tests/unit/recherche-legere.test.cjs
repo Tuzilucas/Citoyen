@@ -52,10 +52,13 @@ test("demande:recherche-legere — l'ancien index unique est remplacé par des f
 test("demande:recherche-legere — mêmes résultats que l'ancien index (nom, code postal, code INSEE, accents, homonymes)", () => {
   assert.ok(attendu.cas.length >= 50, "échantillon de requêtes");
   const types = new Set(attendu.cas.map((c) => c.type));
-  for (const t of ["name", "postal-or-insee", "insee"]) assert.ok(types.has(t), "échantillon : " + t);
+  for (const t of ["name", "postal", "insee"]) assert.ok(types.has(t), "échantillon : " + t);
   for (const cas of attendu.cas) {
-    const kind = lib.classifyCommuneQuery(cas.requete);
-    assert.equal(kind.type, cas.type, cas.requete);
+    // Un code INSEE n'est plus cherchable depuis la saisie (refusé comme code invalide) : la recherche "insee"
+    // ne sert qu'à rouvrir la commune de l'adresse (?commune=), elle reste vérifiée ici.
+    const saisi = lib.classifyCommuneQuery(cas.requete);
+    const kind = cas.type === "insee" ? { type: "insee", value: cas.requete.toUpperCase() } : saisi;
+    assert.equal(saisi.type, cas.type === "insee" ? "invalid-code" : cas.type, cas.requete);
     assert.deepEqual(rechercher(kind), cas.resultat, "requête « " + cas.requete + " »");
   }
   // Homonymes : plusieurs communes, de départements différents, pour un même nom.
@@ -65,14 +68,14 @@ test("demande:recherche-legere — mêmes résultats que l'ancien index (nom, co
 
 test("demande:recherche-legere — une recherche par code ne lit que le manifeste et un ou deux départements", () => {
   lus.length = 0;
-  assert.ok(rechercher({ type: "postal-or-insee", value: "57290" }).some((c) => c.code === "57206"));
+  assert.ok(rechercher({ type: "postal", value: "57290" }).some((c) => c.code === "57206"));
   assert.deepEqual(lus, ["index", "57"]);
   lus.length = 0;
   assert.equal(rechercher({ type: "insee", value: "2A004" })[0].nom, "Ajaccio");
   assert.deepEqual(lus, ["index", "2A"]);
   // Code postal corse : les deux départements (2A, 2B) sont lus, rien d'autre.
   lus.length = 0;
-  rechercher({ type: "postal-or-insee", value: "20000" });
+  rechercher({ type: "postal", value: "20000" });
   assert.deepEqual(lus, ["index", "2A", "2B"]);
   // Par nom : noms seuls puis le seul département de Fameck.
   lus.length = 0;

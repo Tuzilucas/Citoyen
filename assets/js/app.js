@@ -321,15 +321,16 @@
     return externalLink("Ouvrir la source officielle (OFGL)", lib.ofglDatasetLink(commune.code), "button button-primary");
   }
 
+  function postalText(commune) {
+    const cps = commune.codesPostaux || [];
+    return cps.length ? "Code" + (cps.length > 1 ? "s" : "") + " postal" + (cps.length > 1 ? "aux" : "") + " : " + cps.join(", ") + " · " : "";
+  }
+
   function communeHeader(card, commune) {
     const title = document.createElement("h3");
     title.textContent = commune.nom;
-    const matched = commune.matchedBy && commune.matchedBy.length
-      ? " · Trouvée par " + commune.matchedBy.map((m) => (m === "code" ? "code INSEE" : m === "codePostal" ? "code postal" : "nom")).join(" et ")
-      : "";
-    const meta = paragraph("Code INSEE : " + commune.code +
-      " · Département : " + (commune.codeDepartement || "non précisé") +
-      (commune.codesPostaux && commune.codesPostaux.length ? " · Code" + (commune.codesPostaux.length > 1 ? "s" : "") + " postal" + (commune.codesPostaux.length > 1 ? "aux" : "") + " : " + commune.codesPostaux.join(", ") : "") + matched, "commune-meta");
+    // Un seul code montré : le code postal (le code INSEE reste dans l'adresse et les sources, pas à l'écran).
+    const meta = paragraph(postalText(commune) + "Département : " + (commune.codeDepartement || "non précisé"), "commune-meta");
     card.append(title, meta);
   }
 
@@ -507,9 +508,9 @@
     if (!metrics || !analysis) { updateRibbonFromData(commune, data); return; }
 
     const summary = lib.summarizeOfglRecords(data.rows, data.total, commune.code);
-    if (title) title.textContent = "Les finances de " + commune.nom + " (" + commune.code + ")";
+    if (title) title.textContent = "Les finances de " + commune.nom;
     if (status) status.textContent = !summary.complete ? "Données incomplètes" : "Données OFGL · lecture automatique";
-    if (intro) intro.textContent = typo("Commune : " + commune.nom + " · code INSEE " + commune.code + " · département " + (commune.codeDepartement || "non précisé") + ". Budget principal seulement. Les chiffres viennent de la base de données de l’OFGL. Une donnée absente ne vaut jamais zéro. Les résultats décrivent la situation : ils ne disent pas, à eux seuls, si la commune est bien ou mal gérée.");
+    if (intro) intro.textContent = typo("Commune : " + commune.nom + " · " + postalText(commune) + "département " + (commune.codeDepartement || "non précisé") + ". Budget principal seulement. Les chiffres viennent de la base de données de l’OFGL. Une donnée absente ne vaut jamais zéro. Les résultats décrivent la situation : ils ne disent pas, à eux seuls, si la commune est bien ou mal gérée.");
     metrics.replaceChildren();
     calculations.replaceChildren();
     analysis.replaceChildren();
@@ -588,39 +589,70 @@
       if (Math.abs(pct) < 0.05) return label + " : quasi stable entre " + firstYear + " et " + latestYear + " (variation inférieure à 0,1 %, en euros courants).";
       return label + " : " + (pct > 0 ? "hausse" : "baisse") + " de " + ratio.format(Math.abs(pct)) + " % entre " + firstYear + " et " + latestYear + " (en euros courants).";
     };
-    // Gabarit par indicateur : le chiffre, ce que c'est, ce que ça ne dit pas (phrases courtes).
-    const block = (lines) => analysis.appendChild(paragraph(lines.filter(Boolean).join(" ")));
-    const lead = document.createElement("strong");
+    // Lecture en fiches (demande de Lucas du 10/12/2026 : le bloc en paragraphes était illisible) : pour chaque
+    // poste, le montant en gros, une phrase « c'est quoi », et le reste replié dans « À savoir ».
+    const lead = document.createElement("h3");
+    lead.className = "readout-title";
     lead.textContent = "Lire les comptes de " + commune.nom + " : exercice " + latestYear;
     analysis.appendChild(lead);
-    block(["Ces chiffres portent sur le budget principal et sur le dernier exercice reçu.", "Les recettes et les dépenses sont des flux : elles se mesurent sur l’année.", "La dette est un stock : elle se mesure à une date.", "Ne comparez donc pas directement les dépenses de l’année et la dette."]);
-    if (revenue !== null) block(["Recettes de fonctionnement : " + formatFinancialAmount(revenue) + ".", "Ce sont les ressources courantes qui financent les services.", "Leur hausse peut venir des impôts, des dotations, des tarifs ou d’autres causes ; les totaux seuls ne disent pas laquelle."]);
-    if (expense !== null) block(["Dépenses de fonctionnement : " + formatFinancialAmount(expense) + ".", "C’est le coût courant des services.", "Une hausse peut refléter les prix, l’énergie, les salaires, les besoins ou le périmètre.", "Pour conclure, il faut détailler les postes et comparer avec des communes comparables."]);
-    if (savings !== null) block(["Épargne brute : " + formatFinancialAmount(savings) + (savingsRate === null ? "." : " (" + ratio.format(savingsRate) + " % des recettes de fonctionnement)."), "C’est ce qui reste des recettes courantes après les dépenses courantes.", "Cette somme n’est pas forcément libre : elle sert d’abord à rembourser le capital des emprunts."]);
-    if (netSavings !== null) block(["Épargne nette : " + formatFinancialAmount(netSavings) + ".", "C’est l’épargne brute après remboursement du capital de la dette, selon la définition de la source.", "Ce n’est pas l’argent disponible sur le compte bancaire de la commune."]);
-    if (debt !== null) block(["Encours de dette : " + formatFinancialAmount(debt) + ".", "C’est le capital restant dû à la date de référence, pas la somme payée dans l’année.", "Pour l’interpréter, regardez aussi l’épargne brute, les annuités et les investissements financés."]);
-    if (debtYears !== null) block(["Désendettement théorique : " + ratio.format(debtYears) + " ans (encours de dette ÷ épargne brute).", "Ce n’est pas une prévision : la commune doit aussi faire fonctionner ses services et investir."]);
-    if (annuity !== null) block(["Annuité de la dette : " + formatFinancialAmount(annuity) + ".", "C’est l’effort payé dans l’année ; l’encours, lui, mesure la dette restante.", "En général, ce total regroupe capital et intérêts ; son périmètre précis est décrit par l’OFGL."]);
-    if (equipment !== null || investment !== null) block(["Investissement : " + (equipment === null ? "dépenses d’équipement non disponibles" : formatFinancialAmount(equipment) + " de dépenses d’équipement") + (investment === null ? "." : " ; " + formatFinancialAmount(investment) + " de dépenses d’investissement."), "L’équipement est en général une partie de l’investissement, pas son total.", "Pour juger l’effort, regardez aussi les subventions, l’emprunt, l’état du patrimoine et les besoins."]);
-    if (investmentRevenue !== null) block(["Recettes d’investissement : " + formatFinancialAmount(investmentRevenue) + ".", "Selon le total, elles comprennent subventions, fonds, ventes de biens ou emprunts.", "Un nouvel emprunt finance l’investissement mais augmente la dette : sa part compte."]);
-    if (staff !== null) block(["Frais de personnel : " + formatFinancialAmount(staff) + (staffRate === null ? "." : " (" + ratio.format(staffRate) + " % des dépenses de fonctionnement)."), "Ce poste dépend des compétences exercées, des effectifs et des services rendus.", "Ce ratio seul ne permet pas de dire qu’une commune dépense trop ou trop peu."]);
+    analysis.appendChild(paragraph(["Budget principal, dernier exercice reçu.", "Les recettes et les dépenses sont des flux : elles se mesurent sur l’année.", "La dette est un stock : elle se mesure à une date.", "Ne comparez donc pas directement les dépenses de l’année et la dette."].join(" "), "readout-intro"));
+    const cards = document.createElement("div");
+    cards.className = "readout-cards";
+    const card = (label, value, detail, what, more) => {
+      const art = document.createElement("article");
+      art.className = "readout-card";
+      const h = document.createElement("h4"); h.textContent = label;
+      const v = document.createElement("p"); v.className = "readout-value"; v.textContent = typo(value);
+      art.append(h, v);
+      if (detail) art.appendChild(paragraph(detail, "readout-detail"));
+      art.appendChild(paragraph(what, "readout-what"));
+      if (more.length) {
+        const d = document.createElement("details");
+        d.className = "readout-more";
+        const sm = document.createElement("summary"); sm.textContent = "À savoir";
+        const ul = document.createElement("ul");
+        more.forEach((t) => { const li = document.createElement("li"); li.textContent = typo(t); ul.appendChild(li); });
+        d.append(sm, ul);
+        art.appendChild(d);
+      }
+      cards.appendChild(art);
+    };
+    if (revenue !== null) card("Recettes de fonctionnement", formatFinancialAmount(revenue), null, "Les ressources courantes qui financent les services.", ["Leur hausse peut venir des impôts, des dotations, des tarifs ou d’autres causes ; les totaux seuls ne disent pas laquelle."]);
+    if (expense !== null) card("Dépenses de fonctionnement", formatFinancialAmount(expense), null, "Le coût courant des services.", ["Une hausse peut refléter les prix, l’énergie, les salaires, les besoins ou le périmètre.", "Pour conclure, il faut détailler les postes et comparer avec des communes comparables."]);
+    if (savings !== null) card("Épargne brute", formatFinancialAmount(savings), savingsRate === null ? null : ratio.format(savingsRate) + " % des recettes de fonctionnement", "Ce qui reste des recettes courantes après les dépenses courantes.", ["Cette somme n’est pas forcément libre : elle sert d’abord à rembourser le capital des emprunts."]);
+    if (netSavings !== null) card("Épargne nette", formatFinancialAmount(netSavings), null, "L’épargne brute après remboursement du capital de la dette, selon la définition de la source.", ["Ce n’est pas l’argent disponible sur le compte bancaire de la commune."]);
+    if (debt !== null) card("Encours de dette", formatFinancialAmount(debt), debtYears === null ? null : "Désendettement théorique : " + ratio.format(debtYears) + " ans (encours ÷ épargne brute)", "Le capital restant dû à la date de référence, pas la somme payée dans l’année.", ["Pour l’interpréter, regardez aussi l’épargne brute, les annuités et les investissements financés."].concat(debtYears === null ? [] : ["Le désendettement théorique n’est pas une prévision : la commune doit aussi faire fonctionner ses services et investir."]));
+    if (annuity !== null) card("Annuité de la dette", formatFinancialAmount(annuity), null, "L’effort payé dans l’année ; l’encours, lui, mesure la dette restante.", ["En général, ce total regroupe capital et intérêts ; son périmètre précis est décrit par l’OFGL."]);
+    if (equipment !== null || investment !== null) card("Investissement", equipment === null ? formatFinancialAmount(investment) : formatFinancialAmount(equipment), equipment === null ? "dépenses d’investissement (dépenses d’équipement non disponibles)" : "de dépenses d’équipement" + (investment === null ? "" : " ; " + formatFinancialAmount(investment) + " de dépenses d’investissement"), "Ce que la commune dépense pour ses équipements et son patrimoine.", ["L’équipement est en général une partie de l’investissement, pas son total.", "Pour juger l’effort, regardez aussi les subventions, l’emprunt, l’état du patrimoine et les besoins."]);
+    if (investmentRevenue !== null) card("Recettes d’investissement", formatFinancialAmount(investmentRevenue), null, "Selon le total : subventions, fonds, ventes de biens ou emprunts.", ["Un nouvel emprunt finance l’investissement mais augmente la dette : sa part compte."]);
+    if (staff !== null) card("Frais de personnel", formatFinancialAmount(staff), staffRate === null ? null : ratio.format(staffRate) + " % des dépenses de fonctionnement", "Ce poste dépend des compétences exercées, des effectifs et des services rendus.", ["Ce ratio seul ne permet pas de dire qu’une commune dépense trop ou trop peu."]);
+    analysis.appendChild(cards);
+    const evoTitle = document.createElement("h4");
+    evoTitle.className = "readout-subtitle";
+    evoTitle.textContent = firstYear === latestYear ? "Évolution" : "Évolution entre " + firstYear + " et " + latestYear;
+    analysis.appendChild(evoTitle);
     const changes = document.createElement("ul");
-    [changeText("Recettes de fonctionnement", firstRevenue, revenue), changeText("Dépenses de fonctionnement", firstExpense, expense), changeText("Épargne brute", firstSavings, savings), changeText("Encours de dette", firstDebt, debt)].forEach((t) => {
+    changes.className = "readout-changes";
+    [["Recettes de fonctionnement", firstRevenue, revenue], ["Dépenses de fonctionnement", firstExpense, expense], ["Épargne brute", firstSavings, savings], ["Encours de dette", firstDebt, debt]].forEach(([label, first, last]) => {
       const li = document.createElement("li");
-      li.textContent = typo(t);
+      const pct = firstYear === latestYear ? null : lib.percentChange(last, first);
+      li.className = pct === null ? "is-na" : Math.abs(pct) < 0.05 ? "is-flat" : pct > 0 ? "is-up" : "is-down";
+      li.textContent = typo(changeText(label, first, last));
       changes.appendChild(li);
     });
-    analysis.appendChild(paragraph("Évolution entre la première et la dernière année reçues :"));
     analysis.appendChild(changes);
-    analysis.appendChild(paragraph("Limites indispensables :", "municipal-analysis-note"));
+    const limitsBox = document.createElement("details");
+    limitsBox.className = "readout-more municipal-analysis-note";
+    const limitsSum = document.createElement("summary");
+    limitsSum.textContent = "Limites indispensables";
     const limits = document.createElement("ul");
-    limits.className = "municipal-analysis-note";
     ["Montants en euros courants, non corrigés de l’inflation.", "Seules la première et la dernière année sont comparées.", "La comparaison avec les communes de même taille figure dans la section suivante (fiche DGFiP).", "Vérifiez les libellés et le périmètre dans la documentation de l’OFGL. Ces chiffres ne prouvent aucune cause et ne sont pas un jugement politique."].forEach((t) => {
       const li = document.createElement("li");
       li.textContent = typo(t);
       limits.appendChild(li);
     });
-    analysis.appendChild(limits);
+    limitsBox.append(limitsSum, limits);
+    analysis.appendChild(limitsBox);
     if (historyWrap) historyWrap.hidden = false;
     const cap = document.getElementById("municipal-history-caption");
     if (cap) cap.textContent = commune.nom + " · budget principal · source : calcul OFGL - source DGFiP (lecture automatique)";
@@ -1040,6 +1072,71 @@
     link.textContent = "Télécharger la fiche de " + (commune.nom || dataset.entity.insee_code) + " (JSON)";
     box.appendChild(link);
     box.appendChild(paragraph("Même structure pour toutes les communes : indicateurs du dernier exercice, ratios calculés, série annuelle et provenance des données (OFGL).", "commune-meta"));
+    const pdf = document.createElement("button");
+    pdf.type = "button";
+    pdf.className = "button button-primary report-pdf";
+    pdf.textContent = "Télécharger le rapport complet (PDF)";
+    pdf.addEventListener("click", () => printReport(commune));
+    box.appendChild(pdf);
+    box.appendChild(paragraph("Le rapport reprend toute l’analyse de la page, avec les liens vers les sources et vers ce site. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».", "commune-meta"));
+  }
+
+  // Rapport PDF (demande de Lucas du 10/12/2026) : impression de la page par le navigateur (« Enregistrer au format
+  // PDF »), sans bibliothèque ni service tiers. Un en-tête et une liste de liens propres à l'impression sont ajoutés ;
+  // les blocs repliés sont ouverts le temps de l'impression, puis refermés.
+  function reportLinks(commune) {
+    const base = new URL(".", (document.querySelector("link[rel='canonical']") || { href: window.location.href }).href).toString();
+    return [
+      ["Cette fiche en ligne (à jour)", base + "commune.html?commune=" + encodeURIComponent(commune.code)],
+      ["Méthode d’analyse", base + "en-savoir-plus.html#methode"],
+      ["Limites actuelles", base + "en-savoir-plus.html#limites"],
+      ["Glossaire", base + "en-savoir-plus.html#glossaire"],
+      ["Sa taxe foncière : qui reçoit quoi", base + "taxe-fonciere.html?commune=" + encodeURIComponent(commune.code)],
+      ["Signaler une erreur", base + "a-propos.html#contact"],
+      ["Source : OFGL, comptes de la commune (budget principal)", lib.ofglDatasetLink(commune.code)],
+      ["Source : DGFiP, comptes individuels des communes 2025", "https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/"],
+      ["Source : Insee, Code officiel géographique 2026", "https://www.insee.fr/fr/information/8740222"],
+      ["Source : DGCL, composition des intercommunalités 2026", "https://www.collectivites-locales.gouv.fr/etudes-et-statistiques/acces-aux-statistiques-par-thematique/perimetre-des-intercommunalites/liste-et-composition-des-epci-fiscalite-propre"]
+    ];
+  }
+
+  function printReport(commune) {
+    const main = document.getElementById("contenu");
+    if (!main) return;
+    document.querySelectorAll(".print-only").forEach((e) => e.remove());
+    const head = document.createElement("div");
+    head.className = "print-only report-head";
+    const h = document.createElement("p");
+    h.className = "report-head-title";
+    h.textContent = "Information citoyenne · Rapport sur les finances de " + commune.nom;
+    const links = reportLinks(commune);
+    head.append(h, paragraph("Rapport produit le " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + " à partir des données officielles lues ce jour-là. Version en ligne : " + links[0][1]));
+    const foot = document.createElement("section");
+    foot.className = "print-only report-links";
+    const ft = document.createElement("h2");
+    ft.textContent = "Sources et liens";
+    const ul = document.createElement("ul");
+    links.forEach(([label, url]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    foot.append(ft, ul, paragraph("Les chiffres décrivent la situation ; ils ne disent pas, à eux seuls, si la commune est bien ou mal gérée."));
+    main.prepend(head);
+    main.appendChild(foot);
+    const closed = [...main.querySelectorAll("details:not([open])")];
+    closed.forEach((d) => (d.open = true));
+    const restore = () => {
+      closed.forEach((d) => (d.open = false));
+      head.remove();
+      foot.remove();
+      window.removeEventListener("afterprint", restore);
+    };
+    window.addEventListener("afterprint", restore);
+    window.print();
   }
 
   // Comparaison avec la strate et impôts locaux : fiche officielle DGFiP de la commune (aucun calcul).
@@ -1275,10 +1372,10 @@
     const selectedTitle = document.getElementById("municipal-title");
     const selectedIntro = document.getElementById("municipal-intro");
     const selectedAnalysis = document.getElementById("commune-analysis");
-    if (selectedTitle) selectedTitle.textContent = "Les finances de " + commune.nom + " (" + commune.code + ")";
+    if (selectedTitle) selectedTitle.textContent = "Les finances de " + commune.nom;
     if (selectedStatus) selectedStatus.textContent = "Chargement des données…";
     // Le texte d’attente est retiré dès qu’une commune est choisie.
-    if (selectedIntro) selectedIntro.textContent = typo("Commune : " + commune.nom + " · code INSEE " + commune.code + ". Les comptes de l’OFGL sont en cours de chargement.");
+    if (selectedIntro) selectedIntro.textContent = typo("Commune : " + commune.nom + ". Les comptes de l’OFGL sont en cours de chargement.");
     if (selectedAnalysis) { selectedAnalysis.replaceChildren(); selectedAnalysis.hidden = true; }
     try {
       const data = await fetchCommuneFinances(commune, signal);
@@ -1298,7 +1395,7 @@
       loading.remove();
       renderFinanceError(card, error);
       if (selectedStatus) selectedStatus.textContent = "Données indisponibles";
-      if (selectedIntro) selectedIntro.textContent = typo("Commune : " + commune.nom + " · code INSEE " + commune.code + ". Les comptes de l’OFGL n’ont pas pu être chargés.");
+      if (selectedIntro) selectedIntro.textContent = typo("Commune : " + commune.nom + ". Les comptes de l’OFGL n’ont pas pu être chargés.");
       const metrics = document.getElementById("commune-metrics");
       if (metrics) metrics.replaceChildren(paragraph(unavailableText(error, "Le service de l’OFGL", "Aucun montant n’est affiché."), "commune-method-note"));
       const calculations = document.getElementById("commune-calculs");
@@ -1321,11 +1418,8 @@
   async function searchCommunes(kind, signal) {
     const base = { fields: "nom,code,codeDepartement,codesPostaux", limit: "10" };
     const query = (extra) => fetchJson("https://geo.api.gouv.fr/communes?" + new URLSearchParams({ ...base, ...extra }).toString(), "geo", signal, GEO_TIMEOUT_MS);
-    if (kind.type === "postal-or-insee") {
-      // Un nombre à 5 chiffres peut être un code postal ou un code INSEE : les deux sont interrogés.
-      const [byPostal, byCode] = await Promise.all([query({ codePostal: kind.value }), query({ code: kind.value })]);
-      return lib.mergeCommunes([{ communes: byCode, matchedBy: "code" }, { communes: byPostal, matchedBy: "codePostal" }]);
-    }
+    // Cinq chiffres saisis = code postal seulement (le code INSEE n'est cherché que pour rouvrir une adresse).
+    if (kind.type === "postal") return lib.mergeCommunes([{ communes: await query({ codePostal: kind.value }), matchedBy: "codePostal" }]);
     if (kind.type === "insee") return lib.mergeCommunes([{ communes: await query({ code: kind.value }), matchedBy: "code" }]);
     return lib.mergeCommunes([{ communes: await query({ nom: kind.value, boost: "population" }), matchedBy: "nom" }]);
   }
@@ -1523,11 +1617,11 @@
       }
       setInvalid(kind.type === "empty" || kind.type === "partial-code" || kind.type === "invalid-code");
       if (kind.type === "empty") {
-        showSearchMessage(result, "Saisissez une commune", "Indiquez un nom de commune, un code postal ou un code INSEE (5 caractères, par exemple 57206 ou 2A004).", false);
+        showSearchMessage(result, "Saisissez une commune", "Indiquez le nom de la commune ou son code postal (5 chiffres, par exemple 57290).", false);
         return;
       }
       if (kind.type === "partial-code" || kind.type === "invalid-code") {
-        showSearchMessage(result, "Code incomplet ou invalide", "Un code postal ou un code INSEE comporte exactement 5 caractères (par exemple 57290 ou 2A004). Vous avez saisi « " + kind.value + " ».", false);
+        showSearchMessage(result, "Code postal incomplet ou invalide", "Un code postal comporte exactement 5 chiffres (par exemple 57290). Vous avez saisi « " + kind.value + " ». Vous pouvez aussi taper le nom de la commune.", false);
         return;
       }
       const controller = new AbortController();
@@ -1543,16 +1637,17 @@
         setBusy(false);
         result.replaceChildren();
         if (!communes.length) {
-          showSearchMessage(result, "Aucune commune trouvée", "Vérifiez l’orthographe, le code postal ou le code INSEE. Vous pouvez aussi chercher directement dans la base financière officielle.", true);
+          showSearchMessage(result, "Aucune commune trouvée", "Vérifiez l’orthographe du nom ou le code postal. Vous pouvez aussi chercher directement dans la base financière officielle.", true);
           return;
         }
         const heading = document.createElement("h3");
         heading.textContent = communes.length === 1 ? "Commune trouvée" : communes.length + " communes correspondent : choisissez la bonne";
         result.append(heading, paragraph(fallback
-          ? "Le service geo.api.gouv.fr ne répond pas : la liste vient du référentiel des communes publié avec ce site (Code officiel géographique de l’INSEE au 1er janvier 2026). Chaque commune est identifiée par son code INSEE."
-          : "La commune est identifiée par le service public geo.api.gouv.fr, avec son code INSEE. Les comptes de l’OFGL ont leur propre périmètre, exercice et disponibilité.", "commune-meta"));
+          ? "Le service geo.api.gouv.fr ne répond pas : la liste vient du référentiel des communes publié avec ce site (Code officiel géographique de l’INSEE au 1er janvier 2026)."
+          : "Commune identifiée par le service public geo.api.gouv.fr. Les comptes de l’OFGL ont leur propre périmètre, exercice et disponibilité.", "commune-meta"));
         const loads = [];
         const open = (card, commune) => {
+          if (fromUrl && !input.value) input.value = commune.nom;
           writeCommuneToUrl(commune.code, fromUrl);
           rememberCommune(commune.code);
           window.dispatchEvent(new CustomEvent("citoyen:commune-selected", { detail: { commune } }));
@@ -1569,7 +1664,7 @@
             const choose = document.createElement("button");
             choose.type = "button";
             choose.className = "button button-secondary";
-            choose.textContent = "Afficher les comptes de " + commune.nom + " (" + commune.code + ")";
+            choose.textContent = "Afficher les comptes de " + commune.nom + " (" + (commune.codesPostaux && commune.codesPostaux.length ? commune.codesPostaux[0] + ", " : "") + "dép. " + (commune.codeDepartement || "?") + ")";
             choose.addEventListener("click", () => {
               choose.remove();
               open(card, commune);
@@ -1595,9 +1690,10 @@
     });
 
     // Adresse d’abord, puis commune choisie sur une autre page du site (même onglet).
+    // Le champ reçoit ensuite le nom de la commune trouvée (jamais le code INSEE, qui n'est pas cherchable).
     const fromUrl = (code) => {
       if (!code) return;
-      input.value = code;
+      input.value = "";
       search({ type: "insee", value: code }, true);
     };
     window.addEventListener("popstate", () => fromUrl(communeFromUrl()));
@@ -1723,6 +1819,59 @@
     if (currentCommune) url.searchParams.set("commune", currentCommune);
     return url.toString();
   }
+  // Liste de partage : réseaux (liens de partage public), Instagram (partage du téléphone, sinon lien copié),
+  // copie du lien. getUrl et getTitle sont relus à chaque clic : la commune choisie est toujours à jour.
+  function fillShareList(list, getUrl, getTitle, say) {
+    list.querySelectorAll(".share-net").forEach((li) => li.remove());
+    const make = (link) => {
+      const li = document.createElement("li");
+      li.className = "share-net";
+      const a = document.createElement("a");
+      a.className = "share-button share-" + link.id;
+      a.href = link.href;
+      a.textContent = link.label;
+      if (link.id !== "email") {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const hidden = document.createElement("span");
+        hidden.className = "visually-hidden";
+        hidden.textContent = " (nouvel onglet)";
+        a.appendChild(hidden);
+      }
+      const refresh = () => {
+        const fresh = lib.shareLinks(getUrl(), getTitle()).find((l) => l.id === link.id);
+        if (fresh) a.href = fresh.href;
+      };
+      ["focus", "mouseenter", "click"].forEach((type) => a.addEventListener(type, refresh));
+      // Commune choisie après coup : les liens prennent tout de suite la nouvelle adresse.
+      window.addEventListener("citoyen:commune-selected", () => setTimeout(refresh, 0));
+      li.appendChild(a);
+      return li;
+    };
+    lib.shareLinks(getUrl(), getTitle()).filter((l) => l.id !== "email").forEach((l) => list.appendChild(make(l)));
+    const insta = document.createElement("li");
+    insta.className = "share-net";
+    const ib = document.createElement("button");
+    ib.type = "button";
+    ib.className = "share-button share-instagram";
+    ib.textContent = "Instagram";
+    ib.addEventListener("click", async () => {
+      const url = getUrl();
+      if (typeof navigator.share === "function") {
+        navigator.share({ title: getTitle(), url }).catch(() => null);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        say("Instagram n’accepte pas les liens de partage depuis un ordinateur : le lien est copié, collez-le dans votre story, votre bio ou un message (" + url + ").");
+      } catch (error) {
+        say("Instagram n’accepte pas les liens de partage depuis un ordinateur. Adresse à coller : " + url);
+      }
+    });
+    insta.appendChild(ib);
+    list.appendChild(insta);
+  }
+
   function initShare() {
     const box = document.querySelector(".footer-share");
     if (!box) return;
@@ -1754,7 +1903,52 @@
         navigator.share({ title: document.title, url: shareUrl() }).catch(() => null);
       });
     }
+    const list = box.querySelector(".share-links");
+    if (list) fillShareList(list, shareUrl, () => document.title, say);
+    initSectionShare();
   }
+
+  // Partage d'une section (« par carte ») : bouton « Partager » replié sous le titre de chaque section de contenu,
+  // avec l'adresse de la page (commune comprise) et l'ancre de la section.
+  function initSectionShare() {
+    document.querySelectorAll("main section[id] > .section-heading, main section[id] > h2").forEach((heading) => {
+      const section = heading.closest("section");
+      const titleEl = heading.matches("h2") ? heading : heading.querySelector("h2");
+      if (!section || !titleEl || section.querySelector(":scope > .share-card")) return;
+      const details = document.createElement("details");
+      details.className = "share-card";
+      const summary = document.createElement("summary");
+      summary.textContent = "Partager cette partie";
+      const list = document.createElement("ul");
+      list.className = "share-links";
+      const status = document.createElement("p");
+      status.className = "share-status";
+      status.setAttribute("role", "status");
+      const url = () => shareUrl() + "#" + section.id;
+      const title = () => titleEl.textContent.trim() + " · Information citoyenne";
+      const say = (t) => { status.textContent = t; };
+      details.append(summary, list, status);
+      details.addEventListener("toggle", () => {
+        if (details.open && !list.children.length) {
+          fillShareList(list, url, title, say);
+          if (navigator.clipboard && window.isSecureContext) {
+            const li = document.createElement("li");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "share-button";
+            b.textContent = "Copier le lien";
+            b.addEventListener("click", async () => {
+              try { await navigator.clipboard.writeText(url()); say("Lien copié : " + url()); } catch (e) { say("Adresse à copier : " + url()); }
+            });
+            li.appendChild(b);
+            list.prepend(li);
+          }
+        }
+      });
+      heading.after(details);
+    });
+  }
+
 
   async function init() {
     const knownCommune = communeFromUrl() || storedCommune();

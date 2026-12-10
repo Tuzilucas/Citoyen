@@ -54,6 +54,13 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   l’historique reste consultable), script `https://gc.zgo.at/count.js` chargé en `async` sur chaque page. La page vue
   est enregistrée sous son adresse canonique (sans `?commune=`). Pendant les tests, le script est remplacé par un
   script vide.
+- Demandes du 10 décembre 2026 (Ma commune) : bouton « Télécharger le rapport complet (PDF) » (impression de la
+  page par le navigateur, « Enregistrer au format PDF » : en-tête du rapport, blocs dépliés, adresse écrite après
+  chaque lien, liste « Sources et liens » vers la fiche en ligne, la méthode, les limites, le contact et les sources
+  OFGL, DGFiP, Insee, DGCL ; aucune bibliothèque) ; bloc « Lire les comptes » en fiches (montant, une phrase,
+  « À savoir » replié) ; partage vers Facebook, X, LinkedIn, WhatsApp, Telegram, Bluesky, Reddit et e-mail (simples
+  liens de partage, aucun script tiers), Instagram par le partage du téléphone ou le lien copié, pour toute la page
+  (pied de page) ou pour une partie (« Partager cette partie », adresse avec l'ancre de la section).
 - Compteur visible (9 décembre 2026, branché le 10) : `assets/js/compteur.js` lit en une seule demande le total public
   du compteur dédié (`https://citoyen-info.goatcounter.com/counter/TOTAL.json`, réglage « Allow adding visitor counts
   on your website » activé) et l'affiche en pied de page ; caché si GoatCounter ne répond pas. Vider `SITE` désactive
@@ -126,7 +133,7 @@ qui la reçoit, en langage simple.
 
 - Indicateur présenté : dette publique française au sens de Maastricht, par trimestre.
 - Les sources et limites sont documentées dans `data/sources.json` et dans l’interface.
-- La recherche de commune interroge le référentiel national geo.api.gouv.fr (nom, code postal ou code INSEE, Corse comprise) ; chaque commune est identifiée par son code INSEE. La requête OFGL utilise les champs documentés dans les exemples officiels indexés du jeu « Comptes des communes » : `com_code`, `exer`, `type_de_budget="Budget principal"`, `agregat`, `montant` et `euros_par_habitant`. Le test HTTP réel depuis le site déployé et le rapprochement ligne à ligne des montants restent à faire ; les données locales restent donc marquées « non rapprochées » (voir `AUDIT-TECHNIQUE.md`).
+- La recherche de commune interroge le référentiel national geo.api.gouv.fr (nom ou code postal seulement, décision de Lucas du 10/12/2026 : un nombre à 5 chiffres n'est plus cherché comme code INSEE, ce qui faisait apparaître une commune sans rapport, par exemple Hampont pour 57290) ; chaque commune reste identifiée en interne par son code INSEE (adresse `?commune=`, sources), qui n'est plus affiché dans les résultats. La requête OFGL utilise les champs documentés dans les exemples officiels indexés du jeu « Comptes des communes » : `com_code`, `exer`, `type_de_budget="Budget principal"`, `agregat`, `montant` et `euros_par_habitant`. Le test HTTP réel depuis le site déployé et le rapprochement ligne à ligne des montants restent à faire ; les données locales restent donc marquées « non rapprochées » (voir `AUDIT-TECHNIQUE.md`).
 - La section locale n’est plus figée sur Fameck : elle se remplit avec la commune recherchée, présente les agrégats reconnus, calcule des ratios quand les données nécessaires sont disponibles, explique les indicateurs en langage courant et affiche une série annuelle. Les montants OFGL restent à rapprocher de la documentation officielle ; une donnée absente n’est jamais assimilée à zéro.
 - Série de dette nationale : rapprochée du fichier XLSX brut de l’INSEE le 7 décembre 2026 (empreinte SHA-256 consignée dans `data/indicators/dette-publique-france.json`) et publication validée par le propriétaire. La répartition par administration (`dette-publique-composition-2026-T2.json`) n’est pas encore rapprochée de son fichier XLSX.
 
@@ -253,7 +260,7 @@ environ 362 Ko compressés, téléchargé en entier au premier clic dans « Vér
 recherche de secours) est découpé dans `data/entities/recherche/` : `index.json` (manifeste, 1,9 Ko : départements et,
 pour chaque début de code postal, les départements à lire), un fichier par département (`57.json` : 28 Ko, 7 Ko
 compressés ; le plus gros, `62.json`, 35 Ko) et `noms.json` (noms seuls, 525 Ko, environ 186 Ko compressés). Une
-recherche par code postal ou code INSEE ne lit que le manifeste et le ou les départements concernés (au plus
+recherche par code postal (ou la réouverture d'une adresse `?commune=<code INSEE>`) ne lit que le manifeste et le ou les départements concernés (au plus
 14 Ko compressés, mesuré sur tous les débuts de code postal, au lieu de 362 Ko) ; une recherche par nom lit les noms puis les départements des communes trouvées ;
 « Vérifier une affirmation » ne précharge plus que les noms. Les résultats sont ceux de l'ancien index, contrôlés
 sur 58 requêtes (noms, accents, homonymes, codes postaux partagés entre départements, Corse, outre-mer) enregistrées

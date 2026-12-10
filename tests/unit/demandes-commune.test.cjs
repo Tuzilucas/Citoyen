@@ -168,3 +168,47 @@ test("demande:fiche-commune-partage — « Fameck en 5 chiffres », chaque chiff
   assert.ok(!/html2canvas|cdn\.|googleapis|cloudinary/i.test(app));
   assert.match(lire("commune.html"), /id="commune-fiche"/);
 });
+
+// Demandes de Lucas du 10/12/2026 : recherche par nom ou code postal, rapport PDF, lecture en fiches, partage.
+test("demande:recherche-nom-ou-code-postal — un nombre à 5 chiffres est un code postal, jamais un code INSEE", () => {
+  assert.deepEqual(lib.classifyCommuneQuery("57390"), { type: "postal", value: "57390" });
+  assert.equal(lib.classifyCommuneQuery("2B033").type, "invalid-code");
+  const app = lire("assets/js/app.js");
+  assert.ok(!/postal-or-insee/.test(app + lire("assets/js/citoyen-lib.js")), "plus de recherche combinée code postal + code INSEE");
+  assert.ok(!/"Code INSEE : " \+ commune\.code/.test(app), "le code INSEE n'est plus affiché dans les résultats");
+  for (const f of ["index.html", "commune.html", "taxe-fonciere.html"]) {
+    assert.match(lire(f), /<label for="commune-query">Nom de la commune ou code postal<\/label>/, f);
+    assert.ok(!/placeholder="[^"]*57206/.test(lire(f)), f + " : exemple sans code INSEE");
+  }
+});
+
+test("demande:rapport-pdf — bouton « rapport complet (PDF) » par impression, avec liens vers le site et les sources", () => {
+  const app = lire("assets/js/app.js");
+  assert.match(app, /Télécharger le rapport complet \(PDF\)/);
+  assert.match(app, /window\.print\(\)/);
+  for (const lien of ["commune.html?commune=", "en-savoir-plus.html#methode", "en-savoir-plus.html#limites", "a-propos.html#contact", "lib.ofglDatasetLink(commune.code)", "comptes-individuels-des-communes-fichier-global-2025"]) assert.ok(app.includes(lien), lien);
+  const css = lire("assets/css/app.css");
+  assert.match(css, /@media print \{[\s\S]*#commune-form[\s\S]*\.print-only \{\s*display: block !important;/);
+  assert.match(css, /main a\[href\^="http"\]::after \{\s*content: " \(" attr\(href\) "\)";/);
+});
+
+test("demande:lecture-en-fiches — le bloc « Lire les comptes » est découpé en fiches (montant, phrase, « À savoir »)", () => {
+  const app = lire("assets/js/app.js");
+  for (const c of ["readout-cards", "readout-card", "readout-value", "À savoir", "readout-changes", "Limites indispensables"]) assert.ok(app.includes(c), c);
+  assert.match(lire("assets/css/app.css"), /\.readout-cards \{[^}]*display: grid;/);
+});
+
+test("demande:partage-reseaux — Facebook, X, LinkedIn, WhatsApp, Telegram, Bluesky, Reddit, e-mail ; Instagram et partage par partie", () => {
+  const url = "https://tuzilucas.github.io/Citoyen/commune.html?commune=57206";
+  const liens = lib.shareLinks(url, "Fameck & co");
+  assert.deepEqual(liens.map((l) => l.id), ["facebook", "x", "linkedin", "whatsapp", "telegram", "bluesky", "reddit", "email"]);
+  for (const l of liens) {
+    assert.ok(l.href.includes(encodeURIComponent(url)), l.id + " : adresse encodée");
+    assert.ok(!l.href.includes("Fameck & co"), l.id + " : titre encodé");
+    assert.match(l.href, l.id === "email" ? /^mailto:/ : /^https:\/\//, l.id);
+  }
+  const app = lire("assets/js/app.js");
+  assert.match(app, /share-instagram/);
+  assert.match(app, /Partager cette partie/);
+  assert.match(app, /shareUrl\(\) \+ "#" \+ section\.id/);
+});
