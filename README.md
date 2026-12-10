@@ -2,6 +2,12 @@
 
 Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, jeux de données affichés, scripts de construction du socle des communes et tests. Depuis le 23 octobre 2026, c’est le dépôt vivant du projet ; le dépôt privé Information-citoyenne (prototype de départ et documentation de méthode) est figé.
 
+## Pilotage (10 décembre 2026 au 9 mars 2027)
+
+Les deux plateformes (Information citoyenne et Pièces à l'appui) sont en phase de consolidation et de valorisation :
+voir `PLAN_ACTION_90_JOURS.md` (feuille de route, indicateurs, règles de gestion, journal). Aucun nouveau module
+sans besoin utilisateur démontré.
+
 ## Direction visuelle
 
 Depuis le 7 décembre 2026, l’interface suit la direction « Le panneau », commune avec le site frère
