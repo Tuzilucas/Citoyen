@@ -27,6 +27,7 @@ Tests unitaires (fonctions pures).<!--a-->
 | `taxe-fonciere.test.cjs` | Tests de taxe-fonciere<!--a--> |
 | `taxe-reperes.test.cjs` | Repères de « Ma taxe foncière » : revalorisation sourcée, décomposition de la hausse, position du taux (agrégats DGFiP), répartition proportionnelle des € de la commune (OFGL). |
 | `tva.test.cjs` | Page « La TVA » (`demande:section-tva`) : menu et plan du site, formule du calculateur, rapprochement 58/58, chaque valeur affichée égale au jeu, sources et absence de jugement. |
+| `valeurs-publiees.test.cjs` | Plan 90 jours, phase 1 : chaque nombre écrit dans les pages (hors TVA et dépenses, déjà contrôlées) recensé avec sa source (fichier vérifié, BOFiP ou libellé) ; échoue sur tout nombre ajouté ou modifié sans source |
 | `visual-assets.test.cjs` | Tests de visual-assets<!--a--> |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

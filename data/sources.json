@@ -667,6 +667,38 @@
       "site_usage": "Non appelée par le site : séries consignées dans data/indicators/finances-publiques-pib-annuel.json (comparateur, en préparation, non publié).",
       "publication_frequency": "semestrielle (notifications d'avril et d'octobre) et annuelle",
       "latest_version_used": "mise à jour Eurostat du 21/10/2026"
+    },
+    {
+      "source_id": "bofip-frais-gestion-fiscalite-locale",
+      "exact_name": "BOFiP-Impôts — Frais de gestion de la fiscalité directe locale (BOI-IF-AUT-40-20211220)",
+      "producer": "DGFiP (Bulletin officiel des finances publiques-Impôts)",
+      "administrative_level": "etat",
+      "entity_id": "FR-ETAT",
+      "category": "fiscalite_locale_parametre_national",
+      "description": "Taux des frais que l'État prélève sur les impôts locaux (frais de dégrèvement et de non-valeurs, frais d'assiette et de recouvrement), repris en total sur la page « Ma taxe foncière » : 3 % (2 % + 1 %), 8 % (3,6 % + 4,4 %), 9 % (3,6 % + 5,4 %).",
+      "official_page_url": "https://bofip.impots.gouv.fr/bofip/5995-PGP.html/identifiant=BOI-IF-AUT-40-20211220",
+      "download_or_api_url": "https://bofip.impots.gouv.fr/bofip/5995-PGP.html/identifiant=BOI-IF-AUT-40-20211220",
+      "format": "HTML",
+      "license_and_obligations": "Reproduction des commentaires autorisée (mentions légales du BOFiP, § XIV, CRPA titre II du livre III) à condition d'indiquer la source « BOFiP-Impôts » et la date de publication ; pied de page du site : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 ».",
+      "available_vintages": [
+        "version publiée le 2021-12-20, en ligne le 10 décembre 2026"
+      ],
+      "publication_date": "2021-12-20",
+      "consultation_date": "2026-12-10",
+      "retrieval_date": "2026-12-10",
+      "official_identifier": "BOI-IF-AUT-40-20211220",
+      "fameck_present": "non applicable",
+      "detail_level": "France entière (taux nationaux fixés par l'article 1641 du code général des impôts)",
+      "retrieval_status": "pages_officielles_consultees",
+      "validation_status": "taux_rapproches_repartition_par_taxe_non_verifiee",
+      "known_limitations": "La page donne les taux (2 % ou 3,6 % ; 1 %, 4,4 % ou 5,4 %) et renvoie à l'article 1641 du CGI pour la liste des taxes de chaque catégorie ; cette liste n'a pas pu être relue sur Légifrance (inaccessible depuis l'environnement de travail le 10/12/2026). L'affectation de chaque colonne de l'avis à un taux reste donc à confirmer sur le texte de l'article.",
+      "validation_method": "Page téléchargée le 10/12/2026 : taux 2 %, 3,6 %, 1 %, 4,4 % et 5,4 % retrouvés dans le texte (§ 10, 20 et 190) ; totaux affichés vérifiés par tests/unit/valeurs-publiees.test.cjs.",
+      "file_sha256": "fac72668dda8e61df90dfb4498e07ff192c3a21840efd97b2eb05bb8608fe1c4",
+      "license_proof_url": "https://bofip.impots.gouv.fr/footer/mentions-legales",
+      "license_checked_on": "2026-12-10",
+      "site_usage": "Non appelée par le site : totaux de frais écrits dans taxe-fonciere.html (méthode) et utilisés par assets/js/taxe-fonciere.js (colonnes de l'avis).",
+      "publication_frequency": "mise à jour au fil des textes",
+      "latest_version_used": "page consultée le 10/12/2026"
     }
   ]
 }

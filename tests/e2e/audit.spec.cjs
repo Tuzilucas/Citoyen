@@ -435,6 +435,11 @@ async function overflow(page) {
     await page.fill("#commune-query", query);
     await page.click("#commune-form button[type=submit]");
     await page.waitForTimeout(400 + (opts.delayMs || 0) * 3);
+    // Sur une machine lente (CI), 400 ms peuvent ne pas suffire : on attend en plus la fin du « chargement… »
+    // (5 s au plus) ; la vérification reste la même et échoue si le chargement ne se termine pas.
+    await page
+      .waitForFunction(() => !/chargement…/.test(document.querySelector("#commune-result")?.textContent || ""), null, { timeout: 5000 })
+      .catch(() => {});
     const text = (await page.textContent("#commune-result").catch(() => "")) || "";
     const shot = path.join(OUT, `commune-${id}.png`);
     await page.locator("#communes").screenshot({ path: shot }).catch(() => {});
