@@ -1,9 +1,9 @@
 # Déclarer Information citoyenne comme « réutilisation » sur data.gouv.fr
 
-Rédigé le 09/12/2026. Texte prêt à coller dans le formulaire de data.gouv.fr, puis marche à suivre pour Lucas.
+Rédigé le 09/12/2026, mis à jour le 10/12/2026 (pages « Où vont 1 000 € d'argent public » et « La TVA »). Texte prêt à coller dans le formulaire de data.gouv.fr, puis marche à suivre pour Lucas.
 Aucun compte n'a été créé et rien n'a été publié : la déclaration se fait à la main, par Lucas.
 
-Limite : depuis l'environnement de rédaction, l'API de data.gouv.fr n'était pas joignable. Seules deux fiches
+Limite : depuis l'environnement de rédaction, data.gouv.fr n'était pas joignable (09/12 et de nouveau le 10/12/2026). Seules deux fiches
 data.gouv.fr ont pu être vérifiées (la DGFiP, citée dans `data/sources.json`, et le flux des carburants, hors site).
 Pour les autres jeux, l'adresse donnée est celle du producteur ; la fiche data.gouv.fr correspondante est à
 retrouver au moment de la déclaration (étape 5), sans la deviner.
@@ -22,7 +22,8 @@ choisir le type le plus proche d'un site ou d'une visualisation.
 **Thème** : choisir dans la liste proposée le thème le plus proche des finances publiques ou des collectivités
 territoriales (la liste des thèmes n'a pas pu être consultée : libellé non vérifié).
 
-**Mots-clés** : finances locales, communes, budget communal, taxe foncière, dette publique, OFGL, DGFiP, INSEE.
+**Mots-clés** : finances locales, communes, budget communal, taxe foncière, dépense publique, TVA, dette publique,
+OFGL, DGFiP, INSEE.
 
 **Image** : `assets/img/apercu-accueil.png` du dépôt (PNG 1200 × 630, sans photo ni symbole), aussi en ligne à
 `https://tuzilucas.github.io/Citoyen/assets/img/apercu-accueil.png`. data.gouv.fr peut recadrer l'image : vérifier
@@ -31,7 +32,7 @@ l'aperçu avant de valider.
 **Description courte** (une phrase) :
 
 > Site gratuit et sans publicité qui explique simplement les comptes officiels des 34 875 communes de France, la
-> taxe foncière et la dette publique, avec un lien vers chaque donnée brute.
+> taxe foncière, la dépense publique, la TVA et la dette publique, avec un lien vers chaque donnée brute.
 
 **Description longue** :
 
@@ -43,6 +44,11 @@ l'aperçu avant de valider.
 >   les communes de même taille, intercommunalité de rattachement (DGCL).
 > - **Ma taxe foncière** : qui perçoit quoi sur l'avis, les taux votés par la commune et leur évolution (fiscalité
 >   locale des particuliers, DGFiP), la part due à la revalorisation nationale des valeurs locatives.
+> - **Où vont 1 000 € d'argent public** : la dépense des administrations publiques en 2025 ventilée par fonction
+>   (santé, retraites, éducation…), d'après l'INSEE.
+> - **La TVA** : combien de TVA on paie selon ses dépenses (carburant, courses, énergie, restaurant…), avec chaque
+>   taux cité depuis le BOFiP-Impôts, et où va la TVA (État, sécurité sociale, collectivités), d'après l'INSEE et
+>   l'annexe « Évaluation des voies et moyens » au projet de loi de finances pour 2026.
 > - **Dette publique** : la dette des administrations publiques au sens de Maastricht, trimestre par trimestre
 >   (INSEE).
 > - **Vérifier un chiffre** : comparer un chiffre entendu à la donnée officielle de même sujet, même période et même
@@ -64,9 +70,13 @@ l'aperçu avant de valider.
 | Composition communale des EPCI à fiscalité propre 2026 | DGCL | Producteur : https://www.collectivites-locales.gouv.fr/etudes-et-statistiques/acces-aux-statistiques-par-thematique/perimetre-des-intercommunalites/liste-et-composition-des-epci-fiscalite-propre | Intercommunalité, population |
 | Dette des administrations publiques au sens de Maastricht (trimestrielle) | INSEE | Producteur : https://www.insee.fr/fr/statistiques/2830301 | Dette publique |
 | API Découpage administratif | DINUM (Etalab) | Producteur : https://geo.api.gouv.fr/decoupage-administratif | Recherche de commune (codes postaux) |
+| Comptes des groupements à fiscalité propre 2018-2025 (`ofgl-base-gfp`) | OFGL | Producteur : https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/ | Ma commune (intercommunalité), Ma taxe foncière |
+| Dépenses des administrations publiques par fonction en 2025 (tableau 3.301) | INSEE | Producteur : https://www.insee.fr/fr/statistiques/8988847 | Où vont 1 000 € d'argent public |
+| Impôts — données annuelles de 1995 à 2025 | INSEE | Producteur : https://www.insee.fr/fr/statistiques/2381408 | La TVA |
 
-La page « Où vont 1 000 € d'argent public » (`depenses-publiques.html`, en préparation) ajoutera ses propres
-sources : les reporter ici une fois la page publiée, d'après son registre dans `data/sources.json`.
+Deux sources de la page « La TVA » ne sont pas des jeux de données et n'ont donc pas de fiche à lier : l'annexe
+« Évaluation des voies et moyens », tome I, au PLF 2026 (PDF publié par l'Assemblée nationale) et la doctrine
+BOFiP-Impôts sur les taux de TVA. Elles sont citées dans la description longue.
 
 Le registre complet (licences, dates de vérification, limites) est `data/sources.json`.
 
