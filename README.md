@@ -49,21 +49,20 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   propriété « préfixe d’URL » `https://tuzilucas.github.io/Citoyen/` (fichier de vérification `google4f0190cbdc2a66a9.html`,
   fourni par Lucas et publié le 9 décembre 2026). Pas de `robots.txt` : placé sous `/Citoyen/`, il ne serait pas lu par les moteurs (il doit être à la
   racine du domaine, qui n’appartient pas à ce dépôt) ; le sitemap se déclare donc dans Search Console.
-- Mesure d’audience : GoatCounter, sans cookie ni identifiant persistant, même compteur que Pièces à l’appui
-  (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
-  chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
-  Pendant les tests, le script est remplacé par un script vide.
-- Compteur visible (9 décembre 2026, revu le 10) : `assets/js/compteur.js` lit en une seule demande le total public
-  d'un compteur GoatCounter dédié à ce site (`https://<code>.goatcounter.com/counter/TOTAL.json`) et l'affiche en pied
-  de page ; caché si GoatCounter ne répond pas. Tant que le code `SITE` est vide (compteur dédié pas encore créé),
-  aucune demande n'est faite et le compteur reste caché : la lecture page par page du compteur partagé provoquait une
-  erreur 404 dans la console pour chaque page jamais visitée (relevé par livraison-coordonnee). Une fois le compteur
-  dédié créé (avec « Allow adding visitor counts on your website » dans *Settings*) : renseigner `SITE`, et basculer
-  `data-goatcounter` et la politique de sécurité (CSP) des pages vers ce compteur. Pour ne pas compter un navigateur
-  (téléphone de l'éditeur) : ouvrir une fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
+- Mesure d’audience : GoatCounter, sans cookie ni identifiant persistant, compteur dédié à ce site `citoyen-info`
+  (créé par Lucas le 10 décembre 2026 ; jusque-là, compteur `observatoire2027` partagé avec Pièces à l’appui, dont
+  l’historique reste consultable), script `https://gc.zgo.at/count.js` chargé en `async` sur chaque page. La page vue
+  est enregistrée sous son adresse canonique (sans `?commune=`). Pendant les tests, le script est remplacé par un
+  script vide.
+- Compteur visible (9 décembre 2026, branché le 10) : `assets/js/compteur.js` lit en une seule demande le total public
+  du compteur dédié (`https://citoyen-info.goatcounter.com/counter/TOTAL.json`, réglage « Allow adding visitor counts
+  on your website » activé) et l'affiche en pied de page ; caché si GoatCounter ne répond pas. Vider `SITE` désactive
+  la lecture (aucune demande). L'ancienne lecture page par page du compteur partagé provoquait une erreur 404 dans la
+  console pour chaque page jamais visitée. Pour ne pas compter un navigateur (téléphone de l'éditeur) : ouvrir une
+  fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
 - Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
   les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
-  (gc.zgo.at, observatoire2027.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
+  (gc.zgo.at, citoyen-info.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
   (contrôlé par `tests/unit/pages.test.cjs` et la recette `SEC-CSP`, `SEC-CSP-PARCOURS`).
 - Partage : en pied de page, « Copier le lien », partage du système (mobile) et courriel, sans service tiers. Le lien
   partagé est l’adresse canonique de la page, avec la commune choisie (`?commune=<code INSEE>`).

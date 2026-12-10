@@ -45,7 +45,7 @@ const PAGES = [
   { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/, apercu: "apercu-en-savoir-plus.png" },
   { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/, apercu: "apercu-a-propos.png" }
 ];
-const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: ".goatcounter.com/counter/" };
+const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://citoyen-info.goatcounter.com/count", totaux: ".goatcounter.com/counter/" };
 // Année de l'avis proposée par défaut (règle de assets/js/taxe-fonciere.js, demande du 09/12/2026).
 const ANNEE_AVIS = require(path.join(ROOT, "assets/js/taxe-fonciere.js")).defaultAvisYear(new Date());
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
@@ -213,7 +213,7 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
     // éventuel est refusé et resterait visible dans log.failed.
     // Total public lu par le compteur du pied de page (assets/js/compteur.js), sur n’importe quel compteur GoatCounter :
-    // compté dans log.totaux (doit rester à 0 tant que le compteur dédié n’est pas configuré).
+    // compté dans log.totaux (une seule demande attendue par page, sur le compteur dédié).
     if (url.includes(GOATCOUNTER.totaux)) {
       log.totaux.push(url);
       return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ count: "1,000" }) });
@@ -936,12 +936,12 @@ async function overflow(page) {
         resp.status() === 200 && !log.pageErrors.length && !log.console.length && !log.failed.length ? "VALIDÉ" : "ÉCHOUÉ", `erreurs JS=${log.pageErrors.join(" | ") || 0} ; console=${log.console.join(" | ") || "aucune"} ; échecs=${log.failed.join(" | ") || "aucun"}`);
       record("SEC-CSP", "Page " + pg.name + " : politique de sécurité (CSP) présente, aucune violation", "320 " + colorScheme,
         (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
-      record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
+      record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur dédié citoyen-info), simulé pendant le test", "320 " + colorScheme,
         state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
-      // Compteur dédié pas encore créé (SITE vide dans compteur.js) : aucune demande de total, compteur caché,
-      // donc aucune erreur 404 dans la console. L'affichage avec un compteur configuré est couvert par compteur.test.cjs.
-      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites présent en pied de page, caché et sans aucune demande tant que le compteur dédié n'est pas configuré", "320 " + colorScheme,
-        state.compteur.length === 1 && !state.compteur[0].visible && log.totaux.length === 0 && !log.console.some((c) => /404/.test(c)) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
+      // Compteur dédié citoyen-info : une seule demande de total (TOTAL.json, simulée à « 1,000 »), compteur affiché,
+      // aucune erreur 404 dans la console.
+      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites en pied de page, total lu en une seule demande sur le compteur dédié citoyen-info et affiché", "320 " + colorScheme,
+        state.compteur.length === 1 && state.compteur[0].visible && /1\u202f000/.test(state.compteur[0].texte) && log.totaux.length === 1 && log.totaux[0] === "https://citoyen-info.goatcounter.com/counter/TOTAL.json" && !log.console.some((c) => /404/.test(c)) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + JSON.stringify(log.totaux));
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
@@ -1243,7 +1243,7 @@ async function overflow(page) {
     }
     const status = await page.textContent("#commune-fiche .fiche-status");
     const hosts = [...new Set(log.external.map((u) => new URL(u).host))];
-    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "gc.zgo.at", "observatoire2027.goatcounter.com"].includes(h));
+    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
     record("DEMANDE-FICHE-IMAGE", "« Télécharger l’image » : PNG 1080 × 1080 dessiné dans le navigateur, nommé d’après la commune, aucun service tiers", "390",
       png.name === "fameck-57206-en-5-chiffres.png" && png.signature === "PNG" && png.width === 1080 && png.height === 1080 && png.size > 20000 && /Image téléchargée/.test(status) && !tiers.length && !log.pageErrors.length && !log.console.length ? "VALIDÉ" : "ÉCHOUÉ",
       JSON.stringify(png) + " ; statut=" + status + " ; hôtes=" + hosts.join(",") + " ; capture=fiche-fameck-57206.png");

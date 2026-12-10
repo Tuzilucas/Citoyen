@@ -213,14 +213,14 @@ test("Politique de sécurité (CSP) identique sur toutes les pages et ouverte au
     .map((u) => new URL(u).origin);
   assert.ok(appeles.includes("https://geo.api.gouv.fr"));
   for (const origine of new Set(appeles)) assert.ok(directives["connect-src"].includes(origine), "connect-src : " + origine);
-  assert.deepEqual(directives["connect-src"].slice().sort(), ["'self'", ...new Set(appeles), "https://observatoire2027.goatcounter.com"].sort(), "rien de plus");
+  assert.deepEqual(directives["connect-src"].slice().sort(), ["'self'", ...new Set(appeles), "https://citoyen-info.goatcounter.com"].sort(), "rien de plus");
   assert.deepEqual(directives["script-src"], ["'self'", "https://gc.zgo.at"]);
   // Le placement compte : la CSP précède toute ressource chargée.
   for (const [f, h] of Object.entries(html)) assert.ok(h.indexOf("Content-Security-Policy") < h.indexOf("<link"), f);
 });
 
 test("Mesure d'audience GoatCounter sans cookie, même compteur que Pièces à l'appui, chargée sans bloquer", () => {
-  const balise = '<script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+  const balise = '<script data-goatcounter="https://citoyen-info.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
   for (const [f, h] of [...Object.entries(html), ["404.html", lire("404.html")]]) {
     assert.equal(h.split(balise).length, 2, f + " : une seule balise GoatCounter");
     assert.ok(!/document\.cookie|google-analytics|googletagmanager/.test(h), f);

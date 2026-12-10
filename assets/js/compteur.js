@@ -2,9 +2,9 @@
 // compteur GoatCounter propre à ce site (une seule demande : /counter/TOTAL.json, qui existe toujours, donc
 // jamais d'erreur 404). Le comptage lui-même est fait par count.js ; ce fichier ne fait que lire le total
 // public (réglage GoatCounter « Allow adding visitor counts on your website »).
-// Tant que SITE est vide (compteur dédié pas encore créé), aucune demande n'est faite et rien n'est affiché :
-// l'ancien procédé (une demande par page sur le compteur partagé observatoire2027) provoquait une erreur 404
-// dans la console pour chaque page encore jamais visitée.
+// Compteur dédié « citoyen-info » créé par Lucas le 10/12/2026 (réglage public vérifié : TOTAL.json répond).
+// Si SITE est vidé, aucune demande n'est faite et rien n'est affiché. L'ancien procédé (une demande par page sur
+// le compteur partagé observatoire2027) provoquait une erreur 404 dans la console pour chaque page jamais visitée.
 // Pour ne pas compter un navigateur (ex. le téléphone de l'éditeur) : ouvrir une fois
 // https://tuzilucas.github.io/Citoyen/#toggle-goatcounter (fonction de count.js, mémorisée dans ce navigateur).
 (function (root, factory) {
@@ -18,8 +18,8 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  // Code du compteur GoatCounter dédié (ex. « citoyen » pour https://citoyen.goatcounter.com). Vide = désactivé.
-  const SITE = "";
+  // Code du compteur GoatCounter dédié (https://citoyen-info.goatcounter.com). Vide = désactivé.
+  const SITE = "citoyen-info";
 
   function urlTotal(site) {
     return "https://" + site + ".goatcounter.com/counter/TOTAL.json";
