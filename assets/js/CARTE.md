@@ -16,5 +16,6 @@ Scripts exécutés dans le navigateur.<!--a-->
 | `compteur.js` | Compteur de visites affiché en pied de page : total des pages vues d'Information citoyenne, lu dans GoatCounter (même compteur que Pièces à l’appui), caché si les totaux sont indisponibles. |
 | `depenses-publiques.js` | Page « Où vont 1 000 € d’argent public » : pose la largeur des barres de la liste d’après les montants déjà écrits dans le HTML ; ne lit ni n’envoie aucune donnée. |
 | `taxe-fonciere.js` | Outil « Comprendre ma taxe foncière » : répartition « Où va votre argent ? » et contrôle base × taux voté (calculs purs testés, affichage) ; rien n’est envoyé. |
+| `tva.js` | Page « La TVA » : calculateur « Combien de TVA payez-vous ? » (montants saisis gardés dans le navigateur) et barres des listes. |
 
 <!-- carte:fin — généré par carte.mjs (STRUCTURE-PROJET/04-outillage/carte). Écrire à la main : le texte de « Rôle » et la colonne Description ; ne pas toucher au reste (recalculé). -->

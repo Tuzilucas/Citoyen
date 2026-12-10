@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "8a9f85c136b0d67a7a8aacd97aecb5aa78957c5a4626711300b08b0d1e1fc494",
+  "source_sha256": "e394c41f7c99644fe5d575f1ca78eb6db7bf9dcf364141918482f70058c39423",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -210,10 +210,10 @@
       "bloquante": false
     },
     {
-      "id": "architecture-sept-pages-une-par-porte-index-html-accu",
+      "id": "architecture-huit-pages-une-par-porte-index-html-accu",
       "section": "Architecture",
       "ligne": 32,
-      "texte": "Sept pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `depenses-publiques.html` (où vont 1 000 € d’argent public, INSEE), `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
+      "texte": "Huit pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `depenses-publiques.html` (où vont 1 000 € d’argent public, INSEE), `tva.html` (la TVA : ce que vous payez, où elle va ; INSEE et annexe « Voies et moyens » au budget), `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.",
       "controle": null,
       "testee": true,
       "couverte": true,
@@ -233,7 +233,7 @@
       "id": "architecture-assets-js-app-js-comportement-d-interfac",
       "section": "Architecture",
       "ligne": 34,
-      "texte": "`assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » (les montants saisis restent dans le navigateur).",
+      "texte": "`assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » ; `assets/js/tva.js` : calculateur « Combien de TVA payez-vous ? » (dans les deux outils, les montants saisis restent dans le navigateur).",
       "controle": null,
       "testee": true,
       "couverte": true,

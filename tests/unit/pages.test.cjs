@@ -16,6 +16,7 @@ const PAGES = {
   "taxe-fonciere.html": { menu: "Ma taxe foncière", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "taxe-fonciere.js"] },
   "dette.html": { menu: "Dette publique", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "depenses-publiques.html": { menu: "Dépenses publiques", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "depenses-publiques.js"] },
+  "tva.html": { menu: "TVA", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "tva.js"] },
   "verifier.html": { menu: null, scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "en-savoir-plus.html": { menu: "En savoir plus", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "a-propos.html": { menu: "À propos", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] }
@@ -78,11 +79,11 @@ test("Même en-tête et même pied de page partout ; page courante marquée aria
       assert.deepEqual([courants[0][1], courants[0][2]], [f, PAGES[f].menu], f);
     } else assert.equal(courants.length, 0, f);
   }
-  // Menu : cinq portes (« Dépenses publiques » ajoutée le 09/12/2026), dans cet ordre, puis « À propos » et le site associé.
+  // Menu : six portes (« Dépenses publiques » ajoutée le 09/12/2026, « TVA » le 10/12/2026), dans cet ordre, puis « À propos » et le site associé.
   const liens = [...bloc(ref, '<nav id="navigation-principale"', "</nav>").matchAll(/<a (?:class="[^"]*" )?href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(liens, ["commune.html", "taxe-fonciere.html", "depenses-publiques.html", "dette.html", "en-savoir-plus.html", "a-propos.html", "https://tuzilucas.github.io/FRANCE_2027/"]);
+  assert.deepEqual(liens, ["commune.html", "taxe-fonciere.html", "depenses-publiques.html", "tva.html", "dette.html", "en-savoir-plus.html", "a-propos.html", "https://tuzilucas.github.io/FRANCE_2027/"]);
   // Pied de page : toutes les pages, dont Vérifier, Méthode, Limites et Glossaire.
-  for (const href of ["./", "commune.html", "taxe-fonciere.html", "depenses-publiques.html", "dette.html", "verifier.html", "en-savoir-plus.html#methode", "en-savoir-plus.html#limites", "en-savoir-plus.html#glossaire", "a-propos.html"])
+  for (const href of ["./", "commune.html", "taxe-fonciere.html", "depenses-publiques.html", "tva.html", "dette.html", "verifier.html", "en-savoir-plus.html#methode", "en-savoir-plus.html#limites", "en-savoir-plus.html#glossaire", "a-propos.html"])
     assert.ok(pied(ref).includes(`href="${href}"`), "pied de page : " + href);
 });
 
@@ -140,6 +141,7 @@ test("Contenu déplacé : chaque page porte ses sections, l'accueil reste court"
     "taxe-fonciere.html": ["taxe-personnelle", "taux-fonciers"],
     "dette.html": ["indicateur-dette", "composition-dette"],
     "depenses-publiques.html": ["mille-euros", "liens-depenses"],
+    "tva.html": ["tva-en-bref", "calculateur", "ou-va-la-tva", "taux", "comment-ca-marche", "evolution", "liens-tva"],
     "verifier.html": ["verifier"],
     "en-savoir-plus.html": ["explorer", "glossaire", "methode", "limites"]
   };
@@ -147,7 +149,7 @@ test("Contenu déplacé : chaque page porte ses sections, l'accueil reste court"
   assert.ok(html["commune.html"].includes("Lire une moyenne de strate"), "note de lecture de la strate et ses sources");
   assert.ok(html["commune.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux conservée sur « Ma commune »");
   assert.ok(html["taxe-fonciere.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux sur « Ma taxe foncière »");
-  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 53, "53 définitions (dont dépense publique, COFOG et attribution de compensation, 09/12/2026)");
+  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 57, "57 définitions (dont dépense publique, COFOG et attribution de compensation, 09/12/2026 ; TVA, TVA nette, taux et crédit de TVA, 10/12/2026)");
   // Accueil : trois grandes portes et un lien secondaire « Vérifier un chiffre entendu ».
   const portes = bloc(html["index.html"], '<div class="territory-grid">', "</section>");
   assert.deepEqual([...portes.matchAll(/class="button [^"]+" href="([^"]+)"/g)].map((m) => m[1]), ["commune.html", "taxe-fonciere.html", "dette.html"]);

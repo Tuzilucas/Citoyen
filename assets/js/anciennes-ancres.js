@@ -14,7 +14,7 @@
       "annuite-de-la-dette", "attribution-de-compensation", "autofinancement", "budget-annexe", "budget-principal",
       "capacite-d-autofinancement-caf", "capacite-de-desendettement", "charges-depenses-de-fonctionnement",
       "charges-financieres", "classification-des-fonctions-cofog", "compte-administratif-compte-financier-unique", "comptes-consolides",
-      "credits-votes", "deficit-public", "depense-publique", "depenses-d-equipement", "depenses-d-investissement", "dette-brute",
+      "credit-de-tva", "credits-votes", "deficit-public", "depense-publique", "depenses-d-equipement", "depenses-d-investissement", "dette-brute",
       "dette-nette", "dette-publique-au-sens-de-maastricht", "dotation-globale-de-fonctionnement-dgf",
       "encours-de-dette", "epargne-brute", "epargne-de-gestion", "epargne-nette",
       "etablissement-public-de-cooperation-intercommunale-epci", "excedent", "exercice-budgetaire",
@@ -23,7 +23,7 @@
       "montant-par-habitant", "nomenclature-comptable-m14-m57", "population-de-reference",
       "produit-interieur-brut-pib", "recettes-d-investissement", "recettes-de-fonctionnement",
       "recettes-fiscales", "remboursement-du-capital", "revalorisation-forfaitaire-des-valeurs-locatives", "solde-budgetaire", "stock-et-flux",
-      "strate-demographique", "subvention", "taux-d-epargne-brute", "transfert-entre-administrations",
+      "strate-demographique", "subvention", "taux-d-epargne-brute", "taux-de-tva", "taxe-sur-la-valeur-ajoutee-tva", "transfert-entre-administrations", "tva-nette",
       "valeur-locative-cadastrale", "valeur-nominale-euros-courants"]
   };
   function pageFor(id) {

@@ -44,6 +44,7 @@ change pas. Si une de ces API change de format, le site affiche « Format inatte
 | Comptes OFGL des communes | annuelle (un exercice par an) ; lus en direct | §2.3 |
 | Comptes individuels DGFiP | un jeu par exercice ; lus en direct | §2.4 |
 | Taux DGFiP (fiscalité locale des particuliers) | annuelle ; lus en direct | rien à faire, sauf changement de format |
+| La TVA (`data/indicators/tva.json`) | annuelle : INSEE fin août, annexe « Voies et moyens » en octobre | §2.5 |
 | Fiches de référence (`data/communes/finances/`) | à la demande (tests) | `node scripts/socle/fiche-commune.cjs <code INSEE>` |
 
 ### 2.1 Dette trimestrielle (INSEE)
@@ -78,6 +79,18 @@ Le nom du jeu porte l’exercice (`comptes-individuels-des-communes-fichier-glob
 publié : vérifier sur data.economie.gouv.fr l’adresse exacte du nouveau jeu (ne jamais la deviner), la reporter dans
 `DGFIP.endpoint` et `DGFIP.datasetPage` (`assets/js/citoyen-lib.js`), dans `commune.html` (lien « Sources ») et dans
 `data/sources.json` ; vérifier la fiche de Fameck sans alerte « Format inattendu ».
+
+### 2.5 La TVA (INSEE et annexe « Voies et moyens »)
+
+1. Télécharger le XLSX « Impôts — données annuelles » depuis la page INSEE consignée dans `scripts/tva.py`
+   (`METADONNEES.insee`) et l’annexe « Évaluation des voies et moyens », tome I, du nouveau projet de loi de finances
+   (adresse officielle à relever, jamais devinée).
+2. Mettre à jour `METADONNEES` (adresses, dates, pages du PDF où se trouvent l’encadré et le tableau « TVA »), puis
+   `python3 scripts/tva.py <xlsx> <pdf> --bofip <dossier> --ecrire` (dossier : pages BOFiP listées dans `BOFIP`,
+   enregistrées sous `b<numéro>.html`) : le script refuse d’écrire si une valeur, une citation, un identifiant ou une
+   date de publication BOFiP n’est pas retrouvé. Vérifier aussi à chaque loi de finances les taux par type (`TYPES`).
+3. Régénérer les montants de `tva.html` (chaque valeur porte un `data-champ`, contrôlé par `tests/unit/tva.test.cjs`),
+   les empreintes de `data/sources.json` et une ligne de `data/JOURNAL.md`.
 
 ## 3. Socle des communes et changement de millésime
 

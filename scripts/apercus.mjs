@@ -63,6 +63,12 @@ export const APERCUS = [
     titre: ["Où vont 1\u00a0000\u00a0€", { accent: "d’argent public" }],
     sousTitre: "La dépense publique répartie par grandes fonctions, sources officielles à l’appui",
     alt: "Où vont 1\u00a0000\u00a0€ d’argent public, Information citoyenne : la dépense publique par grandes fonctions"
+  },
+  {
+    page: "tva.html", image: "apercu-tva.png", rubrique: "TVA", picto: "tva",
+    titre: ["La TVA :", { accent: "ce que vous payez, où elle va" }],
+    sousTitre: "Combien elle rapporte, qui la reçoit, combien vous en payez, sources officielles à l’appui",
+    alt: "La TVA, Information citoyenne : ce que vous payez sur vos achats et où va l’argent"
   }
 ];
 
@@ -104,7 +110,11 @@ const PICTOS = {
     <path d="M120 120L120 32A88 88 0 0 1 203.7 147.2Z" fill="${C.indigo}"/>
     <path d="M120 120L203.7 147.2A88 88 0 0 1 120 208Z" fill="${C.jaune}"/>
     <circle cx="120" cy="120" r="44" fill="#fff"/>
-    <g fill="none" stroke="${C.indigo}" stroke-width="8" stroke-linecap="round"><path d="M135 106A19 19 0 1 0 135 134"/><path d="M101 114h28M101 126h25"/></g>`
+    <g fill="none" stroke="${C.indigo}" stroke-width="8" stroke-linecap="round"><path d="M135 106A19 19 0 1 0 135 134"/><path d="M101 114h28M101 126h25"/></g>`,
+  tva: `<path d="M40 52A12 12 0 0 1 52 40H128L208 120L120 208L40 128Z" fill="${C.indigo}"/>
+    <circle cx="80" cy="80" r="14" fill="#fff"/>
+    <g fill="none" stroke="${C.jaune}" stroke-width="12" stroke-linecap="round"><path d="M100 168L164 104"/></g>
+    <circle cx="108" cy="116" r="13" fill="${C.jaune}"/><circle cx="156" cy="156" r="13" fill="${C.jaune}"/>`
 };
 
 const echapper = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

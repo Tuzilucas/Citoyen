@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+       GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://observatoire2027.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://observatoire2027.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="La TVA expliquée simplement : combien vous en payez sur vos achats, combien elle rapporte chaque année (INSEE) et qui la reçoit (État, sécurité sociale, collectivités), d’après les documents officiels.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
+  <title>La TVA : ce que vous payez, où elle va — Information citoyenne</title>
+  <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/tva.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Information citoyenne">
+  <meta property="og:title" content="La TVA : ce que vous payez, où elle va — Information citoyenne">
+  <meta property="og:description" content="La TVA expliquée simplement : combien vous en payez sur vos achats, combien elle rapporte chaque année (INSEE) et qui la reçoit (État, sécurité sociale, collectivités), d’après les documents officiels.">
+  <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/tva.html">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-tva.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La TVA, Information citoyenne : ce que vous payez sur vos achats et où va l’argent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La TVA : ce que vous payez, où elle va — Information citoyenne">
+  <meta name="twitter:description" content="La TVA expliquée simplement : combien vous en payez sur vos achats, combien elle rapporte chaque année (INSEE) et qui la reçoit (État, sécurité sociale, collectivités), d’après les documents officiels.">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-tva.png">
+  <meta name="twitter:image:alt" content="La TVA, Information citoyenne : ce que vous payez sur vos achats et où va l’argent">
+  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/citoyen-lib.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/compteur.js" defer></script>
+  <script src="assets/js/tva.js" defer></script>
+  <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (même compteur que Pièces à l’appui). -->
+  <script data-goatcounter="https://observatoire2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Information citoyenne, accueil">
+      <img class="brand-logo" src="assets/img/logo-information-citoyenne.svg" alt="" width="44" height="44">
+      <span><strong>Information citoyenne</strong><small>Finances publiques, sources à l’appui</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true">+</span></button>
+    <nav id="navigation-principale" aria-label="Navigation principale">
+      <a href="commune.html">Ma commune</a>
+      <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="depenses-publiques.html">Dépenses publiques</a>
+      <a href="tva.html" aria-current="page">TVA</a>
+      <a href="dette.html">Dette publique</a>
+      <a href="en-savoir-plus.html">En savoir plus</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-external" href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Échelle nationale</p>
+      <h1 id="page-title">La TVA : ce que vous payez, où elle va</h1>
+      <p class="hero-copy">À chaque achat, une partie du prix est de la TVA (taxe sur la valeur ajoutée). Combien vous en payez, combien elle rapporte chaque année et qui la reçoit, d’après les documents officiels.</p>
+    </section>
+    <section id="tva-en-bref" class="section depenses-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Comptes nationaux 2025</p><h2>L’impôt qui rapporte le plus</h2></div>
+        <span class="status status-source">Source : INSEE · rapprochée du fichier officiel le 10 décembre 2026</span>
+      </div>
+      <p class="depenses-reponse">En 2025, la TVA a rapporté <strong class="depenses-montant" data-champ="impots_2025.tva">208,8 Md€</strong> (chiffre provisoire) : plus que la CSG (<span data-champ="impots_2025.csg">156,6 Md€</span>) et que l’impôt sur le revenu (<span data-champ="impots_2025.impot-revenu">103,6 Md€</span>).</p>
+      <ul class="depenses-liste" data-barres aria-label="Principaux impôts en 2025, en milliards d’euros (INSEE, provisoire)">
+        <li class="depenses-ligne"><span class="depenses-libelle">TVA</span><strong class="depenses-montant" data-champ="impots_2025.tva">208,8 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="208.8"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">CSG (contribution sociale généralisée)</span><strong class="depenses-montant" data-champ="impots_2025.csg">156,6 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="156.6"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Impôt sur le revenu (avant crédits d'impôt)</span><strong class="depenses-montant" data-champ="impots_2025.impot-revenu">103,6 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="103.6"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Impôt sur les sociétés (avant crédits d'impôt)</span><strong class="depenses-montant" data-champ="impots_2025.impot-societes">69,5 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="69.5"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Taxe foncière</span><strong class="depenses-montant" data-champ="impots_2025.taxe-fonciere">44,2 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="44.2"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Taxe sur les carburants et l'énergie (TICPE)</span><strong class="depenses-montant" data-champ="impots_2025.ticpe">30,5 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="30.5"></span></span></li>
+      </ul>
+      <p class="depenses-note">Md€ : milliards d’euros. Montants 2025 provisoires, en euros courants, au sens de la comptabilité nationale (toutes administrations publiques).</p>
+    </section>
+    <section id="calculateur" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Votre cas</p><h2>Combien de TVA payez-vous ?</h2></div>
+        <span class="status status-source">Calcul fait dans votre navigateur · rien n’est envoyé</span>
+      </div>
+      <p class="tva-intro">La TVA est déjà comprise dans les prix affichés : ce n’est pas une dépense en plus, c’est une partie de ce que vous payez. Choisissez un type de dépense (carburant, courses, vêtements…), indiquez à peu près combien vous y consacrez par mois, et ajoutez autant de lignes que nécessaire.</p>
+      <form id="tva-form" class="personal-tax-form tva-form" novalidate>
+        <div id="tva-lignes" class="tva-lignes">
+          <div class="tva-ligne">
+            <div class="tva-ligne-type"><label for="tva-type-1">Type de dépense</label><select id="tva-type-1" name="type"><option value="">Choisir un type…</option><optgroup label="Taux réduit, 5,5 %"><option value="courses" data-taux="5.5" selected>Courses alimentaires (hors alcool) (5,5 %)</option><option value="livres" data-taux="5.5">Livres (5,5 %)</option><option value="cinema" data-taux="5.5">Places de cinéma (5,5 %)</option><option value="renovation-energetique" data-taux="5.5">Travaux de rénovation énergétique (5,5 %)</option></optgroup><optgroup label="Taux intermédiaire, 10 %"><option value="restaurant" data-taux="10">Restaurant et vente à emporter (hors alcool) (10 %)</option><option value="transports" data-taux="10">Transports (billets) (10 %)</option><option value="travaux" data-taux="10">Travaux de rénovation du logement (10 %)</option><option value="medicaments-non-rembourses" data-taux="10">Médicaments non remboursables (10 %)</option></optgroup><optgroup label="Taux super-réduit, 2,1 %"><option value="medicaments-rembourses" data-taux="2.1">Médicaments remboursables (2,1 %)</option><option value="presse" data-taux="2.1">Presse (journaux, magazines) (2,1 %)</option></optgroup><optgroup label="Taux normal, 20 %"><option value="carburant" data-taux="20">Carburant (essence, gazole) (20 %)</option><option value="energie" data-taux="20">Électricité et gaz (abonnement et consommation) (20 %)</option><option value="alcool" data-taux="20">Boissons alcoolisées (20 %)</option><option value="vetements" data-taux="20">Vêtements et chaussures (20 %)</option><option value="maison" data-taux="20">Meubles et électroménager (20 %)</option><option value="vehicule" data-taux="20">Véhicule, vélo, pneus (20 %)</option><option value="fournitures" data-taux="20">Papeterie et fournitures scolaires (20 %)</option><option value="lunettes" data-taux="20">Lunettes (20 %)</option><option value="autres" data-taux="20">Autres achats et services (20 %)</option></optgroup></select></div>
+            <div class="tva-ligne-montant"><label for="tva-montant-1">Montant (€ par mois)</label><input id="tva-montant-1" name="montant" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 150"></div>
+            <button class="tva-retirer" type="button" aria-label="Retirer la dépense 1">Retirer</button>
+          </div>
+          <div class="tva-ligne">
+            <div class="tva-ligne-type"><label for="tva-type-2">Type de dépense</label><select id="tva-type-2" name="type"><option value="">Choisir un type…</option><optgroup label="Taux réduit, 5,5 %"><option value="courses" data-taux="5.5">Courses alimentaires (hors alcool) (5,5 %)</option><option value="livres" data-taux="5.5">Livres (5,5 %)</option><option value="cinema" data-taux="5.5">Places de cinéma (5,5 %)</option><option value="renovation-energetique" data-taux="5.5">Travaux de rénovation énergétique (5,5 %)</option></optgroup><optgroup label="Taux intermédiaire, 10 %"><option value="restaurant" data-taux="10">Restaurant et vente à emporter (hors alcool) (10 %)</option><option value="transports" data-taux="10">Transports (billets) (10 %)</option><option value="travaux" data-taux="10">Travaux de rénovation du logement (10 %)</option><option value="medicaments-non-rembourses" data-taux="10">Médicaments non remboursables (10 %)</option></optgroup><optgroup label="Taux super-réduit, 2,1 %"><option value="medicaments-rembourses" data-taux="2.1">Médicaments remboursables (2,1 %)</option><option value="presse" data-taux="2.1">Presse (journaux, magazines) (2,1 %)</option></optgroup><optgroup label="Taux normal, 20 %"><option value="carburant" data-taux="20" selected>Carburant (essence, gazole) (20 %)</option><option value="energie" data-taux="20">Électricité et gaz (abonnement et consommation) (20 %)</option><option value="alcool" data-taux="20">Boissons alcoolisées (20 %)</option><option value="vetements" data-taux="20">Vêtements et chaussures (20 %)</option><option value="maison" data-taux="20">Meubles et électroménager (20 %)</option><option value="vehicule" data-taux="20">Véhicule, vélo, pneus (20 %)</option><option value="fournitures" data-taux="20">Papeterie et fournitures scolaires (20 %)</option><option value="lunettes" data-taux="20">Lunettes (20 %)</option><option value="autres" data-taux="20">Autres achats et services (20 %)</option></optgroup></select></div>
+            <div class="tva-ligne-montant"><label for="tva-montant-2">Montant (€ par mois)</label><input id="tva-montant-2" name="montant" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 150"></div>
+            <button class="tva-retirer" type="button" aria-label="Retirer la dépense 2">Retirer</button>
+          </div>
+          <div class="tva-ligne">
+            <div class="tva-ligne-type"><label for="tva-type-3">Type de dépense</label><select id="tva-type-3" name="type"><option value="">Choisir un type…</option><optgroup label="Taux réduit, 5,5 %"><option value="courses" data-taux="5.5">Courses alimentaires (hors alcool) (5,5 %)</option><option value="livres" data-taux="5.5">Livres (5,5 %)</option><option value="cinema" data-taux="5.5">Places de cinéma (5,5 %)</option><option value="renovation-energetique" data-taux="5.5">Travaux de rénovation énergétique (5,5 %)</option></optgroup><optgroup label="Taux intermédiaire, 10 %"><option value="restaurant" data-taux="10" selected>Restaurant et vente à emporter (hors alcool) (10 %)</option><option value="transports" data-taux="10">Transports (billets) (10 %)</option><option value="travaux" data-taux="10">Travaux de rénovation du logement (10 %)</option><option value="medicaments-non-rembourses" data-taux="10">Médicaments non remboursables (10 %)</option></optgroup><optgroup label="Taux super-réduit, 2,1 %"><option value="medicaments-rembourses" data-taux="2.1">Médicaments remboursables (2,1 %)</option><option value="presse" data-taux="2.1">Presse (journaux, magazines) (2,1 %)</option></optgroup><optgroup label="Taux normal, 20 %"><option value="carburant" data-taux="20">Carburant (essence, gazole) (20 %)</option><option value="energie" data-taux="20">Électricité et gaz (abonnement et consommation) (20 %)</option><option value="alcool" data-taux="20">Boissons alcoolisées (20 %)</option><option value="vetements" data-taux="20">Vêtements et chaussures (20 %)</option><option value="maison" data-taux="20">Meubles et électroménager (20 %)</option><option value="vehicule" data-taux="20">Véhicule, vélo, pneus (20 %)</option><option value="fournitures" data-taux="20">Papeterie et fournitures scolaires (20 %)</option><option value="lunettes" data-taux="20">Lunettes (20 %)</option><option value="autres" data-taux="20">Autres achats et services (20 %)</option></optgroup></select></div>
+            <div class="tva-ligne-montant"><label for="tva-montant-3">Montant (€ par mois)</label><input id="tva-montant-3" name="montant" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 150"></div>
+            <button class="tva-retirer" type="button" aria-label="Retirer la dépense 3">Retirer</button>
+          </div>
+        </div>
+        <p class="tva-actions-form"><button id="tva-ajouter" class="button button-secondary" type="button">+ Ajouter une dépense</button> <button class="button button-primary" type="submit">Calculer ma TVA</button></p>
+      </form>
+      <div id="tva-resultat" class="tva-resultat" aria-live="polite">
+        <p class="tva-erreur" hidden></p>
+        <div class="tva-reponse" hidden>
+          <p class="depenses-reponse">Vous payez environ <strong class="tva-mois"></strong> de TVA par mois, soit <strong class="tva-an"></strong> par an.</p>
+          <p>Détail par dépense (par mois) :</p>
+          <ul class="tva-detail"></ul>
+          <p>Où vont ces <strong class="tva-an"></strong> par an, selon le partage de la TVA en 2024 :</p>
+          <ul class="tva-calc-destinations">
+          <li data-part="45.9"><span>État</span> <strong class="tva-calc-dest-montant"></strong></li>
+          <li data-part="27.5"><span>Sécurité sociale</span> <strong class="tva-calc-dest-montant"></strong></li>
+          <li data-part="24.7"><span>Collectivités locales (régions, départements, communes et intercommunalités)</span> <strong class="tva-calc-dest-montant"></strong></li>
+          <li data-part="1.9"><span>Audiovisuel public</span> <strong class="tva-calc-dest-montant"></strong></li>
+          </ul>
+          <p class="depenses-note">Ordre de grandeur : un seul taux par ligne, alors qu’un même magasin vend des produits à des taux différents ; certaines dépenses ne supportent pas de TVA. Taux de France métropolitaine (la Corse et l’outre-mer ont des taux particuliers). Formule : TVA comprise dans un prix = prix × taux ÷ (100 + taux) ; par exemple, 120 € payés au taux de 20 % contiennent 20 € de TVA.</p>
+        </div>
+      </div>
+      <details class="tax-answer-more depenses-details">
+        <summary>D’où viennent ces taux</summary>
+        <p>Chaque taux du calculateur est repris d’un texte officiel, cité mot pour mot :</p>
+        <ul class="tva-sources-types">
+          <li><strong>Courses alimentaires (hors alcool)</strong> : <span data-champ="types.courses.taux">5,5 %</span>. « relèvent du taux réduit de 5,5 % de la taxe sur la valeur ajoutée (TVA) » (<a href="https://bofip.impots.gouv.fr/bofip/2033-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-30-10-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 19 novembre 2025).</li>
+          <li><strong>Livres</strong> : <span data-champ="types.livres.taux">5,5 %</span>. « le taux réduit à 5,5 % concerne essentiellement les produits alimentaires, mais, aussi, les livres » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Places de cinéma</strong> : <span data-champ="types.cinema.taux">5,5 %</span>. « les livres, la rénovation thermique et les places de cinéma » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Travaux de rénovation énergétique</strong> : <span data-champ="types.renovation-energetique.taux">5,5 %</span>. « la rénovation thermique et les places de cinéma » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Restaurant et vente à emporter (hors alcool)</strong> : <span data-champ="types.restaurant.taux">10 %</span>. « la restauration sur place et à emporter (hors alcool) » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Transports (billets)</strong> : <span data-champ="types.transports.taux">10 %</span>. « (hors alcool), les transports, la rénovation immobilière » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Travaux de rénovation du logement</strong> : <span data-champ="types.travaux.taux">10 %</span>. « les transports, la rénovation immobilière » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Médicaments non remboursables</strong> : <span data-champ="types.medicaments-non-rembourses.taux">10 %</span>. « les médicaments non remboursables » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Médicaments remboursables</strong> : <span data-champ="types.medicaments-rembourses.taux">2,1 %</span>. « principalement les médicaments remboursables et la presse » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Presse (journaux, magazines)</strong> : <span data-champ="types.presse.taux">2,1 %</span>. « principalement les médicaments remboursables et la presse » (annexe « Voies et moyens » au PLF 2026, encadré méthodologique).</li>
+          <li><strong>Carburant (essence, gazole)</strong> : <span data-champ="types.carburant.taux">20 %</span>. « est appliqué le taux normal de TVA » (<a href="https://bofip.impots.gouv.fr/bofip/12615-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-CHAMP-40-40 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 24 février 2021).</li>
+          <li><strong>Électricité et gaz (abonnement et consommation)</strong> : <span data-champ="types.energie.taux">20 %</span>. « par le taux normal de 20 % s’applique aux abonnements » (<a href="https://bofip.impots.gouv.fr/bofip/14705-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-RES-TVA-000209 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 26 août 2026). Abonnement : taux normal de 20 % pour les périodes qui commencent à partir du 1er août 2025 (5,5 % auparavant) ; consommation : taux normal, aucun autre taux n'étant prévu (BOI-TVA-LIQ-20).</li>
+          <li><strong>Boissons alcoolisées</strong> : <span data-champ="types.alcool.taux">20 %</span>. « les boissons alcooliques relèvent du taux normal de 20 % de la TVA » (<a href="https://bofip.impots.gouv.fr/bofip/2033-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-30-10-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 19 novembre 2025).</li>
+          <li><strong>Vêtements et chaussures</strong> : <span data-champ="types.vetements.taux">20 %</span>. « habillement (vêtements, tissus, lingerie, passementerie, mercerie, etc.) » (<a href="https://bofip.impots.gouv.fr/bofip/1438-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 22 décembre 2021).</li>
+          <li><strong>Meubles et électroménager</strong> : <span data-champ="types.maison.taux">20 %</span>. « articles ménagers et électroménagers » (<a href="https://bofip.impots.gouv.fr/bofip/1438-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 22 décembre 2021).</li>
+          <li><strong>Véhicule, vélo, pneus</strong> : <span data-champ="types.vehicule.taux">20 %</span>. « véhicules, cycles, pneumatiques » (<a href="https://bofip.impots.gouv.fr/bofip/1438-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 22 décembre 2021).</li>
+          <li><strong>Papeterie et fournitures scolaires</strong> : <span data-champ="types.fournitures.taux">20 %</span>. « papeteries et fournitures scolaires » (<a href="https://bofip.impots.gouv.fr/bofip/1438-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 22 décembre 2021).</li>
+          <li><strong>Lunettes</strong> : <span data-champ="types.lunettes.taux">20 %</span>. « lunettes » (<a href="https://bofip.impots.gouv.fr/bofip/1438-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20-10 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 22 décembre 2021).</li>
+          <li><strong>Autres achats et services</strong> : <span data-champ="types.autres.taux">20 %</span>. « Le taux normal est applicable à toutes les opérations pour lesquelles aucun autre taux n'est prévu. Il est fixé à 20 % pour la France métropolitaine et la Corse » (<a href="https://bofip.impots.gouv.fr/bofip/1376-PGP.html" target="_blank" rel="noopener noreferrer">BOFiP-Impôts, BOI-TVA-LIQ-20 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, publié le 19 septembre 2014).</li>
+        </ul>
+        <p>BOFiP-Impôts : Bulletin officiel des finances publiques-Impôts, la doctrine publiée par l’administration fiscale (pages consultées le 10 décembre 2026, reproduction autorisée avec la source et la date de publication).</p>
+      </details>
+    </section>
+    <section id="ou-va-la-tva" class="section depenses-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Budget de l’État, exécution 2024</p><h2>Sur 100 € de TVA</h2></div>
+        <span class="status status-source">Source : annexe au projet de loi de finances 2026 · rapprochée du document officiel le 10 décembre 2026</span>
+      </div>
+      <p class="depenses-reponse">Sur 100 € de TVA en 2024, <strong class="depenses-montant" data-champ="repartition.etat.sur_100_eur">≈ 46 €</strong> sont restés à l’État, <strong class="depenses-montant" data-champ="repartition.securite-sociale.sur_100_eur">≈ 27 €</strong> sont allés à la sécurité sociale et <strong class="depenses-montant" data-champ="repartition.collectivites.sur_100_eur">≈ 25 €</strong> aux collectivités locales.</p>
+      <ul class="depenses-liste" data-barres aria-label="Partage de 100 € de TVA nette en 2024, en euros et en pourcentage">
+        <li class="depenses-ligne"><span class="depenses-libelle">État</span><strong class="depenses-montant" data-champ="repartition.etat.sur_100_eur">≈ 46 €</strong><span class="depenses-part" data-champ="repartition.etat.part_pourcent">45,9 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="46"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Sécurité sociale</span><strong class="depenses-montant" data-champ="repartition.securite-sociale.sur_100_eur">≈ 27 €</strong><span class="depenses-part" data-champ="repartition.securite-sociale.part_pourcent">27,5 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="27"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Collectivités locales (régions, départements, communes et intercommunalités)</span><strong class="depenses-montant" data-champ="repartition.collectivites.sur_100_eur">≈ 25 €</strong><span class="depenses-part" data-champ="repartition.collectivites.part_pourcent">24,7 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="25"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">Audiovisuel public</span><strong class="depenses-montant" data-champ="repartition.audiovisuel.sur_100_eur">≈ 2 €</strong><span class="depenses-part" data-champ="repartition.audiovisuel.part_pourcent">1,9 %</span><span class="depenses-barre" aria-hidden="true"><span data-valeur="2"></span></span></li>
+      </ul>
+      <p class="depenses-note">Calcul : montant reçu ÷ TVA nette (<span data-champ="repartition.tableau.nette.2024">210,7 Md€</span>) × 100, arrondi à l’euro. Une moyenne nationale : aucun impôt n’est réservé à une dépense précise.</p>
+      <details class="tax-answer-more depenses-details">
+        <summary>Pourquoi les collectivités et la sécurité sociale reçoivent de la TVA</summary>
+        <p>Une part de la TVA remplace des recettes que l’État a supprimées ou reprises, d’après l’annexe au budget :</p>
+        <ul>
+          <li>les régions reçoivent une part de TVA depuis 2018, à la place de leur dotation globale de fonctionnement (une aide de l’État) ;</li>
+          <li>les départements, la Ville de Paris et les intercommunalités reçoivent une fraction de TVA depuis 2021, dans le cadre de la réforme de la fiscalité locale ;</li>
+          <li>les régions (depuis 2021) puis les communes, intercommunalités et départements (depuis 2024) en reçoivent aussi à la place de la CVAE, un impôt sur les entreprises en cours de suppression ;</li>
+          <li>la sécurité sociale reçoit une fraction de la TVA nette ;</li>
+          <li>l’audiovisuel public est financé par une part de TVA depuis la suppression de la contribution à l’audiovisuel public (l’ancienne redevance) en 2022.</li>
+        </ul>
+      </details>
+      <details class="tax-answer-more depenses-details">
+        <summary>Le tableau officiel : de la TVA encaissée à la part de l’État</summary>
+        <p>Montants en milliards d’euros, en comptabilité budgétaire. 2024 : exécution (ce qui a réellement été encaissé et versé). 2025 et 2026 : prévisions du projet de loi de finances, susceptibles d’évoluer.</p>
+        <div class="table-wrap">
+          <table class="tva-table">
+            <caption>Passage de la TVA brute à la TVA nette de l’État (annexe « Voies et moyens », tome I, PLF 2026)</caption>
+            <thead><tr><th scope="col">Ligne du tableau officiel</th><th scope="col">2024 (exécution)</th><th scope="col">2025 (prévision)</th><th scope="col">2026 (prévision)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TVA brute totale (en comptabilité budgétaire)</th><td><span data-champ="repartition.tableau.brute.2024">289,2 Md€</span></td><td><span data-champ="repartition.tableau.brute.2025">288,2 Md€</span></td><td><span data-champ="repartition.tableau.brute.2026">294,6 Md€</span></td></tr>
+              <tr><th scope="row">Remboursements et dégrèvements</th><td><span data-champ="repartition.tableau.remboursements.2024">−78,5 Md€</span></td><td><span data-champ="repartition.tableau.remboursements.2025">−78,2 Md€</span></td><td><span data-champ="repartition.tableau.remboursements.2026">−79,3 Md€</span></td></tr>
+              <tr><th scope="row">TVA nette totale (en comptabilité budgétaire)</th><td><span data-champ="repartition.tableau.nette.2024">210,7 Md€</span></td><td><span data-champ="repartition.tableau.nette.2025">210,0 Md€</span></td><td><span data-champ="repartition.tableau.nette.2026">215,4 Md€</span></td></tr>
+              <tr><th scope="row">Transferts à la sécurité sociale</th><td><span data-champ="repartition.tableau.securite-sociale.2024">−57,9 Md€</span></td><td><span data-champ="repartition.tableau.securite-sociale.2025">−56,4 Md€</span></td><td><span data-champ="repartition.tableau.securite-sociale.2026">−54,8 Md€</span></td></tr>
+              <tr><th scope="row">Transferts aux collectivités territoriales</th><td><span data-champ="repartition.tableau.collectivites.2024">−52,1 Md€</span></td><td><span data-champ="repartition.tableau.collectivites.2025">−52,7 Md€</span></td><td><span data-champ="repartition.tableau.collectivites.2026">−47,5 Md€</span></td></tr>
+              <tr><th scope="row">Compensation audiovisuel public</th><td><span data-champ="repartition.tableau.audiovisuel.2024">−4,0 Md€</span></td><td><span data-champ="repartition.tableau.audiovisuel.2025">−4,0 Md€</span></td><td><span data-champ="repartition.tableau.audiovisuel.2026">−3,9 Md€</span></td></tr>
+              <tr><th scope="row">TVA nette État (en comptabilité budgétaire)</th><td><span data-champ="repartition.tableau.etat.2024">96,8 Md€</span></td><td><span data-champ="repartition.tableau.etat.2025">96,9 Md€</span></td><td><span data-champ="repartition.tableau.etat.2026">109,1 Md€</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Les montants publiés étant arrondis au dixième, la somme des quatre destinations fait <span data-champ="repartition.somme_des_destinations_md_eur">210,8 Md€</span> pour une TVA nette de <span data-champ="repartition.tableau.nette.2024">210,7 Md€</span>.</p>
+      </details>
+    </section>
+    <section id="taux" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Quatre taux</p><h2>Combien de TVA dans un prix</h2></div>
+      </div>
+      <div class="cards tva-taux-cartes">
+        <article class="info-card tva-taux">
+          <span class="card-kicker">Taux normal</span><h3><span data-champ="taux.20">20 %</span></h3>
+          <p>Par défaut : tout achat qui ne relève pas d'un autre taux.</p>
+        </article>
+        <article class="info-card tva-taux">
+          <span class="card-kicker">Taux intermédiaire</span><h3><span data-champ="taux.10">10 %</span></h3>
+          <p>Restaurant et vente à emporter (hors alcool), transports, travaux de rénovation, médicaments non remboursables.</p>
+        </article>
+        <article class="info-card tva-taux">
+          <span class="card-kicker">Taux réduit</span><h3><span data-champ="taux.5-5">5,5 %</span></h3>
+          <p>Produits alimentaires, livres, rénovation thermique, places de cinéma.</p>
+        </article>
+        <article class="info-card tva-taux">
+          <span class="card-kicker">Taux super-réduit</span><h3><span data-champ="taux.2-1">2,1 %</span></h3>
+          <p>Médicaments remboursables, presse.</p>
+        </article>
+      </div>
+      <p class="depenses-note">Taux et exemples tirés de l’encadré méthodologique de l’annexe au projet de loi de finances 2026. Certaines ventes et prestations sont exonérées, par exemple certains services financiers.</p>
+    </section>
+    <section id="comment-ca-marche" class="section depenses-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">En pratique</p><h2>Qui la paie, qui la verse</h2></div>
+      </div>
+      <ul class="tva-etapes">
+        <li><strong>Vous la payez</strong> en achetant : elle est comprise dans le prix.</li>
+        <li><strong>Le commerçant la verse</strong> à l’administration fiscale, chaque mois dans le cas général : il reverse la TVA encaissée sur ses ventes, moins celle qu’il a lui-même payée sur ses achats professionnels.</li>
+        <li><strong>L’État rembourse</strong> les entreprises qui ont payé plus de TVA qu’elles n’en ont encaissé : <span data-champ="repartition.tableau.remboursements.2024.valeur_absolue">78,5 Md€</span> en 2024, soit <span data-champ="calculs.remboursements_sur_brute_pourcent">27,1 %</span> de la TVA encaissée.</li>
+      </ul>
+      <p>Au bout du compte, la TVA repose pour environ trois cinquièmes sur les dépenses de consommation des ménages ; le reste porte sur l’investissement (notamment celui des ménages et des administrations publiques) et sur des achats des entreprises et administrations qui ne donnent pas droit à déduction (environ un cinquième chacun), selon l’annexe au budget.</p>
+    </section>
+    <section id="evolution" class="section depenses-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">De 1995 à 2025</p><h2>Ce que la TVA rapporte chaque année</h2></div>
+        <span class="status status-source">Source : INSEE · rapprochée du fichier officiel le 10 décembre 2026</span>
+      </div>
+      <p class="depenses-reponse">La TVA a rapporté <strong data-champ="serie_tva.1995">89,6 Md€</strong> en 1995 et <strong data-champ="serie_tva.2025">208,8 Md€</strong> en 2025, soit <span data-champ="calculs.multiplication_depuis_debut.rapport">2,33</span> fois plus en euros courants (sans tenir compte de l’inflation), et <span data-champ="calculs.evolution_depuis_2020_pourcent">28,8 %</span> de plus qu’en 2020.</p>
+      <ul class="depenses-liste" data-barres aria-label="TVA de 1995 à 2025, en milliards d’euros courants (INSEE)">
+        <li class="depenses-ligne"><span class="depenses-libelle">1995</span><strong class="depenses-montant" data-champ="serie_tva.1995">89,6 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="89.6"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2000</span><strong class="depenses-montant" data-champ="serie_tva.2000">107,3 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="107.3"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2005</span><strong class="depenses-montant" data-champ="serie_tva.2005">126,7 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="126.7"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2010</span><strong class="depenses-montant" data-champ="serie_tva.2010">135,8 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="135.8"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2015</span><strong class="depenses-montant" data-champ="serie_tva.2015">152,2 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="152.2"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2020</span><strong class="depenses-montant" data-champ="serie_tva.2020">162,1 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="162.1"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2021</span><strong class="depenses-montant" data-champ="serie_tva.2021">185,3 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="185.3"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2022</span><strong class="depenses-montant" data-champ="serie_tva.2022">199,3 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="199.3"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2023</span><strong class="depenses-montant" data-champ="serie_tva.2023">206,3 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="206.3"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2024 (semi-définitif)</span><strong class="depenses-montant" data-champ="serie_tva.2024">207,8 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="207.8"></span></span></li>
+        <li class="depenses-ligne"><span class="depenses-libelle">2025 (provisoire)</span><strong class="depenses-montant" data-champ="serie_tva.2025">208,8 Md€</strong><span class="depenses-part"></span><span class="depenses-barre" aria-hidden="true"><span data-valeur="208.8"></span></span></li>
+      </ul>
+      <details class="tax-answer-more depenses-details">
+        <summary>Toutes les années, de 1995 à 2025</summary>
+        <div class="table-wrap">
+          <table class="tva-table">
+            <caption>TVA, en milliards d’euros courants (INSEE, comptes nationaux annuels, base 2020)</caption>
+            <thead><tr><th scope="col">Année</th><th scope="col">TVA</th><th scope="col">Statut</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1995</th><td data-champ="serie_tva.1995">89,6 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">1996</th><td data-champ="serie_tva.1996">96,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">1997</th><td data-champ="serie_tva.1997">99,2 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">1998</th><td data-champ="serie_tva.1998">102,0 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">1999</th><td data-champ="serie_tva.1999">106,1 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2000</th><td data-champ="serie_tva.2000">107,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2001</th><td data-champ="serie_tva.2001">108,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2002</th><td data-champ="serie_tva.2002">110,6 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2003</th><td data-champ="serie_tva.2003">113,7 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2004</th><td data-champ="serie_tva.2004">120,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2005</th><td data-champ="serie_tva.2005">126,7 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2006</th><td data-champ="serie_tva.2006">131,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2007</th><td data-champ="serie_tva.2007">136,7 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2008</th><td data-champ="serie_tva.2008">137,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2009</th><td data-champ="serie_tva.2009">130,6 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2010</th><td data-champ="serie_tva.2010">135,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2011</th><td data-champ="serie_tva.2011">140,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2012</th><td data-champ="serie_tva.2012">142,8 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2013</th><td data-champ="serie_tva.2013">144,9 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2014</th><td data-champ="serie_tva.2014">148,9 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2015</th><td data-champ="serie_tva.2015">152,2 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2016</th><td data-champ="serie_tva.2016">155,0 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2017</th><td data-champ="serie_tva.2017">162,5 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2018</th><td data-champ="serie_tva.2018">168,2 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2019</th><td data-champ="serie_tva.2019">174,4 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2020</th><td data-champ="serie_tva.2020">162,1 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2021</th><td data-champ="serie_tva.2021">185,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2022</th><td data-champ="serie_tva.2022">199,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2023</th><td data-champ="serie_tva.2023">206,3 Md€</td><td>définitif</td></tr>
+              <tr><th scope="row">2024</th><td data-champ="serie_tva.2024">207,8 Md€</td><td>semi-définitif</td></tr>
+              <tr><th scope="row">2025</th><td data-champ="serie_tva.2025">208,8 Md€</td><td>provisoire</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="tax-answer-more depenses-details">
+        <summary>Ce que ces chiffres ne disent pas</summary>
+        <ul>
+          <li>Deux comptabilités : le montant annuel vient des comptes nationaux de l’INSEE, le partage du budget de l’État. Les deux chiffres sont proches mais ne se comparent pas directement.</li>
+          <li>Euros courants : les montants ne sont pas corrigés de l’inflation ; une hausse en euros ne veut pas dire que la TVA pèse plus lourd.</li>
+          <li>Le partage est celui de 2024 (exécution) ; les années suivantes de l’annexe sont des prévisions.</li>
+          <li>Ce site ne porte aucun jugement sur le niveau de la TVA ni sur son partage.</li>
+        </ul>
+      </details>
+      <div class="data-actions">
+        <a class="button button-primary" href="https://www.insee.fr/fr/statistiques/fichier/2381408/econ-fin-pub-impots-categ.xlsx" target="_blank" rel="noopener noreferrer">Ouvrir le fichier de l’INSEE (XLSX) ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="https://www.insee.fr/fr/statistiques/2381408" target="_blank" rel="noopener noreferrer">Consulter la page de l’INSEE ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087930/file/PLF%202026%20-%20V%26M%20TI%20-%20Evaluations%20des%20recettes.pdf" target="_blank" rel="noopener noreferrer">Ouvrir l’annexe au budget (PDF, pages 31 à 33) ↗<span class="visually-hidden"> (nouvel onglet)</span></a>
+        <a href="data/indicators/tva.json">Voir les données utilisées par ce site (JSON)</a>
+      </div>
+      <p class="data-disclaimer depenses-source">Sources : Insee, comptes nationaux annuels (base 2020), « Impôts — données annuelles de 1995 à 2025 », paru le 28 août 2026 ; fichier consulté le 10 décembre 2026 (Licence Ouverte 2.0). Annexe au projet de loi de finances pour 2026, « Évaluation des voies et moyens », tome I « Recettes » (octobre 2025), auteur : le Gouvernement ; document consulté le 10 décembre 2026 sur le site de l’Assemblée nationale, qui en autorise la reproduction non commerciale avec mention de l’auteur, de la source et un lien vers l’original (<a href="https://www.assemblee-nationale.fr/dyn/info-site" target="_blank" rel="noopener noreferrer">mentions légales de l’Assemblée nationale<span class="visually-hidden"> (nouvel onglet)</span></a>) ; seuls des montants et de courtes citations sont repris, sans modification. Chaque montant a été rapproché automatiquement des fichiers officiels le 10 décembre 2026 : 58 valeurs sur 58 identiques.</p>
+    </section>
+    <section id="liens-tva" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Pour aller plus loin</p><h2>Et ensuite, que devient l’argent ?</h2></div>
+      </div>
+      <div class="cards depenses-cartes">
+        <article class="info-card">
+          <span class="card-kicker">Échelle nationale</span><h3>Où vont 1&nbsp;000&nbsp;€ d’argent public</h3>
+          <p>Retraites, santé, enseignement… Toute la dépense publique, répartie par grande fonction.</p>
+          <a href="depenses-publiques.html#mille-euros">Voir où va l’argent public</a>
+        </article>
+        <article class="info-card">
+          <span class="card-kicker">Échelle locale</span><h3>Ma commune</h3>
+          <p>Les recettes et les dépenses de votre commune, année après année, d’après les comptes officiels.</p>
+          <a href="commune.html">Voir ma commune</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <a class="back-to-top" href="#contenu" aria-label="Haut de page" hidden><span class="back-to-top-label">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div><strong>Information citoyenne</strong><p>Finances publiques · sources officielles · données brutes et calculs traçables.</p></div>
+    <ul class="footer-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="commune.html">Ma commune</a></li>
+      <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="depenses-publiques.html">Où vont 1 000 € d’argent public</a></li>
+      <li><a href="tva.html" aria-current="page">La TVA : ce que vous payez, où elle va</a></li>
+      <li><a href="dette.html">Dette publique</a></li>
+      <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+      <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>
+      <li><a href="en-savoir-plus.html#limites">Limites actuelles</a></li>
+      <li><a href="en-savoir-plus.html#glossaire">Glossaire</a></li>
+      <li><a href="a-propos.html">À propos, contact et mentions légales</a></li>
+      <li><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Site associé : Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+    <div class="footer-share">
+      <p class="footer-share-title">Partager cette page</p>
+      <ul class="share-links">
+        <li hidden><button class="share-button share-copy" type="button">Copier le lien</button></li>
+        <li hidden><button class="share-button share-native" type="button">Partager…</button></li>
+        <li><a class="share-email" href="mailto:?subject=Information%20citoyenne&amp;body=https%3A%2F%2Ftuzilucas.github.io%2FCitoyen%2F">Envoyer le lien par e-mail</a></li>
+      </ul>
+      <p class="share-status" role="status"></p>
+    </div>
+    <p class="visit-counter" hidden>Pages vues depuis le 9 décembre 2026 : <strong class="visit-count"></strong> <span class="visit-counter-note">(compteur sans cookie)</span></p>
+  </footer>
+</body>
+</html>

@@ -17,6 +17,7 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 | `apercu-dette.png` | Image d’aperçu 1200 × 630 de « Dette publique » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
 | `apercu-en-savoir-plus.png` | Image d’aperçu 1200 × 630 de « En savoir plus » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
 | `apercu-taxe-fonciere.png` | Image d’aperçu 1200 × 630 de « Ma taxe foncière » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
+| `apercu-tva.png` | Image d’aperçu (1200 × 630) de la page « La TVA », produite par `scripts/apercus.mjs`. |
 | `apercu-verifier.png` | Image d’aperçu 1200 × 630 de « Vérifier un chiffre » pour les réseaux sociaux (og:image), générée par scripts/apercus.mjs |
 | `bandeau-editorial.svg` | Bandeau paysage lorrain abstrait (palette indigo et lilas) |
 | `bandeau-metz.svg` | Bannière panorama de Metz et Moselle (palette indigo et lilas) |
