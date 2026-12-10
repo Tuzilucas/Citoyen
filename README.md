@@ -107,7 +107,8 @@ qui la reçoit, en langage simple.
   1995 à 2025 (208,8 Md€ en 2025, provisoire) et cinq autres impôts 2025. Annexe au PLF 2026 « Évaluation des voies et
   moyens », tome I (PDF, p. 31 et 33) : tableau de passage TVA brute → TVA nette → part de l’État (exécution 2024,
   prévisions 2025 et 2026), quatre taux et assiette (citations de l’encadré méthodologique). Licence de l’annexe :
-  « Non établi » (Légifrance inaccessible le 10/12/2026 pour vérifier le régime des informations publiques).
+  reproduction non commerciale autorisée par les mentions légales de l’Assemblée nationale (/dyn/info-site, consultées
+  le 10/12/2026), avec l’auteur (le Gouvernement), la source et un lien vers le document original.
 - Jeu : `data/indicators/tva.json`, produit et rapproché par `scripts/tva.py` (openpyxl, pdftotext) : 58 valeurs sur
   58 identiques aux fichiers ; citations retrouvées mot pour mot. Le partage « sur 100 € » est celui de 2024
   (exécution), jamais une prévision.

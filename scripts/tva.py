@@ -40,9 +40,9 @@ METADONNEES = {
         "hebergement": "Document budgétaire déposé au Parlement, publié par l'Assemblée nationale (date : date de création du PDF)",
         "pages_pdf": {"encadre_methodologique": 31, "tableau_tva": 33},
         "retrieved_on": "2026-12-10",
-        "license": "Non établi au 2026-12-10 : document budgétaire public annexé au projet de loi de finances, dont les informations publiques sont présumées réutilisables (code des relations entre le public et l'administration, art. L. 321-1 et L. 322-1 : sans altération ni dénaturation, avec mention de la source et de la date) ; texte des articles non consulté en ligne (Légifrance inaccessible depuis l'environnement de travail). Le site ne reprend que des montants et de courtes citations, avec la source et la date.",
+        "license": "Reproduction autorisée par l'Assemblée nationale, qui publie le document (mentions légales, rubrique « Utilisation de documents ou de ressources multimédia », consultée le 2026-12-10) : « Les documents « publics » ou « officiels » ne sont couverts par aucun droit d'auteur […]. Ils peuvent donc être reproduits librement. C'est le cas pour les débats et les documents parlementaires. » Obligations : usage non commercial et non publicitaire ; diffusion gratuite ; respect de l’intégrité des documents reproduits ; mention du nom de l’auteur (le Gouvernement, auteur du projet de loi de finances et de ses annexes) et de la source ; lien vers le document original en ligne sur le site de l’Assemblée nationale. Le site ne reprend que des montants et de courtes citations, sans les modifier, avec ce lien.",
         "license_checked_on": "2026-12-10",
-        "license_proof_url": None,
+        "license_proof_url": "https://www.assemblee-nationale.fr/dyn/info-site",
     },
     "publication_approval": {
         "basis": "Demande de Lucas du 10/12/2026 (« Ajoute toute une section tva ») et décision du 09/12/2026 : les données des sources officielles sont considérées comme fiables ; publication après rapprochement machine de chaque valeur avec le fichier officiel.",
