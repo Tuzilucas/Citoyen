@@ -27,8 +27,8 @@ Responsable : **L** = Lucas, **C** = assistant (Claude ou autre), **J** = jurist
 | Audit fonctionnel complet | Parcours de chaque page (recherche, calculateurs, rapport, partage) | Parcours de chaque page | C | à faire |
 | Vérifier calculs et données | Chaque nombre écrit dans les pages est recensé avec sa source et vérifié par un test (`tests/unit/valeurs-publiees.test.cjs`) ; frais de gestion BOFiP inscrits au registre | — | C | fait (10/12) |
 | Contrôler propositions et justificatifs | — | 2 555 propositions publiées, toutes avec un justificatif qui renvoie à une adresse (aucun lien absent des données) ; 13 relues à la main | C, L | mesuré |
-| Synchroniser site et données ouvertes | Données de la page = fichiers `data/` | Site = jeu data.gouv.fr | C | à faire |
-| Vérifier automatisations et alertes | Sentinelle (signalements attendus après le 03/01/2027) | Collectes planifiées, alertes (KI-010 : arrêt après 60 jours sans activité) | C, L | à faire |
+| Synchroniser site et données ouvertes | Les pages lisent directement les fichiers `data/` et les services officiels (pas de copie à synchroniser) | Jeu data.gouv.fr déposé par lien vers les fichiers du site : 2 555 propositions en ligne = 2 555 publiées dans `main`. **Anomalie P1 (KI-023)** : la collecte du 09/12 n'est pas en ligne (publication sautée) | C | fait (10/12), correction en PR |
+| Vérifier automatisations et alertes | Sentinelle mensuelle (le 3 du mois) : aucune exécution planifiée encore, première le 03/01/2027 | Collecte quotidienne : 12 dernières exécutions, 5 en échec ou partielles, chacune a ouvert une issue d'alerte (#147, #152, #155). Cause du 09/12 : quota de stockage des artefacts du compte atteint (KI-023, corrigé). « Données ouvertes » : pas d'exécution depuis 3 échecs du 23 au 25/11 (cause non établie) | C, L | fait (10/12) ; Lucas : libérer le quota, relancer « Données ouvertes » |
 | Relecture juridique | Mentions légales | `docs/PRIVACY_AND_LEGAL_REVIEW.md` (présomption d'innocence, diffamation, droit de réponse, RGPD art. 9 et 10). **Anomalie P1** : 10 procédures sur 38 et 30 étapes sur 77 publiées sur un seul média, sans document officiel, alors que la règle 4 de `docs/JUDICIAL_POLICY.md` demande une corroboration pour toute information grave (liste : `docs/KNOWN_ISSUES.md`, KI-022) | J, L | décision de Lucas attendue |
 | Corriger les anomalies avérées seulement | `ERROR_LOG.md` | `ERROR_LOG.md`, `docs/KNOWN_ISSUES.md` | C | en continu |
 
@@ -78,8 +78,8 @@ Une valeur n'est inscrite que mesurée, avec sa date et sa preuve. Tant qu'elle 
 | Valeurs publiées contrôlées | 100 % | 100 % des nombres écrits dans les pages recensés et testés (TVA 58/58 et dépenses rapprochées du fichier officiel ; dette, revalorisation, frais de gestion) ; comptes communaux lus en direct (OFGL, DGFiP) avec contrôle de format | sans objet (données textuelles) | 10/12/2026 |
 | Propositions avec justificatifs | 100 % | sans objet | 100 % (2 555/2 555 ; 13 relues à la main) | 10/12/2026 |
 | Procédures judiciaires relues | 100 % | sans objet | statut « corroboré » : 9/38 procédures, 7/77 étapes ; au moins deux médias ou un document officiel : 28/38 et 47/77 | 10/12/2026 |
-| Collectes en erreur détectées | 100 % | à mesurer (sentinelle) | à mesurer | |
-| Synchronisation des publications | 100 % | à mesurer | à mesurer | |
+| Collectes en erreur détectées | 100 % | à mesurer (première sentinelle le 03/01/2027) | 100 % des 5 anomalies de collecte des 12 derniers jours signalées par une issue ; l'échec d'envoi du rapport n'alertait pas séparément (corrigé, KI-023) | 10/12/2026 |
+| Synchronisation des publications | 100 % | 100 % (lecture directe des fichiers et services) | données ouvertes = site : 100 % ; site = données collectées : une collecte de retard (KI-023) | 10/12/2026 |
 | Anomalies bloquantes | 0 | 0 connue (tests : 334 réussis le 10/12/2026) | à mesurer | |
 | Corrections historisées | 100 % | `ERROR_LOG.md` | `ERROR_LOG.md` | |
 | Statistiques d'audience | suivi hebdomadaire | relevé à faire chaque lundi | relevé à faire chaque lundi | |
@@ -109,4 +109,5 @@ Une valeur n'est inscrite que mesurée, avec sa date et sa preuve. Tant qu'elle 
 |---|---|---|---|
 | 10/12/2026 | — | Plan adopté par Lucas ; document central créé. | ce fichier |
 | 10/12/2026 | 1 | Information citoyenne : contrôle de toutes les valeurs écrites dans les pages ; source BOFiP des frais de gestion inscrite. Pièces à l'appui : justificatifs mesurés (100 %) ; procédures sur un seul média relevées (KI-022), décision de Lucas attendue. | `tests/unit/valeurs-publiees.test.cjs`, `data/sources.json`, `docs/KNOWN_ISSUES.md` de Pièces à l'appui |
+| 10/12/2026 | 1 | Synchronisation et alertes mesurées. Pièces à l'appui : publication de la collecte du 09/12 sautée (quota de stockage), correction dans `collect.yml` (KI-023). Test e2e COM-PERCAPITA rendu robuste à la lenteur de la CI. | PR #32, PR #156 |
 | 10/12/2026 | avant le plan | Information citoyenne : recherche par nom ou code postal (INC-2026-12-10-02), rapport PDF, lecture en fiches, partage (PR #31) ; page TVA (PR #28) ; compteur `citoyen-info` (PR #29). | PR #28, #29, #31 |
