@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "finances-publiques-pib-annuel",
+  "title": "Finances publiques de la France en % du PIB, séries annuelles (Eurostat)",
+  "entity_id": "FR-S13",
+  "perimetre": "Ensemble des administrations publiques (S13) ; pour les impôts et cotisations obligatoires, S13 et institutions de l'Union européenne (S13_S212), définition Eurostat.",
+  "unit": "% du PIB (euros courants rapportés au PIB de la même année)",
+  "source": {
+    "producer": "Eurostat (comptes nationaux transmis par l'INSEE)",
+    "license": "Réutilisation autorisée à des fins commerciales ou non, à condition de citer la source (avis de droit d'auteur d'Eurostat)",
+    "license_proof_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "license_checked_on": "2026-12-10",
+    "outil": "scripts/series-comparateur.py"
+  },
+  "series": {
+    "depense_publique": {
+      "libelle": "Dépense publique totale",
+      "unite": "% du PIB",
+      "table_eurostat": "gov_10a_main",
+      "filtres": {
+        "geo": "FR",
+        "unit": "PC_GDP",
+        "na_item": "TE",
+        "sector": "S13"
+      },
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&unit=PC_GDP&format=JSON&na_item=TE&sector=S13",
+      "reponse_sha256": "c5c15bb907c923134b86968c987660f25025db6cdeff1fead2314c3a35c28e26",
+      "mise_a_jour_eurostat": "2026-10-21T11:00:00+0200",
+      "valeurs": [
+        {
+          "annee": 1995,
+          "valeur": 56.1
+        },
+        {
+          "annee": 1996,
+          "valeur": 56.0
+        },
+        {
+          "annee": 1997,
+          "valeur": 55.6
+        },
+        {
+          "annee": 1998,
+          "valeur": 54.0
+        },
+        {
+          "annee": 1999,
+          "valeur": 53.7
+        },
+        {
+          "annee": 2000,
+          "valeur": 52.6
+        },
+        {
+          "annee": 2001,
+          "valeur": 52.8
+        },
+        {
+          "annee": 2002,
+          "valeur": 53.9
+        },
+        {
+          "annee": 2003,
+          "valeur": 54.4
+        },
+        {
+          "annee": 2004,
+          "valeur": 54.0
+        },
+        {
+          "annee": 2005,
+          "valeur": 54.3
+        },
+        {
+          "annee": 2006,
+          "valeur": 53.8
+        },
+        {
+          "annee": 2007,
+          "valeur": 53.6
+        },
+        {
+          "annee": 2008,
+          "valeur": 54.3
+        },
+        {
+          "annee": 2009,
+          "valeur": 58.0
+        },
+        {
+          "annee": 2010,
+          "valeur": 57.7
+        },
+        {
+          "annee": 2011,
+          "valeur": 57.0
+        },
+        {
+          "annee": 2012,
+          "valeur": 57.9
+        },
+        {
+          "annee": 2013,
+          "valeur": 58.6
+        },
+        {
+          "annee": 2014,
+          "valeur": 58.4
+        },
+        {
+          "annee": 2015,
+          "valeur": 57.6
+        },
+        {
+          "annee": 2016,
+          "valeur": 57.4
+        },
+        {
+          "annee": 2017,
+          "valeur": 57.7
+        },
+        {
+          "annee": 2018,
+          "valeur": 56.4
+        },
+        {
+          "annee": 2019,
+          "valeur": 55.3
+        },
+        {
+          "annee": 2020,
+          "valeur": 61.7
+        },
+        {
+          "annee": 2021,
+          "valeur": 59.5
+        },
+        {
+          "annee": 2022,
+          "valeur": 58.4
+        },
+        {
+          "annee": 2023,
+          "valeur": 56.8
+        },
+        {
+          "annee": 2024,
+          "valeur": 57.0
+        },
+        {
+          "annee": 2025,
+          "valeur": 57.3
+        }
+      ]
+    },
+    "recettes_publiques": {
+      "libelle": "Recettes publiques totales",
+      "unite": "% du PIB",
+      "table_eurostat": "gov_10a_main",
+      "filtres": {
+        "geo": "FR",
+        "unit": "PC_GDP",
+        "na_item": "TR",
+        "sector": "S13"
+      },
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&unit=PC_GDP&format=JSON&na_item=TR&sector=S13",
+      "reponse_sha256": "c8d5aa50381b7745a998868c7ad94c2bfcd94fda9f4f1f25541b426e9d130522",
+      "mise_a_jour_eurostat": "2026-10-21T11:00:00+0200",
+      "valeurs": [
+        {
+          "annee": 1995,
+          "valeur": 50.9
+        },
+        {
+          "annee": 1996,
+          "valeur": 52.1
+        },
+        {
+          "annee": 1997,
+          "valeur": 51.9
+        },
+        {
+          "annee": 1998,
+          "valeur": 51.6
+        },
+        {
+          "annee": 1999,
+          "valeur": 52.1
+        },
+        {
+          "annee": 2000,
+          "valeur": 51.3
+        },
+        {
+          "annee": 2001,
+          "valeur": 51.4
+        },
+        {
+          "annee": 2002,
+          "valeur": 50.7
+        },
+        {
+          "annee": 2003,
+          "valeur": 50.3
+        },
+        {
+          "annee": 2004,
+          "valeur": 50.4
+        },
+        {
+          "annee": 2005,
+          "valeur": 50.8
+        },
+        {
+          "annee": 2006,
+          "valeur": 51.1
+        },
+        {
+          "annee": 2007,
+          "valeur": 50.6
+        },
+        {
+          "annee": 2008,
+          "valeur": 50.8
+        },
+        {
+          "annee": 2009,
+          "valeur": 50.6
+        },
+        {
+          "annee": 2010,
+          "valeur": 50.6
+        },
+        {
+          "annee": 2011,
+          "valeur": 51.7
+        },
+        {
+          "annee": 2012,
+          "valeur": 52.7
+        },
+        {
+          "annee": 2013,
+          "valeur": 53.7
+        },
+        {
+          "annee": 2014,
+          "valeur": 53.8
+        },
+        {
+          "annee": 2015,
+          "valeur": 53.7
+        },
+        {
+          "annee": 2016,
+          "valeur": 53.6
+        },
+        {
+          "annee": 2017,
+          "valeur": 54.3
+        },
+        {
+          "annee": 2018,
+          "valeur": 54.0
+        },
+        {
+          "annee": 2019,
+          "valeur": 53.0
+        },
+        {
+          "annee": 2020,
+          "valeur": 52.8
+        },
+        {
+          "annee": 2021,
+          "valeur": 52.9
+        },
+        {
+          "annee": 2022,
+          "valeur": 53.7
+        },
+        {
+          "annee": 2023,
+          "valeur": 51.4
+        },
+        {
+          "annee": 2024,
+          "valeur": 51.2
+        },
+        {
+          "annee": 2025,
+          "valeur": 52.2
+        }
+      ]
+    },
+    "deficit_public": {
+      "libelle": "Solde public (négatif = déficit)",
+      "unite": "% du PIB",
+      "table_eurostat": "gov_10dd_edpt1",
+      "filtres": {
+        "geo": "FR",
+        "unit": "PC_GDP",
+        "na_item": "B9",
+        "sector": "S13"
+      },
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&format=JSON&na_item=B9&sector=S13",
+      "reponse_sha256": "175399e79e75a746c82f2ad97401241a23658a386bfbc4c8c3ec0a8bae5d427e",
+      "mise_a_jour_eurostat": "2026-10-21T11:00:00+0200",
+      "valeurs": [
+        {
+          "annee": 1995,
+          "valeur": -5.1
+        },
+        {
+          "annee": 1996,
+          "valeur": -3.9
+        },
+        {
+          "annee": 1997,
+          "valeur": -3.7
+        },
+        {
+          "annee": 1998,
+          "valeur": -2.4
+        },
+        {
+          "annee": 1999,
+          "valeur": -1.5
+        },
+        {
+          "annee": 2000,
+          "valeur": -1.3
+        },
+        {
+          "annee": 2001,
+          "valeur": -1.4
+        },
+        {
+          "annee": 2002,
+          "valeur": -3.2
+        },
+        {
+          "annee": 2003,
+          "valeur": -4.1
+        },
+        {
+          "annee": 2004,
+          "valeur": -3.6
+        },
+        {
+          "annee": 2005,
+          "valeur": -3.5
+        },
+        {
+          "annee": 2006,
+          "valeur": -2.7
+        },
+        {
+          "annee": 2007,
+          "valeur": -3.0
+        },
+        {
+          "annee": 2008,
+          "valeur": -3.5
+        },
+        {
+          "annee": 2009,
+          "valeur": -7.4
+        },
+        {
+          "annee": 2010,
+          "valeur": -7.2
+        },
+        {
+          "annee": 2011,
+          "valeur": -5.3
+        },
+        {
+          "annee": 2012,
+          "valeur": -5.2
+        },
+        {
+          "annee": 2013,
+          "valeur": -4.9
+        },
+        {
+          "annee": 2014,
+          "valeur": -4.6
+        },
+        {
+          "annee": 2015,
+          "valeur": -3.9
+        },
+        {
+          "annee": 2016,
+          "valeur": -3.8
+        },
+        {
+          "annee": 2017,
+          "valeur": -3.4
+        },
+        {
+          "annee": 2018,
+          "valeur": -2.3
+        },
+        {
+          "annee": 2019,
+          "valeur": -2.4
+        },
+        {
+          "annee": 2020,
+          "valeur": -8.9
+        },
+        {
+          "annee": 2021,
+          "valeur": -6.6
+        },
+        {
+          "annee": 2022,
+          "valeur": -4.7
+        },
+        {
+          "annee": 2023,
+          "valeur": -5.4
+        },
+        {
+          "annee": 2024,
+          "valeur": -5.8
+        },
+        {
+          "annee": 2025,
+          "valeur": -5.1
+        }
+      ]
+    },
+    "dette_maastricht": {
+      "libelle": "Dette publique au sens de Maastricht, en fin d'année",
+      "unite": "% du PIB",
+      "table_eurostat": "gov_10dd_edpt1",
+      "filtres": {
+        "geo": "FR",
+        "unit": "PC_GDP",
+        "na_item": "GD",
+        "sector": "S13"
+      },
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&format=JSON&na_item=GD&sector=S13",
+      "reponse_sha256": "4e39003999153a0512d0bcd19fb494026be070bad6c7d50aeefb0b8af361343b",
+      "mise_a_jour_eurostat": "2026-10-21T11:00:00+0200",
+      "valeurs": [
+        {
+          "annee": 1995,
+          "valeur": 57.8
+        },
+        {
+          "annee": 1996,
+          "valeur": 60.6
+        },
+        {
+          "annee": 1997,
+          "valeur": 62.0
+        },
+        {
+          "annee": 1998,
+          "valeur": 62.1
+        },
+        {
+          "annee": 1999,
+          "valeur": 61.4
+        },
+        {
+          "annee": 2000,
+          "valeur": 59.7
+        },
+        {
+          "annee": 2001,
+          "valeur": 59.3
+        },
+        {
+          "annee": 2002,
+          "valeur": 61.3
+        },
+        {
+          "annee": 2003,
+          "valeur": 65.4
+        },
+        {
+          "annee": 2004,
+          "valeur": 66.9
+        },
+        {
+          "annee": 2005,
+          "valeur": 68.2
+        },
+        {
+          "annee": 2006,
+          "valeur": 65.4
+        },
+        {
+          "annee": 2007,
+          "valeur": 65.5
+        },
+        {
+          "annee": 2008,
+          "valeur": 69.8
+        },
+        {
+          "annee": 2009,
+          "valeur": 84.1
+        },
+        {
+          "annee": 2010,
+          "valeur": 86.3
+        },
+        {
+          "annee": 2011,
+          "valeur": 88.7
+        },
+        {
+          "annee": 2012,
+          "valeur": 91.7
+        },
+        {
+          "annee": 2013,
+          "valeur": 94.6
+        },
+        {
+          "annee": 2014,
+          "valeur": 96.2
+        },
+        {
+          "annee": 2015,
+          "valeur": 97.0
+        },
+        {
+          "annee": 2016,
+          "valeur": 98.1
+        },
+        {
+          "annee": 2017,
+          "valeur": 98.8
+        },
+        {
+          "annee": 2018,
+          "valeur": 98.5
+        },
+        {
+          "annee": 2019,
+          "valeur": 98.2
+        },
+        {
+          "annee": 2020,
+          "valeur": 114.9
+        },
+        {
+          "annee": 2021,
+          "valeur": 112.8
+        },
+        {
+          "annee": 2022,
+          "valeur": 111.4
+        },
+        {
+          "annee": 2023,
+          "valeur": 109.5
+        },
+        {
+          "annee": 2024,
+          "valeur": 112.6
+        },
+        {
+          "annee": 2025,
+          "valeur": 115.7
+        }
+      ]
+    },
+    "impots_cotisations_obligatoires": {
+      "libelle": "Impôts et cotisations sociales obligatoires (définition Eurostat, proche du taux de prélèvements obligatoires)",
+      "unite": "% du PIB",
+      "table_eurostat": "gov_10a_taxag",
+      "filtres": {
+        "geo": "FR",
+        "unit": "PC_GDP",
+        "na_item": "D2_D5_D91_D61_M_D611V_D612_M_M_D613V_D614_M_D995",
+        "sector": "S13_S212"
+      },
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?geo=FR&unit=PC_GDP&format=JSON&na_item=D2_D5_D91_D61_M_D611V_D612_M_M_D613V_D614_M_D995&sector=S13_S212",
+      "reponse_sha256": "00aeddc54e1350dba0765320bb487cc49da981ecf456c84c16370549d9509dda",
+      "mise_a_jour_eurostat": "2026-11-05T23:00:00+0100",
+      "valeurs": [
+        {
+          "annee": 1995,
+          "valeur": 42.3
+        },
+        {
+          "annee": 1996,
+          "valeur": 43.5
+        },
+        {
+          "annee": 1997,
+          "valeur": 43.6
+        },
+        {
+          "annee": 1998,
+          "valeur": 43.6
+        },
+        {
+          "annee": 1999,
+          "valeur": 44.3
+        },
+        {
+          "annee": 2000,
+          "valeur": 43.4
+        },
+        {
+          "annee": 2001,
+          "valeur": 43.3
+        },
+        {
+          "annee": 2002,
+          "valeur": 42.6
+        },
+        {
+          "annee": 2003,
+          "valeur": 42.4
+        },
+        {
+          "annee": 2004,
+          "valeur": 42.6
+        },
+        {
+          "annee": 2005,
+          "valeur": 42.9
+        },
+        {
+          "annee": 2006,
+          "valeur": 43.3
+        },
+        {
+          "annee": 2007,
+          "valeur": 42.8
+        },
+        {
+          "annee": 2008,
+          "valeur": 42.7
+        },
+        {
+          "annee": 2009,
+          "valeur": 42.1
+        },
+        {
+          "annee": 2010,
+          "valeur": 42.2
+        },
+        {
+          "annee": 2011,
+          "valeur": 43.3
+        },
+        {
+          "annee": 2012,
+          "valeur": 44.5
+        },
+        {
+          "annee": 2013,
+          "valeur": 45.4
+        },
+        {
+          "annee": 2014,
+          "valeur": 45.6
+        },
+        {
+          "annee": 2015,
+          "valeur": 45.7
+        },
+        {
+          "annee": 2016,
+          "valeur": 45.7
+        },
+        {
+          "annee": 2017,
+          "valeur": 46.5
+        },
+        {
+          "annee": 2018,
+          "valeur": 46.4
+        },
+        {
+          "annee": 2019,
+          "valeur": 45.4
+        },
+        {
+          "annee": 2020,
+          "valeur": 45.4
+        },
+        {
+          "annee": 2021,
+          "valeur": 45.1
+        },
+        {
+          "annee": 2022,
+          "valeur": 45.9
+        },
+        {
+          "annee": 2023,
+          "valeur": 43.8
+        },
+        {
+          "annee": 2024,
+          "valeur": 43.4
+        },
+        {
+          "annee": 2025,
+          "valeur": 44.2
+        }
+      ]
+    }
+  },
+  "rapprochement_insee": [
+    {
+      "champ": "depense_publique 2025",
+      "eurostat": 57.3,
+      "insee_publie_par_le_site": 57.3,
+      "fichier_insee": "data/indicators/depenses-publiques-fonctions-2025.json (pib.depenses_pourcent_pib)",
+      "concorde": true
+    },
+    {
+      "champ": "dette_maastricht 2025",
+      "eurostat": 115.7,
+      "insee_publie_par_le_site": 115.7,
+      "fichier_insee": "data/indicators/dette-publique-france.json (2025-T4, debt_gdp_percent)",
+      "concorde": true
+    },
+    {
+      "champ": "dette_maastricht 2024",
+      "eurostat": 112.6,
+      "insee_publie_par_le_site": 112.6,
+      "fichier_insee": "data/indicators/dette-publique-france.json (2024-T4, debt_gdp_percent)",
+      "concorde": true
+    },
+    {
+      "champ": "dette_maastricht 2023",
+      "eurostat": 109.5,
+      "insee_publie_par_le_site": 109.5,
+      "fichier_insee": "data/indicators/dette-publique-france.json (2023-T4, debt_gdp_percent)",
+      "concorde": true
+    }
+  ],
+  "caveats": [
+    "Comptes nationaux : les dernières années sont provisoires et révisées chaque année ; un statut Eurostat (p = provisoire, e = estimé…) est recopié quand Eurostat le donne.",
+    "Ce sont des ratios au PIB : une baisse du ratio peut venir d'une hausse du PIB, pas seulement d'une baisse du montant.",
+    "Le taux de prélèvements obligatoires publié par l'INSEE suit une définition française proche mais différente : ne pas comparer les deux sans le dire.",
+    "Données nationales consolidées : ni le budget de l'État voté, ni les comptes d'une collectivité."
+  ]
+}

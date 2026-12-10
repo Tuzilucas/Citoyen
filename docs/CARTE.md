@@ -6,6 +6,12 @@
 
 Documents de travail : déclaration data.gouv.fr, études de faisabilité (pas des pages du site).
 
+## Sous-dossiers
+
+| Dossier | Rôle |
+|---|---|
+| [comparateur/](comparateur/CARTE.md) | Conception et préparation du comparateur « Ce qui se dit, ce que disent les chiffres » : livrables de la mission 0 (10/12/2026) et liste des descripteurs à val… |
+
 ## Fichiers
 
 | Fichier | Description |

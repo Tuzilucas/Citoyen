@@ -26,6 +26,9 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `communes/finances/01001.json` | Fiche de référence de L’Abergement-Clémenciat (01001), structure standard, OFGL ; utilisée par les tests. |
 | `communes/finances/57206.json` | Fiche de référence de Fameck (57206), fiche pilote, OFGL ; utilisée par les tests. |
 | `communes/finances/69123.json` | Fiche de référence de Lyon (69123), structure standard, OFGL ; utilisée par les tests. |
+| `comparateur/` | Comparateur « Ce qui se dit, ce que disent les chiffres » (en préparation, non publié) : thèmes et comptes des déclarations publiques (DILA). |
+| `comparateur/discours.json` | Comptes trimestriels des notices DILA « Discours publics » par thème et par type d'émetteur, avec empreinte du fichier lu ; généré par `scripts/discours-dila.mjs`, ne pas modifier à la main. |
+| `comparateur/themes.json` | Thèmes du comparateur : descripteurs DILA retenus (proposition à valider par Lucas), descripteurs écartés, indicateurs liés, limites. |
 | `entities/` | Référentiel des entités (communes) et index de recherche. |
 | `entities/communes/` | Liste des communes, un fichier par département. |
 | `entities/communes/01.json` | Données JSON<!--a--> |
@@ -237,6 +240,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
 | `indicators/depenses-publiques-fonctions-2025.json` | Dépenses des administrations publiques par fonction (COFOG) en 2025, d’après le tableau 3.301 de l’INSEE : valeurs en Md€, calculs « sur 1 000 € », empreintes et rapprochement (80/80). |
 | `indicators/dette-publique-composition-2026-T2.json` | Composition de la dette publique au T2 2026 par sous-secteur (INSEE), avec la preuve du rapprochement avec le fichier de données complémentaires. |
 | `indicators/dette-publique-france.json` | Dette publique trimestrielle au sens de Maastricht (INSEE, 12 trimestres), rapprochée du XLSX officiel. |
+| `indicators/finances-publiques-pib-annuel.json` | Dépense, recettes, solde, dette de Maastricht, impôts et cotisations obligatoires en % du PIB, 1995-2025 (Eurostat), rapprochés des valeurs INSEE publiées ; généré par `scripts/series-comparateur.py`. |
 | `indicators/revalorisation-valeurs-locatives.json` | Revalorisation forfaitaire nationale des valeurs locatives (CGI, art. 1518 bis), 2023 à 2026, avec citation, URL officielle, empreinte et date de consultation ; copiée dans `citoyen-lib.js` (`REVALORISATION`). |
 | `indicators/tva.json` | La TVA : série 1995-2025 et cinq autres impôts 2025 (INSEE), passage TVA brute → nette → État (annexe au PLF 2026), taux, citations, rapprochement 58/58 (produit par `scripts/tva.py`). |
 

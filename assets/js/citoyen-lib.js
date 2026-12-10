@@ -927,5 +927,97 @@
     ];
   }
 
-  return { shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
+  // Comparateur « Ce qui se dit, ce que disent les chiffres » (mission 1, GO de Lucas du 10/12/2026).
+  // Méthode : docs/comparateur/METHODOLOGIE_COMPARAISON.md. Volume de discours = notices du fonds « Discours
+  // publics » de la DILA, classées par les descripteurs de la DILA (aucun classement maison ni IA).
+
+  // Trimestre de la date « AAAA-MM-JJ » : « 2026-T3 » ; null si la date est absente ou invalide.
+  function trimestreDe(date) {
+    const m = /^(\d{4})-(\d{2})-\d{2}/.exec(String(date || ""));
+    if (!m) return null;
+    const mois = Number(m[2]);
+    if (mois < 1 || mois > 12) return null;
+    return m[1] + "-T" + Math.ceil(mois / 3);
+  }
+
+  // En dessous de ce nombre de notices, un trimestre est affiché mais jamais commenté (« trop peu pour comparer »).
+  const SEUIL_PETITS_NOMBRES = 10;
+
+  // Statuts de comparaison : jamais « vrai » ni « faux » (règle du site, verifier.html).
+  const STATUTS_COMPARAISON = {
+    concorde: "Concorde",
+    ecart: "Écart chiffré",
+    sous_reserve: "Comparable sous réserve",
+    non_comparable: "Pas comparable",
+    pas_encore_mesurable: "Pas encore mesurable",
+    prevision: "Prévision"
+  };
+
+  // Mots qui portent un jugement : refusés dans les textes rédigés par le site (fiches, explications).
+  // Ils restent permis à l'intérieur d'une citation exacte, qui n'est pas contrôlée ici.
+  const MOTS_INTERDITS = ["vrai", "faux", "fausse", "mensonge", "mensonger", "menteur", "intox", "exagere", "exageration",
+    "trompeur", "trompeuse", "manipulation", "fake", "infox", "bidon"];
+  function motsInterdits(texte) {
+    const t = " " + normalizeText(texte).replace(/[^a-z0-9]+/g, " ") + " ";
+    return MOTS_INTERDITS.filter((mot) => t.includes(" " + mot + " ") || t.includes(" " + mot + "s "));
+  }
+
+  // Compteur de notices DILA, alimenté notice par notice (le fichier source fait plus de 240 Mo).
+  // themes : [{ id, descripteurs: [...] }]. Une notice compte une fois par thème, même si plusieurs descripteurs
+  // du thème lui sont attribués. Doublon probable (même date de prononciation, même titre) : compté et signalé.
+  function compteurDiscours(themes) {
+    const parTrimestre = {};
+    const vus = new Set();
+    let lues = 0, sansDate = 0, maj = "";
+    const listes = themes.map((t) => ({ id: t.id, descripteurs: new Set(t.descripteurs) }));
+    function ajouter(notice) {
+      lues += 1;
+      if (notice.mise_a_jour && notice.mise_a_jour > maj) maj = notice.mise_a_jour;
+      const trimestre = trimestreDe(notice.prononciation);
+      if (!trimestre) { sansDate += 1; return; }
+      const ligne = parTrimestre[trimestre] || (parTrimestre[trimestre] = { total: 0, doublons_probables: 0, themes: {} });
+      ligne.total += 1;
+      const cle = notice.prononciation + "|" + normalizeText(notice.titre);
+      const doublon = vus.has(cle);
+      vus.add(cle);
+      if (doublon) ligne.doublons_probables += 1;
+      const desc = notice.descripteurs || [];
+      for (const theme of listes) {
+        if (!desc.some((d) => theme.descripteurs.has(d))) continue;
+        const t = ligne.themes[theme.id] || (ligne.themes[theme.id] = { notices: 0, doublons_probables: 0, emetteurs: {} });
+        t.notices += 1;
+        if (doublon) t.doublons_probables += 1;
+        const emetteur = notice.type_emetteur && notice.type_emetteur !== "NULL" ? notice.type_emetteur : "Non précisé";
+        t.emetteurs[emetteur] = (t.emetteurs[emetteur] || 0) + 1;
+      }
+    }
+    function resultat() {
+      const trimestres = Object.keys(parTrimestre).sort();
+      return {
+        notices_lues: lues,
+        notices_sans_date: sansDate,
+        mise_a_jour_la_plus_recente: maj || null,
+        trimestres: trimestres.map((t) => Object.assign({ trimestre: t }, parTrimestre[t]))
+      };
+    }
+    return { ajouter, resultat };
+  }
+
+  // Série d'un thème, prête à afficher : notices, part dans le total du trimestre (en %, une décimale) et marque
+  // « trop peu » sous le seuil. Le trimestre en cours (dernier trimestre ≥ trimestreCourant) est marqué incomplet.
+  function serieDiscours(comptage, themeId, trimestreCourant) {
+    return comptage.trimestres.map((l) => {
+      const n = l.themes[themeId] ? l.themes[themeId].notices : 0;
+      return {
+        trimestre: l.trimestre,
+        notices: n,
+        total: l.total,
+        part_pourcent: l.total ? Math.round((n / l.total) * 1000) / 10 : null,
+        trop_peu: n < SEUIL_PETITS_NOMBRES,
+        incomplet: Boolean(trimestreCourant) && l.trimestre >= trimestreCourant
+      };
+    });
+  }
+
+  return { trimestreDe, SEUIL_PETITS_NOMBRES, STATUTS_COMPARAISON, MOTS_INTERDITS, motsInterdits, compteurDiscours, serieDiscours, shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
 });

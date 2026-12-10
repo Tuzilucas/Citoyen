@@ -1,0 +1,69 @@
+{
+  "version": "2026-12-10-proposition",
+  "statut": "Proposition de l'assistant (mission 1, 10/12/2026), à valider par Lucas descripteur par descripteur (docs/comparateur/DESCRIPTEURS-A-VALIDER.md). Rien n'est publié sur le site tant que ce n'est pas validé.",
+  "source": "Descripteurs attribués par la DILA aux notices du fonds « Discours publics » (vie-publique.fr), relevés dans le fichier du 09/12/2026.",
+  "limites": [
+    "Ce fonds recense des déclarations de l'exécutif (gouvernement, présidence) en 2026 ; il ne mesure ni la couverture des médias, ni le discours de l'opposition, ni l'opinion.",
+    "Les descripteurs sont choisis par la DILA et évoluent dans le temps : une hausse peut venir d'un changement d'indexation.",
+    "Petits nombres : en dessous de 10 notices dans un trimestre, aucune hausse ni baisse n'est commentée."
+  ],
+  "ecartes": [
+    { "descripteur": "Finances publiques", "motif": "Trop général : couvre à la fois la dette, la dépense et les impôts." },
+    { "descripteur": "Loi de finances, Budget de l'État, Budget 2020 à Budget 2027, Loi de finances rectificative", "motif": "Procédure budgétaire de l'État : piste du thème « Budget de l'État » (V2), pas un indicateur de la V1." },
+    { "descripteur": "Fraude fiscale, Évasion fiscale", "motif": "Sujet distinct du niveau des impôts." },
+    { "descripteur": "Taxe carbone, Écotaxe", "motif": "Fiscalité environnementale : à valider avec Lucas (retenue ou non dans « Impôts et prélèvements »)." }
+  ],
+  "themes": [
+    {
+      "id": "dette-deficit",
+      "libelle": "Dette et déficit publics",
+      "justification": "Descripteurs de la DILA qui désignent la dette publique, l'endettement ou le déficit des administrations, et les règles qui les encadrent (pacte de stabilité, programmation des finances publiques).",
+      "descripteurs": [
+        "Dette publique",
+        "Endettement",
+        "Déficit budgétaire",
+        "Déficit",
+        "Pacte de stabilité et de croissance",
+        "Loi de programmation des finances publiques"
+      ],
+      "indicateurs": ["data/indicators/dette-publique-france.json", "data/indicators/finances-publiques-pib-annuel.json"]
+    },
+    {
+      "id": "depense-publique",
+      "libelle": "Dépense publique",
+      "justification": "Descripteurs de la DILA qui désignent le niveau ou la maîtrise des dépenses publiques (dépenses de l'État, économies budgétaires, exécution du budget, dépenses de santé et objectif de l'assurance maladie).",
+      "descripteurs": [
+        "Dépense budgétaire",
+        "Économie budgétaire",
+        "Exécution du budget",
+        "Dépense de santé",
+        "Objectif national des dépenses d'assurance maladie"
+      ],
+      "indicateurs": ["data/indicators/depenses-publiques-fonctions-2025.json", "data/indicators/finances-publiques-pib-annuel.json"]
+    },
+    {
+      "id": "impots-prelevements",
+      "libelle": "Impôts et prélèvements",
+      "justification": "Descripteurs de la DILA qui désignent les impôts, taxes et cotisations sociales, nationaux ou locaux, et la politique fiscale.",
+      "descripteurs": [
+        "Fiscalité",
+        "Politique fiscale",
+        "Impôt",
+        "Taxe",
+        "TVA",
+        "TVA sociale",
+        "Impôt sur le revenu",
+        "Impôt sur les sociétés",
+        "Impôt sur la fortune",
+        "Crédit d'impôt",
+        "Recette fiscale",
+        "Cotisation sociale",
+        "Prélèvement obligatoire",
+        "Fiscalité locale",
+        "Impôt foncier",
+        "Taxe d'habitation"
+      ],
+      "indicateurs": ["data/indicators/tva.json", "data/indicators/finances-publiques-pib-annuel.json"]
+    }
+  ]
+}
