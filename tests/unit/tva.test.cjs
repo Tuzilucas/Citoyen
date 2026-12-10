@@ -49,24 +49,60 @@ test("demande:section-tva — saisie : vide = non renseigné (jamais zéro), mon
   assert.equal(tva.lireMontant("42.5"), 42.5);
   assert.ok(Number.isNaN(tva.lireMontant("-3")));
   assert.ok(Number.isNaN(tva.lireMontant("abc")));
-  assert.match(tva.calculer([{ montant: null, taux: 20 }]).erreur, /au moins une dépense/);
-  assert.match(tva.calculer([{ montant: NaN, taux: 20 }, { montant: 100, taux: 10 }]).erreur, /montants en euros/);
-  const r = tva.calculer([{ montant: 211, taux: 5.5 }, { montant: 110, taux: 10 }, { montant: 240, taux: 20 }, { montant: null, taux: 2.1 }]);
+  const L = (type, montant, taux) => ({ type, libelle: type, montant, taux });
+  assert.match(tva.calculer([L("courses", null, 5.5)]).erreur, /au moins une dépense/);
+  assert.match(tva.calculer([L("carburant", NaN, 20), L("courses", 100, 5.5)]).erreur, /montants en euros/);
+  assert.match(tva.calculer([L("", 50, NaN)]).erreur, /type de chaque dépense/);
+  // Type choisi sans montant : ligne ignorée ; type non choisi sans montant : aussi.
+  const r = tva.calculer([L("courses", 211, 5.5), L("restaurant", 110, 10), L("carburant", 240, 20), L("presse", null, 2.1), L("", null, NaN)]);
   assert.ok(Math.abs(r.mois - (11 + 10 + 40)) < 1e-9);
   assert.ok(Math.abs(r.an - 61 * 12) < 1e-9);
+  assert.deepEqual(r.detail.map((d) => [d.type, Math.round(d.tva * 100) / 100]), [["courses", 11], ["restaurant", 10], ["carburant", 40]]);
   assert.deepEqual(tva.partager(732, [45.9, 27.5, 24.7, 1.9]), [336, 201, 181, 14]);
   assert.equal(tva.euros(1234), "1 234 €");
 });
 
-test("demande:section-tva — champs du calculateur : les quatre taux officiels, parts du partage reprises du jeu", () => {
+test("demande:section-tva — choix par type de dépense : chaque type du jeu dans la liste, avec son taux officiel", () => {
   const h = lire(PAGE);
-  const taux = [...h.matchAll(/<input id="tva-[^"]+"[^>]*data-taux="([\d.]+)"/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
-  assert.deepEqual(taux, j.taux.map((t) => t.taux).sort((a, b) => a - b));
+  const selects = [...h.matchAll(/<select id="tva-type-(\d+)" name="type">([\s\S]*?)<\/select>/g)];
+  assert.equal(selects.length, 3, "trois lignes au départ");
+  assert.deepEqual(selects.map((m) => [...m[2].matchAll(/<option value="([a-z-]+)"[^>]*selected/g)].map((o) => o[1])[0]), ["courses", "carburant", "restaurant"]);
+  for (const [, , options] of selects) {
+    const lues = [...options.matchAll(/<option value="([a-z-]+)" data-taux="([\d.]+)"(?: selected)?>([^<]+)<\/option>/g)].map((m) => [m[1], Number(m[2]), m[3]]);
+    assert.deepEqual(lues.map((o) => o[0]).sort(), j.types_de_depense.map((t) => t.id).sort(), "tous les types");
+    for (const [id, taux, texte] of lues) {
+      const t = j.types_de_depense.find((x) => x.id === id);
+      assert.equal(taux, t.taux, id);
+      assert.equal(texte, `${t.libelle} (${String(t.taux).replace(".", ",")} %)`, id);
+    }
+    assert.match(options, /^<option value="" selected>|^<option value="">/, "choix vide en tête");
+  }
+  // Types demandés : carburant et énergie au taux normal, alimentation au taux réduit.
+  const taux = Object.fromEntries(j.types_de_depense.map((t) => [t.id, t.taux]));
+  assert.equal(taux.carburant, 20);
+  assert.equal(taux.energie, 20);
+  assert.equal(taux.courses, 5.5);
+  assert.equal(taux.alcool, 20);
+  // Chaque type est sourcé : document BOFiP consigné (identifiant, date, empreinte) ou annexe « Voies et moyens ».
+  const docs = Object.fromEntries(j.sources.bofip.documents.map((d) => [d.numero, d]));
+  for (const t of j.types_de_depense) {
+    assert.ok(t.citation && t.reference, t.id);
+    if (t.source !== "voies_et_moyens") {
+      assert.ok(docs[t.source], t.id + " : document BOFiP");
+      assert.match(docs[t.source].page_sha256, /^[0-9a-f]{64}$/);
+      assert.ok(h.includes(`href="${docs[t.source].url}"`), t.id + " : lien vers le BOFiP");
+    }
+    assert.ok(espaces(h).includes(`« ${t.citation} »`), t.id + " : citation affichée");
+  }
+  assert.match(j.sources.bofip.licence.texte, /BOFiP-Impôts/);
+  // Parts du partage reprises du jeu ; ajout et retrait de lignes ; rien n'est envoyé ni enregistré.
   const parts = [...h.matchAll(/<li data-part="([\d.]+)">/g)].map((m) => Number(m[1]));
   assert.deepEqual(parts, j.repartition.destinations.map((d) => d.part_pourcent));
-  // Rien n'est envoyé ni enregistré.
+  assert.match(h, /<button id="tva-ajouter" class="button button-secondary" type="button">\+ Ajouter une dépense<\/button>/);
+  assert.equal((h.match(/<button class="tva-retirer" type="button" aria-label="Retirer la dépense \d">Retirer<\/button>/g) || []).length, 3);
   const code = lire("assets/js/tva.js");
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(code));
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|innerHTML/.test(code));
+  assert.equal(tva.MAX_LIGNES, 30);
 });
 
 test("demande:section-tva — rapprochement machine complet avec les deux documents officiels", () => {
@@ -131,6 +167,7 @@ test("demande:section-tva — chaque valeur affichée vient du jeu, aucun montan
     if (champ === "calculs.evolution_depuis_2020_pourcent") return fr1(j.calculs.evolution_depuis_2020_pourcent) + " %";
     if (champ === "calculs.remboursements_sur_brute_pourcent") return fr1(j.calculs.remboursements_sur_brute_pourcent) + " %";
     if ((m = champ.match(/^taux\.([\d-]+)$/))) return String(Number(m[1].replace("-", "."))).replace(".", ",") + " %";
+    if ((m = champ.match(/^types\.([a-z-]+)\.taux$/))) return String(j.types_de_depense.find((t) => t.id === m[1]).taux).replace(".", ",") + " %";
     throw new Error("champ inconnu : " + champ);
   };
   const marques = [...h.matchAll(/data-champ="([^"]+)">([^<]*)</g)];
@@ -142,7 +179,7 @@ test("demande:section-tva — chaque valeur affichée vient du jeu, aucun montan
   // Aucun montant en euros ou en pourcentage sans marque, hors exemples de calcul et taux expliqués en toutes lettres.
   const zone = h.slice(h.indexOf('<main id="contenu">'), h.indexOf('<div class="data-actions">'));
   const sansMarque = zone.replace(/<[^>]*data-champ="[^"]+"[^>]*>[^<]*</g, "<").replace(/<[^>]+>/g, " ");
-  const permis = /^(100 €|120 €|20 €|20 %|10 %|5,5 %|2,1 %|1 000 €)$/;
+  const permis = /^(100 €|120 €|20 €|20 %|10 %|5,5 %|2,1 %|13 %|1 000 €)$/;
   const montants = (sansMarque.match(/\d[\d ,]*\s?(€|Md€|%)/g) || []).map((m) => m.trim()).filter((m) => !permis.test(m));
   assert.deepEqual(montants, [], "montants non marqués");
 });

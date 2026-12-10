@@ -569,6 +569,38 @@
       "publication_frequency": "annuelle (avec chaque projet de loi de finances, en octobre)",
       "latest_version_used": "PLF 2026",
       "license_proof_url": null
+    },
+    {
+      "source_id": "bofip-tva-taux",
+      "exact_name": "BOFiP-Impôts — doctrine sur les taux de TVA (BOI-TVA-LIQ-20, BOI-TVA-LIQ-20-10, BOI-TVA-LIQ-30-10-10, BOI-TVA-CHAMP-40-40, BOI-RES-TVA-000209)",
+      "producer": "DGFiP (Bulletin officiel des finances publiques-Impôts)",
+      "administrative_level": "etat",
+      "entity_id": "FR-ETAT",
+      "category": "fiscalite_nationale",
+      "description": "Taux de TVA applicables par type de dépense (taux normal, produits au taux normal, alimentation, produits pétroliers, abonnements d'électricité et de gaz), cités mot pour mot dans le calculateur de la page « La TVA ».",
+      "official_page_url": "https://bofip.impots.gouv.fr/",
+      "download_or_api_url": "https://bofip.impots.gouv.fr/bofip/1376-PGP.html",
+      "format": "HTML",
+      "license_and_obligations": "Reproduction des commentaires autorisée (mentions légales du BOFiP, § XIV, CRPA titre II du livre III) à condition d'indiquer la source « BOFiP-Impôts » et la date de publication ; pied de page du site : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 ».",
+      "available_vintages": [
+        "versions en vigueur au 10 décembre 2026 : BOI-TVA-LIQ-20 publié le 2014-09-19; BOI-TVA-LIQ-20-10 publié le 2021-12-22; BOI-TVA-LIQ-30-10-10 publié le 2025-11-19; BOI-TVA-CHAMP-40-40 publié le 2021-02-24; BOI-RES-TVA-000209 publié le 2026-08-26"
+      ],
+      "publication_date": null,
+      "consultation_date": "2026-12-10",
+      "retrieval_date": "2026-12-10",
+      "official_identifier": "BOI-TVA-LIQ-20, BOI-TVA-LIQ-20-10, BOI-TVA-LIQ-30-10-10, BOI-TVA-CHAMP-40-40, BOI-RES-TVA-000209",
+      "fameck_present": "non applicable",
+      "detail_level": "France métropolitaine (Corse et outre-mer : taux particuliers non couverts)",
+      "retrieval_status": "pages_officielles_consultees",
+      "validation_status": "citations_rapprochees_publication_validee",
+      "known_limitations": "Doctrine administrative en vigueur à la date de consultation ; les taux peuvent changer avec chaque loi de finances (ex. abonnements d'électricité et de gaz passés de 5,5 % à 20 % le 1er août 2025). Un même magasin vend à plusieurs taux : le calculateur applique un seul taux par ligne.",
+      "validation_method": "scripts/tva.py (option --bofip) : identifiant et date de publication relus sur chaque page, chaque citation retrouvée mot pour mot le 10/12/2026 ; empreintes des pages téléchargées dans data/indicators/tva.json.",
+      "file_sha256": null,
+      "license_proof_url": "https://bofip.impots.gouv.fr/footer/mentions-legales",
+      "license_checked_on": "2026-12-10",
+      "site_usage": "Non appelée par le site : taux et citations consignés dans data/indicators/tva.json, liste « Type de dépense » et bloc « D'où viennent ces taux » de la page « La TVA ».",
+      "publication_frequency": "mise à jour au fil des textes",
+      "latest_version_used": "pages consultées le 10/12/2026"
     }
   ]
 }

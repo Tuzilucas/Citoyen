@@ -37,6 +37,60 @@
       "license_checked_on": "2026-12-10",
       "license_proof_url": null,
       "file_sha256": "4703605df8bfd1b4a20b1889839ebc1ea5a9b434eb4460eb2b40749e107371a0"
+    },
+    "bofip": {
+      "documents": [
+        {
+          "identifiant": "BOI-TVA-LIQ-20",
+          "titre": "TVA - Liquidation - Taux - Le taux normal",
+          "publication": "2014-09-19",
+          "numero": "1376",
+          "url": "https://bofip.impots.gouv.fr/bofip/1376-PGP.html",
+          "retrieved_on": "2026-12-10",
+          "page_sha256": "6368a910160b36cfe39d4a6d63e3d8e3944d21931e8b7815dca2ced2852e70ce"
+        },
+        {
+          "identifiant": "BOI-TVA-LIQ-20-10",
+          "titre": "TVA - Liquidation - Taux - Produits imposables au taux normal",
+          "publication": "2021-12-22",
+          "numero": "1438",
+          "url": "https://bofip.impots.gouv.fr/bofip/1438-PGP.html",
+          "retrieved_on": "2026-12-10",
+          "page_sha256": "caee578852626243d98b8728c66171f61f626b182679a66492c539ed47ac40eb"
+        },
+        {
+          "identifiant": "BOI-TVA-LIQ-30-10-10",
+          "titre": "TVA - Liquidation - Taux réduits - Produits destinés à l’alimentation humaine",
+          "publication": "2025-11-19",
+          "numero": "2033",
+          "url": "https://bofip.impots.gouv.fr/bofip/2033-PGP.html",
+          "retrieved_on": "2026-12-10",
+          "page_sha256": "a8f1a99726fdad89de3d71a70e35fc4d4fc7a38f88270879c7c4b06500136fa4"
+        },
+        {
+          "identifiant": "BOI-TVA-CHAMP-40-40",
+          "titre": "TVA - Champ d'application et territorialité - Régime suspensif - Opérations relatives aux produits pétroliers sous un régime suspensif",
+          "publication": "2021-02-24",
+          "numero": "12615",
+          "url": "https://bofip.impots.gouv.fr/bofip/12615-PGP.html",
+          "retrieved_on": "2026-12-10",
+          "page_sha256": "21449d44342d2d2ac468e92fdb264f988e0f87464974fcc5fe116d4ac13ac170"
+        },
+        {
+          "identifiant": "BOI-RES-TVA-000209",
+          "titre": "RES - Taxe sur la valeur ajoutée - Liquidation - Modalités d’entrée en vigueur de la suppression du taux réduit de TVA sur les abonnements de gaz et d’électricité",
+          "publication": "2026-08-26",
+          "numero": "14705",
+          "url": "https://bofip.impots.gouv.fr/bofip/14705-PGP.html",
+          "retrieved_on": "2026-12-10",
+          "page_sha256": "4a87790e7d7902228060461f7820edc34e65493eadfee14fd79746252f5f044a"
+        }
+      ],
+      "licence": {
+        "texte": "Mentions légales du BOFiP, § XIV : « La reproduction dans toute publication (ouvrage, article, site internet, etc.) des commentaires contenus dans bofip.impots.gouv.fr est autorisée, conformément aux dispositions du code des relations entre le public et l'administration (CRPA) […] à condition d'en indiquer la source, sous la forme développée « Bulletin Officiel des Finances Publiques-Impôts » ou sous la forme est abrégée : « BOFiP-Impôts » et la date de publication. »",
+        "url": "https://bofip.impots.gouv.fr/footer/mentions-legales",
+        "checked_on": "2026-12-10"
+      }
     }
   },
   "publication_approval": {
@@ -497,6 +551,162 @@
       "exemples": "Médicaments remboursables, presse."
     }
   ],
+  "types_de_depense": [
+    {
+      "id": "courses",
+      "libelle": "Courses alimentaires (hors alcool)",
+      "taux": 5.5,
+      "source": "2033",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-30-10-10 (publié le 2025-11-19)",
+      "citation": "relèvent du taux réduit de 5,5 % de la taxe sur la valeur ajoutée (TVA)"
+    },
+    {
+      "id": "livres",
+      "libelle": "Livres",
+      "taux": 5.5,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "le taux réduit à 5,5 % concerne essentiellement les produits alimentaires, mais, aussi, les livres"
+    },
+    {
+      "id": "cinema",
+      "libelle": "Places de cinéma",
+      "taux": 5.5,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "les livres, la rénovation thermique et les places de cinéma"
+    },
+    {
+      "id": "renovation-energetique",
+      "libelle": "Travaux de rénovation énergétique",
+      "taux": 5.5,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "la rénovation thermique et les places de cinéma"
+    },
+    {
+      "id": "restaurant",
+      "libelle": "Restaurant et vente à emporter (hors alcool)",
+      "taux": 10,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "la restauration sur place et à emporter (hors alcool)"
+    },
+    {
+      "id": "transports",
+      "libelle": "Transports (billets)",
+      "taux": 10,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "(hors alcool), les transports, la rénovation immobilière"
+    },
+    {
+      "id": "travaux",
+      "libelle": "Travaux de rénovation du logement",
+      "taux": 10,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "les transports, la rénovation immobilière"
+    },
+    {
+      "id": "medicaments-non-rembourses",
+      "libelle": "Médicaments non remboursables",
+      "taux": 10,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "les médicaments non remboursables"
+    },
+    {
+      "id": "medicaments-rembourses",
+      "libelle": "Médicaments remboursables",
+      "taux": 2.1,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "principalement les médicaments remboursables et la presse"
+    },
+    {
+      "id": "presse",
+      "libelle": "Presse (journaux, magazines)",
+      "taux": 2.1,
+      "source": "voies_et_moyens",
+      "reference": "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)",
+      "citation": "principalement les médicaments remboursables et la presse"
+    },
+    {
+      "id": "carburant",
+      "libelle": "Carburant (essence, gazole)",
+      "taux": 20,
+      "source": "12615",
+      "reference": "BOFiP-Impôts, BOI-TVA-CHAMP-40-40 (publié le 2021-02-24)",
+      "citation": "est appliqué le taux normal de TVA"
+    },
+    {
+      "id": "energie",
+      "libelle": "Électricité et gaz (abonnement et consommation)",
+      "taux": 20,
+      "source": "14705",
+      "reference": "BOFiP-Impôts, BOI-RES-TVA-000209 (publié le 2026-08-26)",
+      "citation": "par le taux normal de 20 % s’applique aux abonnements",
+      "precision": "Abonnement : taux normal de 20 % pour les périodes qui commencent à partir du 1er août 2025 (5,5 % auparavant) ; consommation : taux normal, aucun autre taux n'étant prévu (BOI-TVA-LIQ-20)."
+    },
+    {
+      "id": "alcool",
+      "libelle": "Boissons alcoolisées",
+      "taux": 20,
+      "source": "2033",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-30-10-10 (publié le 2025-11-19)",
+      "citation": "les boissons alcooliques relèvent du taux normal de 20 % de la TVA"
+    },
+    {
+      "id": "vetements",
+      "libelle": "Vêtements et chaussures",
+      "taux": 20,
+      "source": "1438",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20-10 (publié le 2021-12-22)",
+      "citation": "habillement (vêtements, tissus, lingerie, passementerie, mercerie, etc.)"
+    },
+    {
+      "id": "maison",
+      "libelle": "Meubles et électroménager",
+      "taux": 20,
+      "source": "1438",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20-10 (publié le 2021-12-22)",
+      "citation": "articles ménagers et électroménagers"
+    },
+    {
+      "id": "vehicule",
+      "libelle": "Véhicule, vélo, pneus",
+      "taux": 20,
+      "source": "1438",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20-10 (publié le 2021-12-22)",
+      "citation": "véhicules, cycles, pneumatiques"
+    },
+    {
+      "id": "fournitures",
+      "libelle": "Papeterie et fournitures scolaires",
+      "taux": 20,
+      "source": "1438",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20-10 (publié le 2021-12-22)",
+      "citation": "papeteries et fournitures scolaires"
+    },
+    {
+      "id": "lunettes",
+      "libelle": "Lunettes",
+      "taux": 20,
+      "source": "1438",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20-10 (publié le 2021-12-22)",
+      "citation": "lunettes"
+    },
+    {
+      "id": "autres",
+      "libelle": "Autres achats et services",
+      "taux": 20,
+      "source": "1376",
+      "reference": "BOFiP-Impôts, BOI-TVA-LIQ-20 (publié le 2014-09-19)",
+      "citation": "Le taux normal est applicable à toutes les opérations pour lesquelles aucun autre taux n'est prévu. Il est fixé à 20 % pour la France métropolitaine et la Corse"
+    }
+  ],
+  "note_territoire": "Taux de France métropolitaine. Des aménagements existent pour la Corse (par exemple 13 % sur les carburants, BOI-TVA-CHAMP-40-40) et l'outre-mer : non couverts par le calculateur.",
   "citations": {
     "assiette": "En moyenne récente, la TVA repose pour environ trois cinquièmes sur les dépenses de consommation des ménages et, pour le reste, sur l’investissement (notamment celui des ménages et des administrations publiques) et les consommations intermédiaires non déductibles (pour un cinquième chacun environ).",
     "nette": "Les recettes budgétaires nettes de TVA sont le résultat de la différence entre recettes budgétaires brutes et remboursements et dégrèvements de TVA",

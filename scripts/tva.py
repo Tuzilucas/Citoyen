@@ -9,7 +9,8 @@ Deux sources, chacune lue dans son fichier officiel, empreinte SHA-256 consigné
   TVA et assiette (encadré méthodologique). Le texte est extrait par `pdftotext -layout` (poppler-utils).
 
 Usage :
-  python3 scripts/tva.py econ-fin-pub-impots-categ.xlsx voies-et-moyens-tome1-plf2026.pdf [--ecrire]
+  python3 scripts/tva.py econ-fin-pub-impots-categ.xlsx voies-et-moyens-tome1-plf2026.pdf --bofip <dossier> [--ecrire]
+(--bofip : pages https://bofip.impots.gouv.fr/bofip/<numéro>-PGP.html enregistrées sous b<numéro>.html.)
 Sans --ecrire : compare les fichiers au jeu publié (data/indicators/tva.json), affiche chaque écart et sort avec le
 code 1 s'il y en a un. Avec --ecrire : réécrit le jeu à partir des fichiers ; dates et adresses viennent de
 METADONNEES ci-dessous (jamais d'adresse devinée). Dépendances : openpyxl, pdftotext.
@@ -50,6 +51,48 @@ METADONNEES = {
     },
 }
 
+# BOFiP-Impôts (bulletin officiel des finances publiques) : taux par type de dépense (demande de Lucas du 10/12/2026 :
+# « choisir entre carburant etc. par type »). Pages téléchargées dans un dossier passé par --bofip (b<numéro>.html).
+BOFIP = {
+    "licence": {
+        "texte": "Mentions légales du BOFiP, § XIV : « La reproduction dans toute publication (ouvrage, article, site internet, etc.) des commentaires contenus dans bofip.impots.gouv.fr est autorisée, conformément aux dispositions du code des relations entre le public et l'administration (CRPA) […] à condition d'en indiquer la source, sous la forme développée « Bulletin Officiel des Finances Publiques-Impôts » ou sous la forme est abrégée : « BOFiP-Impôts » et la date de publication. »",
+        "url": "https://bofip.impots.gouv.fr/footer/mentions-legales",
+        "checked_on": "2026-12-10",
+    },
+    "documents": {
+        "1376": {"identifiant": "BOI-TVA-LIQ-20", "titre": "TVA - Liquidation - Taux - Le taux normal", "publication": "2014-09-19"},
+        "1438": {"identifiant": "BOI-TVA-LIQ-20-10", "titre": "TVA - Liquidation - Taux - Produits imposables au taux normal", "publication": "2021-12-22"},
+        "2033": {"identifiant": "BOI-TVA-LIQ-30-10-10", "titre": "TVA - Liquidation - Taux réduits - Produits destinés à l’alimentation humaine", "publication": "2025-11-19"},
+        "12615": {"identifiant": "BOI-TVA-CHAMP-40-40", "titre": "TVA - Champ d'application et territorialité - Régime suspensif - Opérations relatives aux produits pétroliers sous un régime suspensif", "publication": "2021-02-24"},
+        "14705": {"identifiant": "BOI-RES-TVA-000209", "titre": "RES - Taxe sur la valeur ajoutée - Liquidation - Modalités d’entrée en vigueur de la suppression du taux réduit de TVA sur les abonnements de gaz et d’électricité", "publication": "2026-08-26"},
+    },
+}
+VM = "voies_et_moyens"
+# Types de dépense du calculateur : taux, source (document BOFiP ou annexe « Voies et moyens ») et citation exacte.
+TYPES = [
+    ("courses", "Courses alimentaires (hors alcool)", 5.5, "2033", "relèvent du taux réduit de 5,5 % de la taxe sur la valeur ajoutée (TVA)"),
+    ("livres", "Livres", 5.5, VM, "le taux réduit à 5,5 % concerne essentiellement les produits alimentaires, mais, aussi, les livres"),
+    ("cinema", "Places de cinéma", 5.5, VM, "les livres, la rénovation thermique et les places de cinéma"),
+    ("renovation-energetique", "Travaux de rénovation énergétique", 5.5, VM, "la rénovation thermique et les places de cinéma"),
+    ("restaurant", "Restaurant et vente à emporter (hors alcool)", 10, VM, "la restauration sur place et à emporter (hors alcool)"),
+    ("transports", "Transports (billets)", 10, VM, "(hors alcool), les transports, la rénovation immobilière"),
+    ("travaux", "Travaux de rénovation du logement", 10, VM, "les transports, la rénovation immobilière"),
+    ("medicaments-non-rembourses", "Médicaments non remboursables", 10, VM, "les médicaments non remboursables"),
+    ("medicaments-rembourses", "Médicaments remboursables", 2.1, VM, "principalement les médicaments remboursables et la presse"),
+    ("presse", "Presse (journaux, magazines)", 2.1, VM, "principalement les médicaments remboursables et la presse"),
+    ("carburant", "Carburant (essence, gazole)", 20, "12615", "est appliqué le taux normal de TVA"),
+    ("energie", "Électricité et gaz (abonnement et consommation)", 20, "14705", "par le taux normal de 20 % s’applique aux abonnements"),
+    ("alcool", "Boissons alcoolisées", 20, "2033", "les boissons alcooliques relèvent du taux normal de 20 % de la TVA"),
+    ("vetements", "Vêtements et chaussures", 20, "1438", "habillement (vêtements, tissus, lingerie, passementerie, mercerie, etc.)"),
+    ("maison", "Meubles et électroménager", 20, "1438", "articles ménagers et électroménagers"),
+    ("vehicule", "Véhicule, vélo, pneus", 20, "1438", "véhicules, cycles, pneumatiques"),
+    ("fournitures", "Papeterie et fournitures scolaires", 20, "1438", "papeteries et fournitures scolaires"),
+    ("lunettes", "Lunettes", 20, "1438", "lunettes"),
+    ("autres", "Autres achats et services", 20, "1376", "Le taux normal est applicable à toutes les opérations pour lesquelles aucun autre taux n'est prévu. Il est fixé à 20 % pour la France métropolitaine et la Corse"),
+]
+PRECISIONS = {
+    "energie": "Abonnement : taux normal de 20 % pour les périodes qui commencent à partir du 1er août 2025 (5,5 % auparavant) ; consommation : taux normal, aucun autre taux n'étant prévu (BOI-TVA-LIQ-20).",
+}
 # Lignes du classeur INSEE reprises (libellé officiel exact, sans espaces de tête) → identifiant et libellé simple.
 IMPOTS = [
     ("Taxe sur la valeur ajoutée (TVA)", "tva", "TVA"),
@@ -150,9 +193,44 @@ def lire_vm(path):
     return annees, lignes
 
 
-def construire(fx, fp):
+def texte_page(path):
+    import html as h
+    s = open(path, encoding="utf-8", errors="ignore").read()
+    s = re.sub(r"(?s)<(script|style|nav|header|footer).*?</\1>", "", s)
+    return h.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)))
+
+
+def norm(t):
+    return re.sub(r"\s+", " ", t.replace("’", "'")).strip()
+
+
+def lire_bofip(dossier):
+    docs = []
+    textes = {}
+    for num, meta in BOFIP["documents"].items():
+        chemin = os.path.join(dossier, f"b{num}.html")
+        t = texte_page(chemin)
+        if meta["identifiant"] not in t or meta["publication"][8:10] + "/" + meta["publication"][5:7] + "/" + meta["publication"][:4] not in t:
+            raise SystemExit(f"BOFiP {num} : identifiant ou date de publication introuvable")
+        textes[num] = norm(t)
+        docs.append(dict(meta, numero=num, url=f"https://bofip.impots.gouv.fr/bofip/{num}-PGP.html", retrieved_on="2026-12-10", page_sha256=sha256(chemin)))
+    return docs, textes
+
+
+def construire(fx, fp, dossier_bofip):
     annees, valeurs, note = lire_insee(fx)
     annees_vm, vm = lire_vm(fp)
+    docs_bofip, textes_bofip = lire_bofip(dossier_bofip)
+    texte_vm = re.sub(r"(\w)- (\w)", r"\1\2", norm(" ".join(subprocess.run(["pdftotext", "-layout", fp, "-"], check=True, capture_output=True, text=True).stdout.split("\f")[30:31])))
+    types = []
+    for ident, libelle, taux, src, citation in TYPES:
+        texte = texte_vm if src == VM else textes_bofip[src]
+        if norm(citation) not in texte:
+            raise SystemExit(f"Citation introuvable pour « {libelle} » ({src}) : {citation}")
+        ref = "Annexe « Voies et moyens », PLF 2026, encadré méthodologique (p. 31 du PDF)" if src == VM else f"BOFiP-Impôts, {BOFIP['documents'][src]['identifiant']} (publié le {BOFIP['documents'][src]['publication']})"
+        types.append({"id": ident, "libelle": libelle, "taux": taux, "source": src, "reference": ref, "citation": citation})
+        if ident in PRECISIONS:
+            types[-1]["precision"] = PRECISIONS[ident]
     serie = [
         {"annee": a, "statut": s, "valeur_du_fichier": valeurs["tva"][i], "value_md_eur": r1(valeurs["tva"][i])}
         for i, (a, s) in enumerate(annees)
@@ -208,6 +286,7 @@ def construire(fx, fp):
         "sources": {
             "insee": dict(METADONNEES["insee"], file_sha256=sha256(fx), note_de_lecture=note),
             "voies_et_moyens": dict(METADONNEES["voies_et_moyens"], file_sha256=sha256(fp)),
+            "bofip": {"documents": docs_bofip, "licence": BOFIP["licence"]},
         },
         "publication_approval": METADONNEES["publication_approval"],
         "serie_tva": {"periode": f"{premiere['annee']}-{derniere['annee']}", "valeurs": serie},
@@ -221,6 +300,8 @@ def construire(fx, fp):
             "note_arrondi": f"Montants publiés au dixième : la somme des quatre destinations fait {str(somme_dest).replace('.', ',')} Md€ pour une TVA nette de {str(nette).replace('.', ',')} Md€.",
         },
         "taux": TAUX,
+        "types_de_depense": types,
+        "note_territoire": "Taux de France métropolitaine. Des aménagements existent pour la Corse (par exemple 13 % sur les carburants, BOI-TVA-CHAMP-40-40) et l'outre-mer : non couverts par le calculateur.",
         "citations": CITATIONS,
         "calculs": {
             "formule_tva_dans_un_prix": "TVA contenue dans un prix TTC = prix TTC × taux ÷ (100 + taux) ; exemple : 120 € TTC à 20 % contiennent 20 € de TVA.",
@@ -251,9 +332,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("xlsx")
     ap.add_argument("pdf")
+    ap.add_argument("--bofip", required=True, help="dossier des pages BOFiP téléchargées (b<numéro>.html)")
     ap.add_argument("--ecrire", action="store_true")
     a = ap.parse_args()
-    jeu = construire(a.xlsx, a.pdf)
+    jeu = construire(a.xlsx, a.pdf, a.bofip)
     if jeu["raw_check"]["observations_matching"] != jeu["raw_check"]["observations_compared"]:
         raise SystemExit("Écart entre le jeu et les fichiers")
     if a.ecrire:

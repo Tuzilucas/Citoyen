@@ -111,8 +111,12 @@ qui la reçoit, en langage simple.
 - Jeu : `data/indicators/tva.json`, produit et rapproché par `scripts/tva.py` (openpyxl, pdftotext) : 58 valeurs sur
   58 identiques aux fichiers ; citations retrouvées mot pour mot. Le partage « sur 100 € » est celui de 2024
   (exécution), jamais une prévision.
-- Calculateur (`assets/js/tva.js`) : TVA comprise dans un prix = prix × taux ÷ (100 + taux), sur quatre catégories de
-  dépenses mensuelles, puis partage du total annuel selon les parts 2024 ; rien n’est envoyé ni enregistré.
+- Calculateur (`assets/js/tva.js`) : une ligne par dépense, avec un type choisi dans une liste (19 types : carburant,
+  électricité et gaz, courses, restaurant, vêtements, transports, médicaments…) et un montant mensuel ; lignes ajoutées ou
+  retirées à la demande. TVA comprise dans un prix = prix × taux ÷ (100 + taux), détail par type, puis partage du total
+  annuel selon les parts 2024 ; rien n’est envoyé ni enregistré. Chaque taux est cité mot pour mot d’un texte officiel
+  (BOFiP-Impôts : BOI-TVA-LIQ-20, BOI-TVA-LIQ-20-10, BOI-TVA-LIQ-30-10-10, BOI-TVA-CHAMP-40-40, BOI-RES-TVA-000209 ;
+  sinon l’annexe « Voies et moyens »), bloc « D’où viennent ces taux » sur la page. Taux de France métropolitaine.
 - Deux comptabilités distinguées sur la page : comptes nationaux (INSEE) pour le montant annuel, comptabilité
   budgétaire de l’État pour le partage.
 - Contrôle : `tests/unit/tva.test.cjs` (étiquette `demande:section-tva`). Mise à jour : §2.5 de

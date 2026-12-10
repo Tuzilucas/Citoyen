@@ -86,8 +86,9 @@ publié : vérifier sur data.economie.gouv.fr l’adresse exacte du nouveau jeu 
    (`METADONNEES.insee`) et l’annexe « Évaluation des voies et moyens », tome I, du nouveau projet de loi de finances
    (adresse officielle à relever, jamais devinée).
 2. Mettre à jour `METADONNEES` (adresses, dates, pages du PDF où se trouvent l’encadré et le tableau « TVA »), puis
-   `python3 scripts/tva.py <xlsx> <pdf> --ecrire` : le script refuse d’écrire si une valeur ou une citation n’est pas
-   retrouvée.
+   `python3 scripts/tva.py <xlsx> <pdf> --bofip <dossier> --ecrire` (dossier : pages BOFiP listées dans `BOFIP`,
+   enregistrées sous `b<numéro>.html`) : le script refuse d’écrire si une valeur, une citation, un identifiant ou une
+   date de publication BOFiP n’est pas retrouvé. Vérifier aussi à chaque loi de finances les taux par type (`TYPES`).
 3. Régénérer les montants de `tva.html` (chaque valeur porte un `data-champ`, contrôlé par `tests/unit/tva.test.cjs`),
    les empreintes de `data/sources.json` et une ligne de `data/JOURNAL.md`.
 
