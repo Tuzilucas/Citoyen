@@ -87,6 +87,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).
 - [data/](data/CARTE.md) — Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions.
 - [docs/](docs/CARTE.md) — Documents de travail : déclaration data.gouv.fr, études de faisabilité (pas des pages du site).
+  - [comparateur/](docs/comparateur/CARTE.md) — Conception et préparation du comparateur « Ce qui se dit, ce que disent les chiffres » : livrables de la mission 0 (10/12/2026) et liste des descripteurs à val…
 - [scripts/](scripts/CARTE.md) — Scripts d'outillage : vérification, construction, publication, maintenance.
   - [socle/](scripts/socle/CARTE.md) — Construction du socle de données : fiches communes (fiche-commune.cjs) et assemblage (construire-socle.py).
 - [tests/](tests/CARTE.md) — Tests automatisés.
