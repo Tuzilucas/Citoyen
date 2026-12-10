@@ -19,16 +19,16 @@
   <meta property="og:title" content="Ma commune — Information citoyenne">
   <meta property="og:description" content="Les comptes officiels de votre commune (OFGL, DGFiP) expliqués simplement : chiffres clés, calculs, évolution annuelle et comparaison avec les communes de même taille.">
   <meta property="og:url" content="https://tuzilucas.github.io/Citoyen/commune.html">
-  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 dédiée. -->
-  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
+  <!-- Les réseaux sociaux n'affichent pas d'image SVG en aperçu : image PNG 1200 × 630 propre à la page (scripts/apercus.mjs). -->
+  <meta property="og:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-commune.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta property="og:image:alt" content="Ma commune, Information citoyenne : les comptes de votre commune expliqués simplement (OFGL, DGFiP)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ma commune — Information citoyenne">
   <meta name="twitter:description" content="Les comptes officiels de votre commune (OFGL, DGFiP) expliqués simplement : chiffres clés, calculs, évolution annuelle et comparaison avec les communes de même taille.">
-  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-information-citoyenne.png">
-  <meta name="twitter:image:alt" content="Information citoyenne : les finances de votre commune et de la France, sources à l’appui">
+  <meta name="twitter:image" content="https://tuzilucas.github.io/Citoyen/assets/img/apercu-commune.png">
+  <meta name="twitter:image:alt" content="Ma commune, Information citoyenne : les comptes de votre commune expliqués simplement (OFGL, DGFiP)">
   <!-- Services publics interrogés lors d’une recherche de commune : connexion ouverte à l’avance. -->
   <link rel="preconnect" href="https://geo.api.gouv.fr" crossorigin>
   <link rel="preconnect" href="https://data.ofgl.fr" crossorigin>
@@ -54,6 +54,7 @@
     <nav id="navigation-principale" aria-label="Navigation principale">
       <a href="commune.html" aria-current="page">Ma commune</a>
       <a href="taxe-fonciere.html">Ma taxe foncière</a>
+      <a href="depenses-publiques.html">Dépenses publiques</a>
       <a href="dette.html">Dette publique</a>
       <a href="en-savoir-plus.html">En savoir plus</a>
       <a href="a-propos.html">À propos</a>
@@ -83,11 +84,14 @@
         <span class="status status-review" id="municipal-status">En attente d’une commune</span>
       </div>
       <p class="municipal-intro" id="municipal-intro">Choisissez d’abord une commune dans la recherche en haut de page. Cette partie affiche alors ses comptes : chiffres clés, calculs, évolution dans le temps et limites.</p>
+      <div class="municipal-trend" id="commune-tendance" aria-live="polite" hidden></div>
+      <div class="commune-fiche" id="commune-fiche" hidden></div>
       <div class="municipal-metrics" id="commune-metrics"><p>Aucune commune choisie pour l’instant.</p></div>
       <div class="municipal-calculs" id="commune-calculs"></div>
       <div class="municipal-readout" id="commune-analysis" hidden></div>
       <div class="municipal-dataset" id="commune-dataset"></div>
       <div class="municipal-history-wrap" id="municipal-history-wrap" hidden><h3>Évolution annuelle</h3><p id="municipal-history-intro">Les années sont comparées seulement quand les mêmes postes comptables sont publiés.</p><div class="history-scroll"><table><caption id="municipal-history-caption">Commune sélectionnée · budget principal · source : OFGL</caption><thead><tr><th scope="col">Année</th><th scope="col">Population de l’exercice (OFGL)</th><th scope="col">Recettes de fonctionnement</th><th scope="col">Dépenses de fonctionnement</th><th scope="col">Épargne brute</th><th scope="col">Épargne nette</th><th scope="col">Dette en fin d’année</th><th scope="col">Dette par habitant</th><th scope="col">Impôts locaux</th><th scope="col">Dotation globale de fonctionnement</th><th scope="col">Dépenses d’investissement</th><th scope="col">Fonds de roulement</th><th scope="col">Taux d’épargne</th><th scope="col">Désendettement théorique</th></tr></thead><tbody id="commune-history-body"><tr><td colspan="14">Aucune commune sélectionnée.</td></tr></tbody></table></div></div>
+      <div class="municipal-epci" id="commune-epci" aria-live="polite" hidden></div>
       <div class="municipal-source-note" id="municipal-method">
         <strong>La méthode d’analyse</strong>
         <p>Le budget principal est présenté seul, sans les budgets annexes. Une valeur absente n’est jamais remplacée par zéro. L’encours de dette est un stock, mesuré à une date. Les recettes et les dépenses sont des flux, mesurés sur l’année.</p>
@@ -119,6 +123,7 @@
       <li><a href="./">Accueil</a></li>
       <li><a href="commune.html" aria-current="page">Ma commune</a></li>
       <li><a href="taxe-fonciere.html">Ma taxe foncière</a></li>
+      <li><a href="depenses-publiques.html">Où vont 1 000 € d’argent public</a></li>
       <li><a href="dette.html">Dette publique</a></li>
       <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
       <li><a href="en-savoir-plus.html#methode">Notre méthode</a></li>

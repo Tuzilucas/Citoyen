@@ -63,7 +63,7 @@
       "notes": "Ne pas assimiler les agrégats à des écritures comptables détaillées.",
       "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes/information/",
       "license_checked_on": "2026-12-07",
-      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes ; page Ma taxe foncière : sept agrégats de dépenses du dernier exercice (budget principal) pour répartir en proportion la cotisation « Commune ».",
+      "site_usage": "Appelée en direct par le navigateur à chaque choix de commune (assets/js/citoyen-lib.js, OFGL.endpoint), budget principal, toutes les communes ; page Ma taxe foncière : sept agrégats de dépenses du dernier exercice (budget principal) pour répartir en proportion la cotisation « Commune » ; code de l'intercommunalité de la commune (epci_code, epci_name) lu dans les mêmes lignes ; page Ma commune : évolution sur plusieurs années (exercices déjà reçus, aucun appel de plus) et fiche « en 5 chiffres ».",
       "publication_frequency": "annuelle : un exercice comptable de plus chaque année ; dates de mise à jour du jeu à lire dans ses métadonnées (non relevées ici)",
       "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour Fameck au 23/10/2026)"
     },
@@ -99,6 +99,39 @@
       "site_usage": "Non appelée par le site : référencée pour le glossaire (comptes consolidés) et pour une évolution future.",
       "publication_frequency": "annuelle : un exercice comptable de plus chaque année (dates de mise à jour non relevées ici)",
       "latest_version_used": "non utilisée"
+    },
+    {
+      "source_id": "ofgl-comptes-groupements-fiscalite-propre-2018-2025",
+      "exact_name": "Comptes des groupements à fiscalité propre 2018-2025",
+      "producer": "Observatoire des finances et de la gestion publique locales (OFGL)",
+      "administrative_level": "intercommunalité (EPCI à fiscalité propre)",
+      "entity_id": "245701222",
+      "category": "comptes_financiers",
+      "description": "Principaux agrégats des comptes des groupements à fiscalité propre, calculés par l'OFGL à partir des balances comptables publiées par la DGFiP.",
+      "official_page_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/",
+      "download_or_api_url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp/records",
+      "format": "API JSON (Opendatasoft Explore v2.1) ; exports du jeu non utilisés",
+      "license_and_obligations": "Licence Ouverte v2.0 (Etalab) indiquée dans les métadonnées OFGL du jeu (consultées le 2026-12-09) : mention « calcul OFGL - source DGFiP » (attribution déclarée dans les métadonnées) et date de dernière mise à jour du jeu",
+      "available_vintages": [
+        "2018-2025 (exercices servis par l'API le 2026-12-09)"
+      ],
+      "publication_date": null,
+      "consultation_date": "2026-12-09",
+      "retrieval_date": null,
+      "official_identifier": "245701222 (CA du Val de Fensch, intercommunalité de Fameck au sens de l'OFGL, code SIREN 2025)",
+      "fameck_present": true,
+      "detail_level": "agrégats",
+      "retrieval_status": "lecture_api_au_moment_de_l_affichage",
+      "validation_status": "lecture_automatique_non_verifiee_a_la_main",
+      "known_limitations": "Budget principal seulement. Intercommunalités au 1er janvier 2025 (champ epci_code des comptes des communes) : une intercommunalité créée ou fusionnée au 1er janvier 2026 (ex. CA Thionville Fensch Agglomération pour Fameck) n'a pas encore de comptes. La page du jeu signale que les comptes 2025 de quatre groupements sont indisponibles à ce stade. Les reversements de fiscalité aux communes sont déduits des recettes (agrégat « Fiscalité reversée ») et ne figurent pas dans les dépenses.",
+      "validation_method": "Lecture automatique de l'API au choix de la commune (un appel filtré sur le code SIREN, le budget principal et neuf agrégats) ; somme des sept postes de dépenses contrôlée contre « Dépenses totales » (écart toléré 1 %), vérifiée sur le Val de Fensch 2025 le 09/12/2026 ; aucune vérification à la main consignée.",
+      "file_sha256": null,
+      "notes": "Ne pas additionner les comptes de la commune et de l'intercommunalité sans tenir compte des flux entre elles (attributions de compensation).",
+      "license_proof_url": "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/information/",
+      "license_checked_on": "2026-12-09",
+      "site_usage": "Appelée en direct par le navigateur (assets/js/citoyen-lib.js, OFGL_GFP.endpoint) : page Ma commune, bloc « Votre intercommunalité » (principales dépenses et dette du dernier exercice) ; page Ma taxe foncière, cotisation « Intercommunalité » répartie en proportion des dépenses de l'intercommunalité.",
+      "publication_frequency": "annuelle : un exercice comptable de plus chaque année (comptes 2025 publiés en 2026 ; dates à lire dans les métadonnées du jeu)",
+      "latest_version_used": "exercice le plus récent servi par l'API au moment de l'affichage (2025 pour le Val de Fensch au 09/12/2026)"
     },
     {
       "source_id": "dgfip-comptes-individuels-communes-2025",
@@ -396,7 +429,7 @@
       "detail_level": "identité et codes postaux",
       "retrieval_status": "lecture_api_au_moment_de_l_affichage",
       "validation_status": "lecture_automatique_non_verifiee_a_la_main",
-      "known_limitations": "Le 23/10/2026, le service indiquait encore l'ancienne intercommunalité de Fameck : le site ne lui demande que l'identité et les codes postaux. En cas de panne, la recherche bascule sur data/entities/recherche.json.",
+      "known_limitations": "Le 23/10/2026, le service indiquait encore l'ancienne intercommunalité de Fameck : le site ne lui demande que l'identité et les codes postaux. En cas de panne, la recherche bascule sur l'index découpé data/entities/recherche/.",
       "validation_method": "Lecture automatique ; le code INSEE est contrôlé (format) avant usage.",
       "file_sha256": null,
       "notes": "Appelée en direct par le navigateur (assets/js/app.js, recherche de commune) et par scripts/socle/construire-socle.py (codes postaux).",
@@ -439,6 +472,39 @@
       "site_usage": "Copié dans assets/js/citoyen-lib.js (REVALORISATION) ; page Ma taxe foncière, bloc « Pourquoi votre impôt change ».",
       "publication_frequency": "annuelle (coefficient connu après l'indice de novembre de l'année précédente)",
       "latest_version_used": "année d'imposition 2026"
+    },
+    {
+      "source_id": "insee-depenses-apu-fonctions-2025",
+      "exact_name": "Dépenses des administrations publiques ventilées par fonction en 2025 — tableau 3.301 (S13)",
+      "producer": "INSEE",
+      "administrative_level": "ensemble_des_administrations_publiques",
+      "entity_id": "FR-S13",
+      "category": "depenses_publiques_nationales",
+      "description": "Dépenses consolidées des administrations publiques par fonction (classification COFOG), en milliards d'euros, comptes nationaux annuels base 2020.",
+      "official_page_url": "https://www.insee.fr/fr/statistiques/8988847",
+      "download_or_api_url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+      "format": "XLSX",
+      "license_and_obligations": "Licence Ouverte / Open Licence 2.0 (Etalab), selon les mentions légales INSEE (consultées le 2026-12-09) : mention « Source : Insee », date de dernière mise à jour des données (publication du 03/12/2026), ne pas altérer le sens des informations",
+      "available_vintages": [
+        "1995 à 2025 selon le fichier téléchargé le 9 décembre 2026"
+      ],
+      "publication_date": "2026-12-03",
+      "consultation_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "official_identifier": "T_3301",
+      "fameck_present": "non applicable",
+      "detail_level": "dix fonctions et leurs sous-fonctions, total consolidé",
+      "retrieval_status": "page_officielle_consultee; xlsx_recupere",
+      "validation_status": "xlsx_rapproche_publication_validee",
+      "known_limitations": "Comptabilité nationale, toutes administrations publiques, dépenses consolidées, euros courants. Ce n'est ni le budget de l'État voté ni les comptes d'une collectivité. Les comptes nationaux sont révisés chaque année : refaire le rapprochement à chaque nouvelle publication.",
+      "validation_method": "Rapprochement machine le 09/12/2026 (scripts/depenses-publiques.py) : 80 valeurs sur 80 identiques à l'arrondi du dixième ; total et dix fonctions concordants avec l'Insee Première n° 2140 (IP2140.xlsx, figure 2a) ; part dans le PIB (57,3 %) lue dans l'Insee Première n° 2106 (ip2106.xlsx, figure 2). Décision du propriétaire du 09/12/2026 : source officielle jugée fiable.",
+      "file_sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd",
+      "notes": "Empreintes des fichiers de contrôle : IP2140.xlsx e9b9e0852a13bb2aedb50bbb49e15ea94a89aeb3054e5d1e7b6706d868d42595 ; ip2106.xlsx 4a42854010a756c6900606ca3ccfe309bbdf4cec1e7a2b23091bbc04870abd86. Fichier créé par l'INSEE le 2026-11-30 (onglet Métadonnées).",
+      "license_proof_url": "https://www.insee.fr/fr/information/2008466",
+      "license_checked_on": "2026-12-09",
+      "site_usage": "Non appelée par le site : valeurs lues dans le fichier et consignées dans data/indicators/depenses-publiques-fonctions-2025.json, affichées sur la page « Où vont 1 000 € d'argent public » (depenses-publiques.html).",
+      "publication_frequency": "annuelle (comptes nationaux annuels, publication de la ventilation par fonction en fin d'année)",
+      "latest_version_used": "année 2025, publiée le 03/12/2026"
     }
   ]
 }

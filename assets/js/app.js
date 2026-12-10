@@ -2,7 +2,7 @@
   "use strict";
   const lib = window.CitoyenLib;
   const REQUEST_TIMEOUT_MS = 10000;
-  // Au-delà de 4 s sans réponse de geo.api.gouv.fr, la recherche bascule sur le socle local (data/entities).
+  // Au-delà de 4 s sans réponse de geo.api.gouv.fr, la recherche bascule sur le socle local (data/entities/recherche).
   const GEO_TIMEOUT_MS = 4000;
   // Menu replié sous cette largeur (même seuil que la feuille de style).
   const NAV_COLLAPSED_QUERY = "(max-width: 1179px)";
@@ -103,7 +103,7 @@
     if (claimInput) claimInput.removeAttribute("aria-invalid");
     // Toutes les communes de France sont reconnues grâce au socle commun (chargé à la demande).
     let isCommuneName = null;
-    try { isCommuneName = lib.communeNameSet(await loadSearchIndex()); } catch (error) { isCommuneName = null; }
+    try { isCommuneName = lib.communeNameSet(await loadSearchFile("noms")); } catch (error) { isCommuneName = null; }
     const topic = lib.detectTopic(text, selectedScope, isCommuneName);
 
     if (topic === "dette" && debtData && /^\d{4}(-\d{4})?$/.test(period)) {
@@ -241,12 +241,22 @@
   }
 
   // Socle commun des territoires (data/entities) : même structure pour toutes les communes.
-  let searchIndexPromise = null;
-  function loadSearchIndex() {
-    if (!searchIndexPromise) {
-      searchIndexPromise = fetchJson("data/entities/recherche.json", "socle").catch((error) => { searchIndexPromise = null; throw error; });
+  // Index de recherche découpé (data/entities/recherche/) : un petit manifeste, un fichier par département et
+  // les noms seuls ; chaque fichier n'est lu qu'au besoin, une seule fois (nouvel essai après une erreur).
+  const searchFiles = new Map();
+  function loadSearchFile(name) {
+    if (!searchFiles.has(name)) {
+      searchFiles.set(name, fetchJson("data/entities/recherche/" + encodeURIComponent(name) + ".json", "socle").catch((error) => { searchFiles.delete(name); throw error; }));
     }
-    return searchIndexPromise;
+    return searchFiles.get(name);
+  }
+  // Recherche de secours : même résultat que l'ancien index complet, en ne lisant que les fichiers utiles.
+  async function searchSocle(kind, limit) {
+    const manifest = await loadSearchFile("index");
+    let deps = lib.socleSearchParts(manifest, kind, null, limit);
+    if (deps === null) deps = lib.socleSearchParts(manifest, kind, await loadSearchFile("noms"), limit);
+    const parts = await Promise.all(deps.map(loadSearchFile));
+    return lib.searchSocleIndex(lib.assembleSocleIndex(parts), kind, limit);
   }
   const socleFiles = new Map();
   async function loadSocleCommune(commune) {
@@ -484,7 +494,7 @@
     container.appendChild(box);
   }
 
-  function renderSelectedTerritory(commune, data) {
+  function renderSelectedTerritory(commune, data, signal) {
     const title = document.getElementById("municipal-title");
     const status = document.getElementById("municipal-status");
     const intro = document.getElementById("municipal-intro");
@@ -514,6 +524,7 @@
       analysis.append(paragraph("Pourquoi aucun chiffre n’est présenté : choisir le dernier exercice à partir d’une réponse tronquée pourrait mélanger des années ou oublier des postes. Réessayez plus tard ou ouvrez la fiche OFGL de cette commune."));
       if (historyWrap) historyWrap.hidden = true;
       renderDatasetTools(commune, null);
+      renderTrend(commune, null);
       return;
     }
 
@@ -638,6 +649,9 @@
     }
     renderHistoryQuality(historyWrap, retrievedAt);
     renderDatasetTools(commune, dataset);
+    renderTrend(commune, dataset);
+    updateFiche(commune.code, { dataset, rows: data.rows });
+    renderEpciBlock(commune, data.rows, signal);
     updateRibbon(commune, latestYear, savings, debt, savingsRate);
   }
 
@@ -702,6 +716,302 @@
     if (call) call.hidden = true;
   }
 
+  // ---------- Ma commune sur plusieurs années (OFGL, fiche standard déjà chargée : aucun appel de plus) ----------
+  function renderTrend(commune, dataset) {
+    const box = document.getElementById("commune-tendance");
+    if (!box) return;
+    box.replaceChildren();
+    const trend = dataset ? lib.communeTrend(dataset) : null;
+    if (!trend) { box.hidden = true; return; }
+    const h = document.createElement("h3");
+    h.textContent = typo("Sur plusieurs années : " + trend.from + " à " + trend.to);
+    const lead = paragraph(trend.headline, "trend-headline");
+    const list = document.createElement("ul");
+    list.className = "trend-list";
+    trend.indicators.forEach((ind) => {
+      const li = document.createElement("li");
+      li.className = "trend-item";
+      li.dataset.serie = ind.key;
+      li.appendChild(paragraph(ind.label, "trend-label"));
+      // Barres : visuelles seulement (aria-hidden) ; la phrase et le détail replié donnent les mêmes valeurs en texte.
+      const bars = document.createElement("div");
+      bars.className = "trend-bars";
+      bars.setAttribute("aria-hidden", "true");
+      const max = Math.max(...ind.points.map((p) => (p.value === null ? 0 : Math.abs(p.value))), 0);
+      ind.points.forEach((p) => {
+        const col = document.createElement("span");
+        col.className = "trend-col" + (p.value === null ? " is-missing" : p.value < 0 ? " is-negative" : "") + (p.year === trend.to ? " is-last" : "");
+        const fill = document.createElement("span");
+        fill.className = "trend-fill";
+        fill.style.height = (p.value === null || !max ? 0 : Math.max(Math.abs(p.value) / max * 100, 2)) + "%";
+        const year = document.createElement("span");
+        year.className = "trend-year";
+        year.textContent = String(p.year);
+        col.append(fill, year);
+        bars.appendChild(col);
+      });
+      li.appendChild(bars);
+      if (ind.first && ind.last && ind.first.year !== ind.last.year) {
+        li.appendChild(paragraph(formatFinancialAmount(ind.first.value) + " en " + ind.first.year + " → " + formatFinancialAmount(ind.last.value) + " en " + ind.last.year, "trend-values"));
+      }
+      li.appendChild(paragraph(ind.sentence, "trend-sentence"));
+      list.appendChild(li);
+    });
+    const note = paragraph("Euros courants : montants de chaque année, non corrigés de l’inflation. Budget principal. Source : calcul OFGL - source DGFiP (Licence Ouverte v2.0). Exercices publiés par l’OFGL : " + trend.available[0] + " à " + trend.available[trend.available.length - 1] + " ; les " + trend.years.length + " derniers sont retenus ici. La dette est un stock (fin d’année) ; les autres montants sont des flux de l’année. Une évolution décrit ; elle n’explique pas sa cause.", "commune-method-note");
+    const details = document.createElement("details");
+    details.className = "indicator-quality-more trend-details";
+    const summary = document.createElement("summary");
+    summary.textContent = "Voir les montants année par année";
+    details.appendChild(summary);
+    trend.indicators.forEach((ind) => {
+      const h4 = document.createElement("h4");
+      h4.textContent = typo(ind.label);
+      const dl = document.createElement("dl");
+      dl.className = "trend-table";
+      ind.points.forEach((p) => {
+        const dt = document.createElement("dt");
+        dt.textContent = String(p.year);
+        const dd = document.createElement("dd");
+        dd.textContent = formatFinancialAmount(p.value);
+        dl.append(dt, dd);
+      });
+      details.append(h4, dl);
+    });
+    box.append(h, lead, list, note, details);
+    box.hidden = false;
+  }
+
+  // ---------- Intercommunalité : un appel OFGL (groupements à fiscalité propre), budget principal ----------
+  async function loadEpci(rows, signal) {
+    const who = lib.epciOfCommune(rows);
+    if (!who) return null;
+    const payload = await fetchJson(lib.OFGL_GFP.endpoint + "?" + lib.buildEpciParams(who.siren).toString(), "ofgl", signal);
+    if (!payload || !Array.isArray(payload.results)) throw new ServiceError("ofgl", "format");
+    const epci = lib.readEpci(payload.results, who.siren);
+    if (epci && !epci.name) { epci.name = who.name; epci.label = lib.epciLabel(who.name); }
+    return epci;
+  }
+
+  async function renderEpciBlock(commune, rows, signal) {
+    const box = document.getElementById("commune-epci");
+    if (!box) return;
+    box.replaceChildren();
+    if (!lib.epciOfCommune(rows)) { box.hidden = true; return; }
+    const h = document.createElement("h3");
+    h.textContent = "Votre intercommunalité";
+    box.append(h, paragraph("Chargement des comptes de l’intercommunalité (OFGL)…", "commune-loading"));
+    box.hidden = false;
+    let epci = null;
+    let error = null;
+    try { epci = await loadEpci(rows, signal); } catch (e) { error = e; }
+    if (signal && signal.aborted) return;
+    const socle = await loadSocleCommune(commune).catch(() => null);
+    box.replaceChildren(h);
+    const who = lib.epciOfCommune(rows);
+    const since2026 = socle && socle.parent_epci && socle.parent_epci.official_name && who && socle.parent_epci.entity_id !== who.siren
+      ? paragraph("Au 1er janvier 2026, " + commune.nom + " fait partie de « " + socle.parent_epci.official_name + " » (DGCL). Les derniers comptes publiés par l’OFGL sont ceux de l’intercommunalité de l’époque, ci-dessus.", "commune-method-note") : null;
+    if (!epci || !epci.depenses) {
+      box.appendChild(paragraph(error ? unavailableText(error, "Le service de l’OFGL", "Aucun montant de l’intercommunalité n’est affiché.") : "L’OFGL ne publie pas de comptes exploitables pour l’intercommunalité de " + commune.nom + (who && who.name ? " (" + who.name + ")" : "") + ". Aucune valeur n’est supposée.", "commune-method-note"));
+      if (since2026) box.appendChild(since2026);
+      return;
+    }
+    const d = epci.depenses;
+    box.appendChild(paragraph((epci.name || "Intercommunalité") + " · comptes " + epci.year + " · budget principal" + (epci.population ? " · population retenue par l’OFGL : " + new Intl.NumberFormat("fr-FR").format(epci.population) + " habitants" : ""), "epci-name"));
+    box.appendChild(paragraph("La commune lui a transféré des compétences (selon les cas : déchets, transports, développement économique, eau…). Une partie de vos impôts locaux lui est versée (colonne « Intercommunalité » de l’avis de taxe foncière).", "epci-intro"));
+    if (d.complete) {
+      const top = d.postes.slice().sort((a, b) => b.share - a.share);
+      box.appendChild(paragraph("Principales dépenses en " + epci.year + " : " + top.slice(0, 3).map((p) => p.label.toLowerCase() + " (" + Math.round(p.share) + " %)").join(", ") + ".", "trend-headline"));
+      const list = document.createElement("ul");
+      list.className = "tax-use";
+      list.setAttribute("aria-label", "Dépenses " + epci.year + " de l’intercommunalité, en euros et en part du total");
+      top.forEach((p) => {
+        const li = document.createElement("li");
+        li.className = "tax-use-item";
+        const a = document.createElement("span"); a.className = "tax-use-label"; a.textContent = typo(p.label);
+        const b = document.createElement("strong"); b.className = "tax-use-amount"; b.textContent = formatFinancialAmount(p.amount);
+        const c = document.createElement("span"); c.className = "tax-use-share"; c.textContent = typo(Math.round(p.share) + " %");
+        li.append(a, b, c);
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+    } else {
+      box.appendChild(paragraph("Dépenses non détaillées : un poste manque ou leur somme s’écarte du total publié (" + (d.missing.join(", ") || "écart de plus de 1 %") + "). Aucune part n’est calculée.", "commune-method-note"));
+    }
+    box.appendChild(paragraph(epci.debt === null ? "Dette : non disponible." : "Dette de l’intercommunalité : " + formatFinancialAmount(epci.debt) + " fin " + epci.year + (epci.debtPerCapita === null ? "" : ", soit " + formatFinancialAmount(Math.round(epci.debtPerCapita)) + " par habitant (calcul de l’OFGL)") + ". Elle s’ajoute à celle de la commune, sans se confondre avec elle.", "epci-debt"));
+    if (since2026) box.appendChild(since2026);
+    const more = document.createElement("details");
+    more.className = "indicator-quality-more";
+    const sum = document.createElement("summary");
+    sum.textContent = "Périmètre et limites";
+    more.append(sum,
+      paragraph("Budget principal de l’intercommunalité (budgets annexes non inclus). Dépenses réelles de fonctionnement et d’investissement, remboursement du capital de la dette compris ; écritures internes exclues. Euros courants."),
+      paragraph("Les sommes reversées aux communes (attributions de compensation) ne sont pas comptées comme des dépenses : l’OFGL les déduit des recettes (« fiscalité reversée »)."),
+      paragraph("Commune et intercommunalité ont des comptes séparés : ne les additionnez pas sans tenir compte des sommes qu’elles s’échangent."));
+    const src = document.createElement("p");
+    src.className = "commune-method-note";
+    src.append(typo("Source : calcul OFGL - source DGFiP (Licence Ouverte v2.0), "), externalLink("comptes des groupements à fiscalité propre", lib.OFGL_GFP.datasetPage), typo(" ; intercommunalité de la commune au sens de l’OFGL (code SIREN " + epci.siren + ")."));
+    more.appendChild(src);
+    box.appendChild(more);
+  }
+
+  // ---------- « <Commune> en 5 chiffres » : texte à copier et image PNG dessinée dans le navigateur ----------
+  let ficheState = { code: null };
+  function resetFiche(commune) {
+    ficheState = { code: commune.code, commune };
+    const box = document.getElementById("commune-fiche");
+    if (box) { box.replaceChildren(); box.hidden = true; }
+  }
+  function updateFiche(code, patch) {
+    if (!code || ficheState.code !== code) return;
+    Object.assign(ficheState, patch);
+    renderFiche();
+  }
+
+  function renderFiche() {
+    const box = document.getElementById("commune-fiche");
+    if (!box || !ficheState.commune || !ficheState.dataset) return;
+    const fiche = lib.ficheCommune(ficheState);
+    const text = typo(lib.ficheTexte(fiche));
+    box.replaceChildren();
+    const h = document.createElement("h3");
+    h.textContent = fiche.title;
+    const list = document.createElement("ul");
+    list.className = "fiche-chiffres";
+    fiche.items.forEach((it) => {
+      const li = document.createElement("li");
+      li.className = "fiche-item" + (it.value === null ? " is-missing" : "");
+      li.dataset.chiffre = it.id;
+      const value = paragraph(it.display, "fiche-value");
+      // Unité « habitants » en petit : le grand chiffre tient dans la carte, même étroite.
+      if (it.value !== null && it.unit === "habitants") {
+        const unit = document.createElement("span");
+        unit.className = "fiche-unit";
+        unit.textContent = " habitants";
+        value.replaceChildren(typo(it.display.replace(/\s*habitants$/, "")), unit);
+      }
+      li.append(paragraph(it.label, "fiche-label"), value,
+        paragraph(it.value === null ? "Donnée non reçue : aucune valeur n’est supposée." : it.year + " · " + it.source, "fiche-meta"));
+      list.appendChild(li);
+    });
+    const scope = paragraph(fiche.scope + " Chaque chiffre est daté et sourcé ; il situe la commune, il ne la juge pas.", "commune-method-note");
+    const actions = document.createElement("div");
+    actions.className = "fiche-actions";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "button button-primary fiche-copy";
+    copy.textContent = "Copier le texte";
+    const image = document.createElement("button");
+    image.type = "button";
+    image.className = "button button-secondary fiche-image";
+    image.textContent = "Télécharger l’image";
+    actions.append(copy, image);
+    const status = paragraph("", "fiche-status");
+    status.setAttribute("role", "status");
+    const details = document.createElement("details");
+    details.className = "indicator-quality-more fiche-texte";
+    const sum = document.createElement("summary");
+    sum.textContent = "Voir le texte à partager";
+    const area = document.createElement("textarea");
+    area.readOnly = true;
+    area.rows = 9;
+    area.value = text;
+    area.setAttribute("aria-label", "Texte à partager : " + fiche.title);
+    details.append(sum, area);
+    copy.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error("presse-papiers indisponible");
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Texte copié : collez-le dans votre message. Il contient le lien vers la fiche.";
+      } catch (error) {
+        details.open = true;
+        area.focus();
+        area.select();
+        status.textContent = "Copie automatique impossible : le texte est sélectionné ci-dessous, copiez-le avec votre appareil.";
+      }
+    });
+    image.addEventListener("click", async () => {
+      status.textContent = "Préparation de l’image…";
+      try {
+        const blob = await drawFicheImage(fiche);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = lib.normalizeText(fiche.nom).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + fiche.code.toLowerCase() + "-en-5-chiffres.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        status.textContent = "Image téléchargée (PNG, 1080 × 1080 pixels), avec les sources et l’adresse du site.";
+      } catch (error) {
+        status.textContent = "L’image n’a pas pu être créée sur cet appareil. Le texte reste disponible avec « Copier le texte ».";
+      }
+    });
+    box.append(h, list, scope, actions, status, details);
+    box.hidden = false;
+  }
+
+  // Image carrée 1080 × 1080 aux couleurs et polices du site (Archivo, Source Sans 3), sans service tiers.
+  async function drawFicheImage(fiche) {
+    const size = 1080;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas indisponible");
+    if (document.fonts && document.fonts.load) {
+      await Promise.all(["800 64px Archivo", "600 30px 'Source Sans 3'", "400 24px 'Source Sans 3'"].map((f) => document.fonts.load(f).catch(() => null)));
+    }
+    const C = { paper: "#ffffff", ink: "#16141f", muted: "#5d5a6c", line: "#e1deea", indigo: "#4b2fd8", lilac: "#efecfd", onIndigo: "#ffffff" };
+    const display = (w, px) => w + " " + px + "px Archivo, Arial, sans-serif";
+    const body = (w, px) => w + " " + px + "px 'Source Sans 3', Arial, sans-serif";
+    // Taille de police réduite jusqu'à tenir dans la largeur donnée.
+    const fit = (txt, weight, px, max, family) => { let s = px; ctx.font = family(weight, s); while (ctx.measureText(txt).width > max && s > 14) { s -= 2; ctx.font = family(weight, s); } return s; };
+    const M = 60;
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = C.indigo;
+    ctx.fillRect(0, 0, size, 220);
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.onIndigo;
+    ctx.font = body(600, 30);
+    ctx.fillText("Information citoyenne · finances publiques, sources à l’appui", M, 78);
+    fit(fiche.title, 800, 72, size - 2 * M, display);
+    ctx.fillText(fiche.title, M, 170);
+    const rowH = 128;
+    const top = 250;
+    fiche.items.forEach((it, i) => {
+      const y = top + i * rowH;
+      if (i) { ctx.fillStyle = C.line; ctx.fillRect(M, y - 14, size - 2 * M, 2); }
+      const value = it.value === null ? "Non disponible" : it.display.replace(/[  ]/g, " ");
+      ctx.fillStyle = it.value === null ? C.muted : C.indigo;
+      const vs = fit(value, 800, it.value === null ? 40 : 60, 420, display);
+      const vw = ctx.measureText(value).width;
+      ctx.fillText(value, size - M - vw, y + 66);
+      ctx.font = display(800, vs);
+      ctx.fillStyle = C.ink;
+      fit(it.label, 600, 32, size - 2 * M - vw - 30, body);
+      ctx.fillText(it.label, M, y + 46);
+      ctx.fillStyle = C.muted;
+      const meta = it.value === null ? "Donnée non reçue" : it.year + " · " + it.source;
+      fit(meta, 400, 24, size - 2 * M - vw - 30, body);
+      ctx.fillText(meta, M, y + 84);
+    });
+    ctx.fillStyle = C.lilac;
+    ctx.fillRect(0, 900, size, 180);
+    ctx.fillStyle = C.ink;
+    const scope = fiche.scope + " Une donnée absente n’est jamais remplacée par zéro.";
+    const sources = "Sources : OFGL (calcul OFGL - source DGFiP), DGFiP, DGCL.";
+    const small = Math.min(fit(scope, 400, 24, size - 2 * M, body), fit(sources, 400, 24, size - 2 * M, body));
+    ctx.font = body(400, small);
+    ctx.fillText(scope, M, 948);
+    ctx.fillText(sources, M, 984);
+    ctx.fillStyle = C.indigo;
+    const url = fiche.url.replace(/^https:\/\//, "");
+    fit(url, 800, 32, size - 2 * M, display);
+    ctx.fillText(url, M, 1040);
+    return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG impossible"))), "image/png"));
+  }
+
   let ficheUrl = null;
   // Identité issue du socle commun (INSEE, DGCL) et fiche standard téléchargeable.
   async function renderDatasetTools(commune, dataset) {
@@ -716,6 +1026,7 @@
         : "non disponible";
       box.appendChild(paragraph("Identité de la commune : " + entity.official_name + " · " + entity.department_name + " · " + entity.region_name + " · intercommunalité : " + epci + " · population : " + pop + ". Source : Insee (Code officiel géographique 2026) ; DGCL (composition des intercommunalités au 1er janvier 2026).", "commune-meta"));
     }
+    if (entity) updateFiche(commune.code, { socle: entity });
     if (!dataset) return;
     if (entity) dataset.entity = { ...dataset.entity, department_name: entity.department_name, region_code: entity.region_code, region_name: entity.region_name, parent_epci: entity.parent_epci, population_legale: entity.population };
     const blob = new Blob([JSON.stringify(dataset, null, 2)], { type: "application/json" });
@@ -820,6 +1131,7 @@
       }
       const fiche = lib.readDgfip(payload.results[0]);
       renderStrata(container, commune, fiche);
+      updateFiche(commune.code, { dgfip: fiche });
       const alertDgfip = formatAlert("La DGFiP", lib.checkDgfipFormat(payload.results[0]));
       if (alertDgfip) container.prepend(alertDgfip);
       requestAnimationFrame(restoreAnchor);
@@ -881,8 +1193,8 @@
   // département et de sa strate (agrégats DGFiP, deux petites requêtes par comparaison) et dépenses de la
   // commune (OFGL, dernier exercice). Chaque partie est envoyée à taxe-fonciere.js dès qu'elle est prête ;
   // une partie en échec est envoyée vide : la page dit alors que la donnée manque, sans rien supposer.
-  function sendTaxContext(commune, part, value) {
-    window.dispatchEvent(new CustomEvent("citoyen:tax-context-loaded", { detail: { commune, part, value } }));
+  function sendTaxContext(commune, part, value, extra) {
+    window.dispatchEvent(new CustomEvent("citoyen:tax-context-loaded", { detail: { commune, part, value, ...(extra || {}) } }));
   }
 
   async function repartition(endpoint, field, where, value, signal) {
@@ -922,15 +1234,27 @@
       }
       return out;
     })();
-    const depenses = fetchJson(lib.OFGL.endpoint + "?" + lib.buildDepensesParams(commune.code).toString(), "ofgl", signal)
-      .then((payload) => (payload && Array.isArray(payload.results) ? lib.readDepenses(payload.results) : null))
+    const rows = fetchJson(lib.OFGL.endpoint + "?" + lib.buildDepensesParams(commune.code).toString(), "ofgl", signal)
+      .then((payload) => (payload && Array.isArray(payload.results) ? payload.results : null))
       .catch(() => null);
+    const depenses = rows.then((list) => (list ? lib.readDepenses(list) : null));
     depenses.then((value) => { if (!(signal && signal.aborted)) sendTaxContext(commune, "depenses", value); });
+    // Intercommunalité de la commune (code lu dans ces mêmes lignes) : un appel au jeu des groupements à fiscalité propre.
+    rows.then(async (list) => {
+      const epci = list ? await loadEpci(list, signal).catch(() => null) : null;
+      const socle = await loadSocleCommune(commune).catch(() => null);
+      // Intercommunalité au 1er janvier 2026 (DGCL) signalée seulement si elle diffère de celle des comptes (code SIREN).
+      const epci2026 = socle && socle.parent_epci && epci && socle.parent_epci.entity_id !== epci.siren ? socle.parent_epci.official_name : null;
+      if (!(signal && signal.aborted)) sendTaxContext(commune, "epci", epci, { epci2026 });
+    });
     comparaisons.then((value) => { if (!(signal && signal.aborted)) sendTaxContext(commune, "comparaisons", value); })
       .catch(() => { if (!(signal && signal.aborted)) sendTaxContext(commune, "comparaisons", []); });
   }
 
   async function loadCommuneCard(card, commune, signal) {
+    resetFiche(commune);
+    const epciBox = document.getElementById("commune-epci");
+    if (epciBox) { epciBox.replaceChildren(); epciBox.hidden = true; }
     // Fiche DGFiP chargée en parallèle : sa disponibilité ne dépend pas de celle de l'OFGL.
     loadStrataComparison(commune, signal);
     loadTaux(commune, signal);
@@ -961,7 +1285,7 @@
       if (signal.aborted) return;
       loading.remove();
       renderCommuneFinances(card, commune, data);
-      renderSelectedTerritory(commune, data);
+      renderSelectedTerritory(commune, data, signal);
       requestAnimationFrame(restoreAnchor);
       const link = document.createElement("a");
       link.className = "button button-secondary";
@@ -1013,7 +1337,7 @@
     } catch (error) {
       if (signal.aborted) throw error;
       try {
-        return { communes: lib.searchSocleIndex(await loadSearchIndex(), kind, 10), fallback: true };
+        return { communes: await searchSocle(kind, 10), fallback: true };
       } catch (fallbackError) {
         throw error;
       }
@@ -1445,8 +1769,9 @@
     const form = document.getElementById("claim-form");
     if (form) {
       form.addEventListener("submit", handleClaim);
-      // Liste des communes préchargée dès la saisie (reconnaissance de toutes les communes).
-      form.addEventListener("focusin", () => { loadSearchIndex().catch(() => null); }, { once: true });
+      // Noms des communes préchargés dès la saisie (reconnaissance de toutes les communes) : noms seuls, sans les
+      // codes postaux ni les codes INSEE (environ 185 Ko transférés au lieu de 360 Ko).
+      form.addEventListener("focusin", () => { loadSearchFile("noms").catch(() => null); }, { once: true });
     }
     // Série de dette chargée seulement sur les pages qui l’affichent ou s’en servent (accueil, dette, vérification).
     const needsDebt = ["latest-debt", "ribbon-debt", "claim-form"].some((id) => document.getElementById(id));

@@ -34,15 +34,19 @@ function startServer() {
 // Une page par porte (7 décembre 2026) : accueil, Ma commune, Ma taxe foncière, Dette publique, Vérifier, En savoir plus.
 const SITE = "https://tuzilucas.github.io/Citoyen/";
 const PAGES = [
-  { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/ },
-  { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/ },
-  { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/ },
-  { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/ },
-  { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/ },
-  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/ },
-  { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/ }
+  // apercu : image d'aperçu propre à la page (PNG 1200 × 630, scripts/apercus.mjs).
+  { name: "accueil", file: "", title: /^Information citoyenne — Finances publiques/, apercu: "apercu-accueil.png" },
+  { name: "commune", file: "commune.html", menu: "Ma commune", title: /^Ma commune/, apercu: "apercu-commune.png" },
+  { name: "taxe", file: "taxe-fonciere.html", menu: "Ma taxe foncière", title: /^Ma taxe foncière/, apercu: "apercu-taxe-fonciere.png" },
+  { name: "depenses", file: "depenses-publiques.html", menu: "Dépenses publiques", title: /^Où vont 1 000 € d’argent public/, apercu: "apercu-depenses-publiques.png" },
+  { name: "dette", file: "dette.html", menu: "Dette publique", title: /^La dette publique/, apercu: "apercu-dette.png" },
+  { name: "verifier", file: "verifier.html", title: /^Vérifier un chiffre/, apercu: "apercu-verifier.png" },
+  { name: "savoir", file: "en-savoir-plus.html", menu: "En savoir plus", title: /^En savoir plus/, apercu: "apercu-en-savoir-plus.png" },
+  { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/, apercu: "apercu-a-propos.png" }
 ];
-const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: "https://observatoire2027.goatcounter.com/counter/" };
+const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://observatoire2027.goatcounter.com/count", totaux: ".goatcounter.com/counter/" };
+// Année de l'avis proposée par défaut (règle de assets/js/taxe-fonciere.js, demande du 09/12/2026).
+const ANNEE_AVIS = require(path.join(ROOT, "assets/js/taxe-fonciere.js")).defaultAvisYear(new Date());
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -82,7 +86,9 @@ const OFGL = {
   renamed_amount: { status: 200, body: { ...FIXTURE, results: FIXTURE.results.map(({ montant, ...r }) => ({ ...r, amount: montant })) } },
   // Lignes OFGL réelles de Fameck (tests/fixtures, relevées le 23/10/2026), et les mêmes lignes
   // attribuées à Lyon : la fiche standard doit avoir exactement la même structure pour les deux.
-  fameck_full: { status: 200, body: FIXTURE },
+  // Le code et le nom de l'intercommunalité (champs epci_code et epci_name de chaque ligne, relevés pour Fameck le
+  // 09/12/2026) sont ajoutés aux lignes de la fixture, qui ne les avait pas retenus.
+  fameck_full: { status: 200, body: { ...FIXTURE, results: FIXTURE.results.map((r) => ({ ...r, epci_code: "245701222", epci_name: "Communauté d'agglomération du Val de Fensch" })) } },
   lyon_full: { status: 200, body: { ...FIXTURE, results: FIXTURE.results.map((r) => ({ ...r, com_code: "69123", com_name: "Lyon" })) } }
 };
 
@@ -138,12 +144,21 @@ const DEPENSES_FAMECK = { total_count: 8, results: [
   ["Achats et charges externes", 2917650.88], ["Autres dépenses de fonctionnement", 327514.749999998], ["Charges financières", 197547.52],
   ["Dépenses d'intervention", 1716898.93], ["Dépenses d'investissement hors remb", 2445110.34], ["Dépenses totales", 15153453.36],
   ["Frais de personnel", 6630096.66], ["Remboursements d'emprunts hors GAD", 918634.28]
-].map(([agregat, montant]) => ({ exer: "2025", agregat, montant })) };
+].map(([agregat, montant]) => ({ exer: "2025", agregat, montant, epci_code: "245701222", epci_name: "Communauté d'agglomération du Val de Fensch" })) };
+// Comptes 2025 de l'intercommunalité de Fameck (OFGL, groupements à fiscalité propre, budget principal), relevés le
+// 09/12/2026 : sept postes de dépenses, total et encours de dette.
+const EPCI_FAMECK = { total_count: 9, results: [
+  ["Achats et charges externes", 4900205.55, 68.34603330683292], ["Autres dépenses de fonctionnement", 1344055.15, 18.746323416600415],
+  ["Charges financières", 261785.33, 3.651273135556578], ["Dépenses d'intervention", 9505641.58, 132.5807436852309],
+  ["Dépenses d'investissement hors remb", 8797209.0, 122.69982007615381], ["Dépenses totales", 37505584.37, 523.1123250624154],
+  ["Encours de dette", 13472951.34, 187.91513368760198], ["Frais de personnel", 10996355.23, 153.37259899298436],
+  ["Remboursements d'emprunts hors GAD", 1700332.53, 23.715532449056447]
+].map(([agregat, montant, euros_par_habitant]) => ({ exer: "2025", agregat, montant, euros_par_habitant, ptot: 71697, epci_name: "Communauté d'agglomération du Val de Fensch" })) };
 
-async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
+async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", gfp = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
   const page = await context.newPage();
-  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], geoUrls: [], goatcounter: [], totaux: [] };
+  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], gfpUrls: [], geoUrls: [], goatcounter: [], totaux: [] };
   // Violations de la politique de sécurité (CSP) relevées dans la page.
   await page.addInitScript(() => {
     window.__csp = [];
@@ -164,6 +179,13 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
       if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
       const key = typeof geo === "function" ? geo(url) : geo;
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(GEO[key]) });
+    }
+    // Comptes des groupements à fiscalité propre (intercommunalité) : journal à part, les tests existants comptent
+    // les appels au jeu des communes.
+    if (url.startsWith("https://data.ofgl.fr/") && url.includes("/ofgl-base-gfp/")) {
+      log.gfpUrls.push(decodeURIComponent(url.replace(/\+/g, " ")));
+      if (gfp === "error") return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "service indisponible" }) });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(EPCI_FAMECK) });
     }
     if (url.startsWith("https://data.ofgl.fr/") && /agregat\+in\+|agregat%20in%20/.test(url)) {
       log.ofglUrls.push(decodeURIComponent(url));
@@ -189,8 +211,9 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
     // éventuel est refusé et resterait visible dans log.failed.
-    // Totaux publics lus par le compteur du pied de page (assets/js/compteur.js) : 1 000 vues simulées par page.
-    if (url.startsWith(GOATCOUNTER.totaux)) {
+    // Total public lu par le compteur du pied de page (assets/js/compteur.js), sur n’importe quel compteur GoatCounter :
+    // compté dans log.totaux (doit rester à 0 tant que le compteur dédié n’est pas configuré).
+    if (url.includes(GOATCOUNTER.totaux)) {
       log.totaux.push(url);
       return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ count: "1,000" }) });
     }
@@ -353,7 +376,7 @@ async function overflow(page) {
     });
     metas.push(meta);
     const metaOk = og && pg.title.test(meta.title) && meta.description.length > 40 && meta.canonical === SITE + pg.file && meta.ogUrl === meta.canonical && meta.ogTitle === meta.title
-      && meta.ogImage === SITE + "assets/img/apercu-information-citoyenne.png" && meta.tw === meta.ogImage && meta.w === "1200" && meta.h === "630" && meta.alt.length > 20 && meta.card === "summary_large_image";
+      && meta.ogImage === SITE + "assets/img/" + pg.apercu && meta.tw === meta.ogImage && meta.w === "1200" && meta.h === "630" && meta.alt.length > 20 && meta.card === "summary_large_image";
     record("SEO-OG", "Métadonnées de partage : titre, description, canonical absolu, Open Graph et Twitter (" + pg.name + ")", "1280", metaOk ? "VALIDÉ" : "ÉCHOUÉ", `${og} balise(s) ; ` + JSON.stringify(meta).slice(0, 240));
     await page.keyboard.press("Tab");
     const first = await page.evaluate(() => document.activeElement.className + " " + document.activeElement.textContent.trim());
@@ -365,6 +388,19 @@ async function overflow(page) {
   {
     const unique = (k) => new Set(metas.map((m) => m[k])).size === metas.length;
     record("SEO-UNIQUE", "Chaque page a son titre, sa description et son adresse canonique", "1280", unique("title") && unique("description") && unique("canonical") ? "VALIDÉ" : "ÉCHOUÉ", metas.map((m) => m.title).join(" | "));
+    // Image d'aperçu propre à chaque page, servie en image/png et décodée par le navigateur en 1200 × 630.
+    const { context, page } = await newPage(browser, { width: 1280, height: 900 });
+    await page.goto(BASE, { waitUntil: "load" });
+    const images = [];
+    for (const m of metas) {
+      const local = BASE + m.ogImage.slice(SITE.length);
+      const res = await page.request.get(local);
+      const dims = await page.evaluate((src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth + "x" + i.naturalHeight); i.onerror = () => ok("illisible"); i.src = src; }), local);
+      images.push({ image: m.ogImage.slice(SITE.length), statut: res.status(), type: res.headers()["content-type"], dims, octets: (await res.body()).length });
+    }
+    await context.close();
+    const imagesOk = unique("ogImage") && images.every((i) => i.statut === 200 && i.type === "image/png" && i.dims === "1200x630" && i.octets < 120 * 1024);
+    record("SEO-OG-IMAGES", "Une image d’aperçu par page : PNG servi en image/png, 1200 × 630, moins de 120 Ko, toutes différentes", "1280", imagesOk ? "VALIDÉ" : "ÉCHOUÉ", images.map((i) => `${i.image} ${i.statut} ${i.type} ${i.dims} ${Math.round(i.octets / 1024)} Ko`).join(" ; "));
   }
 
   // 3. Glossaire (page « En savoir plus »).
@@ -430,9 +466,12 @@ async function overflow(page) {
   await communeCase("COM-GEO-DOWN", "Indisponibilité geo.api.gouv.fr : relais par le référentiel local", "Fameck", { geoFail: true }, async ({ text }) => ({
     status: /ne répond pas/.test(text) && /référentiel des communes publié avec ce site/.test(text) && /57206/.test(text) ? "VALIDÉ" : "ÉCHOUÉ", proof: "Texte : " + text.replace(/\s+/g, " ").slice(0, 240)
   }));
-  // geo.api.gouv.fr muet (aucune réponse) : bascule sur data/entities/recherche.json en 4 s environ.
+  // geo.api.gouv.fr muet (aucune réponse) : bascule en 4 s environ sur l'index découpé data/entities/recherche/,
+  // dont seuls les fichiers utiles sont lus (manifeste, noms, département de la commune).
   {
     const { context, page } = await newPage(browser, { width: 390, height: 844 }, { geoHangMs: 15000, ofgl: "fields_euros_par_habitant" });
+    const socle = [];
+    page.on("response", (r) => { if (r.url().includes("/data/entities/recherche")) socle.push({ fichier: r.url().split("/data/entities/").pop(), corps: r.body().catch(() => Buffer.alloc(0)) }); });
     await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     const t0 = Date.now();
@@ -440,6 +479,9 @@ async function overflow(page) {
     const ok = await page.waitForFunction(() => /référentiel des communes publié avec ce site/.test(document.getElementById("commune-result").textContent), null, { timeout: 7000 }).then(() => true).catch(() => false);
     const elapsed = Date.now() - t0;
     record("COM-GEO-TIMEOUT", "geo.api.gouv.fr sans réponse : référentiel local utilisé en moins de 6 s", "390 (simulé)", ok && elapsed < 6000 ? "VALIDÉ" : "ÉCHOUÉ", `bascule en ${elapsed} ms`);
+    const lus = socle.map((f) => f.fichier).sort().join(",");
+    const total = (await Promise.all(socle.map((f) => f.corps))).reduce((n, b) => n + b.length, 0);
+    record("COM-SOCLE-LEGER", "Recherche de secours par nom : seuls le manifeste, les noms et le département de la commune sont lus (plus de recherche.json de 1,4 Mo)", "390 (simulé)", lus === "recherche/57.json,recherche/index.json,recherche/noms.json" && total < 600000 ? "VALIDÉ" : "ÉCHOUÉ", `${lus} ; ${total} octets`);
     await context.close();
   }
   // Commune reflétée dans l’adresse et rechargement qui relance la recherche.
@@ -789,6 +831,10 @@ async function overflow(page) {
     const barOk = bar.parts === 6 && bar.hidden === "true" && bar.legend.length === 6 && bar.legend[0].includes("Commune≈ 501 €40 %")
       && bar.legend.some((l) => /Frais de gestion de l’État≈ 32 €3 %/.test(l)) && /Méthode : estimation, votre base \(1 800 €\) × taux publiés 2025/.test(estim)
       && /Notre estimation explique 65 %/.test(estim) && /exercice 2025, consultés le/.test(estim);
+    // Année de l'avis par défaut : celle de l'avis en cours (09/12/2026), pas celle des taux ; le contrôle se fait
+    // avec un avis de la même année que les taux (2025).
+    const anneeDefaut = await page.$eval("#personal-tax-year", (s) => s.value);
+    await page.selectOption("#personal-tax-year", "2025");
     await page.click(".personal-tax-details summary");
     await page.fill("#personal-tax-commune-amount", "501");
     const conforme = await resultText();
@@ -799,7 +845,7 @@ async function overflow(page) {
     const annee = await resultText();
     await page.selectOption("#personal-tax-year", "2025");
     await page.fill("#personal-tax-commune-amount", "501");
-    const controlOk = /Contrôle : conforme au taux voté par la commune \(27,85 %\)/.test(conforme) && /écart de 18,70 € avec le taux voté par la commune \(27,85 %\), à vérifier/.test(ecart)
+    const controlOk = anneeDefaut === ANNEE_AVIS && /Contrôle : conforme au taux voté par la commune \(27,85 %\)/.test(conforme) && /écart de 18,70 € avec le taux voté par la commune \(27,85 %\), à vérifier/.test(ecart)
       && /Contrôle non fait : votre avis est de 2026, les taux disponibles sont ceux de 2025/.test(annee) && !/conforme|écart de/.test(annee)
       && !/\b(vrai|faux|exacte|inexacte|normale|excessive)\b/i.test(conforme + ecart + annee);
     await page.click(".personal-tax-method summary");
@@ -810,7 +856,7 @@ async function overflow(page) {
     const sw = await page.$eval("#taxe-personnelle", (e) => e.scrollWidth - e.clientWidth);
     const ok = barOk && controlOk && !small.length && !low.length && ov.scrollWidth <= ov.vw && sw <= 0 && !log.pageErrors.length;
     record("TAXE-" + (colorScheme === "dark" ? "SOMBRE" : "CLAIR"), "Taxe foncière : barre « Où va votre argent ? », méthode affichée, contrôle ± 1 €, années différentes, 320 px, cibles ≥ 44 px, contraste ≥ 4,5:1", "320",
-      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(bar).slice(0, 260) + " ; contrôle=" + controlOk + " ; cibles < 44 px : " + (small.join(", ") || "aucune")
+      ok ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(bar).slice(0, 260) + " ; année par défaut=" + anneeDefaut + " ; contrôle=" + controlOk + " ; cibles < 44 px : " + (small.join(", ") || "aucune")
         + " ; contraste : " + (low.join(" | ") || "aucun texte sous 4,5:1") + ` ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; erreurs=${log.pageErrors.length}`);
     await page.locator("#taxe-personnelle").screenshot({ path: path.join(OUT, "taxe-fonciere-320-" + colorScheme + ".png") });
     await context.close();
@@ -831,15 +877,16 @@ async function overflow(page) {
     await page.click(".personal-tax-details summary");
     for (const [id, v] of [["commune-amount", "555"], ["epci-amount", "93"], ["teom", "212"], ["tse", "2"], ["gemapi", "6"], ["frais", "38"], ["previous", "875"]]) await page.fill("#personal-tax-" + id, v);
     await page.click("#personal-tax-form button[type=submit]");
-    await page.waitForFunction(() => /communes sur 10/.test(document.getElementById("personal-tax-result").textContent) && /Personnel/.test(document.getElementById("personal-tax-result").textContent), null, { timeout: 15000 }).catch(() => null);
+    await page.waitForFunction(() => /communes sur 10/.test(document.getElementById("personal-tax-result").textContent) && /Personnel/.test(document.getElementById("personal-tax-result").textContent)
+      && /versés à la Communauté/.test(document.getElementById("personal-tax-result").textContent), null, { timeout: 15000 }).catch(() => null);
     const answers = await page.$$eval("#personal-tax-result .tax-answer", (sections) => sections.map((sec) => ({
       title: sec.querySelector("h4").textContent,
       visible: [...sec.querySelectorAll(":scope > p, :scope > ul")].map((x) => x.textContent.replace(/\s+/g, " ").replace(/[  ]/g, " ").trim()).join(" | ")
     })));
     fs.writeFileSync(path.join(OUT, `taxe-reperes-${width}.json`), JSON.stringify(answers, null, 2));
     const byTitle = (re) => (answers.find((a) => re.test(a.title)) || { visible: "" }).visible;
-    const change = byTitle(/Pourquoi/), compare = byTitle(/comparé/), use = byTitle(/À quoi servent/);
-    const contentOk = answers.length === 4
+    const change = byTitle(/Pourquoi/), compare = byTitle(/comparé/), use = byTitle(/part «\s?Commune/), useEpci = byTitle(/intercommunalité/);
+    const contentOk = answers.length === 5
       && /Votre impôt passe de 875 € à 938 € : \+63 € \(\+7,2 %\)/.test(change) && /≈ \+7 € : revalorisation forfaitaire des valeurs locatives \(\+0,8 % en 2026\)/.test(change)
       && /≈ \+39 € : hausse du taux de la commune : 27,85 % en 2025/.test(change) && /26,35 % en 2021 et 2022, puis 27,85 % depuis 2023/.test(change)
       && /plus élevé que celui d’environ 7 communes sur 10 du département \(Moselle\) : 489 sur 725 ont un taux plus bas/.test(compare)
@@ -847,7 +894,10 @@ async function overflow(page) {
       && /plus bas que celui d’environ 9 communes sur 10 de même taille en France \(de 10 000 à 20 000 habitants, même type d’intercommunalité\) : 517 sur 561 ont un taux plus haut/.test(compare)
       && /Vos 555 € versés à Fameck, répartis comme ses dépenses 2025 \(approximation\)/.test(use) && /Personnel \(salaires et charges\)≈ 243 €44 %/.test(use)
       && /Approximation proportionnelle/.test(use)
-      && !/\b(trop cher|excessi\w*|vrai|faux|exacte)\b/i.test(change + compare + use);
+      && /Vos 93 € versés à la Communauté d’agglomération du Val de Fensch, répartis comme ses dépenses 2025 \(approximation\)/.test(useEpci)
+      && /Personnel \(salaires et charges\)≈ 27 €29 %/.test(useEpci) && /Approximation proportionnelle : l’impôt n’est affecté à aucune dépense précise/.test(useEpci)
+      && log.gfpUrls.length === 1 && /siren="245701222" AND type_de_budget="Budget principal"/.test(log.gfpUrls[0])
+      && !/\b(trop cher|excessi\w*|vrai|faux|exacte)\b/i.test(change + compare + use + useEpci);
     // Le tableau complet des taux est replié ; les détails des réponses aussi.
     const folded = await page.evaluate(() => ({ taux: !document.querySelector("#taux-fonciers details").open, more: [...document.querySelectorAll("#personal-tax-result details")].every((d) => !d.open), n: document.querySelectorAll("#personal-tax-result details").length }));
     await page.screenshot({ path: path.join(OUT, `taxe-reperes-${width}-${colorScheme}.png`), fullPage: true });
@@ -856,8 +906,8 @@ async function overflow(page) {
       (els) => els.filter((e) => e.offsetParent !== null && e.tagName === "SUMMARY" && e.getBoundingClientRect().height < 44).map((e) => e.textContent.slice(0, 30) + "=" + Math.round(e.getBoundingClientRect().height)));
     const low = await contrastIssues(page, "#taxe-personnelle, #taux-fonciers");
     const ov = await overflow(page);
-    const ok = contentOk && folded.taux && folded.more && folded.n >= 4 && !small.length && !low.length && ov.scrollWidth <= ov.vw && !log.pageErrors.length && !log.console.length;
-    record("TAXE-REPERES", "Avis 2026 de Fameck : hausse décomposée (revalorisation 0,8 %, taux communal), taux situé (département, strate), € de la commune répartis en proportion ; détails repliés ; sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1", width + " " + colorScheme,
+    const ok = contentOk && folded.taux && folded.more && folded.n >= 5 && !small.length && !low.length && ov.scrollWidth <= ov.vw && !log.pageErrors.length && !log.console.length;
+    record("TAXE-REPERES", "Avis 2026 de Fameck : hausse décomposée (revalorisation 0,8 %, taux communal), taux situé (département, strate), € de la commune et de l’intercommunalité répartis en proportion ; détails repliés ; sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1", width + " " + colorScheme,
       ok ? "VALIDÉ" : "ÉCHOUÉ", `contenu=${contentOk} ; replié=${JSON.stringify(folded)} ; cibles < 44 px : ${small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"} ; scrollWidth=${ov.scrollWidth}/${ov.vw} ; console=${log.console.join(" | ") || "aucune"} ; ` + (contentOk ? "" : JSON.stringify(answers).slice(0, 900)));
     await context.close();
   }
@@ -887,8 +937,10 @@ async function overflow(page) {
         (await page.$("meta[http-equiv='Content-Security-Policy']")) && !state.csp.length && !log.console.some((m) => /Content Security Policy/i.test(m)) ? "VALIDÉ" : "ÉCHOUÉ", "violations=" + (state.csp.join(" | ") || "aucune"));
       record("AUDIENCE-GOATCOUNTER", "Page " + pg.name + " : un seul script GoatCounter (async, compteur observatoire2027), simulé pendant le test", "320 " + colorScheme,
         state.gc.length === 1 && state.gc[0].src === GOATCOUNTER.script && state.gc[0].async && state.gc[0].endpoint === GOATCOUNTER.endpoint && log.goatcounter.length === 1 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.gc) + " ; requêtes interceptées=" + log.goatcounter.length);
-      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites visible en pied de page, total des 7 pages lu dans GoatCounter (simulé)", "320 " + colorScheme,
-        state.compteur.length === 1 && state.compteur[0].visible && state.compteur[0].texte.includes("7\u202f000") && log.totaux.length === 7 ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
+      // Compteur dédié pas encore créé (SITE vide dans compteur.js) : aucune demande de total, compteur caché,
+      // donc aucune erreur 404 dans la console. L'affichage avec un compteur configuré est couvert par compteur.test.cjs.
+      record("AUDIENCE-COMPTEUR", "Page " + pg.name + " : compteur de visites présent en pied de page, caché et sans aucune demande tant que le compteur dédié n'est pas configuré", "320 " + colorScheme,
+        state.compteur.length === 1 && !state.compteur[0].visible && log.totaux.length === 0 && !log.console.some((c) => /404/.test(c)) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(state.compteur) + " ; totaux lus=" + log.totaux.length);
       record("PAGE-H1", "Un seul h1, page courante marquée aria-current=\"page\" dans le menu (" + tag + ")", "320", state.h1 === 1 && currentOk ? "VALIDÉ" : "ÉCHOUÉ", `h1=${state.h1} ; aria-current=${state.current.join(",") || "aucun"}`);
       record("PAGE-320", "Pas de débordement à 320 px, menu ouvert, cibles ≥ 44 px, contraste ≥ 4,5:1 (" + tag + ")", "320",
         ov.scrollWidth <= ov.vw && !state.small.length && !low.length ? "VALIDÉ" : "ÉCHOUÉ", `scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; cibles < 44 px : ${state.small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"}`);
@@ -916,7 +968,7 @@ async function overflow(page) {
     await Promise.all([page.waitForURL((u) => new URL(u).pathname === "/"), page.click(".site-header .brand")]);
     const home = await page.evaluate(() => ({ title: document.title, brand: document.querySelector(".site-header .brand").getAttribute("aria-current") }));
     ok = ok && verifier && /^Information citoyenne/.test(home.title) && home.brand === "page" && !log.pageErrors.length;
-    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
+    record("NAV-PAGES", "Menu commun : Ma commune → Ma taxe foncière → Dépenses publiques → Dette publique → En savoir plus → À propos, puis pied de page (Vérifier) et logo (accueil)", String(width),
       ok ? "VALIDÉ" : "ÉCHOUÉ", visited.join(" ; ") + ` ; vérifier=${verifier} ; accueil=${JSON.stringify(home)}`);
     await context.close();
   }
@@ -1064,6 +1116,105 @@ async function overflow(page) {
       && !broken.length && !autres.length && !log.pageErrors.length && !low.length && ov.scrollWidth <= ov.vw;
     record("PAGE-404", "Adresse inconnue : page 404 stylée, liens absolus /Citoyen/ valides, contraste ≥ 4,5:1", "320 " + colorScheme, ok ? "VALIDÉ" : "ÉCHOUÉ",
       `HTTP ${resp.status()} ; ${JSON.stringify(s).slice(0, 220)} ; liens en échec=${broken.join(", ") || "aucun"} ; autres échecs=${autres.join(" | ") || "aucun"} ; contraste : ${low.join(" | ") || "aucun"}`);
+    await context.close();
+  }
+
+  // 15. Demandes du 09/12/2026 (Fameck, réponses OFGL et DGFiP simulées) : la commune sur plusieurs années, son
+  //     intercommunalité, la fiche « en 5 chiffres » à partager ; 320 px sombre, 390 et 1280 px clair ; détails
+  //     repliés, cibles ≥ 44 px, contraste ≥ 4,5:1, aucune erreur console.
+  for (const [width, colorScheme] of [[320, "dark"], [390, "light"], [1280, "light"]]) {
+    const { context, page, log } = await newPage(browser, { width, height: 900 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fameck_full", dgfip: "fameck", colorScheme });
+    await page.goto(COMMUNE + "?commune=57206", { waitUntil: "networkidle" });
+    await page.waitForFunction(() => !document.getElementById("commune-tendance").hidden && /Dette de l’intercommunalité/.test(document.getElementById("commune-epci").textContent)
+      && /27,85/.test(document.getElementById("commune-fiche").textContent), null, { timeout: 15000 }).catch(() => null);
+    const t = (s) => s.replace(/\s+/g, " ").replace(/[  ]/g, " ").trim();
+    const s = await page.evaluate(() => ({
+      tendance: document.getElementById("commune-tendance").textContent,
+      headline: (document.querySelector("#commune-tendance .trend-headline") || {}).textContent || "",
+      items: document.querySelectorAll("#commune-tendance .trend-item").length,
+      cols: [...document.querySelectorAll("#commune-tendance .trend-bars")].map((b) => b.children.length),
+      folded: [...document.querySelectorAll("#commune-tendance details, #commune-epci details, #commune-fiche details")].every((d) => !d.open),
+      order: [...document.querySelectorAll("#analyse-communale > *")].map((e) => e.id).filter(Boolean).slice(0, 5),
+      epci: document.getElementById("commune-epci").textContent,
+      fiche: [...document.querySelectorAll("#commune-fiche .fiche-item")].map((li) => li.textContent)
+    }));
+    const ficheOk = s.fiche.length === 5 && s.fiche.every((x) => /20\d\d · /.test(x))
+      && /Dette par habitant419 €2025 · OFGL/.test(t(s.fiche[0])) && /Taux de taxe foncière \(bâti\) de la commune27,85 %2025 · DGFiP/.test(t(s.fiche[3]))
+      && /Population14 788 habitants2026 · DGCL/.test(t(s.fiche[4]));
+    const trendOk = t(s.headline) === "La dette de Fameck a augmenté de 2,0 % entre 2020 et 2025 (euros courants)." && s.items === 4 && s.cols.every((n) => n === 6)
+      && /Euros courants/.test(s.tendance) && /2018 à 2025/.test(t(s.tendance)) && s.order[0] === "municipal-intro" && s.order[1] === "commune-tendance";
+    const epciOk = /Communauté d’agglomération du Val de Fensch · comptes 2025 · budget principal/.test(t(s.epci)) && /Principales dépenses en 2025 : personnel \(salaires et charges\) \(29 %\)/.test(t(s.epci))
+      && /Dette de l’intercommunalité : 13 472 951 € fin 2025, soit 188 € par habitant/.test(t(s.epci)) && /Thionville Fensch Agglomération/.test(s.epci)
+      && log.gfpUrls.length === 1 && /siren="245701222" AND type_de_budget="Budget principal"/.test(log.gfpUrls[0]);
+    await page.locator("#commune-tendance").screenshot({ path: path.join(OUT, `commune-plusieurs-annees-${width}-${colorScheme}.png`) });
+    await page.locator("#commune-fiche").screenshot({ path: path.join(OUT, `commune-fiche-${width}-${colorScheme}.png`) });
+    await page.locator("#commune-epci").screenshot({ path: path.join(OUT, `commune-intercommunalite-${width}-${colorScheme}.png`) });
+    await page.$$eval("#commune-tendance details, #commune-epci details, #commune-fiche details", (ds) => ds.forEach((d) => { d.open = true; }));
+    const small = await page.$$eval("#commune-tendance summary, #commune-epci summary, #commune-fiche summary, #commune-fiche button, #commune-epci a",
+      (els) => els.filter((e) => e.offsetParent !== null && e.tagName !== "A" && e.getBoundingClientRect().height < 44).map((e) => e.textContent.slice(0, 30) + "=" + Math.round(e.getBoundingClientRect().height)));
+    const low = await contrastIssues(page, "#commune-tendance, #commune-epci, #commune-fiche");
+    const ov = await overflow(page);
+    const clean = !log.pageErrors.length && !log.console.length && !log.failed.length;
+    record("DEMANDE-COMMUNE-PLUSIEURS-ANNEES", "Fameck de 2020 à 2025 : phrase « La dette de Fameck a augmenté de 2,0 % », 4 séries de 6 années, euros courants, détails repliés", width + " " + colorScheme,
+      trendOk && s.folded ? "VALIDÉ" : "ÉCHOUÉ", t(s.headline) + " ; séries=" + s.items + " ; barres=" + s.cols.join(",") + " ; ordre=" + s.order.join(","));
+    record("DEMANDE-INTERCOMMUNALITE-COMMUNE", "« Votre intercommunalité » : nom, principales dépenses, dette (un appel OFGL, budget principal), appartenance 2026 signalée", width + " " + colorScheme,
+      epciOk ? "VALIDÉ" : "ÉCHOUÉ", t(s.epci).slice(0, 420) + " ; appels=" + log.gfpUrls.length);
+    record("DEMANDE-FICHE-5-CHIFFRES", "« Fameck en 5 chiffres » : chaque chiffre avec son année et sa source", width + " " + colorScheme,
+      ficheOk ? "VALIDÉ" : "ÉCHOUÉ", s.fiche.map(t).join(" | "));
+    record("DEMANDE-COMMUNE-A11Y", "Blocs plusieurs années, intercommunalité, 5 chiffres : sans débordement, cibles ≥ 44 px, contraste ≥ 4,5:1 (détails ouverts), aucune erreur console", width + " " + colorScheme,
+      !small.length && !low.length && ov.scrollWidth <= ov.vw && clean ? "VALIDÉ" : "ÉCHOUÉ",
+      `cibles < 44 px : ${small.join(", ") || "aucune"} ; contraste : ${low.join(" | ") || "aucun texte sous 4,5:1"} ; scrollWidth=${ov.scrollWidth}/${ov.vw} ${ov.offenders.join(", ")} ; console=${log.console.join(" | ") || "aucune"} ; erreurs=${log.pageErrors.join(" | ") || 0} ; échecs=${log.failed.join(" | ") || "aucun"}`);
+    await page.$$eval("#commune-tendance details, #commune-epci details, #commune-fiche details", (ds) => ds.forEach((d) => { d.open = false; }));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(OUT, `commune-demandes-${width}-${colorScheme}.png`), fullPage: true });
+    await context.close();
+  }
+
+  // 15 bis. Fiche à partager : texte copié (chiffres datés et sourcés, lien ?commune=57206) et image PNG produite dans
+  //         le navigateur (canvas), sans service tiers.
+  {
+    const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: (u) => (/codePostal=/.test(u) ? "empty" : "fameck"), ofgl: "fameck_full", dgfip: "fameck" });
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+    await page.goto(COMMUNE + "?commune=57206", { waitUntil: "networkidle" });
+    await page.waitForFunction(() => /27,85/.test(document.getElementById("commune-fiche").textContent) && /14\s?788/.test(document.getElementById("commune-fiche").textContent), null, { timeout: 15000 }).catch(() => null);
+    await page.click("#commune-fiche .fiche-copy");
+    await page.waitForFunction(() => /Texte copié/.test(document.querySelector("#commune-fiche .fiche-status").textContent), null, { timeout: 5000 }).catch(() => null);
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/[  ]/g, " ");
+    const lines = copied.split("\n");
+    const chiffres = lines.filter((l) => l.startsWith("• "));
+    const texteOk = lines[0] === "Fameck en 5 chiffres (sources officielles)" && chiffres.length === 5 && chiffres.every((l) => /\((20\d\d), (OFGL|DGFiP|DGCL)\)$/.test(l))
+      && chiffres.includes("• Dette par habitant : 419 € (2025, OFGL)") && chiffres.includes("• Taux de taxe foncière (bâti) de la commune : 27,85 % (2025, DGFiP)")
+      && /calcul OFGL - source DGFiP/.test(copied) && lines[lines.length - 1] === "Détail, définitions et sources : " + SITE + "commune.html?commune=57206";
+    record("DEMANDE-FICHE-COPIER", "« Copier le texte » : 5 chiffres avec année et source, mention OFGL, lien ?commune=57206", "390", texteOk && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", copied.replace(/\n/g, " ⏎ "));
+    const [download] = await Promise.all([page.waitForEvent("download", { timeout: 10000 }).catch(() => null), page.click("#commune-fiche .fiche-image")]);
+    let png = { name: null };
+    if (download) {
+      const file = path.join(OUT, "fiche-fameck-57206.png");
+      await download.saveAs(file);
+      const buf = fs.readFileSync(file);
+      png = { name: download.suggestedFilename(), signature: buf.slice(1, 4).toString("ascii"), width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), size: buf.length };
+    }
+    const status = await page.textContent("#commune-fiche .fiche-status");
+    const hosts = [...new Set(log.external.map((u) => new URL(u).host))];
+    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "gc.zgo.at", "observatoire2027.goatcounter.com"].includes(h));
+    record("DEMANDE-FICHE-IMAGE", "« Télécharger l’image » : PNG 1080 × 1080 dessiné dans le navigateur, nommé d’après la commune, aucun service tiers", "390",
+      png.name === "fameck-57206-en-5-chiffres.png" && png.signature === "PNG" && png.width === 1080 && png.height === 1080 && png.size > 20000 && /Image téléchargée/.test(status) && !tiers.length && !log.pageErrors.length && !log.console.length ? "VALIDÉ" : "ÉCHOUÉ",
+      JSON.stringify(png) + " ; statut=" + status + " ; hôtes=" + hosts.join(",") + " ; capture=fiche-fameck-57206.png");
+    await context.close();
+  }
+
+  // 15 ter. Ma taxe foncière : l'année de l'avis proposée est celle de l'avis en cours, avant et après le chargement
+  //         des taux DGFiP (2025).
+  {
+    const { context, page, log } = await newPage(browser, { width: 390, height: 844 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", dgfip: "fameck" });
+    await page.goto(BASE + "taxe-fonciere.html", { waitUntil: "networkidle" });
+    const avant = await page.$eval("#personal-tax-year", (sel) => sel.value);
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Taux officiels DGFiP pour 2025/.test(document.getElementById("personal-tax-rate-year").textContent), null, { timeout: 15000 }).catch(() => null);
+    const apres = await page.$eval("#personal-tax-year", (sel) => sel.value);
+    record("DEMANDE-TAXE-ANNEE-DEFAUT", "Année de l’avis proposée : " + ANNEE_AVIS + " (avis en cours), même après le chargement des taux 2025", "390",
+      avant === ANNEE_AVIS && apres === ANNEE_AVIS && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", `avant=${avant} ; après chargement des taux 2025=${apres} ; attendu=${ANNEE_AVIS}`);
     await context.close();
   }
 

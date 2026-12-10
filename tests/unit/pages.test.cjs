@@ -15,6 +15,7 @@ const PAGES = {
   "commune.html": { menu: "Ma commune", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "taxe-fonciere.html": { menu: "Ma taxe foncière", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "taxe-fonciere.js"] },
   "dette.html": { menu: "Dette publique", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
+  "depenses-publiques.html": { menu: "Dépenses publiques", scripts: ["citoyen-lib.js", "app.js", "compteur.js", "depenses-publiques.js"] },
   "verifier.html": { menu: null, scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "en-savoir-plus.html": { menu: "En savoir plus", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] },
   "a-propos.html": { menu: "À propos", scripts: ["citoyen-lib.js", "app.js", "compteur.js"] }
@@ -29,6 +30,7 @@ const bloc = (h, debut, fin) => h.slice(h.indexOf(debut), h.indexOf(fin, h.index
 test("Chaque page : un seul h1, titre, description, canonique absolu et métadonnées de partage propres", () => {
   const titres = new Set();
   const descriptions = new Set();
+  const apercus = new Set();
   for (const [f, h] of Object.entries(html)) {
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, f + " : un seul h1");
     const titre = (h.match(/<title>([^<]+)<\/title>/) || [])[1];
@@ -43,7 +45,10 @@ test("Chaque page : un seul h1, titre, description, canonique absolu et métadon
     assert.equal(meta(h, "property", "og:description"), description, f);
     assert.equal(meta(h, "name", "twitter:title"), titre, f);
     assert.equal(meta(h, "name", "twitter:card"), "summary_large_image", f);
-    assert.equal(meta(h, "property", "og:image"), SITE + "assets/img/apercu-information-citoyenne.png", f);
+    // Une image d'aperçu propre à chaque page (décision de Lucas du 09/12/2026), générée par scripts/apercus.mjs.
+    const apercu = SITE + "assets/img/apercu-" + (f === "index.html" ? "accueil" : f.replace(/\.html$/, "")) + ".png";
+    assert.equal(meta(h, "property", "og:image"), apercu, f);
+    apercus.add(apercu);
     assert.equal(meta(h, "name", "twitter:image"), meta(h, "property", "og:image"), f);
     assert.equal(meta(h, "property", "og:image:width"), "1200", f);
     assert.equal(meta(h, "property", "og:image:height"), "630", f);
@@ -56,6 +61,7 @@ test("Chaque page : un seul h1, titre, description, canonique absolu et métadon
   }
   assert.equal(titres.size, Object.keys(PAGES).length, "titres différents");
   assert.equal(descriptions.size, Object.keys(PAGES).length, "descriptions différentes");
+  assert.equal(apercus.size, Object.keys(PAGES).length, "images d'aperçu différentes");
 });
 
 test("Même en-tête et même pied de page partout ; page courante marquée aria-current=\"page\"", () => {
@@ -72,11 +78,11 @@ test("Même en-tête et même pied de page partout ; page courante marquée aria
       assert.deepEqual([courants[0][1], courants[0][2]], [f, PAGES[f].menu], f);
     } else assert.equal(courants.length, 0, f);
   }
-  // Menu : quatre portes, dans cet ordre, puis « À propos » et le site associé.
+  // Menu : cinq portes (« Dépenses publiques » ajoutée le 09/12/2026), dans cet ordre, puis « À propos » et le site associé.
   const liens = [...bloc(ref, '<nav id="navigation-principale"', "</nav>").matchAll(/<a (?:class="[^"]*" )?href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(liens, ["commune.html", "taxe-fonciere.html", "dette.html", "en-savoir-plus.html", "a-propos.html", "https://tuzilucas.github.io/FRANCE_2027/"]);
+  assert.deepEqual(liens, ["commune.html", "taxe-fonciere.html", "depenses-publiques.html", "dette.html", "en-savoir-plus.html", "a-propos.html", "https://tuzilucas.github.io/FRANCE_2027/"]);
   // Pied de page : toutes les pages, dont Vérifier, Méthode, Limites et Glossaire.
-  for (const href of ["./", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html#methode", "en-savoir-plus.html#limites", "en-savoir-plus.html#glossaire", "a-propos.html"])
+  for (const href of ["./", "commune.html", "taxe-fonciere.html", "depenses-publiques.html", "dette.html", "verifier.html", "en-savoir-plus.html#methode", "en-savoir-plus.html#limites", "en-savoir-plus.html#glossaire", "a-propos.html"])
     assert.ok(pied(ref).includes(`href="${href}"`), "pied de page : " + href);
 });
 
@@ -133,6 +139,7 @@ test("Contenu déplacé : chaque page porte ses sections, l'accueil reste court"
     "commune.html": ["analyse-communale", "comparaison-strate"],
     "taxe-fonciere.html": ["taxe-personnelle", "taux-fonciers"],
     "dette.html": ["indicateur-dette", "composition-dette"],
+    "depenses-publiques.html": ["mille-euros", "liens-depenses"],
     "verifier.html": ["verifier"],
     "en-savoir-plus.html": ["explorer", "glossaire", "methode", "limites"]
   };
@@ -140,7 +147,7 @@ test("Contenu déplacé : chaque page porte ses sections, l'accueil reste court"
   assert.ok(html["commune.html"].includes("Lire une moyenne de strate"), "note de lecture de la strate et ses sources");
   assert.ok(html["commune.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux conservée sur « Ma commune »");
   assert.ok(html["taxe-fonciere.html"].includes("DGFiP — taux de fiscalité locale des particuliers"), "source des taux sur « Ma taxe foncière »");
-  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 50, "50 définitions (dont valeur locative cadastrale et revalorisation forfaitaire, 09/12/2026)");
+  assert.equal((html["en-savoir-plus.html"].match(/class="glossary-entry"/g) || []).length, 53, "53 définitions (dont dépense publique, COFOG et attribution de compensation, 09/12/2026)");
   // Accueil : trois grandes portes et un lien secondaire « Vérifier un chiffre entendu ».
   const portes = bloc(html["index.html"], '<div class="territory-grid">', "</section>");
   assert.deepEqual([...portes.matchAll(/class="button [^"]+" href="([^"]+)"/g)].map((m) => m[1]), ["commune.html", "taxe-fonciere.html", "dette.html"]);

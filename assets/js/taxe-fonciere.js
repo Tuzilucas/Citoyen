@@ -243,6 +243,15 @@
     return { lines };
   }
 
+  // Année de l'avis proposée par défaut (décision du 09/12/2026) : l'avis de taxe foncière de l'année N est
+  // envoyé à partir de la fin du mois d'août de l'année N (en septembre pour la plupart des contribuables). À
+  // partir du 1er septembre, l'avis en main est donc celui de l'année du calendrier ; de janvier à août, c'est
+  // encore celui de l'année précédente. L'année des derniers taux publiés par la DGFiP n'entre pas en compte.
+  function defaultAvisYear(date) {
+    const d = date instanceof Date && !Number.isNaN(date.getTime()) ? date : new Date();
+    return String(d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1);
+  }
+
   // ---------- Repères : pourquoi l'impôt change, comparaison du taux, usage des € de la commune ----------
 
   // Colonnes dont l'effet d'un changement de taux est chiffré : même base que la colonne «\u00a0Commune\u00a0» sur l'avis.
@@ -558,6 +567,50 @@
     container.appendChild(section);
   }
 
+  // Bloc 5 : vos € de la part « Intercommunalité », répartis en proportion des dépenses de l'intercommunalité
+  // (budget principal, comptes OFGL des groupements à fiscalité propre). Même règle que la part « Commune ».
+  function renderUseEpci(container, result, commune, context) {
+    const seg = result.segments.find((x) => x.key === "interco");
+    const typed = result.cotisations && result.cotisations.interco !== undefined;
+    const amount = typed ? result.cotisations.interco : seg ? seg.amount : null;
+    const section = answer("À quoi servent vos € versés à l’intercommunalité");
+    const epci = context.epci;
+    const split = epci ? shareCommune(amount, epci.depenses) : null;
+    if (!split) {
+      section.appendChild(el("p", "tax-result-line", context.epciStatus === "chargement" ? "Comptes de l’intercommunalité en cours de chargement…"
+        : "Répartition indisponible : les comptes de l’intercommunalité (OFGL) ne sont pas reçus ou sont incomplets. Aucune valeur n’est supposée."));
+      container.appendChild(section);
+      return;
+    }
+    // Apostrophe typographique, comme dans le reste de la page (noms officiels saisis avec « ' »).
+    const nom = String(epci.label || epci.name || "l’intercommunalité").replace(/'/g, "’");
+    section.appendChild(el("p", "tax-result-line tax-answer-lead", split.amount === null
+      ? "Part de chaque poste dans les dépenses " + split.year + " de " + nom + " :"
+      : "Vos " + (typed ? "" : "≈ ") + rond(split.amount) + " versés à " + nom + ", répartis comme ses dépenses " + split.year + " (approximation) :"));
+    const list = el("ul", "tax-use");
+    split.postes.forEach((p) => {
+      const li = el("li", "tax-use-item");
+      li.append(el("span", "tax-use-label", p.label), el("strong", "tax-use-amount", p.euros === null ? share.format(p.share) + "\u00a0%" : "≈ " + rond(p.euros)),
+        el("span", "tax-use-share", p.euros === null ? "" : share.format(p.share) + "\u00a0%"));
+      list.appendChild(li);
+    });
+    section.appendChild(list);
+    section.appendChild(el("p", "tax-result-note", "Approximation proportionnelle : l’impôt n’est affecté à aucune dépense précise ; il se mêle aux dotations de l’État, aux emprunts et aux autres recettes de l’intercommunalité."));
+    const src = el("p", "tax-result-source");
+    src.append("Source : calcul OFGL - source DGFiP (Licence Ouverte v2.0), ", externalA("comptes des groupements à fiscalité propre", "https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/"), ", consultés le " + today() + ".");
+    const nodes = [
+      el("p", null, "Budget principal de " + nom + ", exercice " + split.year + " (budgets annexes non inclus, comme l’eau ou l’assainissement s’ils ont leur propre budget). Mêmes sept postes que pour la commune, remboursement du capital de la dette compris ; écritures internes exclues."),
+      el("p", null, "Les sommes que l’intercommunalité reverse aux communes (attributions de compensation) ne sont pas comptées comme des dépenses : l’OFGL les déduit de ses recettes (« fiscalité reversée »)."),
+      el("p", null, "Les dépenses de " + split.year + " ne sont pas celles de l’année de votre avis : c’est un ordre de grandeur.")
+    ];
+    if (context.epci2026) {
+      nodes.push(el("p", null, "Au 1er janvier 2026, " + (commune ? commune.nom : "la commune") + " fait partie de « " + String(context.epci2026).replace(/'/g, "’") + " » (DGCL). Les derniers comptes publiés (" + split.year + ") sont ceux de l’intercommunalité de l’époque."));
+    }
+    nodes.push(src);
+    section.appendChild(more("Périmètre et méthode", nodes));
+    container.appendChild(section);
+  }
+
   function renderResult(container, result, commune, rates, context) {
     context = context || {};
     container.replaceChildren();
@@ -571,6 +624,7 @@
     renderChange(container, result, commune, context);
     if (commune) renderComparison(container, commune, context);
     if (commune) renderUse(container, result, commune, context);
+    if (commune) renderUseEpci(container, result, commune, context);
     container.hidden = false;
   }
 
@@ -580,7 +634,6 @@
     if (!form || !result) return;
     let commune = null;
     let rates = null;
-    let yearTouched = false;
     const communeName = document.getElementById("personal-tax-commune");
     const communeStatus = document.getElementById("personal-tax-commune-status");
     const rateYear = document.getElementById("personal-tax-rate-year");
@@ -603,11 +656,20 @@
     });
     // Repères de la commune (historique des taux, comparaisons, dépenses) : remplis par app.js, au fil des réponses.
     const lib = typeof window !== "undefined" && window.CitoyenLib ? window.CitoyenLib : null;
-    const freshContext = () => ({ revalorisation: lib ? lib.REVALORISATION : {}, history: [], comparaisons: [], comparaisonsStatus: "chargement", depenses: null, depensesStatus: "chargement" });
+    const freshContext = () => ({ revalorisation: lib ? lib.REVALORISATION : {}, history: [], comparaisons: [], comparaisonsStatus: "chargement", depenses: null, depensesStatus: "chargement", epci: null, epciStatus: "chargement", epci2026: null });
     let context = freshContext();
     const refresh = () => renderResult(result, calculate(readInput(), rates), commune, rates, context);
 
-    if (yearSelect) yearSelect.addEventListener("change", () => { yearTouched = true; });
+    // Année de l'avis par défaut : celle de l'avis en cours (defaultAvisYear), ajoutée à la liste si besoin.
+    if (yearSelect) {
+      const year = defaultAvisYear(new Date());
+      if (!Array.from(yearSelect.options).some((option) => option.value === year)) {
+        const option = el("option", null, year);
+        option.value = year;
+        yearSelect.insertBefore(option, yearSelect.firstChild);
+      }
+      yearSelect.value = year;
+    }
 
     window.addEventListener("citoyen:commune-selected", (event) => {
       commune = event.detail && event.detail.commune ? event.detail.commune : null;
@@ -678,10 +740,6 @@
         ? "Taux officiels DGFiP pour " + rates.year + (rates.epci ? " · " + rates.epci : "")
         : "Aucun taux officiel disponible.";
       if (communeStatus) communeStatus.textContent = rates ? "Taux publics chargés" : "Taux indisponibles";
-      // L'année de l'avis suit celle des taux tant que l'utilisateur ne l'a pas choisie lui-même.
-      if (!yearTouched && rates && rates.year && yearSelect && Array.from(yearSelect.options).some((option) => option.value === String(rates.year))) {
-        yearSelect.value = String(rates.year);
-      }
       showPublicRates();
       if (!result.hidden) refresh();
     });
@@ -692,6 +750,7 @@
       if (!commune || !detail.commune || detail.commune.code !== commune.code) return;
       if (detail.part === "comparaisons") { context.comparaisons = Array.isArray(detail.value) ? detail.value : []; context.comparaisonsStatus = "recu"; }
       if (detail.part === "depenses") { context.depenses = detail.value || null; context.depensesStatus = "recu"; }
+      if (detail.part === "epci") { context.epci = detail.value || null; context.epciStatus = "recu"; context.epci2026 = detail.epci2026 || null; }
       if (!result.hidden) refresh();
     });
 
@@ -708,6 +767,6 @@
     });
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { parseAmount, calculate, describe, columnRates, COLUMNS, TOLERANCE, explainChange, changeLines, rateSteps, rateStepsText, situer, compareText, shareCommune };
+  if (typeof module === "object" && module.exports) module.exports = { defaultAvisYear, renderUseEpci, parseAmount, calculate, describe, columnRates, COLUMNS, TOLERANCE, explainChange, changeLines, rateSteps, rateStepsText, situer, compareText, shareCommune };
   if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", init);
 })();

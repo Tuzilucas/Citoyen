@@ -1,2 +1,8 @@
 node_modules/
 .cache-socle/
+# Plugin livraison
+.livraison-en-cours
+.livraison-journal.log
+.livraison-etat.json
+.livraison-porte.lock
+rapport-livraison/

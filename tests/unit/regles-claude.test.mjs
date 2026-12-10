@@ -16,7 +16,7 @@ const lib = require(join(root, "assets/js/citoyen-lib.js"));
 
 // Une page par porte (7 décembre 2026), plus « À propos » (9 décembre 2026) : les contrôles portent sur la page qui contient le contenu visé, ou sur
 // toutes les pages quand la règle vaut pour tout le site.
-const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
+const PAGES = ["index.html", "commune.html", "taxe-fonciere.html", "dette.html", "depenses-publiques.html", "verifier.html", "en-savoir-plus.html", "a-propos.html"];
 // Page d'erreur de GitHub Pages : hors navigation, liens absolus (contrôlée dans tests/unit/pages.test.cjs).
 const PAGE_404 = "404.html";
 const page = Object.fromEntries(PAGES.map((f) => [f, lire(f)]));
@@ -122,8 +122,9 @@ test("Aucune analyse générée par IA publiée automatiquement : aucun appel à
     assert.ok(!ia.test(lire(f)), f);
 });
 
-test("Architecture : six pages, une par porte, plus « À propos » et la page 404, styles, polices et scripts aux emplacements décrits", () => {
-  // regle:architecture-six-pages-une-par-porte-index-html-accue
+test("Architecture : sept pages, une par porte (dont « Dépenses publiques »), plus « À propos » et la page 404, styles, polices et scripts aux emplacements décrits", () => {
+  // regle:architecture-sept-pages-une-par-porte-index-html-accu
+  assert.ok(PAGES.includes("depenses-publiques.html"));
   assert.ok(existsSync(join(root, "assets/css/app.css")));
   assert.ok(readdirSync(join(root, "assets/fonts")).some((f) => f.endsWith(".woff2")));
   // Seul autre fichier HTML admis : le fichier de vérification Google Search Console (contenu imposé par Google).
@@ -338,18 +339,24 @@ test("Polices Archivo et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, au
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|typekit|fonts\.bunny/.test(html + css));
 });
 
-test("Image d'aperçu des réseaux sociaux : PNG 1200 × 630", () => {
+test("Image d'aperçu des réseaux sociaux : un PNG 1200 × 630 propre à chaque page, généré par scripts/apercus.mjs", () => {
   // regle:direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est
-  let og = null;
+  // Règle changée par Lucas le 09/12/2026 (une seule image auparavant) : une image par page, toutes différentes.
+  const script = lire("scripts/apercus.mjs");
+  const vues = new Map();
   for (const f of PAGES) {
-    og = page[f].match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
+    const og = page[f].match(/property="og:image" content="https:\/\/tuzilucas\.github\.io\/Citoyen\/([^"]+)"/);
     assert.ok(og, f);
-    assert.equal(og[1], "assets/img/apercu-information-citoyenne.png", f);
+    assert.match(og[1], /^assets\/img\/apercu-[a-z-]+\.png$/, f);
+    assert.ok(!vues.has(og[1]), `${f} : même image que ${vues.get(og[1])}`);
+    vues.set(og[1], f);
+    assert.ok(script.includes(`page: "${f}", image: "${og[1].slice("assets/img/".length)}"`), f + " : image produite par le script");
+    const png = readFileSync(join(root, og[1]));
+    assert.equal(png.subarray(1, 4).toString("ascii"), "PNG", f);
+    assert.equal(png.readUInt32BE(16), 1200, f);
+    assert.equal(png.readUInt32BE(20), 630, f);
+    assert.ok(png.length < 120 * 1024, f + " : moins de 120 Ko");
   }
-  const png = readFileSync(join(root, og[1]));
-  assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
 });
 
 test("Socle STRUCTURE-PROJET : modèle déclaré dans .claude/socle.json", () => {
@@ -358,4 +365,31 @@ test("Socle STRUCTURE-PROJET : modèle déclaré dans .claude/socle.json", () =>
   assert.equal(socle.moule, "plateforme-info");
   assert.equal(socle.source, "Tuzilucas/STRUCTURE-PROJET/socle");
   assert.match(socle.socle, /^\d+\.\d+\.\d+$/);
+});
+
+test("Photos de l'accueil : WebP libres CC BY 2.0, créditées sous l'image et dans « À propos », SVG d'origine conservés", () => {
+  // regle:direction-visuelle-le-panneau-photos-de-l-accueil-09-12-2026-provisoir
+  const photos = readdirSync(join(root, "assets/img")).filter((f) => f.startsWith("photo-"));
+  assert.ok(photos.length >= 1);
+  for (const f of photos) {
+    assert.ok(f.endsWith(".webp"), f + " en WebP");
+    const i = page["index.html"].indexOf("assets/img/" + f);
+    assert.ok(i > 0, f + " utilisée sur l'accueil");
+    const suite = page["index.html"].slice(i, i + 1500);
+    assert.match(suite, /class="photo-credit">Photo : <a href="https:\/\/www\.flickr\.com\/photos\/[^"]+"/, f + " : crédit (lien vers l'original)");
+    assert.match(suite, /creativecommons\.org\/licenses\/by\/2\.0\/deed\.fr[^<]*>CC BY 2\.0/, f + " : licence");
+    const original = suite.match(/https:\/\/www\.flickr\.com\/photos\/[^"]+/)[0];
+    assert.ok(page["a-propos.html"].includes(original), f + " : créditée aussi dans « À propos »");
+  }
+  assert.ok(readdirSync(join(root, "assets/img")).some((f) => f.endsWith(".svg")), "illustrations SVG d'origine conservées");
+});
+
+test("Sentinelle des sources : script, codes 0/10/20, workflow mensuel, skills de mise à jour et de publication", () => {
+  // regle:socle-commun-structure-projet-sentinelle-des-sources-scripts-sentinell
+  const script = lire("scripts/sentinelle.mjs");
+  assert.match(script, /CODE = Object\.freeze\(\{ RIEN: 0, CHANGEMENT: 10, ERREUR: 20 \}\)/);
+  const wf = lire(".github/workflows/sentinelle.yml");
+  assert.match(wf, /cron: "\d+ \d+ \d+ \* \*"/, "mensuel");
+  assert.match(wf, /node scripts\/sentinelle\.mjs/);
+  for (const skill of ["mise-a-jour-donnees", "pret-a-publier"]) assert.ok(existsSync(join(root, ".claude/skills", skill, "SKILL.md")), skill);
 });

@@ -29,7 +29,7 @@ Depuis le 23 octobre 2026, ce dépôt public est le dépôt vivant du projet ; l
 
 ## Architecture
 Site statique sans étape de construction ni framework, publié par GitHub Pages (https://tuzilucas.github.io/Citoyen/), sans backend ni secret :
-- Six pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
+- Sept pages, une par porte : `index.html` (accueil), `commune.html`, `taxe-fonciere.html`, `dette.html`, `depenses-publiques.html` (où vont 1 000 € d’argent public, INSEE), `verifier.html`, `en-savoir-plus.html` (anciennes ancres de `index.html` redirigées par `assets/js/anciennes-ancres.js`) ; s'y ajoutent `a-propos.html` (contact, signalement, mentions légales ; éditeur : Lucas Tuzi) et `404.html` (liens absolus `/Citoyen/`), `sitemap.xml`, et sur chaque page une CSP en `<meta>` et GoatCounter sans cookie (voir `README.md`) ; `assets/css/app.css` : styles ; `assets/fonts/` : polices auto-hébergées.
 - `assets/js/citoyen-lib.js` : fonctions pures partagées par le navigateur et les tests (aucun accès au DOM ni au réseau), dont `buildCommuneDataset`, qui produit la fiche standard de chaque commune.
 - `assets/js/app.js` : comportement d'interface ; `assets/js/taxe-fonciere.js` : outil « Comprendre ma taxe foncière » (les montants saisis restent dans le navigateur).
 - `data/entities.json` et `data/entities/` : socle commun de toutes les communes ; `data/communes/finances/` : fiches de référence ; `data/indicators/` : indicateurs nationaux ; `data/sources.json` : registre des sources et de leur statut de vérification.
@@ -68,7 +68,9 @@ Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (dét
 - Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP
   dans `assets/img/`, chacune créditée sous l'image et dans « À propos » (auteur, lien vers l'original, licence),
   recadrées pour exclure drapeaux et symboles religieux ; les illustrations SVG d'origine restent dans le dépôt.
-- L'image d'aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les réseaux n'affichant pas d'aperçu SVG.
+- L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630
+  par page (`assets/img/apercu-<page>.png`, moins de 120 Ko), généré par `scripts/apercus.mjs` (texte, formes, logo et
+  polices du site, sans photo), les réseaux n'affichant pas d'aperçu SVG. Toute nouvelle page reçoit la sienne.
 
 ## Socle commun (STRUCTURE-PROJET)
 

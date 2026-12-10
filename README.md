@@ -11,8 +11,10 @@ Source Sans 3 (polices auto-hébergées dans `assets/fonts/`, licence SIL OFL 1.
 surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (loupe blanche posée sur
 une pièce jaune marquée du symbole euro, sur carré indigo : vérifier l’argent public) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
 dans la même palette. Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
-L’image d’aperçu des réseaux sociaux est un PNG 1200 × 630 (`assets/img/apercu-information-citoyenne.png`), les
-réseaux n’affichant pas d’aperçu SVG.
+Chaque page a sa propre image d’aperçu pour les réseaux sociaux : un PNG 1200 × 630 (`assets/img/apercu-<page>.png`,
+moins de 120 Ko), les réseaux n’affichant pas d’aperçu SVG. Les images sont produites par `node scripts/apercus.mjs`
+(Playwright, polices et couleurs du site, logo, titre et sous-titre de la page ; ni photo ni symbole) : relancer le
+script après un changement de titre, puis vérifier les images.
 
 ## Structure du site
 
@@ -22,15 +24,16 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 | Page | Contenu |
 |---|---|
 | `index.html` (accueil) | Titre, recherche de commune, lien secondaire « Vérifier un chiffre entendu », bandeau de chiffres clés, trois grandes portes (Ma commune, Ma taxe foncière, la dette de la France). |
-| `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale`), comparaison avec la strate (`#comparaison-strate`). |
-| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
+| `commune.html` | Recherche de commune, analyse détaillée (`#analyse-communale` : la commune sur plusieurs années, « <Commune> en 5 chiffres » à partager, chiffres clés, tableau annuel, « Votre intercommunalité »), comparaison avec la strate (`#comparaison-strate`). |
+| `taxe-fonciere.html` | Recherche de commune, outil « Comprendre ma taxe foncière » (`#taxe-personnelle` : qui reçoit, pourquoi l’impôt change, taux comparé, usage des € de la commune et de l’intercommunalité), tableau replié des taux par bénéficiaire (`#taux-fonciers`). |
+| `depenses-publiques.html` | « Où vont 1 000 € d’argent public » (9 décembre 2026) : réponse en une phrase et liste « sur 1 000 € » par grande fonction (`#mille-euros`), détails repliés (total, % du PIB, sous-fonctions, limites, source), liens vers la dette et « Ma taxe foncière » (`#liens-depenses`). |
 | `dette.html` | Dette publique (`#indicateur-dette`) et sa répartition (`#composition-dette`). |
 | `verifier.html` | Vérification d’un chiffre entendu (`#verifier`). |
 | `en-savoir-plus.html` | Données brutes (`#explorer`), glossaire (`#glossaire`), méthode (`#methode`), limites (`#limites`). |
 | `a-propos.html` | Projet (`#projet`), méthode en bref, contact et presse (`#contact`), signaler une erreur (`#signaler` : courriel et issues GitHub), mentions légales (`#mentions-legales`) et données personnelles. |
 | `404.html` | Page d’erreur servie par GitHub Pages pour toute adresse inconnue : liens absolus `/Citoyen/`, non indexée. |
 
-- Menu commun : Ma commune · Ma taxe foncière · Dette publique · En savoir plus · À propos ; la page courante porte
+- Menu commun : Ma commune · Ma taxe foncière · Dépenses publiques · Dette publique · En savoir plus · À propos ; la page courante porte
   `aria-current="page"`. Le pied de page mène à toutes les pages.
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
@@ -49,9 +52,13 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   (`observatoire2027`, relevé dans la branche publiée `gh-pages` de FRANCE_2027), script `https://gc.zgo.at/count.js`
   chargé en `async` sur chaque page. La page vue est enregistrée sous son adresse canonique (sans `?commune=`).
   Pendant les tests, le script est remplacé par un script vide.
-- Compteur visible (9 décembre 2026) : `assets/js/compteur.js` additionne les totaux publics GoatCounter des 7 pages
-  (`/counter/<chemin>.json`) et les affiche en pied de page ; caché si GoatCounter ne répond pas. Pré-requis dans
-  GoatCounter : *Settings* → « Allow adding visitor counts on your website ». Pour ne pas compter un navigateur
+- Compteur visible (9 décembre 2026, revu le 10) : `assets/js/compteur.js` lit en une seule demande le total public
+  d'un compteur GoatCounter dédié à ce site (`https://<code>.goatcounter.com/counter/TOTAL.json`) et l'affiche en pied
+  de page ; caché si GoatCounter ne répond pas. Tant que le code `SITE` est vide (compteur dédié pas encore créé),
+  aucune demande n'est faite et le compteur reste caché : la lecture page par page du compteur partagé provoquait une
+  erreur 404 dans la console pour chaque page jamais visitée (relevé par livraison-coordonnee). Une fois le compteur
+  dédié créé (avec « Allow adding visitor counts on your website » dans *Settings*) : renseigner `SITE`, et basculer
+  `data-goatcounter` et la politique de sécurité (CSP) des pages vers ce compteur. Pour ne pas compter un navigateur
   (téléphone de l'éditeur) : ouvrir une fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
 - Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
   les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
@@ -67,6 +74,27 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 ## Chiffres disponibles
 
 La publication INSEE du 29 septembre 2026 indique qu’au T2 2026 la dette publique brute atteint **3 595,5 Md€**, soit **119,0 % du PIB**. La dette publique nette s’établit à **3 366,8 Md€** (111,4 % du PIB). La dette brute augmente de **59,6 Md€** sur le trimestre ; la contribution de l’État progresse de 53,0 Md€, tandis que celle des administrations publiques locales baisse de 1,7 Md€. La série trimestrielle (montants et % du PIB) a été rapprochée automatiquement du fichier XLSX de l’INSEE le 7 décembre 2026 (12 trimestres identiques) et sa publication validée par le propriétaire ; la répartition par administration reste transcrite de la publication, sans rapprochement automatique de son fichier XLSX. Les données de détail sont dans `data/indicators/dette-publique-composition-2026-T2.json`.
+
+## Où vont 1 000 € d’argent public (9 décembre 2026)
+
+Page `depenses-publiques.html`, demandée par Lucas : la dépense de toutes les administrations publiques (État,
+organismes, collectivités locales, sécurité sociale) en 2025, consolidée, répartie selon la classification COFOG.
+
+- Données : tableau 3.301 de l’INSEE (« Dépenses des administrations publiques (S13) ventilées par fonction »,
+  comptes nationaux annuels base 2020, publié le 3 décembre 2026, fichier `T_3301_fr.xlsx` consulté le 9 décembre
+  2026, empreinte dans `data/sources.json`), Licence Ouverte 2.0. Total 2025 : 1 714,1 Md€, soit 57,3 % du PIB
+  (Insee Première n° 2106).
+- Jeu : `data/indicators/depenses-publiques-fonctions-2025.json` (valeurs du fichier en Md€, dix fonctions et leurs
+  sous-fonctions, calculs « sur 1 000 € » avec leur formule). Il est produit et rapproché par
+  `scripts/depenses-publiques.py` (openpyxl) : chaque valeur est relue dans le fichier, et le total et les dix
+  fonctions sont aussi comparés à l’Insee Première n° 2140 ; 80 valeurs sur 80 concordent. Statut « rapproché du
+  fichier officiel », publication validée selon la décision de Lucas du 9 décembre 2026 (sources officielles fiables).
+- Regroupements du site, décrits sur la page : « Vieillesse et survivants » (10.2 + 10.3), « Autres aides sociales »
+  (reste de 10), « Intérêts de la dette publique » (01.7, retirée des services généraux 01).
+- Contrôle : `tests/unit/depenses-publiques.test.cjs` (étiquette `demande:ou-vont-1000-euros`) : somme des fonctions
+  égale au total, chaque valeur affichée (marquée `data-champ`) égale au jeu, rapprochement complet, source datée et
+  liée. Mise à jour annuelle : retélécharger les trois fichiers depuis les pages INSEE consignées dans le script,
+  changer l’année, relancer le script avec `--ecrire`, puis la page.
 
 ## État du prototype
 
@@ -121,6 +149,37 @@ Le grand tableau des taux par bénéficiaire et le tableau des taux par année s
 `shareCommune`), testées par `tests/unit/taxe-reperes.test.cjs` ; parcours de l’avis 2026 de Fameck dans la recette
 (`TAXE-REPERES`, 320, 390 et 1280 px). Aucun nouveau domaine : la CSP est inchangée.
 
+### Demandes du 9 décembre 2026 : tracer l’argent payé, pages lisibles
+
+- **La commune sur plusieurs années** (`commune.html`, `#commune-tendance`, en haut de l’analyse) : une phrase simple
+  (« La dette de Fameck a augmenté de 2,0 % entre 2020 et 2025 (euros courants). »), puis quatre petits graphiques en
+  barres (dette en fin d’année, dépenses d’investissement, épargne brute, recettes de fonctionnement) sur les cinq
+  dernières années d’écart, avec la phrase de chaque série ; montants année par année repliés. L’OFGL sert les exercices
+  2018 à 2025 (vérifié dans l’API le 09/12/2026) : les six derniers (2020 à 2025) sont retenus. Euros courants, dits
+  comme tels. Aucun appel de plus : les lignes déjà reçues pour la fiche standard suffisent (`communeTrend`).
+- **Votre intercommunalité** (`commune.html`, `#commune-epci`) et **« À quoi servent vos € versés à
+  l’intercommunalité »** (5e réponse de l’outil de la taxe foncière) : jeu OFGL « Comptes des groupements à fiscalité
+  propre 2018-2025 » (`ofgl-base-gfp`, Licence Ouverte v2.0), un seul appel filtré sur le code SIREN de
+  l’intercommunalité, le budget principal et neuf agrégats (sept postes de dépenses, total, encours de dette). Le code
+  vient des lignes OFGL de la commune (`epci_code`, intercommunalité au 1er janvier 2025, comme les comptes) ; si elle
+  a changé au 1er janvier 2026 (socle DGCL : Fameck est dans CA Thionville Fensch Agglomération), la page le dit. Même
+  règle que pour la commune : répartition proportionnelle, approximation signalée, l’impôt n’est affecté à aucune
+  dépense ; les attributions de compensation reversées aux communes sont déduites des recettes par l’OFGL et ne sont
+  pas des dépenses (nouvelle entrée du glossaire). `data.ofgl.fr` était déjà autorisé par la CSP.
+- **Année de l’avis par défaut** (`taxe-fonciere.html`) : celle de l’avis en cours, et non plus celle des derniers taux
+  publiés. Règle (`defaultAvisYear`) : l’avis de l’année N arrive fin août ou en septembre de l’année N ; à partir du
+  1er septembre, l’année du calendrier (2026 le 9 décembre 2026) ; de janvier à août, l’année précédente.
+- **« <Commune> en 5 chiffres »** (`commune.html`, `#commune-fiche`) : dette par habitant, épargne brute,
+  investissement par habitant (OFGL, dernier exercice), taux de foncier bâti voté par la commune (DGFiP, comptes
+  individuels), population municipale (DGCL, 1er janvier 2026), chacun avec son année et sa source ; un chiffre absent
+  est dit « Non disponible » et n’entre ni dans le texte ni dans l’image. « Copier le texte » : texte prêt à coller,
+  terminé par le lien `commune.html?commune=<INSEE>`. « Télécharger l’image » : PNG 1080 × 1080 dessiné dans le
+  navigateur (`<canvas>`, polices et couleurs du site, sources et adresse du site), sans service tiers.
+
+Fonctions pures dans `citoyen-lib.js` (`communeTrend`, `epciOfCommune`, `buildEpciParams`, `readEpci`, `ficheCommune`,
+`ficheTexte`) et `taxe-fonciere.js` (`defaultAvisYear`), testées par `tests/unit/demandes-commune.test.cjs` ; parcours
+dans la recette (`DEMANDE-*`, `TAXE-REPERES`), réponses OFGL et DGFiP simulées.
+
 ## Tests
 
 Aucune étape de construction : le site reste un ensemble de fichiers statiques.
@@ -130,6 +189,10 @@ Aucune étape de construction : le site reste un ensemble de fichiers statiques.
 - Le workflow `.github/workflows/tests.yml` se déclenche sur les pull requests et manuellement (`workflow_dispatch`) ; plus à chaque push (décision du 25/11/2026 : contrôles légers, quota de minutes GitHub Actions limité). Il exécute les tests unitaires et end-to-end Chromium ; il ne publie pas le site. `npm install` est nécessaire pour Playwright. Le dernier run observé sur `main` est vert (06/11/2026) ; relancer la suite après toute modification récente avant de considérer le dépôt validé.
 
 Audit et plan de correction : `AUDIT-TECHNIQUE.md`.
+
+Documents de travail (`docs/`) : `DATAGOUV-REUTILISATION.md` (texte prêt à coller et marche à suivre pour déclarer le
+site comme réutilisation sur data.gouv.fr) ; `ETUDE-CARBURANTS.md` (faisabilité d'un volet « prix des carburants » :
+source, licence, poids, risques ; recommandation : plus tard).
 
 ## Sources
 
@@ -158,5 +221,17 @@ JSON) tant qu’aucune vérification n’est enregistrée. Aucun montant ni text
 ## Socle commun des territoires
 
 `data/entities.json` et `data/entities/` décrivent toutes les communes de France avec la même structure : code INSEE, nom, département, région, codes postaux, intercommunalité de rattachement et population légale. Sources : INSEE (Code officiel géographique au 1er janvier 2026) et DGCL (composition des intercommunalités au 1er janvier 2026) ; codes postaux de geo.api.gouv.fr, pour la recherche seulement. Régénération : `python3 scripts/socle/construire-socle.py [--millesime 2026] [--essai] [--rafraichir]` (nécessite `openpyxl`) : empreintes SHA-256 des fichiers sources consignées dans `data/entities.json`, avertissement quand un fichier en cache est réutilisé, contrôles bloquants (nombre de communes, champs vides, doublons, écart avec le socle publié) avant toute écriture, statut `ingestion_automatique_cog_2026` (lecture automatique, et non vérification à la main) ; voir `RUNBOOK_MAINTENANCE.md`. Le socle sert à afficher l'intercommunalité à jour, à rechercher une commune quand geo.api.gouv.fr ne répond pas, et à reconnaître n'importe quelle commune dans « Vérifier une affirmation ».
+
+Recherche de secours allégée (09/12/2026) : l'ancien index unique `data/entities/recherche.json` (1 400 131 octets,
+environ 362 Ko compressés, téléchargé en entier au premier clic dans « Vérifier une affirmation » et à chaque
+recherche de secours) est découpé dans `data/entities/recherche/` : `index.json` (manifeste, 1,9 Ko : départements et,
+pour chaque début de code postal, les départements à lire), un fichier par département (`57.json` : 28 Ko, 7 Ko
+compressés ; le plus gros, `62.json`, 35 Ko) et `noms.json` (noms seuls, 525 Ko, environ 186 Ko compressés). Une
+recherche par code postal ou code INSEE ne lit que le manifeste et le ou les départements concernés (au plus
+14 Ko compressés, mesuré sur tous les débuts de code postal, au lieu de 362 Ko) ; une recherche par nom lit les noms puis les départements des communes trouvées ;
+« Vérifier une affirmation » ne précharge plus que les noms. Les résultats sont ceux de l'ancien index, contrôlés
+sur 58 requêtes (noms, accents, homonymes, codes postaux partagés entre départements, Corse, outre-mer) enregistrées
+avant le découpage (`tests/fixtures/recherche-legere-attendu.json`, test `tests/unit/recherche-legere.test.cjs`).
+Reconstruction sans téléchargement à partir du socle publié : `python3 scripts/socle/construire-socle.py --index-recherche`.
 
 **Limite explicite :** le fonctionnement réel de l’API OFGL depuis le navigateur et le rapprochement des champs/montants avec les fiches méthodologiques doivent encore être validés. L’analyse ne doit pas être lue comme un audit certifié des comptes ni comme un jugement sur la gestion d’une équipe municipale.
