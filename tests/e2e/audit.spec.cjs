@@ -64,6 +64,8 @@ const GEO = {
   fameck: [{ nom: "Fameck", code: "57206", codeDepartement: "57", codesPostaux: ["57290"] }],
   lyon: [{ nom: "Lyon", code: "69123", codeDepartement: "69", codesPostaux: ["69001", "69002", "69003", "69004", "69005", "69006", "69007", "69008", "69009"] }],
   empty: [],
+  // Commune sans blason référencé sur Wikidata au relevé du 17/12/2026 (repli sur le blason de la Moselle).
+  sansblason: [{ nom: "Ancy-Dornot", code: "57021", codeDepartement: "57", codesPostaux: ["57130"] }],
   homonymes: [
     { nom: "Saint-Martin-de-Test", code: "01001", codeDepartement: "01", codesPostaux: ["01000"] },
     { nom: "Saint-Martin-de-Test", code: "02002", codeDepartement: "02", codesPostaux: ["02000"] }
@@ -158,10 +160,10 @@ const EPCI_FAMECK = { total_count: 9, results: [
   ["Remboursements d'emprunts hors GAD", 1700332.53, 23.715532449056447]
 ].map(([agregat, montant, euros_par_habitant]) => ({ exer: "2025", agregat, montant, euros_par_habitant, ptot: 71697, epci_name: "Communauté d'agglomération du Val de Fensch" })) };
 
-async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", gfp = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
+async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", gfp = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light", blasonImage = "ok" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
   const page = await context.newPage();
-  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], gfpUrls: [], geoUrls: [], goatcounter: [], totaux: [], wikidata: [], blasons: [] };
+  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], gfpUrls: [], geoUrls: [], goatcounter: [], totaux: [], blasons: [] };
   // Violations de la politique de sécurité (CSP) relevées dans la page.
   await page.addInitScript(() => {
     window.__csp = [];
@@ -212,20 +214,15 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
       const s = DGFIP[dgfip];
       return route.fulfill({ status: s.status, contentType: "application/json", body: JSON.stringify(s.body) });
     }
-    // Blason de la commune : Wikidata (requête SPARQL), Commons (auteur et licence, image). Réponses simulées :
-    // Fameck a un blason ; toute autre commune n'en a pas (repli sur le département, image du site).
-    if (url.startsWith("https://query.wikidata.org/")) {
-      log.wikidata.push(decodeURIComponent(url.replace(/\+/g, " ")));
-      const fameck = decodeURIComponent(url.replace(/\+/g, " ")).includes('"57206"');
-      const bindings = fameck ? [{ blason: { type: "uri", value: "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20de%20la%20ville%20de%20Fameck%20%28Moselle%29.svg" } }] : [];
-      return route.fulfill({ status: 200, contentType: "application/sparql-results+json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ head: { vars: ["blason"] }, results: { bindings } }) });
-    }
+    // Blason de la commune : index servi par le site ; Commons (auteur et licence, image) simulé. Aucune requête
+    // Wikidata n'est attendue (elle serait refusée ci-dessous et relevée dans log.failed).
     if (url.startsWith("https://commons.wikimedia.org/w/api.php")) {
       const body = { query: { pages: { "1": { imageinfo: [{ extmetadata: { Artist: { value: "<a href=\"#\">Auteur simulé</a>" }, LicenseShortName: { value: "CC BY-SA 3.0" }, LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/3.0" } } }] } } } };
       return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
     }
-    if (url.startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/") || url.startsWith("https://upload.wikimedia.org/")) {
+    if (url.startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/") || url.startsWith("https://upload.wikimedia.org/") || url.startsWith("https://thumb.wikimedia.org/")) {
       log.blasons.push(url);
+      if (blasonImage === "error") return route.fulfill({ status: 429, contentType: "text/plain", body: "trop de requêtes" });
       return route.fulfill({ status: 200, contentType: "image/webp", body: BLASON_SIMULE });
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
@@ -710,9 +707,24 @@ async function overflow(page) {
     await context.close();
   }
 
+  // 6 bis. Blason : image Commons indisponible, puis commune sans blason. Le repli est dit, jamais déguisé en absence.
+  for (const cas of [{ id: "BLASON-IMAGE-KO", geo: "fameck", blasonImage: "error", attendu: /Blason du département \(Moselle\)\s*:\s*l’image du blason de Fameck n’a pas pu être chargée/ },
+    { id: "BLASON-ABSENT", geo: "sansblason", blasonImage: "ok", attendu: /Blason du département \(Moselle\)\s*:\s*aucun blason de Ancy-Dornot n’est référencé sur Wikidata \(relevé du 17\/12\/2026\)/ }]) {
+    const { context, page } = await newPage(browser, { width: 1280, height: 900 }, { geo: cas.geo, ofgl: "fields_euros_par_habitant", blasonImage: cas.blasonImage });
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", cas.geo === "fameck" ? "Fameck" : "Ancy-Dornot");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => document.querySelector("#commune-identite .blason-credit"), null, { timeout: 5000 }).catch(() => null);
+    await page.waitForTimeout(500);
+    const etat = await page.$eval("#commune-identite", (c) => ({ img: (c.querySelector(".shield img") || {}).src || "", credit: c.querySelector(".commune-identite-credit").textContent }));
+    record(cas.id, "Repli du blason expliqué (" + (cas.blasonImage === "error" ? "image indisponible" : "aucun blason référencé") + ")", "1280",
+      cas.attendu.test(etat.credit) && /assets\/img\/blasons\/departement-57\.webp$/.test(etat.img) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(etat));
+    await context.close();
+  }
+
   // 6. Fameck : bandeau de chiffres clés (accueil), analyse, tableau, période (« Ma commune »).
   {
-    const { context, page } = await newPage(browser, { width: 375, height: 740 }, { geo: "fameck", ofgl: "fields_euros_par_habitant" });
+    const { context, page, log } = await newPage(browser, { width: 375, height: 740 }, { geo: "fameck", ofgl: "fields_euros_par_habitant" });
     await page.goto(BASE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
@@ -720,7 +732,7 @@ async function overflow(page) {
     const ribbon = await page.$$eval(".headline-metric strong", (s) => s.map((x) => x.textContent));
     const tilesShown = await page.$$eval(".headline-commune", (t) => t.every((x) => !x.hidden));
     record("DATA-RIBBON-JS", "Bandeau communal mis à jour après la recherche (donnée absente = « Non disponible »)", "375", ribbon[0].replace(/\u202f/g, " ").includes("3 595,5") && ribbon[1] === "Non disponible" && ribbon[2].replace(/[\u202f\u00a0]/g, " ") === "1 000 €" && !/M€/.test(ribbon.join(" ")) && ribbon[3] === "Non disponible" && tilesShown ? "VALIDÉ" : "ÉCHOUÉ", ribbon.join(" / ") + " ; tuiles visibles=" + tilesShown);
-    // Carte d'identité de la commune (accueil) : nom, département, région, blason lu sur Wikidata et Commons.
+    // Carte d'identité de la commune (accueil) : nom, département, région, blason (index du site, image Commons).
     await page.waitForSelector("#commune-identite .shield img", { timeout: 5000 }).catch(() => null);
     const identite = await page.$eval("#commune-identite", (c) => ({ vide: c.classList.contains("commune-identite-vide"), nom: c.querySelector(".commune-identite-nom").textContent, lieu: c.querySelector(".commune-identite-lieu").textContent, img: (c.querySelector(".shield img") || {}).src || "", credit: c.querySelector(".commune-identite-credit").textContent }));
     const photo = await page.$eval("#hero-photo", (i) => i.getAttribute("src"));
@@ -736,6 +748,10 @@ async function overflow(page) {
     await page.goto(BASE + "dette.html", { waitUntil: "networkidle" });
     const barreDette = await page.$eval("#commune-bar", (b) => b.textContent);
     record("BANDEAU-SUIVI", "Commune rappelée sur une autre page sans paramètre dans l'adresse", "375", /Votre commune\s*:\s*Fameck/.test(barreDette) ? "VALIDÉ" : "ÉCHOUÉ", barreDette);
+    // Non-régression du 17/12/2026 : Fameck a un blason ; il est lu dans l'index du site, sans requête Wikidata.
+    record("BLASON-INDEX", "Blason de Fameck trouvé dans l'index du site, aucune requête Wikidata", "375",
+      /Blason de Fameck/.test(identite.credit) && !/référencé/.test(identite.credit) && !log.external.some((u) => /wikidata/.test(u)) ? "VALIDÉ" : "ÉCHOUÉ",
+      identite.credit + " ; hôtes=" + [...new Set(log.external.map((u) => new URL(u).host))].join(","));
     await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
@@ -1313,7 +1329,7 @@ async function overflow(page) {
     const status = await page.textContent("#commune-fiche .fiche-status");
     const hosts = [...new Set(log.external.map((u) => new URL(u).host))];
     // Services déjà appelés par la page (recherche, comptes, blason de la commune) : l'image n'en ajoute aucun.
-    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "query.wikidata.org", "commons.wikimedia.org", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
+    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "commons.wikimedia.org", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
     record("DEMANDE-FICHE-IMAGE", "« Télécharger l’image » : PNG 1080 × 1080 dessiné dans le navigateur, nommé d’après la commune, aucun service tiers", "390",
       png.name === "fameck-57206-en-5-chiffres.png" && png.signature === "PNG" && png.width === 1080 && png.height === 1080 && png.size > 20000 && /Image téléchargée/.test(status) && !tiers.length && !log.pageErrors.length && !log.console.length ? "VALIDÉ" : "ÉCHOUÉ",
       JSON.stringify(png) + " ; statut=" + status + " ; hôtes=" + hosts.join(",") + " ; capture=fiche-fameck-57206.png");

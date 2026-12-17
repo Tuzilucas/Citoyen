@@ -209,17 +209,17 @@ test("Politique de sécurité (CSP) identique sur toutes les pages et ouverte au
   assert.ok(!/unsafe-inline|unsafe-eval|\*/.test(ref), "aucune exception large");
   assert.ok(!/frame-ancestors|report-uri|sandbox/.test(ref), "directives ignorées dans une balise meta");
   // Services interrogés par le navigateur : ceux des fonctions pures et la recherche de commune de app.js.
-  // Blason de la commune : Wikidata (requête) et Wikimedia Commons (auteur et licence, images).
-  const appeles = [lib.OFGL.endpoint, lib.DGFIP.endpoint, lib.TAUX.endpoint, lib.WIKIDATA.endpoint, lib.WIKIDATA.commons, ...app.match(/fetchJson\("https:\/\/[^/"]+/g).map((m) => m.slice(11))]
+  // Blason de la commune : Wikimedia Commons (auteur et licence ; l'index des blasons est servi par le site).
+  const appeles = [lib.OFGL.endpoint, lib.DGFIP.endpoint, lib.TAUX.endpoint, lib.COMMONS, ...app.match(/fetchJson\("https:\/\/[^/"]+/g).map((m) => m.slice(11))]
     .map((u) => new URL(u).origin);
   assert.ok(appeles.includes("https://geo.api.gouv.fr"));
   for (const origine of new Set(appeles)) assert.ok(directives["connect-src"].includes(origine), "connect-src : " + origine);
   assert.deepEqual(directives["connect-src"].slice().sort(), ["'self'", ...new Set(appeles), "https://citoyen-info.goatcounter.com"].sort(), "rien de plus");
   assert.deepEqual(directives["script-src"], ["'self'", "https://gc.zgo.at"]);
-  // Images tierces : les seuls blasons de Wikimedia Commons (Special:FilePath redirige vers upload.wikimedia.org).
-  assert.deepEqual(directives["img-src"].slice().sort(), ["'self'", "https://citoyen-info.goatcounter.com", "https://commons.wikimedia.org", "https://upload.wikimedia.org"].sort());
-  assert.match(app, /fetchJson\(lib\.buildBlasonUrl\(code\), "wikidata"/);
-  assert.match(app, /fetchJson\(lib\.buildCommonsCreditUrl\(found\.file\), "commons"/);
+  // Images tierces : les seuls blasons de Wikimedia Commons (Special:FilePath redirige vers thumb.wikimedia.org,
+  // constaté le 17/12/2026, ou upload.wikimedia.org) ; une redirection vers un hôte non listé bloquerait l'image.
+  assert.deepEqual(directives["img-src"].slice().sort(), ["'self'", "https://citoyen-info.goatcounter.com", "https://commons.wikimedia.org", "https://thumb.wikimedia.org", "https://upload.wikimedia.org"].sort());
+  assert.match(app, /fetchJson\(lib\.buildCommonsCreditUrl\(blason\.file\), "commons"/);
   // Le placement compte : la CSP précède toute ressource chargée.
   for (const [f, h] of Object.entries(html)) assert.ok(h.indexOf("Content-Security-Policy") < h.indexOf("<link"), f);
 });

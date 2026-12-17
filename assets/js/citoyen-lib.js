@@ -1020,35 +1020,31 @@
   }
 
 
-  // ---------- Blason de la commune (Wikidata, Wikimedia Commons) et repli sur le département ou la région ----------
-  // Blason d'une commune : propriété P94 de l'élément Wikidata portant son code INSEE (P374), hors commune dissoute
-  // (P576). Les images sont servies par Wikimedia Commons ; auteur et licence sont lus sur Commons au moment de
-  // l'affichage. Sans blason référencé : blason du département, puis de la région (fichiers du site,
-  // data/credits-images.json), sinon écusson neutre portant le numéro du département. Jamais d'image inventée.
-  const WIKIDATA = { endpoint: "https://query.wikidata.org/sparql", commons: "https://commons.wikimedia.org" };
-  function buildBlasonUrl(inseeCode) {
-    const code = String(inseeCode || "").toUpperCase();
-    if (!isInseeCode(code)) return null;
-    const query = 'SELECT ?blason WHERE { ?c wdt:P374 "' + code + '" ; wdt:P94 ?blason . FILTER NOT EXISTS { ?c wdt:P576 ?fin } } LIMIT 1';
-    return WIKIDATA.endpoint + "?" + new URLSearchParams({ format: "json", query }).toString();
+  // ---------- Blason de la commune (index Wikidata publié avec le site, images Wikimedia Commons) ----------
+  // Index data/blasons/communes/<département>.json (scripts/blasons-communes.mjs) : propriété P94 de l'élément
+  // Wikidata portant le code INSEE (P374), hors commune dissoute (P576). Le site n'interroge pas Wikidata en direct :
+  // une requête à froid a pris 15 s le 17/12/2026 et un délai dépassé passait pour une absence. Sans blason : blason du
+  // département, puis de la région (fichiers du site, data/credits-images.json), sinon écusson neutre portant le
+  // numéro du département ; la raison du repli est toujours dite. Jamais d'image inventée.
+  const COMMONS = "https://commons.wikimedia.org";
+  // Largeur de vignette standard de Wikimedia (paliers 120, 250, 330…) : une largeur hors palier peut être refusée.
+  const BLASON_WIDTH = 250;
+  function commonsFile(file) {
+    if (typeof file !== "string" || !/\.(svg|png|jpe?g|gif)$/i.test(file) || /[<>"\/]/.test(file)) return null;
+    const name = encodeURIComponent(file.replace(/ /g, "_"));
+    return { file, image: COMMONS + "/wiki/Special:FilePath/" + name + "?width=" + BLASON_WIDTH, page: COMMONS + "/wiki/File:" + name };
   }
-  // Nom du fichier Commons lu dans la réponse SPARQL ; null si absent ou douteux (format, extension, adresse).
-  function readBlason(payload) {
-    const b = payload && payload.results && Array.isArray(payload.results.bindings) ? payload.results.bindings[0] : null;
-    const url = b && b.blason && typeof b.blason.value === "string" ? b.blason.value : "";
-    const m = url.match(/^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#/]+)$/);
-    if (!m) return null;
-    let file;
-    try { file = decodeURIComponent(m[1]).replace(/_/g, " "); } catch (error) { return null; }
-    if (!/\.(svg|png|jpe?g|gif)$/i.test(file) || /[<>"]/.test(file)) return null;
-    return {
-      file,
-      image: WIKIDATA.commons + "/wiki/Special:FilePath/" + encodeURIComponent(file.replace(/ /g, "_")) + "?width=160",
-      page: WIKIDATA.commons + "/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_"))
-    };
+  // Lecture de l'index : { statut: "trouve", file, image, page } | { statut: "ambigu" | "absent" | "illisible" }.
+  function blasonFromIndex(table, inseeCode) {
+    const code = String(inseeCode || "").toUpperCase();
+    if (!table || typeof table !== "object" || !table.blasons || typeof table.blasons !== "object") return { statut: "illisible" };
+    if (Array.isArray(table.ambigus) && table.ambigus.includes(code)) return { statut: "ambigu", releve: table.releve_le || null };
+    const found = Object.prototype.hasOwnProperty.call(table.blasons, code) ? commonsFile(table.blasons[code]) : null;
+    if (table.blasons[code] && !found) return { statut: "illisible" };
+    return found ? Object.assign({ statut: "trouve", releve: table.releve_le || null }, found) : { statut: "absent", releve: table.releve_le || null };
   }
   function buildCommonsCreditUrl(file) {
-    return WIKIDATA.commons + "/w/api.php?" + new URLSearchParams({
+    return COMMONS + "/w/api.php?" + new URLSearchParams({
       action: "query", format: "json", origin: "*", prop: "imageinfo", iiprop: "extmetadata",
       iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl", titles: "File:" + file
     }).toString();
@@ -1088,5 +1084,5 @@
     return { departement: dep ? dep.nom : null, regionCode, region: regionCode ? t.regions[regionCode] || null : null, photo };
   }
 
-  return { WIKIDATA, buildBlasonUrl, readBlason, buildCommonsCreditUrl, readCommonsCredit, blasonFallback, territoireCommune, trimestreDe, SEUIL_PETITS_NOMBRES, STATUTS_COMPARAISON, MOTS_INTERDITS, motsInterdits, compteurDiscours, serieDiscours, shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
+  return { COMMONS, BLASON_WIDTH, commonsFile, blasonFromIndex, buildCommonsCreditUrl, readCommonsCredit, blasonFallback, territoireCommune, trimestreDe, SEUIL_PETITS_NOMBRES, STATUTS_COMPARAISON, MOTS_INTERDITS, motsInterdits, compteurDiscours, serieDiscours, shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
 });

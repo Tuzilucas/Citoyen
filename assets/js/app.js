@@ -269,26 +269,62 @@
   }
 
   // Récupère toutes les pages (100 lignes maximum par appel) pour une commune identifiée par son code INSEE.
-  async function fetchCommuneFinances(commune, signal) {
-    const rows = [];
-    let total = null;
-    for (let page = 0; page < lib.OFGL.maxPages; page += 1) {
-      const params = lib.buildOfglParams(commune.code, page * lib.OFGL.pageSize);
-      // Une coupure réseau ou un délai dépassé est réessayé une fois ; une erreur HTTP ne l'est pas.
-      let payload;
-      try {
-        payload = await fetchJson(lib.OFGL.endpoint + "?" + params.toString(), "ofgl", signal);
-      } catch (error) {
-        if (signal.aborted || !error || !["network", "timeout"].includes(error.reason)) throw error;
-        payload = await fetchJson(lib.OFGL.endpoint + "?" + params.toString(), "ofgl", signal);
+  // La première page donne le total : les suivantes partent ensuite en même temps (4 pages pour une commune moyenne :
+  // environ 2 s au lieu de 4,5 s mesurées le 17/12/2026), puis sont remises dans l'ordre des décalages.
+  async function fetchOfglPage(code, page, signal) {
+    const params = lib.buildOfglParams(code, page * lib.OFGL.pageSize);
+    // Une coupure réseau ou un délai dépassé est réessayé une fois ; une erreur HTTP ne l'est pas.
+    let payload;
+    try {
+      payload = await fetchJson(lib.OFGL.endpoint + "?" + params.toString(), "ofgl", signal);
+    } catch (error) {
+      if ((signal && signal.aborted) || !error || !["network", "timeout"].includes(error.reason)) throw error;
+      payload = await fetchJson(lib.OFGL.endpoint + "?" + params.toString(), "ofgl", signal);
+    }
+    if (!payload || !Array.isArray(payload.results)) throw new ServiceError("ofgl", "format");
+    return payload;
+  }
+  async function downloadCommuneFinances(code, signal) {
+    const size = lib.OFGL.pageSize;
+    const first = await fetchOfglPage(code, 0, signal);
+    const rows = [...first.results];
+    let total = typeof first.total_count === "number" ? first.total_count : null;
+    if (first.results.length >= size && total !== null && rows.length < total) {
+      const pages = Math.min(Math.ceil(total / size), lib.OFGL.maxPages);
+      const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => fetchOfglPage(code, i + 1, signal)));
+      rest.forEach((payload) => {
+        rows.push(...payload.results);
+        if (typeof payload.total_count === "number") total = payload.total_count;
+      });
+    } else if (first.results.length >= size && total === null) {
+      // Total inconnu : pages lues une à une jusqu'à une page incomplète (comportement d'origine).
+      for (let page = 1; page < lib.OFGL.maxPages; page += 1) {
+        const payload = await fetchOfglPage(code, page, signal);
+        rows.push(...payload.results);
+        if (typeof payload.total_count === "number") total = payload.total_count;
+        if (payload.results.length < size || (total !== null && rows.length >= total)) break;
       }
-      if (!payload || !Array.isArray(payload.results)) throw new ServiceError("ofgl", "format");
-      if (typeof payload.total_count === "number") total = payload.total_count;
-      rows.push(...payload.results);
-      if (payload.results.length < lib.OFGL.pageSize || (total !== null && rows.length >= total)) break;
     }
     // Date de récupération réelle des lignes : affichée comme date de consultation de la source.
     return { rows, total, retrievedAt: new Date().toISOString() };
+  }
+  // Commune déjà connue à l'ouverture (adresse ou rappel) : ses comptes partent sans attendre geo.api.gouv.fr.
+  // Le résultat n'est servi qu'une fois, à la première demande de la même commune ; une erreur relance un appel normal.
+  const prefetchedFinances = new Map();
+  function prefetchCommuneFinances(code) {
+    if (!lib.isInseeCode(code) || prefetchedFinances.has(code)) return;
+    prefetchedFinances.set(code, downloadCommuneFinances(code, null).catch(() => null));
+  }
+  async function fetchCommuneFinances(commune, signal) {
+    const code = String(commune.code).toUpperCase();
+    if (prefetchedFinances.has(code)) {
+      const pending = prefetchedFinances.get(code);
+      prefetchedFinances.delete(code);
+      const data = await pending;
+      if (signal && signal.aborted) throw new DOMException("Recherche annulée", "AbortError");
+      if (data) return data;
+    }
+    return downloadCommuneFinances(code, signal);
   }
 
   function serviceErrorText(error, serviceLabel) {
@@ -1981,66 +2017,91 @@
     if (!creditsPromise) creditsPromise = fetchJson("data/credits-images.json", "socle").catch(() => { creditsPromise = null; return null; });
     return creditsPromise;
   }
-  const BLASON_TIMEOUT_MS = 5000;
+  const CREDIT_TIMEOUT_MS = 6000;
+  // Index des blasons communaux, un fichier par département (lu une fois ; nouvel essai après une erreur).
+  const blasonIndexes = new Map();
+  function loadBlasonIndex(dep) {
+    if (!blasonIndexes.has(dep)) {
+      blasonIndexes.set(dep, fetchJson("data/blasons/communes/" + encodeURIComponent(dep) + ".json", "socle").catch(() => { blasonIndexes.delete(dep); return null; }));
+    }
+    return blasonIndexes.get(dep);
+  }
+  async function blasonRepli(dep, raison, commune, releve) {
+    const fallback = lib.blasonFallback(dep, await loadCredits());
+    return Object.assign({}, fallback, { raison, communeNom: commune.nom, releve: releve || null });
+  }
+  // Blason de la commune (index local, image Commons), sinon repli département, région, écusson neutre, avec sa raison :
+  // « absent » (aucun blason référencé), « ambigu » (plusieurs), « illisible » (index non lu), « image » (image non chargée).
   const blasonCache = new Map();
-  // Blason de la commune (Wikidata puis Commons), sinon celui du département ou de la région (voir citoyen-lib.js).
   function resolveBlason(commune) {
     const code = commune.code;
     if (!blasonCache.has(code)) {
       blasonCache.set(code, (async () => {
-        const credits = await loadCredits();
         const dep = commune.codeDepartement || lib.socleDepartment(code);
-        const fallback = lib.blasonFallback(dep, credits);
-        let found = null;
-        try {
-          found = lib.readBlason(await fetchJson(lib.buildBlasonUrl(code), "wikidata", null, BLASON_TIMEOUT_MS));
-        } catch (error) { found = null; }
-        if (!found) return fallback;
-        const blason = { kind: "commune", code, nom: commune.nom, image: found.image, page: found.page, auteur: "", licence: "", licenceUrl: "", fallback };
-        try {
-          const credit = lib.readCommonsCredit(await fetchJson(lib.buildCommonsCreditUrl(found.file), "commons", null, BLASON_TIMEOUT_MS));
-          if (credit) Object.assign(blason, credit);
-        } catch (error) { /* crédit illisible : le lien vers la page du fichier reste affiché */ }
-        return blason;
+        const lu = lib.blasonFromIndex(await loadBlasonIndex(dep), code);
+        if (lu.statut !== "trouve") return blasonRepli(dep, lu.statut, commune, lu.releve);
+        return { kind: "commune", code, nom: commune.nom, dep, image: lu.image, page: lu.page, file: lu.file, auteur: "", licence: "", licenceUrl: "", releve: lu.releve };
       })());
     }
     return blasonCache.get(code);
   }
-  // Écusson : image du blason, ou écusson neutre portant le numéro du département. Une image qui ne charge pas
-  // est remplacée par le blason de repli.
-  function shieldElement(blason, depCode, size) {
+  // Auteur et licence du blason communal, lus sur Commons seulement là où le crédit est affiché (accueil).
+  async function blasonCredit(blason) {
+    if (!blason || blason.kind !== "commune") return blason;
+    try {
+      const credit = lib.readCommonsCredit(await fetchJson(lib.buildCommonsCreditUrl(blason.file), "commons", null, CREDIT_TIMEOUT_MS));
+      return credit ? Object.assign({}, blason, credit) : blason;
+    } catch (error) {
+      return blason;
+    }
+  }
+  // Écusson : image du blason, ou écusson neutre portant le numéro du département. Une image communale qui ne
+  // charge pas est remplacée par le blason de repli ; onRepli reçoit ce repli pour que la légende le dise.
+  function shieldElement(blason, depCode, size, onRepli) {
     const wrap = document.createElement("span");
     wrap.className = "shield" + (size ? " shield-" + size : "");
     const neutral = () => {
       wrap.classList.add("shield-neutral");
-      wrap.replaceChildren();
       const n = document.createElement("span");
       n.className = "shield-number";
       n.textContent = depCode || "";
-      wrap.appendChild(n);
+      wrap.replaceChildren(n);
     };
     const show = (b) => {
       if (!b || !b.image) { neutral(); return; }
       const img = document.createElement("img");
-      img.src = b.image;
       img.alt = "";
       img.decoding = "async";
-      img.addEventListener("error", () => (b.fallback ? show(b.fallback) : neutral()), { once: true });
+      img.width = 120;
+      img.height = 140;
+      img.addEventListener("error", () => {
+        if (b.kind !== "commune") { neutral(); return; }
+        blasonRepli(b.dep, "image", { nom: b.nom }, b.releve).then((r) => { show(r); if (onRepli) onRepli(r); }).catch(neutral);
+      }, { once: true });
+      img.src = b.image;
       wrap.classList.remove("shield-neutral");
       wrap.replaceChildren(img);
     };
     show(blason);
     return wrap;
   }
+  const RAISONS_REPLI = {
+    absent: (b) => "aucun blason de " + b.communeNom + " n’est référencé sur Wikidata" + (b.releve ? " (relevé du " + b.releve.split("-").reverse().join("/") + ")" : ""),
+    ambigu: (b) => "Wikidata référence plusieurs blasons pour " + b.communeNom + ", le site n’en choisit aucun",
+    illisible: (b) => "l’index des blasons n’a pas pu être lu pour " + b.communeNom + " (réessayez plus tard)",
+    image: (b) => "l’image du blason de " + b.communeNom + " n’a pas pu être chargée depuis Wikimedia Commons (réessayez plus tard)"
+  };
   function blasonCaption(blason) {
     const p = document.createElement("p");
     p.className = "photo-credit blason-credit";
-    if (!blason || !blason.image) {
-      p.textContent = "Aucun blason référencé pour cette commune ni pour son département ou sa région : écusson neutre.";
+    if (!blason) return p;
+    const raison = RAISONS_REPLI[blason.raison] ? RAISONS_REPLI[blason.raison](blason) : "";
+    if (!blason.image) {
+      p.textContent = typo("Écusson neutre : " + raison + ", et ni son département ni sa région n’ont de blason dans le site.");
       return p;
     }
     const what = blason.kind === "commune" ? "Blason de " + blason.nom
-      : "Blason " + (blason.kind === "departement" ? "du département" : "de la région") + " (" + blason.nom + ") : la commune n’a pas de blason référencé sur Wikidata";
+      : "Blason " + (blason.kind === "departement" ? "du département" : "de la région") + " (" + blason.nom + ") : " + raison;
     p.append(typo(what) + " · ");
     p.appendChild(externalLink("Wikimedia Commons", blason.page));
     const parts = [blason.auteur, blason.licence].filter(Boolean);
@@ -2068,6 +2129,7 @@
       if (input) setTimeout(() => input.focus({ preventScroll: true }), 250);
     };
     const render = (info) => {
+      bar.hidden = false;
       bar.replaceChildren();
       const inner = document.createElement("div");
       inner.className = "commune-bar-inner";
@@ -2126,9 +2188,20 @@
         bar.classList.toggle("commune-bar-visible", !entries[0].isIntersecting);
       }, { rootMargin: "-120px 0px 0px 0px" }).observe(formHere);
     }
+    let choisie = false;
+    window.addEventListener("citoyen:commune-selected", (event) => { choisie = true; render(rememberCommuneInfo(event.detail.commune)); });
+    const code = communeFromUrl() || storedCommune();
     const known = storedCommuneInfo();
-    render(known && known.code === (communeFromUrl() || storedCommune()) ? known : null);
-    window.addEventListener("citoyen:commune-selected", (event) => render(rememberCommuneInfo(event.detail.commune)));
+    if (!code || (known && known.code === code)) {
+      render(code ? known : null);
+      return;
+    }
+    // Commune connue par l’adresse mais pas encore son nom (lien partagé) : nom lu dans le socle du site.
+    bar.hidden = true;
+    loadSocleCommune({ code }).then((entity) => {
+      if (choisie) return;
+      render(entity ? rememberCommuneInfo({ code, nom: entity.official_name, codeDepartement: entity.department_code }) : null);
+    }).catch(() => { if (!choisie) render(null); }).finally(() => { bar.hidden = false; });
   }
 
   // Accueil : carte d’identité de la commune (blason, département, région, population) et photo de sa région.
@@ -2177,14 +2250,20 @@
       }).catch(() => null);
       const blason = await resolveBlason(commune);
       if (mine !== token) return;
-      shieldSlot.replaceChildren(shieldElement(blason, dep, "lg"));
-      credit.replaceChildren(blasonCaption(blason));
+      // Légende : celle du blason, puis son crédit Commons ; une image non chargée passe au repli, dit dans la légende.
+      let repli = false;
+      const caption = (b) => { if (mine === token) credit.replaceChildren(blasonCaption(b)); };
+      shieldSlot.replaceChildren(shieldElement(blason, dep, "lg", (r) => { repli = true; caption(r); }));
+      caption(blason);
+      if (blason.kind === "commune") blasonCredit(blason).then((b) => { if (!repli) caption(b); });
     });
   }
 
   async function init() {
     const knownCommune = communeFromUrl() || storedCommune();
     if (knownCommune) rememberCommune(knownCommune);
+    // Pages qui affichent les comptes dès l'ouverture (accueil, « Ma commune ») : téléchargement lancé tout de suite.
+    if (knownCommune && document.getElementById("commune-form") && document.body.dataset.page !== "taxe-fonciere") prefetchCommuneFinances(knownCommune);
     initShare();
     initCommuneBar();
     initAccueil();

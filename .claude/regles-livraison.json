@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "c966d1909abe117da011c26f9d95b44245228a6b92578229c218ac76ef2339c1",
+  "source_sha256": "4040dd3a2e5e9224bdd476b4fbc97114e42eb8feb814ba695ea9b18165a00fb8",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -480,10 +480,10 @@
       "bloquante": true
     },
     {
-      "id": "direction-visuelle-la-planche-blason-de-la-commune-lu-en-direct-sur-wi",
+      "id": "direction-visuelle-la-planche-blason-de-la-commune-index-publie-avec-l",
       "section": "Direction visuelle « La planche »",
       "ligne": 70,
-      "texte": "Blason de la commune : lu en direct sur Wikidata (propriété P94, par le code INSEE) et affiché depuis Wikimedia Commons avec son auteur et sa licence ; à défaut, blason du département puis de la région (WebP dans `assets/img/blasons/`), sinon écusson neutre au numéro du département. Le repli est toujours dit en toutes lettres.",
+      "texte": "Blason de la commune : index publié avec le site (`data/blasons/communes/`, construit par `scripts/blasons-communes.mjs` depuis Wikidata : propriété P94 par le code INSEE), image affichée depuis Wikimedia Commons avec son auteur et sa licence ; jamais de requête Wikidata en direct (15 s à froid le 17/12/2026). À défaut, blason du département puis de la région (WebP dans `assets/img/blasons/`), sinon écusson neutre au numéro du département. La raison du repli est toujours dite (absent, ambigu, index illisible, image non chargée) : une panne n'est jamais présentée comme une absence.",
       "controle": "affichage",
       "testee": true,
       "couverte": true,
