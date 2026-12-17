@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct, Wikidata et Wikimedia Commons (blasons) et la mesure d’audience
        GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://citoyen-info.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://citoyen-info.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org https://citoyen-info.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://query.wikidata.org https://commons.wikimedia.org https://citoyen-info.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Les finances de votre commune et de la France, avec les sources officielles, les données brutes et des calculs expliqués.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
   <title>Information citoyenne — Finances publiques, sources à l’appui</title>
   <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/">
@@ -35,8 +35,8 @@
   <link rel="preconnect" href="https://geo.api.gouv.fr" crossorigin>
   <link rel="preconnect" href="https://data.ofgl.fr" crossorigin>
   <link rel="preconnect" href="https://data.economie.gouv.fr" crossorigin>
-  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
-  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Polices auto-hébergées (OFL) : Source Serif 4 pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/source-serif-4-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/app.css">
   <!-- Anciennes adresses de la page unique (index.html#glossaire…) : redirection vers la page qui porte la section. -->
   <script src="assets/js/anciennes-ancres.js"></script>
@@ -46,7 +46,7 @@
   <!-- Mesure d’audience GoatCounter, sans cookie ni identifiant persistant (compteur dédié citoyen-info). -->
   <script data-goatcounter="https://citoyen-info.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body data-page="accueil">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <p class="site-bridge"><span class="site-bridge-label">Site associé : </span><a href="https://tuzilucas.github.io/FRANCE_2027/" target="_blank" rel="noopener noreferrer">Présidentielle 2027 — Pièces à l’appui ↗<span class="visually-hidden"> (nouvel onglet)</span></a></p>
   <header class="site-header">
@@ -68,27 +68,43 @@
   </header>
 
   <main id="contenu">
-    <section id="communes" class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Finances publiques · sources officielles</p>
-      <h1 id="hero-title">Les finances de votre commune et de la France, sources à l’appui</h1>
-      <p class="hero-copy">Saisissez une commune pour voir ses comptes officiels, expliqués simplement. La recherche couvre les 34 875 communes.</p>
-      <form id="commune-form" class="commune-form">
-        <label for="commune-query">Nom de la commune ou code postal</label>
-        <div class="commune-search-row">
-          <input id="commune-query" name="commune" type="search" placeholder="Ex. : Fameck ou 57290" autocomplete="off" aria-describedby="commune-hint">
-          <button class="button button-primary" type="submit">Rechercher</button>
-        </div>
-        <p class="form-hint" id="commune-hint">Pour chaque commune, le site affiche les comptes publiés par l’<abbr title="Observatoire des finances et de la gestion publique locales">OFGL</abbr> et la <abbr title="Direction générale des finances publiques">DGFiP</abbr> quand ils existent. Sinon, il l’indique.</p>
-      </form>
-      <div id="commune-result" class="commune-result" aria-live="polite" hidden></div>
-      <ul class="hero-links">
-        <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
-        <li class="hero-link-debt"><a href="dette.html">La dette publique de la France</a></li>
-      </ul>
-      <figure class="hero-visual">
-        <img src="assets/img/photo-accueil-place-mairie.webp" alt="Une place de village ensoleillée, bordée de maisons ocre et de terrasses de café" width="784" height="516" fetchpriority="high">
-        <figcaption>Des chiffres publics, replacés dans leur contexte. Chaque analyse renvoie à ses sources.<span class="photo-credit">Photo : <a href="https://www.flickr.com/photos/74776159@N00/10478253726" target="_blank" rel="noopener noreferrer">« Place de la Mairie » ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, decar66, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 2.0 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, recadrée.</span></figcaption>
+    <section id="communes" class="hero hero-accueil" aria-labelledby="hero-title">
+      <div class="hero-scene">
+      <figure class="hero-visual hero-fond">
+        <img id="hero-photo" src="assets/img/photo-accueil-puy-de-dome.webp" alt="" width="1440" height="858" fetchpriority="high">
+        <figcaption class="photo-credit" id="hero-photo-credit">Le puy de Dôme vu de l’ouest (Auvergne) · Photo : <a href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_Puy_de_D%C3%B4me_(view_from_the_west).jpg" target="_blank" rel="noopener noreferrer">Carsten Steger ↗<span class="visually-hidden"> (nouvel onglet)</span></a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗<span class="visually-hidden"> (nouvel onglet)</span></a>.</figcaption>
       </figure>
+      <div class="hero-grille">
+        <div class="hero-texte">
+          <p class="eyebrow">Finances publiques · sources officielles</p>
+          <h1 id="hero-title">Les finances de votre commune et de la France, sources à l’appui</h1>
+          <p class="hero-copy">Commencez par votre commune : le site affiche ensuite ses comptes officiels, expliqués simplement, et s’en souvient sur toutes les pages. La recherche couvre les 34 875 communes.</p>
+          <form id="commune-form" class="commune-form commune-form-accueil">
+            <p class="commune-form-etape" aria-hidden="true">Quelle est votre commune ?</p>
+            <label for="commune-query">Nom de la commune ou code postal</label>
+            <div class="commune-search-row">
+              <input id="commune-query" name="commune" type="search" placeholder="Ex. : Brest, 13001, Saint-Denis…" autocomplete="off" aria-describedby="commune-hint">
+              <button class="button button-primary" type="submit">Rechercher</button>
+            </div>
+            <p class="form-hint" id="commune-hint">Pour chaque commune, le site affiche les comptes publiés par l’<abbr title="Observatoire des finances et de la gestion publique locales">OFGL</abbr> et la <abbr title="Direction générale des finances publiques">DGFiP</abbr> quand ils existent. Sinon, il l’indique.</p>
+          </form>
+          <ul class="hero-links">
+            <li><a href="verifier.html">Vérifier un chiffre entendu</a></li>
+            <li class="hero-link-debt"><a href="dette.html">La dette publique de la France</a></li>
+          </ul>
+        </div>
+        <aside id="commune-identite" class="commune-identite commune-identite-vide" aria-label="Votre commune" aria-live="polite">
+          <div class="commune-identite-blason"><span class="shield shield-lg shield-neutral shield-attente"><span class="shield-number">?</span></span></div>
+          <p class="commune-identite-surtitre">Votre commune</p>
+          <p class="commune-identite-nom">À indiquer</p>
+          <p class="commune-identite-lieu">Son blason, son département et sa région s’affichent ici ; ses comptes officiels juste en dessous.</p>
+          <p class="commune-identite-pop"></p>
+          <a class="commune-identite-lien button button-secondary" href="commune.html" hidden>Voir toute la fiche</a>
+          <div class="commune-identite-credit"></div>
+        </aside>
+      </div>
+      </div>
+      <div id="commune-result" class="commune-result" aria-live="polite" hidden></div>
     </section>
 
     <section class="headline-ribbon" aria-label="Quelques chiffres clés">

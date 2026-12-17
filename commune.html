@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct et la mesure d’audience
+  <!-- Politique de sécurité : seuls le site, les trois services publics interrogés en direct, Wikidata et Wikimedia Commons (blasons) et la mesure d’audience
        GoatCounter (sans cookie) sont autorisés. Liste à tenir à jour avec assets/js (voir README). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://citoyen-info.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://citoyen-info.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org https://citoyen-info.goatcounter.com; font-src 'self'; connect-src 'self' https://geo.api.gouv.fr https://data.ofgl.fr https://data.economie.gouv.fr https://query.wikidata.org https://commons.wikimedia.org https://citoyen-info.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Les comptes officiels de votre commune (OFGL, DGFiP) expliqués simplement : chiffres clés, calculs, évolution annuelle et comparaison avec les communes de même taille.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-information-citoyenne.svg">
   <title>Ma commune — Information citoyenne</title>
   <link rel="canonical" href="https://tuzilucas.github.io/Citoyen/commune.html">
@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://geo.api.gouv.fr" crossorigin>
   <link rel="preconnect" href="https://data.ofgl.fr" crossorigin>
   <link rel="preconnect" href="https://data.economie.gouv.fr" crossorigin>
-  <!-- Polices auto-hébergées (OFL) : Archivo pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
-  <link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Polices auto-hébergées (OFL) : Source Serif 4 pour les titres et grands chiffres, préchargée car visible dès l’ouverture. -->
+  <link rel="preload" href="assets/fonts/source-serif-4-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/app.css">
   <script src="assets/js/citoyen-lib.js" defer></script>
   <script src="assets/js/app.js" defer></script>

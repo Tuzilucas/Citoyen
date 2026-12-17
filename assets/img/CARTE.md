@@ -6,6 +6,13 @@
 
 Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 
+## Sous-dossiers
+
+| Dossier | Rôle |
+|---|---|
+| [blasons/](blasons/CARTE.md) | Blasons officiels des départements et des régions (WebP 160 px, depuis Wikimedia Commons) : repli quand une commune n’a pas de blason référencé sur Wikidata ;… |
+| [regions/](regions/CARTE.md) | Photos libres de Wikimedia Commons, une par région (code INSEE de la région), affichées en fond de l’accueil quand une commune de la région est choisie ; crédi… |
+
 ## Fichiers
 
 | Fichier | Description |
@@ -26,7 +33,7 @@ Ressources « img » (modèles, textures, sons…) avec leur licence.<!--a-->
 | `illustration-hero.svg` | Illustration d’accueil : ville, document et graphique de données |
 | `illustration-verification.svg` | Illustration « vérifier un chiffre » (loupe et validation) |
 | `logo-information-citoyenne.svg` | Signe du site : loupe sur une pièce en euro (vérifier l’argent public), sur carré indigo (logo et favicon) |
-| `photo-accueil-place-mairie.webp` | Photo de l’accueil : place de Roussillon (decar66, CC BY 2.0, recadrée). |
+| `photo-accueil-puy-de-dome.webp` | Photo de fond de l’accueil (avant le choix d’une commune) : le puy de Dôme vu de l’ouest (Carsten Steger, CC BY-SA 4.0, Wikimedia Commons). |
 | `photo-commune-toits.webp` | Photo de la carte « Votre commune » : toits de Bonnieux (Miguel Virkkunen Carvalho, CC BY 2.0, recadrée). |
 | `photo-france-euros.webp` | Photo de la carte « France » : pièces en euros (Images_of_Money, CC BY 2.0, recadrée). |
 | `photo-taxe-fonciere-bureau.webp` | Photo de la carte « Ma taxe foncière » : bureau, calculatrice et papiers (Phil Gradwell, CC BY 2.0, recadrée). |

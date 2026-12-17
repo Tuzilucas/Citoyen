@@ -318,29 +318,95 @@ test("Donnée transcrite non rapprochée du fichier brut : statut affiché et co
   }
 });
 
-test("Direction « Le panneau » : indigo #4b2fd8 en clair, #a493ff en sombre", () => {
-  // regle:direction-visuelle-le-panneau-couleur-signature-indigo-4b2fd8-a493ff-e
+test("Direction « La planche » : marine #16306a, bande #0f2350, rouge #c4000d pour l'action, #9db7ff en sombre", () => {
+  // regle:direction-visuelle-la-planche-couleurs-marine-16306a-titres-liens-acce
   const clair = css.match(/:root \{([\s\S]*?)\n\}/)[1];
   const sombre = css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\) \{([\s\S]*?)\}/)[1];
-  assert.match(clair, /--color-primary: #4b2fd8;/);
-  assert.match(clair, /--color-accent: #4b2fd8;/);
-  assert.match(sombre, /--color-link: #a493ff;/);
+  assert.match(clair, /--color-accent: #16306a;/);
+  assert.match(clair, /--color-link: #16306a;/);
+  assert.match(clair, /--color-band: #0f2350;/);
+  assert.match(clair, /--color-primary: #c4000d;/);
+  assert.match(clair, /--color-paper: #fbf9f4;/);
+  assert.match(sombre, /--color-link: #9db7ff;/);
+  assert.match(sombre, /--color-accent: #9db7ff;/);
+  // Neutralité : aucune évolution n'est colorée en rouge ou en vert par le bandeau ou la carte d'identité.
+  assert.ok(!/commune-identite[^{]*\{[^}]*color-(error|confirmed)/.test(css));
 });
 
-test("Polices Archivo et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, aucun service tiers", () => {
-  // regle:direction-visuelle-le-panneau-titres-et-grands-chiffres-en-archivo-tex
-  for (const [famille, fichier] of [["Archivo", "archivo-variable-latin.woff2"], ["Source Sans 3", "source-sans-3-variable-latin.woff2"]]) {
+test("Polices Source Serif 4 et Source Sans 3 auto-hébergées, licence SIL OFL 1.1, aucun service tiers", () => {
+  // regle:direction-visuelle-la-planche-titres-et-grands-chiffres-en-source-seri
+  for (const [famille, fichier] of [["Source Serif 4", "source-serif-4-variable-latin.woff2"], ["Source Sans 3", "source-sans-3-variable-latin.woff2"]]) {
     assert.ok(css.includes(`font-family: "${famille}";`), famille);
     assert.ok(css.includes(`url("../fonts/${fichier}")`), fichier);
     assert.ok(existsSync(join(root, "assets/fonts", fichier)), fichier);
   }
-  for (const ofl of ["OFL-archivo.txt", "OFL-source-sans-3.txt"])
+  assert.match(css, /--font-display: "Source Serif 4"/);
+  for (const ofl of ["OFL-source-serif-4.txt", "OFL-source-sans-3.txt"])
     assert.match(lire(`assets/fonts/${ofl}`), /SIL OPEN FONT LICENSE Version 1\.1/i);
+  assert.ok(!/Archivo/.test(css), "ancienne police retirée");
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|typekit|fonts\.bunny/.test(html + css));
 });
 
+test("Commune demandée dès l'arrivée, rappelée sur chaque page, gardée dans le navigateur, sans commune par défaut", () => {
+  // regle:direction-visuelle-la-planche-commune-demandee-des-l-arrivee-decision
+  const accueil = page["index.html"];
+  assert.match(accueil, /Quelle est votre commune \?/);
+  assert.ok(accueil.indexOf('id="commune-form"') < accueil.indexOf('class="headline-ribbon"'), "la question vient avant tout chiffre");
+  assert.match(accueil, /id="commune-identite" class="commune-identite commune-identite-vide"/, "carte vide à l'arrivée");
+  assert.ok(!/value="[^"]*Fameck/i.test(accueil) && !/placeholder="[^"]*Fameck/i.test(accueil), "aucune commune par défaut");
+  assert.match(appJs, /function initCommuneBar\(\)/);
+  assert.match(appJs, /Indiquer ma commune/);
+  assert.match(appJs, /Changer de commune/);
+  assert.match(appJs, /Oublier ma commune/);
+  assert.match(appJs, /window\[store\]\.setItem\(COMMUNE_KEY, code\)/, "commune gardée (session et navigateur)");
+  assert.match(appJs, /removeItem\(COMMUNE_KEY\)/, "commune effaçable");
+  assert.ok(page["a-propos.html"].includes("localStorage") || page["a-propos.html"].includes("stockage local"), "stockage expliqué dans « À propos »");
+});
+
+test("Blason : Wikidata P94 par code INSEE, crédit Commons, repli département puis région puis écusson neutre", () => {
+  // regle:direction-visuelle-la-planche-blason-de-la-commune-lu-en-direct-sur-wi
+  const credits = json("data/credits-images.json");
+  assert.match(decodeURIComponent(lib.buildBlasonUrl("57206")).replace(/\+/g, " "), /wdt:P374 "57206" ; wdt:P94 \?blason/);
+  assert.equal(lib.buildBlasonUrl("abc"), null);
+  assert.equal(lib.readBlason({ results: { bindings: [] } }), null);
+  assert.equal(lib.readBlason({ results: { bindings: [{ blason: { value: "https://exemple.org/x.svg" } }] } }), null);
+  const lu = lib.readBlason({ results: { bindings: [{ blason: { value: "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20ville%20fr%20Fameck.svg" } }] } });
+  assert.equal(lu.file, "Blason ville fr Fameck.svg");
+  assert.match(lu.image, /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Blason_ville_fr_Fameck\.svg\?width=160$/);
+  assert.equal(lib.blasonFallback("57", credits).kind, "departement");
+  assert.equal(lib.blasonFallback("2A", credits).kind, "region", "Corse-du-Sud sans blason : celui de la région");
+  assert.equal(lib.blasonFallback("75", credits).kind, "aucun", "Paris : ni département ni région, écusson neutre");
+  for (const [cle, b] of Object.entries(credits.blasons)) {
+    assert.ok(existsSync(join(root, "assets/img/blasons", cle + ".webp")), cle);
+    assert.match(b.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, cle);
+    assert.ok(b.licence, cle + " : licence");
+  }
+  assert.match(appJs, /la commune n’a pas de blason référencé/, "repli dit en toutes lettres");
+});
+
+test("Photos : WebP libres de Wikimedia Commons, une par région, créditées sous l'image et dans « À propos »", () => {
+  // regle:direction-visuelle-la-planche-photos-17-12-2026-photos-libres-de-wikim
+  const credits = json("data/credits-images.json");
+  const regions = credits.territoires.regions;
+  for (const code of Object.keys(regions)) assert.ok(credits.photos["region-" + code], "photo de la région " + regions[code]);
+  const apropos = page["a-propos.html"];
+  for (const [cle, p] of Object.entries(credits.photos)) {
+    const octets = readFileSync(join(root, p.image));
+    assert.equal(octets.subarray(8, 12).toString("ascii"), "WEBP", cle);
+    assert.ok(octets.length < 160 * 1024, cle + " : moins de 160 Ko");
+    assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, cle);
+    assert.ok(p.licence && (p.licence === "Public domain" || /^CC/.test(p.licence)), cle + " : licence libre");
+    assert.ok(apropos.includes(p.page.replace(/&/g, "&amp;")), cle + " : créditée dans « À propos »");
+  }
+  const accueil = page["index.html"];
+  assert.ok(accueil.includes(credits.photos.accueil.image), "photo d'accueil intégrée");
+  assert.ok(accueil.includes(credits.photos.accueil.page), "photo d'accueil créditée sous l'image");
+  for (const f of readdirSync(join(root, "assets/img")).filter((f) => f.startsWith("photo-"))) assert.ok(accueil.includes("assets/img/" + f), f + " utilisée");
+  assert.ok(readdirSync(join(root, "assets/img")).some((f) => f.endsWith(".svg")), "illustrations SVG d'origine conservées");
+});
+
 test("Image d'aperçu des réseaux sociaux : un PNG 1200 × 630 propre à chaque page, généré par scripts/apercus.mjs", () => {
-  // regle:direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est
+  // regle:direction-visuelle-la-planche-l-image-d-apercu-des-reseaux-sociaux-est
   // Règle changée par Lucas le 09/12/2026 (une seule image auparavant) : une image par page, toutes différentes.
   const script = lire("scripts/apercus.mjs");
   const vues = new Map();
@@ -365,23 +431,6 @@ test("Socle STRUCTURE-PROJET : modèle déclaré dans .claude/socle.json", () =>
   assert.equal(socle.moule, "plateforme-info");
   assert.equal(socle.source, "Tuzilucas/STRUCTURE-PROJET/socle");
   assert.match(socle.socle, /^\d+\.\d+\.\d+$/);
-});
-
-test("Photos de l'accueil : WebP libres CC BY 2.0, créditées sous l'image et dans « À propos », SVG d'origine conservés", () => {
-  // regle:direction-visuelle-le-panneau-photos-de-l-accueil-09-12-2026-provisoir
-  const photos = readdirSync(join(root, "assets/img")).filter((f) => f.startsWith("photo-"));
-  assert.ok(photos.length >= 1);
-  for (const f of photos) {
-    assert.ok(f.endsWith(".webp"), f + " en WebP");
-    const i = page["index.html"].indexOf("assets/img/" + f);
-    assert.ok(i > 0, f + " utilisée sur l'accueil");
-    const suite = page["index.html"].slice(i, i + 1500);
-    assert.match(suite, /class="photo-credit">Photo : <a href="https:\/\/www\.flickr\.com\/photos\/[^"]+"/, f + " : crédit (lien vers l'original)");
-    assert.match(suite, /creativecommons\.org\/licenses\/by\/2\.0\/deed\.fr[^<]*>CC BY 2\.0/, f + " : licence");
-    const original = suite.match(/https:\/\/www\.flickr\.com\/photos\/[^"]+/)[0];
-    assert.ok(page["a-propos.html"].includes(original), f + " : créditée aussi dans « À propos »");
-  }
-  assert.ok(readdirSync(join(root, "assets/img")).some((f) => f.endsWith(".svg")), "illustrations SVG d'origine conservées");
 });
 
 test("Sentinelle des sources : script, codes 0/10/20, workflow mensuel, skills de mise à jour et de publication", () => {

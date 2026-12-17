@@ -11,10 +11,9 @@ Données publiées avec le site : socle commun des communes, indicateurs nationa
 | Fichier | Description |
 |---|---|
 | `JOURNAL.md` | Journal des versions des données publiées : date, jeu, changement, contrôle et commit (pour revenir à une version saine). |
+| `credits-images.json` | Crédits des images de Wikimedia Commons (blasons des départements et régions, photos des régions et de l’accueil : titre, auteur, lien, licence) et rattachement département → région (INSEE). |
 | `entities.json` | Socle commun des territoires : une structure identique pour chaque commune, chaque département, chaque région et chaque intercommunalité.<!--a--> |
 | `sentinelle-etat.json` | État de référence de la sentinelle (empreinte du XLSX INSEE, dates des jeux OFGL et DGFiP, millésime du COG), relevé le 09/12/2026 ; actualisé par PR. |
-| `sources.json` | Registre des sources : producteur, adresse de la page et de l’API réellement appelée, licence, usage par le site, fréquence de publication, dernière version, statuts et empreintes. |
-| `sources.json` | Registre des sources : producteur, adresse de la page et de l’API réellement appelée, licence, usage par le site, fréquence de publication, dernière version, statuts et empreintes. |
 | `sources.json` | Registre des sources : producteur, adresse de la page et de l’API réellement appelée, licence, usage par le site, fréquence de publication, dernière version, statuts et empreintes. |
 
 ## Contenu décrit ici

@@ -1019,5 +1019,74 @@
     });
   }
 
-  return { trimestreDe, SEUIL_PETITS_NOMBRES, STATUTS_COMPARAISON, MOTS_INTERDITS, motsInterdits, compteurDiscours, serieDiscours, shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
+
+  // ---------- Blason de la commune (Wikidata, Wikimedia Commons) et repli sur le département ou la région ----------
+  // Blason d'une commune : propriété P94 de l'élément Wikidata portant son code INSEE (P374), hors commune dissoute
+  // (P576). Les images sont servies par Wikimedia Commons ; auteur et licence sont lus sur Commons au moment de
+  // l'affichage. Sans blason référencé : blason du département, puis de la région (fichiers du site,
+  // data/credits-images.json), sinon écusson neutre portant le numéro du département. Jamais d'image inventée.
+  const WIKIDATA = { endpoint: "https://query.wikidata.org/sparql", commons: "https://commons.wikimedia.org" };
+  function buildBlasonUrl(inseeCode) {
+    const code = String(inseeCode || "").toUpperCase();
+    if (!isInseeCode(code)) return null;
+    const query = 'SELECT ?blason WHERE { ?c wdt:P374 "' + code + '" ; wdt:P94 ?blason . FILTER NOT EXISTS { ?c wdt:P576 ?fin } } LIMIT 1';
+    return WIKIDATA.endpoint + "?" + new URLSearchParams({ format: "json", query }).toString();
+  }
+  // Nom du fichier Commons lu dans la réponse SPARQL ; null si absent ou douteux (format, extension, adresse).
+  function readBlason(payload) {
+    const b = payload && payload.results && Array.isArray(payload.results.bindings) ? payload.results.bindings[0] : null;
+    const url = b && b.blason && typeof b.blason.value === "string" ? b.blason.value : "";
+    const m = url.match(/^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#/]+)$/);
+    if (!m) return null;
+    let file;
+    try { file = decodeURIComponent(m[1]).replace(/_/g, " "); } catch (error) { return null; }
+    if (!/\.(svg|png|jpe?g|gif)$/i.test(file) || /[<>"]/.test(file)) return null;
+    return {
+      file,
+      image: WIKIDATA.commons + "/wiki/Special:FilePath/" + encodeURIComponent(file.replace(/ /g, "_")) + "?width=160",
+      page: WIKIDATA.commons + "/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_"))
+    };
+  }
+  function buildCommonsCreditUrl(file) {
+    return WIKIDATA.commons + "/w/api.php?" + new URLSearchParams({
+      action: "query", format: "json", origin: "*", prop: "imageinfo", iiprop: "extmetadata",
+      iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl", titles: "File:" + file
+    }).toString();
+  }
+  const stripTags = (s) => String(s || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "’").replace(/&quot;/g, "\"").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();
+  // Auteur et licence lus sur Commons (texte brut, première ligne, 120 caractères au plus) ; null si illisible.
+  function readCommonsCredit(payload) {
+    const pages = payload && payload.query && payload.query.pages ? Object.values(payload.query.pages) : [];
+    const info = pages[0] && Array.isArray(pages[0].imageinfo) ? pages[0].imageinfo[0] : null;
+    const m = info && info.extmetadata;
+    if (!m) return null;
+    const licence = stripTags(m.LicenseShortName && m.LicenseShortName.value);
+    if (!licence) return null;
+    const auteur = stripTags(m.Artist && m.Artist.value).slice(0, 120);
+    const licenceUrl = m.LicenseUrl && /^https:\/\//.test(m.LicenseUrl.value) ? m.LicenseUrl.value : "";
+    return { auteur, licence, licenceUrl };
+  }
+  // Repli : blason du département, sinon de la région ; credits = data/credits-images.json.
+  function blasonFallback(depCode, credits) {
+    const t = credits && credits.territoires ? credits.territoires : { departements: {}, regions: {} };
+    const dep = t.departements[depCode] || null;
+    const regionCode = dep ? dep.region : null;
+    const tries = [["departement", depCode, dep && dep.nom], ["region", regionCode, regionCode && t.regions[regionCode]]];
+    for (const [kind, code, nom] of tries) {
+      const credit = code && credits && credits.blasons ? credits.blasons[kind + "-" + code] : null;
+      if (credit) return { kind, code, nom: nom || credit.nom, image: "assets/img/blasons/" + kind + "-" + code + ".webp", page: credit.page, auteur: credit.auteur, licence: credit.licence, licenceUrl: credit.licenceUrl };
+    }
+    return { kind: "aucun", code: depCode || null, nom: dep ? dep.nom : null, image: null };
+  }
+  // Département, région et photo de la région d'une commune (photo de l'accueil à défaut).
+  function territoireCommune(depCode, credits) {
+    const t = credits && credits.territoires ? credits.territoires : { departements: {}, regions: {} };
+    const dep = t.departements[depCode] || null;
+    const regionCode = dep ? dep.region : null;
+    const photos = (credits && credits.photos) || {};
+    const photo = (regionCode && photos["region-" + regionCode]) || photos.accueil || null;
+    return { departement: dep ? dep.nom : null, regionCode, region: regionCode ? t.regions[regionCode] || null : null, photo };
+  }
+
+  return { WIKIDATA, buildBlasonUrl, readBlason, buildCommonsCreditUrl, readCommonsCredit, blasonFallback, territoireCommune, trimestreDe, SEUIL_PETITS_NOMBRES, STATUTS_COMPARAISON, MOTS_INTERDITS, motsInterdits, compteurDiscours, serieDiscours, shareLinks, communeTrend, TREND_SERIES, deCommune, OFGL_GFP, epciOfCommune, buildEpciParams, readEpci, epciLabel, ficheCommune, ficheTexte, communePageUrl, SITE_URL, checkOfglFormat, checkDgfipFormat, checkTauxFormat, formatAlertText, OFGL, DGFIP, TAUX, COMMUNE_INDICATORS, COMMUNE_DATASET_VERSION, INDICATOR_STATUS, INDICATOR_QUALITY, indicatorQuality, formatQualityDate, buildCommuneDataset, searchSocleIndex, communeNameSet, dgfipKey, buildDgfipParams, readDgfip, buildTauxParams, readTaux, readTauxHistory, REVALORISATION, buildRepartitionParams, readRepartition, buildDepensesParams, readDepenses, DEPENSES_POSTES, normalizeText, isInseeCode, classifyCommuneQuery, mergeCommunes, buildOfglParams, ofglDatasetLink, pickAmount, pickPerCapita, summarizeOfglRecords, selectPriorityAggregates, PRIORITY_AGGREGATES, formatQuarter, formatEuros, communeRibbon, frenchTypo, percentChange, directionWord, detectTopic, socleSearchParts, assembleSocleIndex, socleDepartment };
 });

@@ -11,8 +11,10 @@ const pages = Object.fromEntries(PAGES.map((f) => [f, fs.readFileSync(path.join(
 const html = pages["index.html"];
 const css = fs.readFileSync(path.join(root, "assets/css/app.css"), "utf8");
 
+// Photo de fond de l'accueil (Wikimedia Commons, CC BY-SA) puis photos des trois portes (Flickr, CC BY 2.0).
+const PHOTO_ACCUEIL = "assets/img/photo-accueil-puy-de-dome.webp";
 const PHOTOS = [
-  "assets/img/photo-accueil-place-mairie.webp",
+  PHOTO_ACCUEIL,
   "assets/img/photo-commune-toits.webp",
   "assets/img/photo-taxe-fonciere-bureau.webp",
   "assets/img/photo-france-euros.webp"
@@ -29,18 +31,25 @@ test("les photos de l'accueil sont locales, en WebP, intégrées et créditées 
     assert.ok(octets.length < 160 * 1024, relative + " pèse moins de 160 Ko");
     assert.ok(html.includes(relative), relative + " est intégrée dans la page");
   }
-  // Licence CC BY : chaque photo affichée porte son crédit (lien vers l'original et vers la licence),
+  // Licence CC BY : chaque photo des portes porte son crédit (lien vers l'original et vers la licence),
   // repris dans la page « À propos ».
   const creditsAccueil = [...html.matchAll(/class="photo-credit">([\s\S]*?\.)<\/(?:span|p)>/g)].map((m) => m[1]);
-  assert.equal(creditsAccueil.length, PHOTOS.length, "un crédit par photo");
+  assert.equal(creditsAccueil.length, PHOTOS.length - 1, "un crédit par photo des portes");
   for (const c of creditsAccueil) {
     assert.match(c, /href="https:\/\/www\.flickr\.com\/photos\/[^"]+\/\d+"/, "lien vers la photo d'origine");
     assert.match(c, /href="https:\/\/creativecommons\.org\/licenses\/by\/2\.0\/deed\.fr"/, "lien vers la licence");
     const original = c.match(/href="(https:\/\/www\.flickr\.com[^"]+)"/)[1];
     assert.ok(credits.includes(original), "crédit repris dans « À propos » : " + original);
   }
+  // Photo de fond : crédit sous l'image (auteur, lien vers le fichier Commons, licence), repris dans « À propos ».
+  const fond = html.match(/<figcaption class="photo-credit" id="hero-photo-credit">([\s\S]*?)<\/figcaption>/);
+  assert.ok(fond, "crédit de la photo de fond");
+  const original = fond[1].match(/href="(https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+)"/);
+  assert.ok(original, "lien vers le fichier d'origine");
+  assert.match(fond[1], /href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.fr"[^>]*>CC BY-SA 4\.0/, "licence");
+  assert.ok(credits.includes(original[1]), "crédit repris dans « À propos »");
   assert.match(credits, /id="credits-photos"/);
-  assert.match(html, /class="hero-visual"/);
+  assert.match(html, /class="hero-visual[ "]/);
 });
 
 test("les images secondaires sont différées et les images décoratives sont accessibles", () => {
@@ -80,4 +89,10 @@ for (const f of PAGES) test("l'image d'aperçu des réseaux sociaux est un PNG 1
   assert.match(html, /property="og:image:width" content="1200"/);
   assert.match(html, /property="og:image:height" content="630"/);
   assert.match(html, /property="og:image:alt" content="[^"]{20,}"/);
+});
+
+test("les crédits des photos et blasons de Wikimedia Commons sont à jour dans « À propos »", () => {
+  const { execFileSync } = require("node:child_process");
+  const sortie = execFileSync(process.execPath, [path.join(root, "scripts/credits-images.mjs"), "--verifier"], { encoding: "utf8" });
+  assert.match(sortie, /Crédits des images à jour/);
 });

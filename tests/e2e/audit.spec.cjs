@@ -46,6 +46,8 @@ const PAGES = [
   { name: "apropos", file: "a-propos.html", menu: "À propos", title: /^À propos, contact et mentions légales/, apercu: "apercu-a-propos.png" }
 ];
 const GOATCOUNTER = { script: "https://gc.zgo.at/count.js", endpoint: "https://citoyen-info.goatcounter.com/count", totaux: ".goatcounter.com/counter/" };
+// Image renvoyée pour tout blason demandé à Wikimedia Commons pendant les tests (blason de la Moselle du site).
+const BLASON_SIMULE = fs.readFileSync(path.join(__dirname, "..", "..", "assets/img/blasons/departement-57.webp"));
 // Année de l'avis proposée par défaut (règle de assets/js/taxe-fonciere.js, demande du 09/12/2026).
 const ANNEE_AVIS = require(path.join(ROOT, "assets/js/taxe-fonciere.js")).defaultAvisYear(new Date());
 const OUT = process.argv[3] || path.join(require("os").tmpdir(), "citoyen-audit-artefacts");
@@ -159,7 +161,7 @@ const EPCI_FAMECK = { total_count: 9, results: [
 async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_error", dgfip = "fameck", gfp = "fameck", geoFail = false, geoHangMs = 0, delayMs = 0, colorScheme = "light" } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme });
   const page = await context.newPage();
-  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], gfpUrls: [], geoUrls: [], goatcounter: [], totaux: [] };
+  const log = { console: [], pageErrors: [], failed: [], external: [], ofglUrls: [], gfpUrls: [], geoUrls: [], goatcounter: [], totaux: [], wikidata: [], blasons: [] };
   // Violations de la politique de sécurité (CSP) relevées dans la page.
   await page.addInitScript(() => {
     window.__csp = [];
@@ -209,6 +211,22 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     if (url.startsWith("https://data.economie.gouv.fr/")) {
       const s = DGFIP[dgfip];
       return route.fulfill({ status: s.status, contentType: "application/json", body: JSON.stringify(s.body) });
+    }
+    // Blason de la commune : Wikidata (requête SPARQL), Commons (auteur et licence, image). Réponses simulées :
+    // Fameck a un blason ; toute autre commune n'en a pas (repli sur le département, image du site).
+    if (url.startsWith("https://query.wikidata.org/")) {
+      log.wikidata.push(decodeURIComponent(url.replace(/\+/g, " ")));
+      const fameck = decodeURIComponent(url.replace(/\+/g, " ")).includes('"57206"');
+      const bindings = fameck ? [{ blason: { type: "uri", value: "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20de%20la%20ville%20de%20Fameck%20%28Moselle%29.svg" } }] : [];
+      return route.fulfill({ status: 200, contentType: "application/sparql-results+json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ head: { vars: ["blason"] }, results: { bindings } }) });
+    }
+    if (url.startsWith("https://commons.wikimedia.org/w/api.php")) {
+      const body = { query: { pages: { "1": { imageinfo: [{ extmetadata: { Artist: { value: "<a href=\"#\">Auteur simulé</a>" }, LicenseShortName: { value: "CC BY-SA 3.0" }, LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/3.0" } } }] } } } };
+      return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
+    }
+    if (url.startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/") || url.startsWith("https://upload.wikimedia.org/")) {
+      log.blasons.push(url);
+      return route.fulfill({ status: 200, contentType: "image/webp", body: BLASON_SIMULE });
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
     // éventuel est refusé et resterait visible dans log.failed.
@@ -297,8 +315,12 @@ async function overflow(page) {
     record("RESP-HEADER", "En-tête collant compact sur mobile, menu replié (≤ 64 px)", vp.name, !mobileHeader || headerH <= 64 ? "VALIDÉ" : "ÉCHOUÉ", String(headerH) + "px" + (mobileHeader ? " (seuil 64 px)" : ""));
     const lowHeader = await contrastIssues(page, ".site-header, .site-bridge, .headline-ribbon");
     record("A11Y-CONTRAST-HEADER", "En-tête, menu et bandeau de chiffres : contraste ≥ 4,5:1", vp.name, lowHeader.length ? "ÉCHOUÉ" : "VALIDÉ", lowHeader.join(" | ") || "aucun texte sous 4,5:1");
+    const lowHero = await contrastIssues(page, ".hero-texte, .commune-identite, #commune-bar, #hero-photo-credit");
+    record("A11Y-CONTRAST-ACCUEIL", "Haut de l'accueil (panneau, carte d'identité, bandeau, crédit photo) : contraste ≥ 4,5:1", vp.name, lowHero.length ? "ÉCHOUÉ" : "VALIDÉ", lowHero.join(" | ") || "aucun texte sous 4,5:1");
     const firstScreen = await page.$eval("#commune-query", (i) => { const r = i.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight }; });
     record("ERGO-SEARCH-FOLD", "Champ de recherche de commune visible dans le premier écran", vp.name, firstScreen.bottom <= firstScreen.vh ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(firstScreen));
+    const invite = await page.evaluate(() => { const b = document.getElementById("commune-bar"); return b ? { vide: b.classList.contains("commune-bar-empty"), texte: b.textContent, identite: document.getElementById("commune-identite").classList.contains("commune-identite-vide") } : null; });
+    record("ACCUEIL-INVITE", "Première visite : aucune commune par défaut, invitation à indiquer la sienne", vp.name, invite && invite.vide && invite.identite && /Indiquer ma commune/.test(invite.texte) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(invite));
     if (mobileHeader) {
       const menuState = await page.evaluate(() => ({
         toggleVisible: getComputedStyle(document.querySelector(".nav-toggle")).display !== "none",
@@ -698,8 +720,22 @@ async function overflow(page) {
     const ribbon = await page.$$eval(".headline-metric strong", (s) => s.map((x) => x.textContent));
     const tilesShown = await page.$$eval(".headline-commune", (t) => t.every((x) => !x.hidden));
     record("DATA-RIBBON-JS", "Bandeau communal mis à jour après la recherche (donnée absente = « Non disponible »)", "375", ribbon[0].replace(/\u202f/g, " ").includes("3 595,5") && ribbon[1] === "Non disponible" && ribbon[2].replace(/[\u202f\u00a0]/g, " ") === "1 000 €" && !/M€/.test(ribbon.join(" ")) && ribbon[3] === "Non disponible" && tilesShown ? "VALIDÉ" : "ÉCHOUÉ", ribbon.join(" / ") + " ; tuiles visibles=" + tilesShown);
+    // Carte d'identité de la commune (accueil) : nom, département, région, blason lu sur Wikidata et Commons.
+    await page.waitForSelector("#commune-identite .shield img", { timeout: 5000 }).catch(() => null);
+    const identite = await page.$eval("#commune-identite", (c) => ({ vide: c.classList.contains("commune-identite-vide"), nom: c.querySelector(".commune-identite-nom").textContent, lieu: c.querySelector(".commune-identite-lieu").textContent, img: (c.querySelector(".shield img") || {}).src || "", credit: c.querySelector(".commune-identite-credit").textContent }));
+    const photo = await page.$eval("#hero-photo", (i) => i.getAttribute("src"));
+    record("ACCUEIL-IDENTITE", "Carte d'identité : nom, département, région, blason Commons crédité, photo de la région", "375",
+      !identite.vide && identite.nom === "Fameck" && /Moselle \(57\)/.test(identite.lieu) && /Grand Est/.test(identite.lieu) && /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Blason_de_la_ville_de_Fameck/.test(identite.img) && /Auteur simulé, CC BY-SA 3\.0/.test(identite.credit) && photo === "assets/img/regions/region-44.webp" ? "VALIDÉ" : "ÉCHOUÉ",
+      JSON.stringify(identite) + " ; photo=" + photo);
+    const barre = await page.$eval("#commune-bar", (b) => b.textContent);
+    record("BANDEAU-COMMUNE", "Bandeau « Votre commune » sous l'en-tête après le choix (changer, oublier)", "375",
+      /Votre commune\s*:\s*Fameck/.test(barre) && /Changer de commune/.test(barre) && /Oublier ma commune/.test(barre) ? "VALIDÉ" : "ÉCHOUÉ", barre);
     const ribbonDisplay = await page.$eval(".headline-ribbon", (e) => getComputedStyle(e).display);
     record("RESP-RIBBON", "Bandeau de chiffres clés mis en grille", "375", ribbonDisplay === "grid" ? "VALIDÉ" : "ÉCHOUÉ", "display=" + ribbonDisplay);
+    // La commune choisie suit le visiteur : autre page, sans ?commune= dans l'adresse (stockage du navigateur).
+    await page.goto(BASE + "dette.html", { waitUntil: "networkidle" });
+    const barreDette = await page.$eval("#commune-bar", (b) => b.textContent);
+    record("BANDEAU-SUIVI", "Commune rappelée sur une autre page sans paramètre dans l'adresse", "375", /Votre commune\s*:\s*Fameck/.test(barreDette) ? "VALIDÉ" : "ÉCHOUÉ", barreDette);
     await page.goto(COMMUNE, { waitUntil: "networkidle" });
     await page.fill("#commune-query", "Fameck");
     await page.click("#commune-form button[type=submit]");
@@ -755,7 +791,7 @@ async function overflow(page) {
       if (DARK_READY[pg.name]) await page.waitForFunction(DARK_READY[pg.name], null, { timeout: 15000 });
       const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       const low = await contrastIssues(page, "body");
-      record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (" + pg.name + ")", String(width), bg === "rgb(18, 16, 25)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
+      record("DARK-CONTRAST", "Mode sombre : fond sombre et tous les textes ≥ 4,5:1 (" + pg.name + ")", String(width), bg === "rgb(11, 18, 34)" && !low.length && !log.pageErrors.length ? "VALIDÉ" : "ÉCHOUÉ", "fond=" + bg + " ; " + (low.join(" | ") || "aucun texte sous 4,5:1"));
       if (width === 390 && pg.name === "commune") {
         const stacked = await page.$$eval("#strata-content .stack-on-mobile", (w) => w.map((x) => ({ d: getComputedStyle(x.querySelector("td")).display, over: x.scrollWidth - x.clientWidth, label: x.querySelector("td").dataset.label })));
         record("STRATA-STACK", "Tableaux de strate empilés sur mobile : intitulé de colonne devant chaque valeur, sans défilement", "390", stacked.length === 4 && stacked.every((t) => t.d === "flex" && t.over <= 0 && t.label) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify(stacked).slice(0, 200));
@@ -1192,7 +1228,7 @@ async function overflow(page) {
     const low = await contrastIssues(page, "body");
     const ov = await overflow(page);
     const autres = log.failed.filter((f) => !f.startsWith(url));
-    const ok = resp.status() === 404 && /^Page introuvable/.test(s.title) && s.h1 === 1 && /Archivo/.test(s.font) && s.links.every((h) => h === "#contenu" || h.startsWith("/Citoyen/"))
+    const ok = resp.status() === 404 && /^Page introuvable/.test(s.title) && s.h1 === 1 && /Source Serif 4/.test(s.font) && s.links.every((h) => h === "#contenu" || h.startsWith("/Citoyen/"))
       && !broken.length && !autres.length && !log.pageErrors.length && !low.length && ov.scrollWidth <= ov.vw;
     record("PAGE-404", "Adresse inconnue : page 404 stylée, liens absolus /Citoyen/ valides, contraste ≥ 4,5:1", "320 " + colorScheme, ok ? "VALIDÉ" : "ÉCHOUÉ",
       `HTTP ${resp.status()} ; ${JSON.stringify(s).slice(0, 220)} ; liens en échec=${broken.join(", ") || "aucun"} ; autres échecs=${autres.join(" | ") || "aucun"} ; contraste : ${low.join(" | ") || "aucun"}`);
@@ -1276,7 +1312,8 @@ async function overflow(page) {
     }
     const status = await page.textContent("#commune-fiche .fiche-status");
     const hosts = [...new Set(log.external.map((u) => new URL(u).host))];
-    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
+    // Services déjà appelés par la page (recherche, comptes, blason de la commune) : l'image n'en ajoute aucun.
+    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "query.wikidata.org", "commons.wikimedia.org", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
     record("DEMANDE-FICHE-IMAGE", "« Télécharger l’image » : PNG 1080 × 1080 dessiné dans le navigateur, nommé d’après la commune, aucun service tiers", "390",
       png.name === "fameck-57206-en-5-chiffres.png" && png.signature === "PNG" && png.width === 1080 && png.height === 1080 && png.size > 20000 && /Image téléchargée/.test(status) && !tiers.length && !log.pageErrors.length && !log.console.length ? "VALIDÉ" : "ÉCHOUÉ",
       JSON.stringify(png) + " ; statut=" + status + " ; hôtes=" + hosts.join(",") + " ; capture=fiche-fameck-57206.png");

@@ -1,6 +1,6 @@
 {
   "genere_par": "livraison-coordonnee/scripts/regles.mjs",
-  "source_sha256": "e394c41f7c99644fe5d575f1ca78eb6db7bf9dcf364141918482f70058c39423",
+  "source_sha256": "c966d1909abe117da011c26f9d95b44245228a6b92578229c218ac76ef2339c1",
   "sections_claude_md": [
     "Mission",
     "Règles non négociables",
@@ -9,7 +9,7 @@
     "Contrôles obligatoires avant publication",
     "Commandes",
     "Exigences UX et vérification citoyenne",
-    "Direction visuelle « Le panneau »",
+    "Direction visuelle « La planche »",
     "Socle commun (STRUCTURE-PROJET)"
   ],
   "langue": "fr",
@@ -430,39 +430,39 @@
       "bloquante": true
     },
     {
-      "id": "direction-visuelle-le-panneau-couleur-signature-indigo-4b2fd8-a493ff-e",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 64,
-      "texte": "Couleur signature indigo (`#4b2fd8`, `#a493ff` en sombre), lilas pour les bandes et panneaux, une seule bande sombre, cartes arrondies à ombre légère, surtitres en casse normale.",
-      "controle": null,
+      "id": "direction-visuelle-la-planche-couleurs-marine-16306a-titres-liens-acce",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 65,
+      "texte": "Couleurs : marine `#16306a` (titres, liens, accent) et `#0f2350` (bande des chiffres clés), rouge `#c4000d` réservé aux boutons d'action, papier crème `#fbf9f4` ; en sombre, bleu clair `#9db7ff` pour les liens et l'accent. Le rouge et le vert ne servent jamais à juger une évolution (neutralité).",
+      "controle": "neutralite",
       "testee": true,
       "couverte": true,
       "bloquante": true
     },
     {
-      "id": "direction-visuelle-le-panneau-titres-et-grands-chiffres-en-archivo-tex",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 65,
-      "texte": "Titres et grands chiffres en Archivo, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).",
+      "id": "direction-visuelle-la-planche-titres-et-grands-chiffres-en-source-seri",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 66,
+      "texte": "Titres et grands chiffres en Source Serif 4, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).",
       "controle": "donnees",
       "testee": true,
       "couverte": true,
       "bloquante": true
     },
     {
-      "id": "direction-visuelle-le-panneau-aucun-symbole-national-politique-ou-reli",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 66,
-      "texte": "Aucun symbole national, politique ou religieux : le logo (décrit dans `README.md`, sur carré indigo) remplace l'ancien emblème à croix de Lorraine ; les illustrations sont recolorées dans la même palette.",
+      "id": "direction-visuelle-la-planche-aucun-symbole-national-politique-ou-reli",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 67,
+      "texte": "Aucun symbole national, politique ou religieux ajouté par le site (logo, illustrations, décor). Seule exception, décidée par Lucas le 17/12/2026 : les blasons officiels des territoires, montrés pour identifier la commune, son département ou sa région, jamais comme décor.",
       "controle": "humaine",
       "testee": false,
       "couverte": false,
       "bloquante": false
     },
     {
-      "id": "direction-visuelle-le-panneau-les-etats-de-validation-restent-explicit",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 67,
+      "id": "direction-visuelle-la-planche-les-etats-de-validation-restent-explicit",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 68,
       "texte": "Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.",
       "controle": "humaine",
       "testee": false,
@@ -470,19 +470,39 @@
       "bloquante": false
     },
     {
-      "id": "direction-visuelle-le-panneau-photos-de-l-accueil-09-12-2026-provisoir",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 68,
-      "texte": "Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP",
+      "id": "direction-visuelle-la-planche-commune-demandee-des-l-arrivee-decision",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 69,
+      "texte": "Commune demandée dès l'arrivée (décision de Lucas du 17/12/2026) : le haut de l'accueil pose la question « Quelle est votre commune ? », un bandeau sous l'en-tête de chaque page rappelle la commune choisie (blason, « Changer », « Oublier ») ou invite à l'indiquer ; la commune est gardée dans le navigateur (`localStorage`), jamais envoyée ailleurs qu'aux services publics interrogés. Aucune commune par défaut.",
+      "controle": "stockage",
+      "testee": true,
+      "couverte": true,
+      "bloquante": true
+    },
+    {
+      "id": "direction-visuelle-la-planche-blason-de-la-commune-lu-en-direct-sur-wi",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 70,
+      "texte": "Blason de la commune : lu en direct sur Wikidata (propriété P94, par le code INSEE) et affiché depuis Wikimedia Commons avec son auteur et sa licence ; à défaut, blason du département puis de la région (WebP dans `assets/img/blasons/`), sinon écusson neutre au numéro du département. Le repli est toujours dit en toutes lettres.",
+      "controle": "affichage",
+      "testee": true,
+      "couverte": true,
+      "bloquante": true
+    },
+    {
+      "id": "direction-visuelle-la-planche-photos-17-12-2026-photos-libres-de-wikim",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 71,
+      "texte": "Photos (17/12/2026) : photos libres de Wikimedia Commons en WebP (accueil et une par région dans `assets/img/regions/`), sans drapeau ni édifice religieux, créditées sous l'image et dans « À propos » (titre, auteur, lien vers l'original, licence) ; crédits et métadonnées dans `data/credits-images.json`. Les illustrations SVG d'origine restent dans le dépôt.",
       "controle": null,
       "testee": true,
       "couverte": true,
       "bloquante": true
     },
     {
-      "id": "direction-visuelle-le-panneau-l-image-d-apercu-des-reseaux-sociaux-est",
-      "section": "Direction visuelle « Le panneau »",
-      "ligne": 71,
+      "id": "direction-visuelle-la-planche-l-image-d-apercu-des-reseaux-sociaux-est",
+      "section": "Direction visuelle « La planche »",
+      "ligne": 72,
       "texte": "L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630",
       "controle": null,
       "testee": true,
@@ -492,7 +512,7 @@
     {
       "id": "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 77,
+      "ligne": 78,
       "texte": "Cartes des dossiers (Lucas, 26/11/2026) : chaque dossier a un `CARTE.md` (rôle, contenu décrit, liens parent et racine ; arborescence complète dans `CARTE.md` à la racine). Le lire avant de travailler ; après tout ajout, déplacement ou suppression : `npm run carte`, décrire ce qui est « À décrire », commiter avec le changement (skill `cartographier`). `npm run carte:verifier` refuse une carte périmée (c'est tout `npm run check`).",
       "controle": "processus",
       "testee": false,
@@ -502,7 +522,7 @@
     {
       "id": "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 78,
+      "ligne": 79,
       "texte": "Assistants (Claude, ChatGPT ou autre), décisions de Lucas du 25/11/2026 : jamais de commit direct sur `main`, toujours une branche puis une Pull Request ; chaque commit d'un assistant porte une ligne `Co-Authored-By:` à son nom (ex. `Co-Authored-By: ChatGPT <noreply@openai.com>`) ; GitHub Actions limité à des contrôles légers sur les PR (quota de minutes limité). Consignes pour les autres assistants : `AGENTS.md`.",
       "controle": "processus",
       "testee": false,
@@ -512,7 +532,7 @@
     {
       "id": "socle-commun-structure-projet-ce-projet-suit-le-socle-de-tuzilucas-str",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 79,
+      "ligne": 80,
       "texte": "Ce projet suit le socle de `Tuzilucas/STRUCTURE-PROJET` : version et modèle dans `.claude/socle.json` (modèle : `plateforme-info`, dossier du moule : `plateforme info/`).",
       "controle": "version",
       "testee": true,
@@ -522,7 +542,7 @@
     {
       "id": "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 80,
+      "ligne": 81,
       "texte": "Vérifier : `npm run check` (rapide) puis `npm test` avant chaque poussée ; ce dépôt n'a pas de crochet pre-push : la vérification se lance à la main. Tout projet se valide aussi par `livraison-coordonnee` (`node scripts/valider.mjs <dossier>`).",
       "controle": "humaine",
       "testee": false,
@@ -532,7 +552,7 @@
     {
       "id": "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 81,
+      "ligne": 82,
       "texte": "Outils du socle copiés le 07/12/2026 dans `.claude/skills/` et `.claude/agents/`, adaptés aux commandes de ce dépôt. Incident : skill `incident-triage` (reproduction, test de non-régression, ligne dans `ERROR_LOG.md`).",
       "controle": "processus",
       "testee": false,
@@ -542,7 +562,7 @@
     {
       "id": "socle-commun-structure-projet-sentinelle-des-sources-scripts-sentinell",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 82,
+      "ligne": 83,
       "texte": "Sentinelle des sources (`scripts/sentinelle.mjs`, workflow mensuel `sentinelle.yml`, codes 0 rien / 10 changement / 20 erreur) ; mise à jour d'un jeu : skill `mise-a-jour-donnees` ; avant publication : skill `pret-a-publier`.",
       "controle": "donnees",
       "testee": true,
@@ -552,7 +572,7 @@
     {
       "id": "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 83,
+      "ligne": 84,
       "texte": "Amélioration réutilisable : skill `feed-structure`, qui la reverse en version générique dans STRUCTURE-PROJET (Pull Request).",
       "controle": "humaine",
       "testee": false,
@@ -562,7 +582,7 @@
     {
       "id": "socle-commun-structure-projet-relecture-de-securite-agent-security-rev",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 84,
+      "ligne": 85,
       "texte": "Relecture de sécurité : agent `security-reviewer`.",
       "controle": "humaine",
       "testee": false,
@@ -572,7 +592,7 @@
     {
       "id": "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual",
       "section": "Socle commun (STRUCTURE-PROJET)",
-      "ligne": 85,
+      "ligne": 86,
       "texte": "Qualité et clôture : `.claude/PROTOCOLE-QUALITE.md` (protocole v1.0, normatif, à ne pas reformuler) : anomalies classées P0 à P3, chaque modification justifiée, décision VALIDÉ / VALIDÉ AVEC RÉSERVES / NON VALIDÉ.",
       "controle": "humaine",
       "testee": false,
@@ -599,14 +619,14 @@
     "controles-obligatoires-avant-publication-mettre-a-jour-les-journaux-de-sources-et (ligne 45)",
     "exigences-ux-et-verification-citoyenne-l-interface-doit-etre-comprehensible-san (ligne 55)",
     "exigences-ux-et-verification-citoyenne-les-donnees-brutes-officielles-doivent-r (ligne 56)",
-    "direction-visuelle-le-panneau-aucun-symbole-national-politique-ou-reli (ligne 66)",
-    "direction-visuelle-le-panneau-les-etats-de-validation-restent-explicit (ligne 67)",
-    "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha (ligne 77)",
-    "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis (ligne 78)",
-    "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t (ligne 80)",
-    "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan (ligne 81)",
-    "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str (ligne 83)",
-    "socle-commun-structure-projet-relecture-de-securite-agent-security-rev (ligne 84)",
-    "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual (ligne 85)"
+    "direction-visuelle-la-planche-aucun-symbole-national-politique-ou-reli (ligne 67)",
+    "direction-visuelle-la-planche-les-etats-de-validation-restent-explicit (ligne 68)",
+    "socle-commun-structure-projet-cartes-des-dossiers-lucas-26-11-2026-cha (ligne 78)",
+    "socle-commun-structure-projet-assistants-claude-chatgpt-ou-autre-decis (ligne 79)",
+    "socle-commun-structure-projet-verifier-npm-run-check-rapide-puis-npm-t (ligne 81)",
+    "socle-commun-structure-projet-outils-du-socle-copies-le-07-12-2026-dan (ligne 82)",
+    "socle-commun-structure-projet-amelioration-reutilisable-skill-feed-str (ligne 84)",
+    "socle-commun-structure-projet-relecture-de-securite-agent-security-rev (ligne 85)",
+    "socle-commun-structure-projet-qualite-et-cloture-claude-protocole-qual (ligne 86)"
   ]
 }
