@@ -11,7 +11,7 @@ Ressources (images, sons, modèles, polices…).<!--a-->
 | Dossier | Rôle |
 |---|---|
 | [css/](css/CARTE.md) | Feuilles de style. |
-| [fonts/](fonts/CARTE.md) | Polices auto-hébergées de la direction « Le panneau » (sous-ensemble latin, licence SIL OFL 1.1) : aucun service tiers. |
+| [fonts/](fonts/CARTE.md) | Polices auto-hébergées de la direction « La planche » (sous-ensemble latin, licence SIL OFL 1.1) : aucun service tiers. |
 | [img/](img/CARTE.md) | Ressources « img » (modèles, textures, sons…) avec leur licence. |
 | [js/](js/CARTE.md) | Scripts exécutés dans le navigateur. |
 

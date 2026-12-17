@@ -1,15 +1,15 @@
 /* Information citoyenne — feuille de style unique.
-   Direction « Le panneau » (partagée avec Pièces à l’appui) : papier lilas très clair, encre violet-noir,
-   accent indigo, bandes lilas, une seule bande sombre (le bandeau de chiffres clés), titres Archivo resserrés,
-   texte Source Sans 3, rayons doux. Aucune couleur en dur hors de ces blocs de jetons. */
+   Direction « La planche » (17/12/2026, planche de direction artistique de Lucas) : papier crème, encre marine,
+   accent marine, rouge réservé aux boutons d’action, bandes crème, une seule bande sombre marine (le bandeau de
+   chiffres clés), titres Source Serif 4, texte Source Sans 3, rayons doux. Aucune couleur en dur hors de ces blocs
+   de jetons. */
 
 /* Polices auto-hébergées (licence OFL, fichiers dans assets/fonts/) : aucun service tiers. */
 @font-face {
-  font-family: "Archivo";
-  src: url("../fonts/archivo-variable-latin.woff2") format("woff2-variations"),
-    url("../fonts/archivo-variable-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-variable-latin.woff2") format("woff2-variations"),
+    url("../fonts/source-serif-4-variable-latin.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
@@ -26,16 +26,16 @@
   color-scheme: light dark;
 
   /* Couleurs — thème clair (ratios AA vérifiés : voir le rapport de transposition) */
-  --color-paper: #f6f5fa;
+  --color-paper: #fbf9f4;
   --color-surface: #ffffff;
-  --color-surface-2: #f0eefa;
-  --color-ink: #16141f;
-  --color-muted: #5d5a6c;
-  --color-line: #e1deea;
-  --color-line-strong: #8a869c;
-  --color-link: #4b2fd8;
-  --color-heading: #16141f;
-  --color-focus: #4b2fd8;
+  --color-surface-2: #f4f1ea;
+  --color-ink: #14213d;
+  --color-muted: #535d72;
+  --color-line: #e4dfd3;
+  --color-line-strong: #878d9c;
+  --color-link: #16306a;
+  --color-heading: #0f2350;
+  --color-focus: #16306a;
   /* États : sémantiques, conservés */
   --color-info: #244e79;
   --color-info-bg: #e9eef3;
@@ -47,28 +47,28 @@
   --color-confirmed-bg: #e3f4e9;
 
   /* Identité « Le panneau » */
-  --color-accent: #4b2fd8;
-  --color-accent-hover: #3a22b5;
+  --color-accent: #16306a;
+  --color-accent-hover: #0f2350;
   --color-on-accent: #ffffff;
-  --color-primary: #4b2fd8;
-  --color-primary-hover: #3a22b5;
+  --color-primary: #c4000d;
+  --color-primary-hover: #a0000b;
   --color-on-primary: #ffffff;
-  --color-lilac: #efecfd;
-  --color-signal: #ffd23f;
-  --color-on-signal: #16141f;
+  --color-lilac: #f3eee3;
+  --color-signal: #f2b632;
+  --color-on-signal: #14213d;
   /* Bande sombre unique (bandeau de chiffres clés) */
-  --color-band: #16141f;
+  --color-band: #0f2350;
   --color-on-band: #ffffff;
-  --color-on-band-muted: #c9c5d8;
-  --color-on-band-line: #3b3750;
-  --color-focus-on-band: #ffd23f;
+  --color-on-band-muted: #cfd7e8;
+  --color-on-band-line: #2c4576;
+  --color-focus-on-band: #f2b632;
   /* Parts de la barre « Où va votre argent ? » (contraste ≥ 3:1 sur les fonds clairs) */
-  --color-tax-commune: #4b2fd8;
+  --color-tax-commune: #16306a;
   --color-tax-interco: #0b7262;
   --color-tax-teom: #9a5b00;
   --color-tax-autres: #b02a6b;
-  --color-tax-frais: #5d5a6c;
-  --color-tax-reste: #8a869c;
+  --color-tax-frais: #535d72;
+  --color-tax-reste: #878d9c;
   --shadow-card: 0 1px 2px rgba(22, 20, 31, 0.05), 0 4px 14px rgba(22, 20, 31, 0.05);
   --rule: 1px solid var(--color-line);
   --radius-xs: 4px;
@@ -79,7 +79,7 @@
 
   /* Typographie */
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Archivo", "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --stretch-title: 82%;
   --stretch-figure: 78%;
   --text-micro: 0.75rem;
@@ -116,16 +116,16 @@
    Les deux blocs portent les mêmes valeurs. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-paper: #121019;
-    --color-surface: #1b1826;
-    --color-surface-2: #252135;
-    --color-ink: #f4f2fb;
-    --color-muted: #b3afc4;
-    --color-line: #332e45;
-    --color-line-strong: #77718f;
-    --color-link: #a493ff;
-    --color-heading: #f4f2fb;
-    --color-focus: #a493ff;
+    --color-paper: #0b1222;
+    --color-surface: #121c31;
+    --color-surface-2: #1a2640;
+    --color-ink: #f1f3f8;
+    --color-muted: #aeb7ca;
+    --color-line: #26324d;
+    --color-line-strong: #6f7b96;
+    --color-link: #9db7ff;
+    --color-heading: #f1f3f8;
+    --color-focus: #9db7ff;
     --color-info: #9cc0e6;
     --color-info-bg: #1c2630;
     --color-caution: #e8c27a;
@@ -134,35 +134,35 @@
     --color-error-bg: #2f1916;
     --color-confirmed: #a9d8b8;
     --color-confirmed-bg: #16271c;
-    --color-accent: #a493ff;
-    --color-accent-hover: #c9bfff;
-    --color-on-accent: #14121c;
-    --color-primary: #a493ff;
-    --color-primary-hover: #c9bfff;
-    --color-on-primary: #14121c;
-    --color-lilac: #231d3d;
-    --color-tax-commune: #a493ff;
+    --color-accent: #9db7ff;
+    --color-accent-hover: #c4d3ff;
+    --color-on-accent: #0b1222;
+    --color-primary: #ff8a8f;
+    --color-primary-hover: #ffb3b6;
+    --color-on-primary: #1a0507;
+    --color-lilac: #16213a;
+    --color-tax-commune: #9db7ff;
     --color-tax-interco: #4fc3ad;
     --color-tax-teom: #e0a64b;
     --color-tax-autres: #f08cbf;
-    --color-tax-frais: #b3afc4;
-    --color-tax-reste: #77718f;
-    --color-band: #0b0a10;
-    --color-on-band-line: #2e2a3d;
+    --color-tax-frais: #aeb7ca;
+    --color-tax-reste: #6f7b96;
+    --color-band: #060c19;
+    --color-on-band-line: #22314f;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
 }
 :root[data-theme="dark"] {
-  --color-paper: #121019;
-  --color-surface: #1b1826;
-  --color-surface-2: #252135;
-  --color-ink: #f4f2fb;
-  --color-muted: #b3afc4;
-  --color-line: #332e45;
-  --color-line-strong: #77718f;
-  --color-link: #a493ff;
-  --color-heading: #f4f2fb;
-  --color-focus: #a493ff;
+  --color-paper: #0b1222;
+  --color-surface: #121c31;
+  --color-surface-2: #1a2640;
+  --color-ink: #f1f3f8;
+  --color-muted: #aeb7ca;
+  --color-line: #26324d;
+  --color-line-strong: #6f7b96;
+  --color-link: #9db7ff;
+  --color-heading: #f1f3f8;
+  --color-focus: #9db7ff;
   --color-info: #9cc0e6;
   --color-info-bg: #1c2630;
   --color-caution: #e8c27a;
@@ -171,21 +171,21 @@
   --color-error-bg: #2f1916;
   --color-confirmed: #a9d8b8;
   --color-confirmed-bg: #16271c;
-  --color-accent: #a493ff;
-  --color-accent-hover: #c9bfff;
-  --color-on-accent: #14121c;
-  --color-primary: #a493ff;
-  --color-primary-hover: #c9bfff;
-  --color-on-primary: #14121c;
-  --color-lilac: #231d3d;
-  --color-tax-commune: #a493ff;
+  --color-accent: #9db7ff;
+  --color-accent-hover: #c4d3ff;
+  --color-on-accent: #0b1222;
+  --color-primary: #ff8a8f;
+  --color-primary-hover: #ffb3b6;
+  --color-on-primary: #1a0507;
+  --color-lilac: #16213a;
+  --color-tax-commune: #9db7ff;
   --color-tax-interco: #4fc3ad;
   --color-tax-teom: #e0a64b;
   --color-tax-autres: #f08cbf;
-  --color-tax-frais: #b3afc4;
-  --color-tax-reste: #77718f;
-  --color-band: #0b0a10;
-  --color-on-band-line: #2e2a3d;
+  --color-tax-frais: #aeb7ca;
+  --color-tax-reste: #6f7b96;
+  --color-band: #060c19;
+  --color-on-band-line: #22314f;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -223,13 +223,13 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-/* Titres : Archivo resserré (h1, h2 en 800 et 82 % de chasse ; h3 en 700). */
+/* Titres : Source Serif 4 (h1, h2 en 700 ; h3 en 650). */
 h1,
 h2,
 h3 {
   color: var(--color-heading);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: var(--stretch-title);
   letter-spacing: var(--tracking-title);
 }
@@ -603,14 +603,25 @@ dd {
 }
 
 /* ---------- Typographie commune des sections ---------- */
-/* Surtitre : Archivo 700, casse normale, sans espacement de lettres. */
+/* Surtitre : Source Sans 3 700, petites capitales espacées, filet rouge (planche). */
 .eyebrow {
   margin: 0 0 var(--space-2);
   color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1.4;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background: var(--color-primary);
 }
 .muted {
   color: var(--color-muted);
@@ -928,7 +939,7 @@ select,
   margin: 2px 0;
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 1.05rem + 1.1vw, 2rem);
-  font-weight: 850;
+  font-weight: 700;
   font-stretch: var(--stretch-figure);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -1068,13 +1079,13 @@ select,
   font-size: var(--text-sm);
   font-weight: 700;
 }
-/* Grands chiffres : Archivo très gras, chasse 78 %, couleur accent. */
+/* Grands chiffres : Source Serif 4 gras, couleur accent. */
 .municipal-metric-value {
   margin: var(--space-2) 0;
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
-  font-weight: 850;
+  font-weight: 700;
   font-stretch: var(--stretch-figure);
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
@@ -1119,7 +1130,7 @@ select,
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: 2.25rem;
-  font-weight: 850;
+  font-weight: 700;
   font-stretch: var(--stretch-figure);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -1557,7 +1568,7 @@ select,
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: var(--text-figure);
-  font-weight: 900;
+  font-weight: 800;
   font-stretch: var(--stretch-figure);
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1641,7 +1652,7 @@ select,
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: var(--text-figure);
-  font-weight: 900;
+  font-weight: 800;
   font-stretch: var(--stretch-figure);
   line-height: 1;
   white-space: nowrap;
@@ -1713,7 +1724,7 @@ select,
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 900;
+  font-weight: 800;
   font-stretch: var(--stretch-figure);
   line-height: 1;
 }
@@ -2073,7 +2084,7 @@ select,
 }
 .personal-tax-rate-card span, .personal-tax-rate-card small { color: var(--color-muted); font-size: .8rem; line-height: 1.4; }
 .personal-tax-rate-card strong {
-  color: var(--color-accent); font-family: var(--font-display); font-weight: 850; font-stretch: var(--stretch-figure);
+  color: var(--color-accent); font-family: var(--font-display); font-weight: 700; font-stretch: var(--stretch-figure);
   font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.1; overflow-wrap: anywhere;
 }
 .personal-tax-empty { grid-column: 1 / -1; margin: 0; padding: .9rem; border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md); color: var(--color-muted); }
@@ -2342,7 +2353,7 @@ button:disabled,
 .tax-result-lead, .tax-legend { max-width: 40rem; }
 .tax-result-lead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; margin: 0 0 .7rem !important; }
 .tax-result-lead span { color: var(--color-muted); }
-.tax-result-lead strong { font-family: var(--font-display); font-weight: 850; font-stretch: var(--stretch-figure); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; }
+.tax-result-lead strong { font-family: var(--font-display); font-weight: 700; font-stretch: var(--stretch-figure); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; }
 .tax-bar { display: flex; gap: 2px; height: 1.6rem; margin: .4rem 0 .8rem; padding: 2px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-surface); overflow: hidden; }
 .tax-bar-part { flex: 0 1 auto; min-width: 3px; border-radius: 3px; }
 .tax-part-commune { background: var(--color-tax-commune); }
@@ -2925,4 +2936,376 @@ button:disabled,
 }
 .readout-more[open] summary::before {
   content: "−";
+}
+
+/* ---------- Accueil « La planche » : photo de la région en fond, panneau marine, carte d’identité ---------- */
+/* Le texte est posé sur des panneaux opaques (marine, blanc) : le contraste ne dépend jamais de la photo. */
+.hero.hero-accueil {
+  display: block;
+  padding: 0 0 clamp(1rem, 3vw, 2rem);
+  background: var(--color-paper);
+}
+.hero-scene {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3.5rem) var(--gutter) 2.75rem;
+  background: var(--color-band);
+  isolation: isolate;
+}
+.hero-scene > .hero-fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  max-width: none;
+  margin: 0;
+}
+.hero-scene > .hero-fond img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  background: var(--color-band);
+}
+.hero-scene > .hero-fond figcaption {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-2);
+  max-width: min(34rem, calc(100% - 1.5rem));
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--color-band);
+  color: var(--color-on-band-muted);
+  font-size: var(--text-micro);
+  text-align: right;
+}
+.hero-scene > .hero-fond figcaption a {
+  color: var(--color-on-band);
+}
+.hero-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .hero-grille {
+    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 22rem);
+    gap: clamp(2rem, 6vw, 7rem);
+    min-height: 31rem;
+    align-items: center;
+  }
+}
+.hero-texte {
+  --color-focus: var(--color-focus-on-band);
+  max-width: 46rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  border-top: 4px solid var(--color-primary);
+  background: var(--color-band);
+  color: var(--color-on-band);
+  box-shadow: 0 18px 50px rgba(6, 12, 25, 0.35);
+}
+.hero-accueil .eyebrow {
+  color: var(--color-on-band-muted);
+}
+.hero-accueil h1 {
+  max-width: 20ch;
+  color: var(--color-on-band);
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  line-height: 1.04;
+}
+.hero-accueil .hero-copy {
+  color: var(--color-on-band-muted);
+  font-size: var(--text-body);
+}
+.commune-form-accueil {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  --color-focus: var(--color-accent);
+}
+.commune-form-etape {
+  margin: 0 0 var(--space-2);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.commune-form-accueil label {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.commune-form-accueil input[type="search"] {
+  border-width: 2px;
+  border-color: var(--color-accent);
+  font-size: var(--text-lead);
+}
+.hero-accueil .hero-links a {
+  color: var(--color-on-band);
+}
+.hero-accueil .commune-result {
+  max-width: none;
+  margin: var(--space-5) var(--gutter) 0;
+}
+
+/* Carte d’identité de la commune (accueil). */
+.commune-identite {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: var(--radius-xl);
+  border-top: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(6, 12, 25, 0.3);
+}
+.commune-identite p {
+  margin: 0;
+}
+.commune-identite-surtitre {
+  margin-top: var(--space-3) !important;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.commune-identite-nom {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.commune-identite-vide .commune-identite-nom {
+  color: var(--color-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+.commune-identite-lieu,
+.commune-identite-pop {
+  color: var(--color-muted);
+  font-size: var(--text-body-sm);
+}
+.commune-identite-lien {
+  margin-top: var(--space-3);
+}
+.commune-identite-lien[hidden] {
+  display: none;
+}
+.commune-identite-credit .photo-credit {
+  margin-top: var(--space-3);
+  text-align: center;
+}
+@media (max-width: 959px) {
+  .commune-identite-vide {
+    display: none;
+  }
+}
+
+/* Écusson : blason officiel, ou écusson neutre portant le numéro du département. */
+.shield {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2.35rem;
+  vertical-align: middle;
+}
+.shield img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(6, 12, 25, 0.25));
+}
+.shield-lg {
+  width: 7.5rem;
+  height: 8.75rem;
+}
+.shield-sm {
+  width: 1.6rem;
+  height: 1.9rem;
+}
+.shield-neutral {
+  border-radius: 0.3rem 0.3rem 50% 50% / 0.3rem 0.3rem 42% 42%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: inset 0 0 0 3px var(--color-surface), inset 0 0 0 5px var(--color-accent);
+}
+.shield-number {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.shield-lg .shield-number {
+  font-size: 2.5rem;
+}
+.shield-attente {
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  box-shadow: inset 0 0 0 2px var(--color-line-strong);
+}
+
+/* Bandeau « Votre commune », sous l’en-tête de chaque page. */
+.commune-bar {
+  padding: var(--space-2) var(--gutter);
+  border-bottom: var(--rule);
+  background: var(--color-lilac);
+  font-size: var(--text-body-sm);
+}
+.commune-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+.commune-bar p {
+  margin: 0;
+}
+.commune-bar-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.commune-bar-label a {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+.commune-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+.commune-bar-empty {
+  border-bottom: 3px solid var(--color-primary);
+  background: var(--color-surface);
+}
+.commune-bar-empty p {
+  font-weight: 600;
+}
+/* Accueil sans commune : le bandeau ne s’affiche (en bas de l’écran) qu’une fois la recherche sortie de la vue. */
+.commune-bar-accueil.commune-bar-empty {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  box-shadow: 0 -8px 24px rgba(6, 12, 25, 0.18);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform var(--duration-fast) var(--ease-standard), visibility 0s linear var(--duration-fast);
+}
+.commune-bar-accueil.commune-bar-empty.commune-bar-visible {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.button-signal {
+  min-height: 2.5rem;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .commune-bar-accueil.commune-bar-empty {
+    transition: none;
+  }
+}
+@media print {
+  .commune-bar {
+    display: none !important;
+  }
+}
+/* Petit écran : la commune choisie passe avant le panneau de recherche, en format compact (blason à gauche). */
+@media (max-width: 959px) {
+  .commune-identite:not(.commune-identite-vide) {
+    order: -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--space-4);
+    padding: var(--space-4);
+    text-align: left;
+  }
+  .commune-identite:not(.commune-identite-vide) .commune-identite-blason {
+    grid-row: 1 / span 5;
+    align-self: start;
+  }
+  .commune-identite:not(.commune-identite-vide) .shield-lg {
+    width: 4.5rem;
+    height: 5.25rem;
+  }
+  .commune-identite:not(.commune-identite-vide) .commune-identite-surtitre {
+    margin-top: 0 !important;
+  }
+  .commune-identite:not(.commune-identite-vide) .commune-identite-credit,
+  .commune-identite:not(.commune-identite-vide) .commune-identite-lien {
+    grid-column: 1 / -1;
+  }
+  .commune-identite:not(.commune-identite-vide) .commune-identite-credit .photo-credit {
+    text-align: left;
+  }
+}
+/* Petit écran : la question de la commune reste dans le premier écran (dès 320 × 640). */
+@media (max-width: 619px) {
+  .hero-scene {
+    padding-top: var(--space-3);
+  }
+  .hero-texte {
+    padding: var(--space-4);
+  }
+  .hero-accueil .eyebrow {
+    display: none;
+  }
+  .hero-accueil h1 {
+    margin-bottom: var(--space-2);
+    font-size: 1.75rem;
+  }
+  .hero-accueil .hero-copy {
+    margin-bottom: 0;
+    font-size: var(--text-body-sm);
+    line-height: 1.45;
+  }
+  .commune-form-accueil {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+  }
+  .commune-form-etape {
+    font-size: 1.3rem;
+  }
+}
+/* « À propos » : listes repliées des crédits de Wikimedia Commons (cible tactile ≥ 44 px). */
+.credits-liste summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.credits-liste ul {
+  font-size: var(--text-body-sm);
 }

@@ -1,0 +1,1464 @@
+{
+ "description": "Crédits des images libres de Wikimedia Commons utilisées par le site (blasons officiels des départements et régions, photos de paysages). Métadonnées relevées le 17/12/2026 via l’API de Wikipédia (extmetadata). Une image sans auteur identifié est créditée par le lien vers sa page Commons.",
+ "verifie_le": "2026-12-17",
+ "territoires_source": "data/entities.json (INSEE, COG 2026)",
+ "territoires": {
+  "regions": {
+   "11": "Île-de-France",
+   "24": "Centre-Val de Loire",
+   "27": "Bourgogne-Franche-Comté",
+   "28": "Normandie",
+   "32": "Hauts-de-France",
+   "44": "Grand Est",
+   "52": "Pays de la Loire",
+   "53": "Bretagne",
+   "75": "Nouvelle-Aquitaine",
+   "76": "Occitanie",
+   "84": "Auvergne-Rhône-Alpes",
+   "93": "Provence-Alpes-Côte d'Azur",
+   "94": "Corse",
+   "01": "Guadeloupe",
+   "02": "Martinique",
+   "03": "Guyane",
+   "04": "La Réunion",
+   "06": "Mayotte"
+  },
+  "departements": {
+   "10": {
+    "nom": "Aube",
+    "region": "44"
+   },
+   "11": {
+    "nom": "Aude",
+    "region": "76"
+   },
+   "12": {
+    "nom": "Aveyron",
+    "region": "76"
+   },
+   "13": {
+    "nom": "Bouches-du-Rhône",
+    "region": "93"
+   },
+   "14": {
+    "nom": "Calvados",
+    "region": "28"
+   },
+   "15": {
+    "nom": "Cantal",
+    "region": "84"
+   },
+   "16": {
+    "nom": "Charente",
+    "region": "75"
+   },
+   "17": {
+    "nom": "Charente-Maritime",
+    "region": "75"
+   },
+   "18": {
+    "nom": "Cher",
+    "region": "24"
+   },
+   "19": {
+    "nom": "Corrèze",
+    "region": "75"
+   },
+   "21": {
+    "nom": "Côte-d'Or",
+    "region": "27"
+   },
+   "22": {
+    "nom": "Côtes-d'Armor",
+    "region": "53"
+   },
+   "23": {
+    "nom": "Creuse",
+    "region": "75"
+   },
+   "24": {
+    "nom": "Dordogne",
+    "region": "75"
+   },
+   "25": {
+    "nom": "Doubs",
+    "region": "27"
+   },
+   "26": {
+    "nom": "Drôme",
+    "region": "84"
+   },
+   "27": {
+    "nom": "Eure",
+    "region": "28"
+   },
+   "28": {
+    "nom": "Eure-et-Loir",
+    "region": "24"
+   },
+   "29": {
+    "nom": "Finistère",
+    "region": "53"
+   },
+   "30": {
+    "nom": "Gard",
+    "region": "76"
+   },
+   "31": {
+    "nom": "Haute-Garonne",
+    "region": "76"
+   },
+   "32": {
+    "nom": "Gers",
+    "region": "76"
+   },
+   "33": {
+    "nom": "Gironde",
+    "region": "75"
+   },
+   "34": {
+    "nom": "Hérault",
+    "region": "76"
+   },
+   "35": {
+    "nom": "Ille-et-Vilaine",
+    "region": "53"
+   },
+   "36": {
+    "nom": "Indre",
+    "region": "24"
+   },
+   "37": {
+    "nom": "Indre-et-Loire",
+    "region": "24"
+   },
+   "38": {
+    "nom": "Isère",
+    "region": "84"
+   },
+   "39": {
+    "nom": "Jura",
+    "region": "27"
+   },
+   "40": {
+    "nom": "Landes",
+    "region": "75"
+   },
+   "41": {
+    "nom": "Loir-et-Cher",
+    "region": "24"
+   },
+   "42": {
+    "nom": "Loire",
+    "region": "84"
+   },
+   "43": {
+    "nom": "Haute-Loire",
+    "region": "84"
+   },
+   "44": {
+    "nom": "Loire-Atlantique",
+    "region": "52"
+   },
+   "45": {
+    "nom": "Loiret",
+    "region": "24"
+   },
+   "46": {
+    "nom": "Lot",
+    "region": "76"
+   },
+   "47": {
+    "nom": "Lot-et-Garonne",
+    "region": "75"
+   },
+   "48": {
+    "nom": "Lozère",
+    "region": "76"
+   },
+   "49": {
+    "nom": "Maine-et-Loire",
+    "region": "52"
+   },
+   "50": {
+    "nom": "Manche",
+    "region": "28"
+   },
+   "51": {
+    "nom": "Marne",
+    "region": "44"
+   },
+   "52": {
+    "nom": "Haute-Marne",
+    "region": "44"
+   },
+   "53": {
+    "nom": "Mayenne",
+    "region": "52"
+   },
+   "54": {
+    "nom": "Meurthe-et-Moselle",
+    "region": "44"
+   },
+   "55": {
+    "nom": "Meuse",
+    "region": "44"
+   },
+   "56": {
+    "nom": "Morbihan",
+    "region": "53"
+   },
+   "57": {
+    "nom": "Moselle",
+    "region": "44"
+   },
+   "58": {
+    "nom": "Nièvre",
+    "region": "27"
+   },
+   "59": {
+    "nom": "Nord",
+    "region": "32"
+   },
+   "60": {
+    "nom": "Oise",
+    "region": "32"
+   },
+   "61": {
+    "nom": "Orne",
+    "region": "28"
+   },
+   "62": {
+    "nom": "Pas-de-Calais",
+    "region": "32"
+   },
+   "63": {
+    "nom": "Puy-de-Dôme",
+    "region": "84"
+   },
+   "64": {
+    "nom": "Pyrénées-Atlantiques",
+    "region": "75"
+   },
+   "65": {
+    "nom": "Hautes-Pyrénées",
+    "region": "76"
+   },
+   "66": {
+    "nom": "Pyrénées-Orientales",
+    "region": "76"
+   },
+   "67": {
+    "nom": "Bas-Rhin",
+    "region": "44"
+   },
+   "68": {
+    "nom": "Haut-Rhin",
+    "region": "44"
+   },
+   "69": {
+    "nom": "Rhône",
+    "region": "84"
+   },
+   "70": {
+    "nom": "Haute-Saône",
+    "region": "27"
+   },
+   "71": {
+    "nom": "Saône-et-Loire",
+    "region": "27"
+   },
+   "72": {
+    "nom": "Sarthe",
+    "region": "52"
+   },
+   "73": {
+    "nom": "Savoie",
+    "region": "84"
+   },
+   "74": {
+    "nom": "Haute-Savoie",
+    "region": "84"
+   },
+   "75": {
+    "nom": "Paris",
+    "region": "11"
+   },
+   "76": {
+    "nom": "Seine-Maritime",
+    "region": "28"
+   },
+   "77": {
+    "nom": "Seine-et-Marne",
+    "region": "11"
+   },
+   "78": {
+    "nom": "Yvelines",
+    "region": "11"
+   },
+   "79": {
+    "nom": "Deux-Sèvres",
+    "region": "75"
+   },
+   "80": {
+    "nom": "Somme",
+    "region": "32"
+   },
+   "81": {
+    "nom": "Tarn",
+    "region": "76"
+   },
+   "82": {
+    "nom": "Tarn-et-Garonne",
+    "region": "76"
+   },
+   "83": {
+    "nom": "Var",
+    "region": "93"
+   },
+   "84": {
+    "nom": "Vaucluse",
+    "region": "93"
+   },
+   "85": {
+    "nom": "Vendée",
+    "region": "52"
+   },
+   "86": {
+    "nom": "Vienne",
+    "region": "75"
+   },
+   "87": {
+    "nom": "Haute-Vienne",
+    "region": "75"
+   },
+   "88": {
+    "nom": "Vosges",
+    "region": "44"
+   },
+   "89": {
+    "nom": "Yonne",
+    "region": "27"
+   },
+   "90": {
+    "nom": "Territoire de Belfort",
+    "region": "27"
+   },
+   "91": {
+    "nom": "Essonne",
+    "region": "11"
+   },
+   "92": {
+    "nom": "Hauts-de-Seine",
+    "region": "11"
+   },
+   "93": {
+    "nom": "Seine-Saint-Denis",
+    "region": "11"
+   },
+   "94": {
+    "nom": "Val-de-Marne",
+    "region": "11"
+   },
+   "95": {
+    "nom": "Val-d'Oise",
+    "region": "11"
+   },
+   "971": {
+    "nom": "Guadeloupe",
+    "region": "01"
+   },
+   "972": {
+    "nom": "Martinique",
+    "region": "02"
+   },
+   "973": {
+    "nom": "Guyane",
+    "region": "03"
+   },
+   "974": {
+    "nom": "La Réunion",
+    "region": "04"
+   },
+   "976": {
+    "nom": "Mayotte",
+    "region": "06"
+   },
+   "01": {
+    "nom": "Ain",
+    "region": "84"
+   },
+   "02": {
+    "nom": "Aisne",
+    "region": "32"
+   },
+   "03": {
+    "nom": "Allier",
+    "region": "84"
+   },
+   "04": {
+    "nom": "Alpes-de-Haute-Provence",
+    "region": "93"
+   },
+   "05": {
+    "nom": "Hautes-Alpes",
+    "region": "93"
+   },
+   "06": {
+    "nom": "Alpes-Maritimes",
+    "region": "93"
+   },
+   "07": {
+    "nom": "Ardèche",
+    "region": "84"
+   },
+   "08": {
+    "nom": "Ardennes",
+    "region": "44"
+   },
+   "09": {
+    "nom": "Ariège",
+    "region": "76"
+   },
+   "2A": {
+    "nom": "Corse-du-Sud",
+    "region": "94"
+   },
+   "2B": {
+    "nom": "Haute-Corse",
+    "region": "94"
+   }
+  }
+ },
+ "blasons": {
+  "departement-01": {
+   "nom": "Ain",
+   "fichier": "Blason département fr Ain.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ain.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-02": {
+   "nom": "Aisne",
+   "fichier": "Blason département fr Aisne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Aisne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-03": {
+   "nom": "Allier",
+   "fichier": "Blason comte fr Clermont (Bourbon).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_comte_fr_Clermont_(Bourbon).svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-04": {
+   "nom": "Alpes-de-Haute-Provence",
+   "fichier": "Blason département fr Alpes-de-Haute-Provence.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Alpes-de-Haute-Provence.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-05": {
+   "nom": "Hautes-Alpes",
+   "fichier": "Blason département fr Hautes-Alpes.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Hautes-Alpes.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-06": {
+   "nom": "Alpes-Maritimes",
+   "fichier": "Arms of Nice.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Arms_of_Nice.svg",
+   "auteur": "Ipankonin",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departement-07": {
+   "nom": "Ardèche",
+   "fichier": "Blason département fr Ardèche.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ard%C3%A8che.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-08": {
+   "nom": "Ardennes",
+   "fichier": "Blason département fr Ardennes.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ardennes.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-09": {
+   "nom": "Ariège",
+   "fichier": "Blason département fr Ariège.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ari%C3%A8ge.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-10": {
+   "nom": "Aube",
+   "fichier": "Blason département fr Aube.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Aube.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-11": {
+   "nom": "Aude",
+   "fichier": "Blason non-officiel département fr Aude.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_non-officiel_d%C3%A9partement_fr_Aude.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-12": {
+   "nom": "Aveyron",
+   "fichier": "Blason comtes de Rodez.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_comtes_de_Rodez.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departement-14": {
+   "nom": "Calvados",
+   "fichier": "Blason département fr Calvados.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Calvados.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-15": {
+   "nom": "Cantal",
+   "fichier": "Blason département fr Cantal.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Cantal.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-16": {
+   "nom": "Charente",
+   "fichier": "Blason département fr Charente.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Charente.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-17": {
+   "nom": "Charente-Maritime",
+   "fichier": "Blason département fr Charente-Maritime.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Charente-Maritime.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-18": {
+   "nom": "Cher",
+   "fichier": "Blason département fr Cher.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Cher.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-19": {
+   "nom": "Corrèze",
+   "fichier": "Blason département fr Corrèze.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Corr%C3%A8ze.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-21": {
+   "nom": "Côte-d'Or",
+   "fichier": "Blason département fr Côte-d’Or.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_C%C3%B4te-d%E2%80%99Or.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-22": {
+   "nom": "Côtes-d'Armor",
+   "fichier": "Blason département fr Côtes-d’Armor.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_C%C3%B4tes-d%E2%80%99Armor.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-23": {
+   "nom": "Creuse",
+   "fichier": "Blason Bourbon-La Marche.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_Bourbon-La_Marche.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-24": {
+   "nom": "Dordogne",
+   "fichier": "Blason département fr Dordogne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Dordogne.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-25": {
+   "nom": "Doubs",
+   "fichier": "Blason département fr Doubs.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Doubs.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-26": {
+   "nom": "Drôme",
+   "fichier": "Blason département fr Drôme.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Dr%C3%B4me.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-27": {
+   "nom": "Eure",
+   "fichier": "Blason département fr Eure.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Eure.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-28": {
+   "nom": "Eure-et-Loir",
+   "fichier": "Blason département fr Eure-et-Loir.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Eure-et-Loir.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-29": {
+   "nom": "Finistère",
+   "fichier": "Blason29.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason29.svg",
+   "auteur": "Ttog",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-30": {
+   "nom": "Gard",
+   "fichier": "Blason département fr Gard.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Gard.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-31": {
+   "nom": "Haute-Garonne",
+   "fichier": "Blason département fr Haute-Garonne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haute-Garonne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-32": {
+   "nom": "Gers",
+   "fichier": "Blason département fr Gers.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Gers.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-33": {
+   "nom": "Gironde",
+   "fichier": "Blason département fr Gironde.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Gironde.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-34": {
+   "nom": "Hérault",
+   "fichier": "Blason département fr Hérault.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_H%C3%A9rault.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-35": {
+   "nom": "Ille-et-Vilaine",
+   "fichier": "Blason département fr Ille-et-Vilaine.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ille-et-Vilaine.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-36": {
+   "nom": "Indre",
+   "fichier": "Blason département fr Indre.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Indre.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-37": {
+   "nom": "Indre-et-Loire",
+   "fichier": "Arms of Charles le Bel.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Arms_of_Charles_le_Bel.svg",
+   "auteur": "Carlodangio",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "departement-38": {
+   "nom": "Isère",
+   "fichier": "Blason département fr Isère.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Is%C3%A8re.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-39": {
+   "nom": "Jura",
+   "fichier": "Blason département fr Jura.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Jura.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-40": {
+   "nom": "Landes",
+   "fichier": "Blason département fr Landes.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Landes.svg",
+   "auteur": "Syryatsu",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-41": {
+   "nom": "Loir-et-Cher",
+   "fichier": "Blason département fr Loir-et-Cher.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Loir-et-Cher.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-42": {
+   "nom": "Loire",
+   "fichier": "Blason département fr Loire.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Loire.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-43": {
+   "nom": "Haute-Loire",
+   "fichier": "Blason département fr Haute-Loire.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haute-Loire.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-44": {
+   "nom": "Loire-Atlantique",
+   "fichier": "Blason fr Loire Atlantique.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_fr_Loire_Atlantique.svg",
+   "auteur": "Zorlot",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "departement-45": {
+   "nom": "Loiret",
+   "fichier": "Blason département fr Loiret.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Loiret.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-46": {
+   "nom": "Lot",
+   "fichier": "Blason département fr Lot.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Lot.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-47": {
+   "nom": "Lot-et-Garonne",
+   "fichier": "Blason département fr Lot-et-Garonne2.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Lot-et-Garonne2.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-48": {
+   "nom": "Lozère",
+   "fichier": "Blason département fr Lozère.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Loz%C3%A8re.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-49": {
+   "nom": "Maine-et-Loire",
+   "fichier": "Blason duche fr Anjou (moderne).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_duche_fr_Anjou_(moderne).svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-50": {
+   "nom": "Manche",
+   "fichier": "Blason département fr Manche.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Manche.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-51": {
+   "nom": "Marne",
+   "fichier": "Blason département fr Marne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Marne.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-52": {
+   "nom": "Haute-Marne",
+   "fichier": "Blason département fr Haute-Marne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haute-Marne.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-53": {
+   "nom": "Mayenne",
+   "fichier": "Blason département fr Mayenne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Mayenne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-54": {
+   "nom": "Meurthe-et-Moselle",
+   "fichier": "Blason département fr Meurthe-et-Moselle.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Meurthe-et-Moselle.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-55": {
+   "nom": "Meuse",
+   "fichier": "Blason département fr Meuse.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Meuse.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-56": {
+   "nom": "Morbihan",
+   "fichier": "Blason département fr Morbihan.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Morbihan.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-57": {
+   "nom": "Moselle",
+   "fichier": "Blason département fr Moselle.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Moselle.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-58": {
+   "nom": "Nièvre",
+   "fichier": "Blason département fr Nièvre.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Ni%C3%A8vre.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-59": {
+   "nom": "Nord",
+   "fichier": "Blason Nord-Pas-De-Calais.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_Nord-Pas-De-Calais.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-60": {
+   "nom": "Oise",
+   "fichier": "Blason département fr Oise.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Oise.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-61": {
+   "nom": "Orne",
+   "fichier": "Blason département fr Orne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Orne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-62": {
+   "nom": "Pas-de-Calais",
+   "fichier": "Blason département fr Pas-de-Calais.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Pas-de-Calais.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-63": {
+   "nom": "Puy-de-Dôme",
+   "fichier": "Blason département fr Puy-de-Dôme.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Puy-de-D%C3%B4me.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-65": {
+   "nom": "Hautes-Pyrénées",
+   "fichier": "Blason département fr Hautes-Pyrénées.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Hautes-Pyr%C3%A9n%C3%A9es.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-66": {
+   "nom": "Pyrénées-Orientales",
+   "fichier": "Blason département fr Pyrénées-Orientales.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Pyr%C3%A9n%C3%A9es-Orientales.svg",
+   "auteur": "WikiMeGa****",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departement-67": {
+   "nom": "Bas-Rhin",
+   "fichier": "Blason département fr Bas-Rhin.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Bas-Rhin.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-68": {
+   "nom": "Haut-Rhin",
+   "fichier": "Blason département fr Haut-Rhin.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haut-Rhin.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-69": {
+   "nom": "Rhône",
+   "fichier": "Blason département fr Rhône.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Rh%C3%B4ne.svg",
+   "auteur": "Syryatsu",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-70": {
+   "nom": "Haute-Saône",
+   "fichier": "Blason département fr Haute-Saône.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haute-Sa%C3%B4ne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-71": {
+   "nom": "Saône-et-Loire",
+   "fichier": "Blason département fr Saône-et-Loire.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Sa%C3%B4ne-et-Loire.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-72": {
+   "nom": "Sarthe",
+   "fichier": "Blason département fr Sarthe.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Sarthe.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-73": {
+   "nom": "Savoie",
+   "fichier": "Blason duché fr Savoie.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_duch%C3%A9_fr_Savoie.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-76": {
+   "nom": "Seine-Maritime",
+   "fichier": "Blason département fr Seine-Maritime.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Seine-Maritime.svg",
+   "auteur": "",
+   "licence": "CC BY 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "departement-77": {
+   "nom": "Seine-et-Marne",
+   "fichier": "Blason département fr Seine-et-Marne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Seine-et-Marne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-78": {
+   "nom": "Yvelines",
+   "fichier": "Blason département fr Yvelines.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Yvelines.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-79": {
+   "nom": "Deux-Sèvres",
+   "fichier": "Blason département fr Deux-Sèvres.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Deux-S%C3%A8vres.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-80": {
+   "nom": "Somme",
+   "fichier": "Blason département fr Somme.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Somme.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-81": {
+   "nom": "Tarn",
+   "fichier": "Blason département fr Tarn.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Tarn.svg",
+   "auteur": "Syryatsu",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-82": {
+   "nom": "Tarn-et-Garonne",
+   "fichier": "Blason département fr Tarn-et-Garonne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Tarn-et-Garonne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-83": {
+   "nom": "Var",
+   "fichier": "Blason département fr Var.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Var.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "departement-84": {
+   "nom": "Vaucluse",
+   "fichier": "Blason département fr Vaucluse.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Vaucluse.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-85": {
+   "nom": "Vendée",
+   "fichier": "Blason département fr Vendée.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Vend%C3%A9e.svg",
+   "auteur": "",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "departement-86": {
+   "nom": "Vienne",
+   "fichier": "Blason département fr Vienne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Vienne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-87": {
+   "nom": "Haute-Vienne",
+   "fichier": "Blason département fr Haute-Vienne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Haute-Vienne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-88": {
+   "nom": "Vosges",
+   "fichier": "Blason département fr Vosges.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Vosges.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departement-89": {
+   "nom": "Yonne",
+   "fichier": "Blason département fr Yonne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Yonne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-90": {
+   "nom": "Territoire de Belfort",
+   "fichier": "Blason département fr Territoire de Belfort.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Territoire_de_Belfort.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-91": {
+   "nom": "Essonne",
+   "fichier": "Blason département fr Essonne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Essonne.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-92": {
+   "nom": "Hauts-de-Seine",
+   "fichier": "Blason département fr Hauts-de-Seine.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Hauts-de-Seine.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-95": {
+   "nom": "Val-d'Oise",
+   "fichier": "Blason département fr Val-d’Oise.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_d%C3%A9partement_fr_Val-d%E2%80%99Oise.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "departement-971": {
+   "nom": "Guadeloupe",
+   "fichier": "Coat of arms of Guadeloupe.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Guadeloupe.svg",
+   "auteur": "Brieg",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "departement-973": {
+   "nom": "Guyane",
+   "fichier": "Coat of arms of French Guiana, according to the original displayed at the Museum Franconie, at Cayenne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_French_Guiana,_according_to_the_original_displayed_at_the_Museum_Franconie,_at_Cayenne.svg",
+   "auteur": "Henriquebachelor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "departement-974": {
+   "nom": "La Réunion",
+   "fichier": "Armoiries Réunion.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Armoiries_R%C3%A9union.svg",
+   "auteur": "Superbenjamin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "departement-976": {
+   "nom": "Mayotte",
+   "fichier": "Coat of Arms of Mayotte.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Mayotte.svg",
+   "auteur": "Xfigpower",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "region-01": {
+   "nom": "Guadeloupe",
+   "fichier": "Coat of arms of Guadeloupe.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Guadeloupe.svg",
+   "auteur": "Brieg",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "region-03": {
+   "nom": "Guyane",
+   "fichier": "Coat of arms of French Guiana, according to the original displayed at the Museum Franconie, at Cayenne.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_French_Guiana,_according_to_the_original_displayed_at_the_Museum_Franconie,_at_Cayenne.svg",
+   "auteur": "Henriquebachelor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-04": {
+   "nom": "La Réunion",
+   "fichier": "Armoiries Réunion.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Armoiries_R%C3%A9union.svg",
+   "auteur": "Superbenjamin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-06": {
+   "nom": "Mayotte",
+   "fichier": "Coat of Arms of Mayotte.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Mayotte.svg",
+   "auteur": "Xfigpower",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "region-24": {
+   "nom": "Centre-Val de Loire",
+   "fichier": "Blason fr Centre-Val de Loire.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_fr_Centre-Val_de_Loire.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-27": {
+   "nom": "Bourgogne-Franche-Comté",
+   "fichier": "Blason région fr Bourgogne-Franche-Comté.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_r%C3%A9gion_fr_Bourgogne-Franche-Comt%C3%A9.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-28": {
+   "nom": "Normandie",
+   "fichier": "Blason region fr Normandie.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_region_fr_Normandie.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "region-32": {
+   "nom": "Hauts-de-France",
+   "fichier": "Escutcheon fr region Hauts-de-France.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Escutcheon_fr_region_Hauts-de-France.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-52": {
+   "nom": "Pays de la Loire",
+   "fichier": "Blason région fr Pays-de-la-Loire.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_r%C3%A9gion_fr_Pays-de-la-Loire.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-53": {
+   "nom": "Bretagne",
+   "fichier": "Armoiries Bretagne - Arms of Brittany.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Armoiries_Bretagne_-_Arms_of_Brittany.svg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "region-75": {
+   "nom": "Nouvelle-Aquitaine",
+   "fichier": "BlasonNouvelleAquitaine.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:BlasonNouvelleAquitaine.svg",
+   "auteur": "Superbenjamin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-76": {
+   "nom": "Occitanie",
+   "fichier": "Blason région fr Occitanie.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_r%C3%A9gion_fr_Occitanie.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-84": {
+   "nom": "Auvergne-Rhône-Alpes",
+   "fichier": "Blason Auvergne-Rhône-Alpes.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_Auvergne-Rh%C3%B4ne-Alpes.svg",
+   "auteur": "",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-93": {
+   "nom": "Provence-Alpes-Côte d'Azur",
+   "fichier": "Blason région fr Provence-Alpes-Côte d'Azur.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blason_r%C3%A9gion_fr_Provence-Alpes-C%C3%B4te_d%27Azur.svg",
+   "auteur": "© Peter Potrowl",
+   "licence": "CC BY 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "region-94": {
+   "nom": "Corse",
+   "fichier": "Coat of Arms of Corsica.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Corsica.svg",
+   "auteur": "MarianSigler",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  }
+ },
+ "photos": {
+  "region-11": {
+   "image": "assets/img/regions/region-11.webp",
+   "titre": "Le pont Alexandre-III (Paris)",
+   "fichier": "Pont Alexandre III from pont de la Concorde, Paris 17 May 2012.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Alexandre_III_from_pont_de_la_Concorde%2C_Paris_17_May_2012.jpg",
+   "auteur": "Jebulon",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "region-24": {
+   "image": "assets/img/regions/region-24.webp",
+   "titre": "Le château de Chambord",
+   "fichier": "France Loir-et-Cher Chambord Chateau 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:France_Loir-et-Cher_Chambord_Chateau_03.jpg",
+   "auteur": "Calips",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "region-27": {
+   "image": "assets/img/regions/region-27.webp",
+   "titre": "Le lac de Vouglans (Jura)",
+   "fichier": "Aerial image of Lac de Vouglans (view from the southwest).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lac_de_Vouglans_(view_from_the_southwest).jpg",
+   "auteur": "Carsten Steger",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-28": {
+   "image": "assets/img/regions/region-28.webp",
+   "titre": "La porte d’Aval à Étretat",
+   "fichier": "Porte d'Aval (Vue depuis la Manneporte).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Porte_d'Aval_(Vue_depuis_la_Manneporte).jpg",
+   "auteur": "Jörg Braukmann",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-32": {
+   "image": "assets/img/regions/region-32.webp",
+   "titre": "La baie de Somme au Hourdel",
+   "fichier": "Le Hourdel02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Hourdel02.jpg",
+   "auteur": "Office de tourisme de Cayeux-sur-Mer",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "region-44": {
+   "image": "assets/img/regions/region-44.webp",
+   "titre": "Le lac de Gérardmer vu de la Mérelle (Vosges)",
+   "fichier": "Gerardmer vue de Merelle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gerardmer_vue_de_Merelle.jpg",
+   "auteur": "Christian Amet",
+   "licence": "CC BY 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "region-52": {
+   "image": "assets/img/regions/region-52.webp",
+   "titre": "Le château des ducs de Bretagne (Nantes)",
+   "fichier": "NantesChateau 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:NantesChateau_01.jpg",
+   "auteur": "Selbymay",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-53": {
+   "image": "assets/img/regions/region-53.webp",
+   "titre": "Le phare de Ploumanac’h (côte de granit rose)",
+   "fichier": "Le phare de Ploumanac'h (Mean Ruz) (51421908171).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_phare_de_Ploumanac'h_(Mean_Ruz)_(51421908171).jpg",
+   "auteur": "Jeanne Menjoulet from Paris, France",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "region-75": {
+   "image": "assets/img/regions/region-75.webp",
+   "titre": "La dune du Pilat",
+   "fichier": "Sommet de la Dune du Pilat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sommet_de_la_Dune_du_Pilat.jpg",
+   "auteur": "Jörg Braukmann",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-76": {
+   "image": "assets/img/regions/region-76.webp",
+   "titre": "Le pont du Gard",
+   "fichier": "Pont du Gard BLS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg",
+   "auteur": "Benh LIEU SONG (Flickr)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-84": {
+   "image": "assets/img/regions/region-84.webp",
+   "titre": "Le lac d’Annecy",
+   "fichier": "Aerial image of Lake Annecy (view from the south).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Annecy_(view_from_the_south).jpg",
+   "auteur": "Carsten Steger",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-93": {
+   "image": "assets/img/regions/region-93.webp",
+   "titre": "Les gorges du Verdon",
+   "fichier": "Verdon Gorge 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Verdon_Gorge_1.jpg",
+   "auteur": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "region-94": {
+   "image": "assets/img/regions/region-94.webp",
+   "titre": "Les calanques de Piana",
+   "fichier": "02 Calanche Piana.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:02_Calanche_Piana.jpg",
+   "auteur": "Myrabella",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-01": {
+   "image": "assets/img/regions/region-01.webp",
+   "titre": "Les chutes du Carbet (Guadeloupe)",
+   "fichier": "Chutesducarbet.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chutesducarbet.jpg",
+   "auteur": "bobyfume",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "region-02": {
+   "image": "assets/img/regions/region-02.webp",
+   "titre": "La montagne Pelée vue du Carbet (Martinique)",
+   "fichier": "La Pelée vue du Carbet.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Pel%C3%A9e_vue_du_Carbet.jpg",
+   "auteur": "",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "region-03": {
+   "image": "assets/img/regions/region-03.webp",
+   "titre": "La montagne de Kaw (Guyane)",
+   "fichier": "Mt Kaw.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Mt_Kaw.JPG",
+   "auteur": "Esperanto2000",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-04": {
+   "image": "assets/img/regions/region-04.webp",
+   "titre": "Le cirque de Mafate (La Réunion)",
+   "fichier": "14-07-2011 Grand Bénare (26) Mafate (version améliorée).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:14-07-2011_Grand_B%C3%A9nare_(26)_Mafate_(version_am%C3%A9lior%C3%A9e).jpg",
+   "auteur": "User:Mamphi",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "region-06": {
+   "image": "assets/img/regions/region-06.webp",
+   "titre": "La plage de N’Gouja (Mayotte)",
+   "fichier": "N’Gouja.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:N%E2%80%99Gouja.jpg",
+   "auteur": "Morbi Ney",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "accueil": {
+   "image": "assets/img/photo-accueil-puy-de-dome.webp",
+   "titre": "Le puy de Dôme vu de l’ouest (Auvergne)",
+   "fichier": "Aerial image of Puy de Dôme (view from the west).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Puy_de_D%C3%B4me_(view_from_the_west).jpg",
+   "auteur": "Carsten Steger",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ }
+}

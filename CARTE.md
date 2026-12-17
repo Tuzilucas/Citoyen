@@ -80,8 +80,10 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
   - [workflows/](.github/workflows/CARTE.md) — Workflows GitHub Actions : contrôles et publications automatiques.
 - [assets/](assets/CARTE.md) — Ressources (images, sons, modèles, polices…).
   - [css/](assets/css/CARTE.md) — Feuilles de style.
-  - [fonts/](assets/fonts/CARTE.md) — Polices auto-hébergées de la direction « Le panneau » (sous-ensemble latin, licence SIL OFL 1.1) : aucun service tiers.
+  - [fonts/](assets/fonts/CARTE.md) — Polices auto-hébergées de la direction « La planche » (sous-ensemble latin, licence SIL OFL 1.1) : aucun service tiers.
   - [img/](assets/img/CARTE.md) — Ressources « img » (modèles, textures, sons…) avec leur licence.
+    - [blasons/](assets/img/blasons/CARTE.md) — Blasons officiels des départements et des régions (WebP 160 px, depuis Wikimedia Commons) : repli quand une commune n’a pas de blason référencé sur Wikidata ;…
+    - [regions/](assets/img/regions/CARTE.md) — Photos libres de Wikimedia Commons, une par région (code INSEE de la région), affichées en fond de l’accueil quand une commune de la région est choisie ; crédi…
   - [js/](assets/js/CARTE.md) — Scripts exécutés dans le navigateur.
 - [audit/](audit/CARTE.md) — Audits datés et leurs constats.
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).

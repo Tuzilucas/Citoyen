@@ -10,13 +10,35 @@ sans besoin utilisateur démontré.
 
 ## Direction visuelle
 
-Depuis le 7 décembre 2026, l’interface suit la direction « Le panneau », commune avec le site frère
-[Pièces à l’appui](https://tuzilucas.github.io/FRANCE_2027/) : couleur signature indigo (`#4b2fd8`, `#a493ff` en
-sombre), lilas pour les bandes et panneaux, une seule bande sombre, titres et grands chiffres en Archivo, texte en
-Source Sans 3 (polices auto-hébergées dans `assets/fonts/`, licence SIL OFL 1.1), cartes arrondies à ombre légère,
-surtitres en casse normale. Aucun symbole national, politique ou religieux : le logo (loupe blanche posée sur
-une pièce jaune marquée du symbole euro, sur carré indigo : vérifier l’argent public) remplace l’ancien emblème à croix de Lorraine, et les illustrations sont recolorées
-dans la même palette. Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
+Depuis le 17 décembre 2026, l’interface suit la direction « La planche », tirée de la planche de direction
+artistique de Lucas (elle remplace « Le panneau », indigo et Archivo, du 7 décembre 2026) : marine `#16306a` pour
+les titres, les liens et l’accent, marine profond `#0f2350` pour l’unique bande sombre (chiffres clés) et le panneau
+de l’accueil, rouge `#c4000d` réservé aux boutons d’action, papier crème `#fbf9f4` (en sombre : fond `#0b1222`, liens
+`#9db7ff`). Titres et grands chiffres en Source Serif 4, texte en Source Sans 3 (polices auto-hébergées dans
+`assets/fonts/`, licence SIL OFL 1.1). Le rouge et le vert ne jugent jamais une évolution. Le logo (loupe blanche
+posée sur une pièce dorée marquée du symbole euro, sur carré marine : vérifier l’argent public) reste sans symbole
+national, politique ou religieux ; seule exception, décidée par Lucas le 17/12/2026 : les blasons officiels des
+territoires, montrés pour identifier une commune, un département ou une région. Les états de validation restent
+explicites et leurs couleurs sémantiques sont conservées.
+
+Accueil (17 décembre 2026) : la première question est « Quelle est votre commune ? », dans un panneau marine posé sur
+une photo de paysage (le puy de Dôme, puis la photo de la région de la commune choisie). À droite, la carte
+d’identité de la commune : blason, département, région, population municipale (INSEE, 1er janvier 2026) et lien vers
+sa fiche. Aucune commune n’est choisie par défaut. Sous l’en-tête de chaque page, un bandeau rappelle la commune
+choisie (blason, « Changer de commune », « Oublier ma commune ») ou invite à l’indiquer ; sur l’accueil, l’invitation
+flotte en bas de l’écran dès que la recherche sort de la vue.
+
+Blasons : celui de la commune est lu en direct sur Wikidata (propriété P94 de l’élément portant le code INSEE, P374,
+hors commune dissoute) et affiché depuis Wikimedia Commons, avec son auteur et sa licence lus sur Commons. Sans
+blason référencé : blason du département, puis de la région (107 fichiers WebP dans `assets/img/blasons/`), sinon
+écusson neutre au numéro du département ; le repli est dit en toutes lettres sous l’image.
+
+Photos : une photo libre de Wikimedia Commons par région (`assets/img/regions/`) et pour l’accueil, sans drapeau ni
+édifice religieux. Titre, auteur, lien vers l’original et licence de chaque photo et de chaque blason sont dans
+`data/credits-images.json` (métadonnées relevées le 17/12/2026) ; `node scripts/credits-images.mjs` recopie ces
+crédits dans « À propos » (un test vérifie qu’ils sont à jour). Les photos des trois portes (Flickr, CC BY 2.0)
+restent créditées sous chaque image.
+
 Chaque page a sa propre image d’aperçu pour les réseaux sociaux : un PNG 1200 × 630 (`assets/img/apercu-<page>.png`,
 moins de 120 Ko), les réseaux n’affichant pas d’aperçu SVG. Les images sont produites par `node scripts/apercus.mjs`
 (Playwright, polices et couleurs du site, logo, titre et sous-titre de la page ; ni photo ni symbole) : relancer le
@@ -45,7 +67,8 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
 - Les sections ont été déplacées telles quelles (chiffres, textes, sources, statuts et licences inchangés) ; seuls les
   titres de page, descriptions et liens internes ont changé.
 - La commune choisie suit le visiteur d’une page à l’autre : paramètre d’adresse `?commune=<code INSEE>` (prioritaire),
-  porté par les liens entre pages, et rappel dans `sessionStorage` (onglet en cours seulement, rien n’est envoyé).
+  porté par les liens entre pages, et rappel dans le navigateur (`sessionStorage` et `localStorage`, effacé par
+  « Oublier ma commune » ; rien n’est envoyé).
 - Les anciennes adresses (`index.html#glossaire`, `#indicateur-dette`, `#taxe-personnelle`, une définition du
   glossaire…) sont redirigées vers la bonne page et la bonne ancre par `assets/js/anciennes-ancres.js`.
 - Chaque page a son titre, sa description, son adresse canonique et ses métadonnées Open Graph et Twitter (même image
@@ -74,7 +97,7 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   console pour chaque page jamais visitée. Pour ne pas compter un navigateur (téléphone de l'éditeur) : ouvrir une
   fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
 - Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
-  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr) et GoatCounter
+  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr ; query.wikidata.org et commons.wikimedia.org pour le blason de la commune, images servies par commons.wikimedia.org et upload.wikimedia.org) et GoatCounter
   (gc.zgo.at, citoyen-info.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
   (contrôlé par `tests/unit/pages.test.cjs` et la recette `SEC-CSP`, `SEC-CSP-PARCOURS`).
 - Partage : en pied de page, « Copier le lien », partage du système (mobile) et courriel, sans service tiers. Le lien

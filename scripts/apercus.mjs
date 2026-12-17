@@ -1,6 +1,6 @@
 // Images d'aperçu des réseaux sociaux : un PNG 1200 × 630 par page (assets/img/apercu-<page>.png).
 // Usage : node scripts/apercus.mjs [nom de page…]   (sans argument : toutes les pages)
-// Rendu par Playwright (Chromium) avec les polices du site (Archivo, Source Sans 3, auto-hébergées, licence OFL),
+// Rendu par Playwright (Chromium) avec les polices du site (Source Serif 4, Source Sans 3, auto-hébergées, licence OFL),
 // ses couleurs (indigo, lilas, jaune) et son logo. Texte et formes simples seulement : aucune photo, aucun symbole
 // national, politique ou religieux. Chaque image doit peser moins de 120 Ko (contrôlé ici et par les tests).
 import { readFileSync, statSync } from "node:fs";
@@ -72,7 +72,7 @@ export const APERCUS = [
   }
 ];
 
-const C = { indigo: "#4b2fd8", lilas: "#efecfd", lilasFonce: "#d9d2fb", jaune: "#ffd23f", encre: "#16141f", gris: "#5d5a6c" };
+const C = { indigo: "#16306a", lilas: "#f3eee3", lilasFonce: "#e2d9c6", jaune: "#f2b632", rouge: "#c4000d", encre: "#14213d", gris: "#535d72" };
 
 // Pictogrammes : formes simples dans la palette du site (viewBox 240 × 240).
 const PICTOS = {
@@ -124,25 +124,25 @@ export function pageHtml(a) {
   const titre = a.titre.map((t) => (typeof t === "string" ? echapper(t) : `<span class="accent">${echapper(t.accent)}</span>`)).join(" ");
   const adresse = "tuzilucas.github.io/Citoyen/" + (a.page === "index.html" ? "" : a.page);
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
-@font-face { font-family: "Archivo"; src: url("${policeEnLigne("archivo-variable-latin.woff2")}") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Source Serif 4"; src: url("${policeEnLigne("source-serif-4-variable-latin.woff2")}") format("woff2"); font-weight: 200 900; }
 @font-face { font-family: "Source Sans 3"; src: url("${policeEnLigne("source-sans-3-variable-latin.woff2")}") format("woff2"); font-weight: 200 900; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: ${LARGEUR}px; height: ${HAUTEUR}px; overflow: hidden; background: #fff; color: ${C.encre}; }
 body { font-family: "Source Sans 3", sans-serif; position: relative; }
-.bande { position: absolute; inset: 0 0 auto 0; height: 24px; background: ${C.indigo}; }
+.bande { position: absolute; inset: 0 0 auto 0; height: 24px; background: ${C.indigo}; border-bottom: 6px solid ${C.rouge}; }
 .contenu { position: absolute; left: 80px; top: 76px; width: 730px; height: 444px; display: flex; flex-direction: column; }
 .marque { display: flex; align-items: center; gap: 22px; }
 .marque svg { width: 72px; height: 72px; }
-.nom { font-family: "Archivo", sans-serif; font-stretch: 90%; font-weight: 700; font-size: 34px; }
+.nom { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 34px; }
 .rubrique { margin-left: 6px; padding: 6px 16px; border-radius: 999px; background: ${C.lilas}; color: ${C.indigo}; font-weight: 700; font-size: 24px; }
-h1 { margin-top: 40px; max-width: 720px; font-family: "Archivo", sans-serif; font-stretch: 82%; font-weight: 800; font-size: 76px; line-height: 1.04; letter-spacing: -0.01em; }
+h1 { margin-top: 40px; max-width: 720px; font-family: "Source Serif 4", serif; font-weight: 700; font-size: 76px; line-height: 1.04; letter-spacing: -0.01em; }
 .accent { color: ${C.indigo}; }
 .sous-titre { margin-top: auto; max-width: 700px; font-size: 27px; line-height: 1.3; color: ${C.gris}; }
 .picto { position: absolute; right: 70px; top: 150px; width: 280px; height: 280px; border-radius: 28px; background: ${C.lilas}; display: grid; place-items: center; }
 .picto svg { width: 240px; height: 240px; }
 .pied { position: absolute; inset: auto 0 0 0; height: 84px; background: ${C.lilas}; display: flex; align-items: center; padding-left: 80px; gap: 16px; }
 .point { width: 14px; height: 14px; border-radius: 50%; background: ${C.jaune}; }
-.adresse { font-family: "Archivo", sans-serif; font-stretch: 90%; font-weight: 700; font-size: 29px; color: ${C.indigo}; }
+.adresse { font-family: "Source Serif 4", serif; font-weight: 700; font-size: 29px; color: ${C.indigo}; }
 </style></head><body>
 <div class="bande"></div>
 <div class="contenu">

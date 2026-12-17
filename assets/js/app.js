@@ -14,6 +14,7 @@
   let debtData = null;
   // Commune choisie, conservée d’une page à l’autre (voir rememberCommune).
   const COMMUNE_KEY = "citoyen:commune";
+  const COMMUNE_INFO_KEY = "citoyen:commune-info";
   let currentCommune = null;
 
   function formatDebt(value) {
@@ -982,7 +983,7 @@
     box.hidden = false;
   }
 
-  // Image carrée 1080 × 1080 aux couleurs et polices du site (Archivo, Source Sans 3), sans service tiers.
+  // Image carrée 1080 × 1080 aux couleurs et polices du site (Source Serif 4, Source Sans 3), sans service tiers.
   async function drawFicheImage(fiche) {
     const size = 1080;
     const canvas = document.createElement("canvas");
@@ -991,10 +992,10 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("canvas indisponible");
     if (document.fonts && document.fonts.load) {
-      await Promise.all(["800 64px Archivo", "600 30px 'Source Sans 3'", "400 24px 'Source Sans 3'"].map((f) => document.fonts.load(f).catch(() => null)));
+      await Promise.all(["700 64px 'Source Serif 4'", "600 30px 'Source Sans 3'", "400 24px 'Source Sans 3'"].map((f) => document.fonts.load(f).catch(() => null)));
     }
-    const C = { paper: "#ffffff", ink: "#16141f", muted: "#5d5a6c", line: "#e1deea", indigo: "#4b2fd8", lilac: "#efecfd", onIndigo: "#ffffff" };
-    const display = (w, px) => w + " " + px + "px Archivo, Arial, sans-serif";
+    const C = { paper: "#ffffff", ink: "#14213d", muted: "#535d72", line: "#e4dfd3", indigo: "#16306a", lilac: "#f3eee3", onIndigo: "#ffffff" };
+    const display = (w, px) => w + " " + px + "px 'Source Serif 4', Georgia, serif";
     const body = (w, px) => w + " " + px + "px 'Source Sans 3', Arial, sans-serif";
     // Taille de police réduite jusqu'à tenir dans la largeur donnée.
     const fit = (txt, weight, px, max, family) => { let s = px; ctx.font = family(weight, s); while (ctx.measureText(txt).width > max && s > 14) { s -= 2; ctx.font = family(weight, s); } return s; };
@@ -1556,24 +1557,47 @@
   }
 
   // Commune choisie conservée d’une page à l’autre : paramètre ?commune= (prioritaire), rappel dans
-  // sessionStorage (onglet en cours seulement) et liens entre les pages complétés. Rien n’est envoyé à un tiers.
+  // stockage du navigateur (voir storedCommune) et liens entre les pages complétés. Rien n’est envoyé à un tiers.
   const PAGE_HREF = /^(?:\.\/|index\.html|commune\.html|taxe-fonciere\.html|dette\.html|verifier\.html|en-savoir-plus\.html|a-propos\.html)(?:#.*)?$/;
   function pageHref(file, hash, code) {
     const commune = code || currentCommune;
     return file + (commune ? "?commune=" + encodeURIComponent(commune) : "") + (hash ? "#" + hash : "");
   }
+  // Rappel de la commune : onglet en cours (sessionStorage), puis ce navigateur (localStorage, effaçable par le
+  // bouton « Oublier ma commune » du bandeau). Rien n’est envoyé à un tiers.
   function storedCommune() {
+    for (const store of ["sessionStorage", "localStorage"]) {
+      try {
+        const code = (window[store].getItem(COMMUNE_KEY) || "").trim().toUpperCase();
+        if (lib.isInseeCode(code)) return code;
+      } catch (error) { /* stockage refusé */ }
+    }
+    return null;
+  }
+  function storedCommuneInfo() {
     try {
-      const code = (window.sessionStorage.getItem(COMMUNE_KEY) || "").trim().toUpperCase();
-      return lib.isInseeCode(code) ? code : null;
+      const info = JSON.parse(window.localStorage.getItem(COMMUNE_INFO_KEY) || "null");
+      return info && lib.isInseeCode(info.code) && typeof info.nom === "string" ? info : null;
     } catch (error) {
       return null;
+    }
+  }
+  function rememberCommuneInfo(commune) {
+    const info = { code: commune.code, nom: commune.nom, codeDepartement: commune.codeDepartement || null };
+    try { window.localStorage.setItem(COMMUNE_INFO_KEY, JSON.stringify(info)); } catch (error) { /* stockage refusé */ }
+    return info;
+  }
+  function forgetCommune() {
+    for (const store of ["sessionStorage", "localStorage"]) {
+      try { window[store].removeItem(COMMUNE_KEY); window[store].removeItem(COMMUNE_INFO_KEY); } catch (error) { /* stockage refusé */ }
     }
   }
   function rememberCommune(code) {
     if (!lib.isInseeCode(code)) return;
     currentCommune = code;
-    try { window.sessionStorage.setItem(COMMUNE_KEY, code); } catch (error) { /* stockage refusé : l’adresse suffit */ }
+    for (const store of ["sessionStorage", "localStorage"]) {
+      try { window[store].setItem(COMMUNE_KEY, code); } catch (error) { /* stockage refusé : l’adresse suffit */ }
+    }
     document.querySelectorAll("a[href]").forEach((a) => {
       const original = a.dataset.pageHref || a.getAttribute("href");
       if (!PAGE_HREF.test(original)) return;
@@ -1950,10 +1974,220 @@
   }
 
 
+  // ---------- Votre commune : bandeau de toutes les pages, blason, carte d’identité de l’accueil ----------
+  // Crédits des images et rattachement département → région (data/credits-images.json, lu une fois).
+  let creditsPromise = null;
+  function loadCredits() {
+    if (!creditsPromise) creditsPromise = fetchJson("data/credits-images.json", "socle").catch(() => { creditsPromise = null; return null; });
+    return creditsPromise;
+  }
+  const BLASON_TIMEOUT_MS = 5000;
+  const blasonCache = new Map();
+  // Blason de la commune (Wikidata puis Commons), sinon celui du département ou de la région (voir citoyen-lib.js).
+  function resolveBlason(commune) {
+    const code = commune.code;
+    if (!blasonCache.has(code)) {
+      blasonCache.set(code, (async () => {
+        const credits = await loadCredits();
+        const dep = commune.codeDepartement || lib.socleDepartment(code);
+        const fallback = lib.blasonFallback(dep, credits);
+        let found = null;
+        try {
+          found = lib.readBlason(await fetchJson(lib.buildBlasonUrl(code), "wikidata", null, BLASON_TIMEOUT_MS));
+        } catch (error) { found = null; }
+        if (!found) return fallback;
+        const blason = { kind: "commune", code, nom: commune.nom, image: found.image, page: found.page, auteur: "", licence: "", licenceUrl: "", fallback };
+        try {
+          const credit = lib.readCommonsCredit(await fetchJson(lib.buildCommonsCreditUrl(found.file), "commons", null, BLASON_TIMEOUT_MS));
+          if (credit) Object.assign(blason, credit);
+        } catch (error) { /* crédit illisible : le lien vers la page du fichier reste affiché */ }
+        return blason;
+      })());
+    }
+    return blasonCache.get(code);
+  }
+  // Écusson : image du blason, ou écusson neutre portant le numéro du département. Une image qui ne charge pas
+  // est remplacée par le blason de repli.
+  function shieldElement(blason, depCode, size) {
+    const wrap = document.createElement("span");
+    wrap.className = "shield" + (size ? " shield-" + size : "");
+    const neutral = () => {
+      wrap.classList.add("shield-neutral");
+      wrap.replaceChildren();
+      const n = document.createElement("span");
+      n.className = "shield-number";
+      n.textContent = depCode || "";
+      wrap.appendChild(n);
+    };
+    const show = (b) => {
+      if (!b || !b.image) { neutral(); return; }
+      const img = document.createElement("img");
+      img.src = b.image;
+      img.alt = "";
+      img.decoding = "async";
+      img.addEventListener("error", () => (b.fallback ? show(b.fallback) : neutral()), { once: true });
+      wrap.classList.remove("shield-neutral");
+      wrap.replaceChildren(img);
+    };
+    show(blason);
+    return wrap;
+  }
+  function blasonCaption(blason) {
+    const p = document.createElement("p");
+    p.className = "photo-credit blason-credit";
+    if (!blason || !blason.image) {
+      p.textContent = "Aucun blason référencé pour cette commune ni pour son département ou sa région : écusson neutre.";
+      return p;
+    }
+    const what = blason.kind === "commune" ? "Blason de " + blason.nom
+      : "Blason " + (blason.kind === "departement" ? "du département" : "de la région") + " (" + blason.nom + ") : la commune n’a pas de blason référencé sur Wikidata";
+    p.append(typo(what) + " · ");
+    p.appendChild(externalLink("Wikimedia Commons", blason.page));
+    const parts = [blason.auteur, blason.licence].filter(Boolean);
+    if (parts.length) p.append(", " + parts.join(", "));
+    else if (blason.kind === "commune") p.append(" (auteur et licence sur la page du fichier)");
+    return p;
+  }
+
+  // Bandeau sous l’en-tête : commune choisie (blason, nom, changer, oublier) ou invitation à l’indiquer.
+  function initCommuneBar() {
+    const header = document.querySelector(".site-header");
+    if (!header || document.getElementById("commune-bar")) return;
+    const bar = document.createElement("div");
+    bar.id = "commune-bar";
+    bar.className = "commune-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Votre commune");
+    header.insertAdjacentElement("afterend", bar);
+    const formHere = document.getElementById("commune-form");
+    const goToForm = (event) => {
+      if (!formHere) return;
+      event.preventDefault();
+      formHere.scrollIntoView({ behavior: "smooth", block: "center" });
+      const input = document.getElementById("commune-query");
+      if (input) setTimeout(() => input.focus({ preventScroll: true }), 250);
+    };
+    const render = (info) => {
+      bar.replaceChildren();
+      const inner = document.createElement("div");
+      inner.className = "commune-bar-inner";
+      bar.appendChild(inner);
+      if (!info) {
+        bar.classList.add("commune-bar-empty");
+        const text = document.createElement("p");
+        text.textContent = typo("Indiquez votre commune : chaque page s’adapte ensuite à ses comptes, ses taux et sa dette.");
+        const link = document.createElement("a");
+        link.className = "button button-signal";
+        link.href = formHere ? "#commune-form" : "index.html#communes";
+        link.textContent = "Indiquer ma commune";
+        link.addEventListener("click", goToForm);
+        inner.append(text, link);
+        return;
+      }
+      bar.classList.remove("commune-bar-empty");
+      const dep = info.codeDepartement || lib.socleDepartment(info.code);
+      const label = document.createElement("p");
+      label.className = "commune-bar-label";
+      const shield = shieldElement(null, dep, "sm");
+      label.append(shield, typo("Votre commune : "));
+      const strong = document.createElement("a");
+      strong.href = pageHref("commune.html", "analyse-communale", info.code);
+      strong.textContent = info.nom;
+      label.appendChild(strong);
+      const actions = document.createElement("p");
+      actions.className = "commune-bar-actions";
+      const change = document.createElement("a");
+      change.href = formHere ? "#commune-form" : "index.html#communes";
+      change.textContent = "Changer de commune";
+      change.addEventListener("click", goToForm);
+      const forget = document.createElement("button");
+      forget.type = "button";
+      forget.className = "link-button";
+      forget.textContent = "Oublier ma commune";
+      forget.addEventListener("click", () => {
+        forgetCommune();
+        currentCommune = null;
+        const url = new URL(window.location.href);
+        url.searchParams.delete("commune");
+        window.location.assign(url.toString());
+      });
+      actions.append(change, forget);
+      inner.append(label, actions);
+      resolveBlason({ code: info.code, nom: info.nom, codeDepartement: dep }).then((b) => {
+        shield.replaceWith(shieldElement(b, dep, "sm"));
+      }).catch(() => null);
+    };
+    // Accueil sans commune : le formulaire du haut de page est l’invitation ; le bandeau ne flotte en bas de l’écran
+    // qu’une fois ce formulaire sorti de la vue, tant qu’aucune commune n’est choisie.
+    const hero = document.getElementById("communes");
+    if (hero && formHere && "IntersectionObserver" in window) {
+      bar.classList.add("commune-bar-accueil");
+      new IntersectionObserver((entries) => {
+        bar.classList.toggle("commune-bar-visible", !entries[0].isIntersecting);
+      }, { rootMargin: "-120px 0px 0px 0px" }).observe(formHere);
+    }
+    const known = storedCommuneInfo();
+    render(known && known.code === (communeFromUrl() || storedCommune()) ? known : null);
+    window.addEventListener("citoyen:commune-selected", (event) => render(rememberCommuneInfo(event.detail.commune)));
+  }
+
+  // Accueil : carte d’identité de la commune (blason, département, région, population) et photo de sa région.
+  function initAccueil() {
+    const card = document.getElementById("commune-identite");
+    if (!card) return;
+    const heroPhoto = document.getElementById("hero-photo");
+    const heroCredit = document.getElementById("hero-photo-credit");
+    const setPhoto = (photo) => {
+      if (!heroPhoto || !photo) return;
+      if (heroPhoto.getAttribute("src") !== photo.image) heroPhoto.setAttribute("src", photo.image);
+      heroPhoto.alt = "";
+      if (heroCredit) {
+        heroCredit.replaceChildren(typo(photo.titre) + " · Photo : ");
+        heroCredit.appendChild(externalLink(photo.auteur || "Wikimedia Commons", photo.page));
+        heroCredit.append(", " + photo.licence);
+      }
+    };
+    let token = 0;
+    window.addEventListener("citoyen:commune-selected", async (event) => {
+      const commune = event.detail.commune;
+      const mine = ++token;
+      const dep = commune.codeDepartement || lib.socleDepartment(commune.code);
+      const credits = await loadCredits();
+      if (mine !== token) return;
+      const t = lib.territoireCommune(dep, credits);
+      card.classList.remove("commune-identite-vide");
+      const shieldSlot = card.querySelector(".commune-identite-blason");
+      const shield = shieldElement(null, dep, "lg");
+      shieldSlot.replaceChildren(shield);
+      card.querySelector(".commune-identite-nom").textContent = commune.nom;
+      const lines = [t.departement ? t.departement + " (" + dep + ")" : "Département " + (dep || "non précisé"), t.region].filter(Boolean);
+      card.querySelector(".commune-identite-lieu").textContent = typo(lines.join(" · "));
+      const pop = card.querySelector(".commune-identite-pop");
+      pop.textContent = "";
+      const link = card.querySelector(".commune-identite-lien");
+      link.href = pageHref("commune.html", "analyse-communale", commune.code);
+      link.textContent = "Voir toute la fiche de " + commune.nom;
+      link.hidden = false;
+      const credit = card.querySelector(".commune-identite-credit");
+      credit.replaceChildren();
+      setPhoto(t.photo);
+      loadSocleCommune(commune).then((entity) => {
+        if (mine !== token || !entity || !entity.population || typeof entity.population.municipale !== "number") return;
+        pop.textContent = typo(new Intl.NumberFormat("fr-FR").format(entity.population.municipale) + " habitants (population municipale en vigueur au 1er janvier 2026, INSEE)");
+      }).catch(() => null);
+      const blason = await resolveBlason(commune);
+      if (mine !== token) return;
+      shieldSlot.replaceChildren(shieldElement(blason, dep, "lg"));
+      credit.replaceChildren(blasonCaption(blason));
+    });
+  }
+
   async function init() {
     const knownCommune = communeFromUrl() || storedCommune();
     if (knownCommune) rememberCommune(knownCommune);
     initShare();
+    initCommuneBar();
+    initAccueil();
     initMunicipalitySearch();
     initGlossary();
     initCurrentSection();

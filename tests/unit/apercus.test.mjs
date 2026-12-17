@@ -68,7 +68,7 @@ test("demande:apercu-par-page — contenu des images : logo, titre, adresse de l
     assert.ok(html.includes("tuzilucas.github.io/Citoyen/" + (a.page === "index.html" ? "" : a.page)), a.image + " : adresse");
     assert.ok(/<h1>[^<]{3,}/.test(html), a.image + " : titre");
     assert.ok(!/<img|https?:\/\/(?!tuzilucas)|\.(jpe?g|webp)\b/i.test(html.replace(/data:font\/woff2;base64,[^"]+/g, "")), a.image + " : ni photo ni ressource externe");
-    assert.ok(/Archivo/.test(html) && /Source Sans 3/.test(html), a.image + " : polices du site");
-    assert.ok(/#4b2fd8/.test(html), a.image + " : indigo du site");
+    assert.ok(/Source Serif 4/.test(html) && /Source Sans 3/.test(html), a.image + " : polices du site");
+    assert.ok(/#16306a/.test(html), a.image + " : marine du site");
   }
 });

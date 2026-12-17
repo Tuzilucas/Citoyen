@@ -59,15 +59,16 @@ Aucune dépendance applicative ; `npm install` n'installe que Playwright, pour l
 - Ne jamais afficher « vrai » ou « faux » si le périmètre, la période, l'unité ou la définition ne concordent pas.
 - Toute donnée transcrite mais non rapprochée du fichier brut doit afficher ce statut clairement.
 
-## Direction visuelle « Le panneau »
-Depuis le 7 décembre 2026, commune avec le site frère Pièces à l'appui (détails dans `README.md`) :
-- Couleur signature indigo (`#4b2fd8`, `#a493ff` en sombre), lilas pour les bandes et panneaux, une seule bande sombre, cartes arrondies à ombre légère, surtitres en casse normale.
-- Titres et grands chiffres en Archivo, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).
-- Aucun symbole national, politique ou religieux : le logo (décrit dans `README.md`, sur carré indigo) remplace l'ancien emblème à croix de Lorraine ; les illustrations sont recolorées dans la même palette.
+## Direction visuelle « La planche »
+Depuis le 17 décembre 2026 (planche de direction artistique de Lucas), remplace « Le panneau » (indigo, Archivo) ;
+détails dans `README.md` :
+- Couleurs : marine `#16306a` (titres, liens, accent) et `#0f2350` (bande des chiffres clés), rouge `#c4000d` réservé aux boutons d'action, papier crème `#fbf9f4` ; en sombre, bleu clair `#9db7ff` pour les liens et l'accent. Le rouge et le vert ne servent jamais à juger une évolution (neutralité).
+- Titres et grands chiffres en Source Serif 4, texte en Source Sans 3, polices auto-hébergées dans `assets/fonts/` (licence SIL OFL 1.1).
+- Aucun symbole national, politique ou religieux ajouté par le site (logo, illustrations, décor). Seule exception, décidée par Lucas le 17/12/2026 : les blasons officiels des territoires, montrés pour identifier la commune, son département ou sa région, jamais comme décor.
 - Les états de validation restent explicites et leurs couleurs sémantiques sont conservées.
-- Photos de l'accueil (09/12/2026, provisoires, à remplacer au choix de Lucas) : photos libres (CC BY 2.0) en WebP
-  dans `assets/img/`, chacune créditée sous l'image et dans « À propos » (auteur, lien vers l'original, licence),
-  recadrées pour exclure drapeaux et symboles religieux ; les illustrations SVG d'origine restent dans le dépôt.
+- Commune demandée dès l'arrivée (décision de Lucas du 17/12/2026) : le haut de l'accueil pose la question « Quelle est votre commune ? », un bandeau sous l'en-tête de chaque page rappelle la commune choisie (blason, « Changer », « Oublier ») ou invite à l'indiquer ; la commune est gardée dans le navigateur (`localStorage`), jamais envoyée ailleurs qu'aux services publics interrogés. Aucune commune par défaut.
+- Blason de la commune : lu en direct sur Wikidata (propriété P94, par le code INSEE) et affiché depuis Wikimedia Commons avec son auteur et sa licence ; à défaut, blason du département puis de la région (WebP dans `assets/img/blasons/`), sinon écusson neutre au numéro du département. Le repli est toujours dit en toutes lettres.
+- Photos (17/12/2026) : photos libres de Wikimedia Commons en WebP (accueil et une par région dans `assets/img/regions/`), sans drapeau ni édifice religieux, créditées sous l'image et dans « À propos » (titre, auteur, lien vers l'original, licence) ; crédits et métadonnées dans `data/credits-images.json`. Les illustrations SVG d'origine restent dans le dépôt.
 - L'image d'aperçu des réseaux sociaux est propre à chaque page (décision de Lucas du 09/12/2026) : un PNG 1200 × 630
   par page (`assets/img/apercu-<page>.png`, moins de 120 Ko), généré par `scripts/apercus.mjs` (texte, formes, logo et
   polices du site, sans photo), les réseaux n'affichant pas d'aperçu SVG. Toute nouvelle page reçoit la sienne.

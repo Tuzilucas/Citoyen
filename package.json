@@ -8,6 +8,7 @@
     "test:e2e": "node tests/e2e/audit.spec.cjs",
     "carte": "node scripts/carte.mjs",
     "carte:verifier": "node scripts/carte.mjs --verifier",
+    "credits": "node scripts/credits-images.mjs",
     "check": "npm run carte:verifier"
   },
   "devDependencies": {
