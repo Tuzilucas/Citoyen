@@ -363,16 +363,29 @@ test("Commune demandée dès l'arrivée, rappelée sur chaque page, gardée dans
   assert.ok(page["a-propos.html"].includes("localStorage") || page["a-propos.html"].includes("stockage local"), "stockage expliqué dans « À propos »");
 });
 
-test("Blason : Wikidata P94 par code INSEE, crédit Commons, repli département puis région puis écusson neutre", () => {
-  // regle:direction-visuelle-la-planche-blason-de-la-commune-lu-en-direct-sur-wi
+test("Blason : index local (Wikidata P94 par code INSEE), image Commons, repli dit en toutes lettres, jamais de Wikidata en direct", () => {
+  // regle:direction-visuelle-la-planche-blason-de-la-commune-index-publie-avec-l
   const credits = json("data/credits-images.json");
-  assert.match(decodeURIComponent(lib.buildBlasonUrl("57206")).replace(/\+/g, " "), /wdt:P374 "57206" ; wdt:P94 \?blason/);
-  assert.equal(lib.buildBlasonUrl("abc"), null);
-  assert.equal(lib.readBlason({ results: { bindings: [] } }), null);
-  assert.equal(lib.readBlason({ results: { bindings: [{ blason: { value: "https://exemple.org/x.svg" } }] } }), null);
-  const lu = lib.readBlason({ results: { bindings: [{ blason: { value: "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20ville%20fr%20Fameck.svg" } }] } });
-  assert.equal(lu.file, "Blason ville fr Fameck.svg");
-  assert.match(lu.image, /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Blason_ville_fr_Fameck\.svg\?width=160$/);
+  const index = json("data/blasons/communes/index.json");
+  assert.ok(index.communes_avec_blason > 15000, "index complet");
+  assert.equal(index.departements.length, 101);
+  // Non-régression du 17/12/2026 : Fameck a un blason sur Wikidata, le site doit le trouver sans requête en direct.
+  const moselle = json("data/blasons/communes/57.json");
+  const fameck = lib.blasonFromIndex(moselle, "57206");
+  assert.equal(fameck.statut, "trouve");
+  assert.equal(fameck.file, "Blason de la ville de Fameck (Moselle).svg");
+  assert.equal(fameck.image, "https://commons.wikimedia.org/wiki/Special:FilePath/Blason_de_la_ville_de_Fameck_(Moselle).svg?width=250");
+  assert.equal(lib.BLASON_WIDTH, 250, "largeur de vignette standard de Wikimedia");
+  for (const dep of index.departements) {
+    const t = json(`data/blasons/communes/${dep}.json`);
+    assert.equal(t.releve_le, index.releve_le, dep);
+    for (const [code, fichier] of Object.entries(t.blasons)) assert.ok(lib.commonsFile(fichier) && lib.isInseeCode(code), dep + " " + code);
+    for (const code of t.ambigus) assert.ok(!(code in t.blasons), "ambigu jamais choisi : " + code);
+  }
+  assert.equal(lib.blasonFromIndex(moselle, "57999").statut, "absent");
+  assert.equal(lib.blasonFromIndex(null, "57206").statut, "illisible", "index non lu : jamais « absent »");
+  assert.equal(lib.blasonFromIndex({ blasons: {}, ambigus: ["92004"] }, "92004").statut, "ambigu");
+  assert.equal(lib.commonsFile("x.exe"), null);
   assert.equal(lib.blasonFallback("57", credits).kind, "departement");
   assert.equal(lib.blasonFallback("2A", credits).kind, "region", "Corse-du-Sud sans blason : celui de la région");
   assert.equal(lib.blasonFallback("75", credits).kind, "aucun", "Paris : ni département ni région, écusson neutre");
@@ -381,7 +394,10 @@ test("Blason : Wikidata P94 par code INSEE, crédit Commons, repli département 
     assert.match(b.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, cle);
     assert.ok(b.licence, cle + " : licence");
   }
-  assert.match(appJs, /la commune n’a pas de blason référencé/, "repli dit en toutes lettres");
+  // Raison du repli toujours dite ; aucune requête Wikidata depuis le navigateur.
+  for (const raison of ["absent", "ambigu", "illisible", "image"]) assert.match(appJs, new RegExp("\\b" + raison + ": \\(b\\) =>"), raison);
+  assert.ok(!/wikidata\.org/.test(appJs + libJs.replace(/\/\/.*$/gm, "")), "pas de Wikidata en direct");
+  assert.ok(!/query\.wikidata\.org/.test(html), "CSP sans Wikidata");
 });
 
 test("Photos : WebP libres de Wikimedia Commons, une par région, créditées sous l'image et dans « À propos »", () => {

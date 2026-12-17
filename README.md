@@ -28,10 +28,14 @@ sa fiche. Aucune commune n’est choisie par défaut. Sous l’en-tête de chaqu
 choisie (blason, « Changer de commune », « Oublier ma commune ») ou invite à l’indiquer ; sur l’accueil, l’invitation
 flotte en bas de l’écran dès que la recherche sort de la vue.
 
-Blasons : celui de la commune est lu en direct sur Wikidata (propriété P94 de l’élément portant le code INSEE, P374,
-hors commune dissoute) et affiché depuis Wikimedia Commons, avec son auteur et sa licence lus sur Commons. Sans
-blason référencé : blason du département, puis de la région (107 fichiers WebP dans `assets/img/blasons/`), sinon
-écusson neutre au numéro du département ; le repli est dit en toutes lettres sous l’image.
+Blasons : celui de la commune vient d’un index publié avec le site (`data/blasons/communes/<département>.json`,
+19 726 communes au relevé du 17/12/2026), construit par `node scripts/blasons-communes.mjs` à partir de Wikidata
+(propriété P94 de l’élément portant le code INSEE, P374, hors commune dissoute) ; l’image, son auteur et sa licence
+viennent de Wikimedia Commons. Le site n’interroge plus Wikidata en direct : une requête à froid a pris 15 s le
+17/12/2026 et le délai dépassé passait pour une absence de blason. Sans blason : blason du département, puis de la
+région (107 fichiers WebP dans `assets/img/blasons/`), sinon écusson neutre au numéro du département ; la légende dit
+toujours pourquoi (aucun blason référencé, plusieurs blasons pour une même commune, index illisible ou image non
+chargée). Relancer le script de temps en temps pour suivre les ajouts de Wikidata.
 
 Photos : une photo libre de Wikimedia Commons par région (`assets/img/regions/`) et pour l’accueil, sans drapeau ni
 édifice religieux. Titre, auteur, lien vers l’original et licence de chaque photo et de chaque blason sont dans
@@ -97,7 +101,7 @@ grande porte, au même en-tête, au même pied de page et au même thème clair 
   console pour chaque page jamais visitée. Pour ne pas compter un navigateur (téléphone de l'éditeur) : ouvrir une
   fois `https://tuzilucas.github.io/Citoyen/#toggle-goatcounter` dans ce navigateur.
 - Sécurité : politique CSP en balise `<meta http-equiv>` identique sur toutes les pages. Elle n’autorise que le site,
-  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr ; query.wikidata.org et commons.wikimedia.org pour le blason de la commune, images servies par commons.wikimedia.org et upload.wikimedia.org) et GoatCounter
+  les services appelés par le navigateur (geo.api.gouv.fr, data.ofgl.fr, data.economie.gouv.fr ; commons.wikimedia.org pour l’auteur et la licence du blason de la commune, dont l’image est servie par commons.wikimedia.org, thumb.wikimedia.org ou upload.wikimedia.org) et GoatCounter
   (gc.zgo.at, citoyen-info.goatcounter.com). Tout nouveau service appelé doit y être ajouté, sur toutes les pages
   (contrôlé par `tests/unit/pages.test.cjs` et la recette `SEC-CSP`, `SEC-CSP-PARCOURS`).
 - Partage : en pied de page, « Copier le lien », partage du système (mobile) et courriel, sans service tiers. Le lien

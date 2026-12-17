@@ -17,6 +17,7 @@ Scripts d'outillage : vérification, construction, publication, maintenance.<!--
 | Fichier | Description |
 |---|---|
 | `apercus.mjs` | Génère les images d’aperçu des réseaux sociaux (PNG 1200 × 630, une par page) avec Playwright : `node scripts/apercus.mjs` |
+| `blasons-communes.mjs` | Construit `data/blasons/communes/` depuis Wikidata (P94 par code INSEE) ; garde l'index existant si le relevé est incomplet. |
 | `carte.mjs` | carte.mjs — une carte (CARTE.md) dans chaque dossier d'un dépôt : rôle du dossier, sous-dossiers, fichiers, chacun avec une ligne de description, et des liens…<!--a--> |
 | `credits-images.mjs` | Recopie dans « À propos » les crédits de `data/credits-images.json` (photos et blasons) ; `--verifier` échoue si la page n’est pas à jour. |
 | `depenses-publiques.py` | Lit le tableau 3.301 de l’INSEE (dépenses des APU par fonction), écrit ou rapproche `data/indicators/depenses-publiques-fonctions-<année>.json` (contrôle croisé avec les Insee Première n° 2140 et 2106) ; openpyxl. |
