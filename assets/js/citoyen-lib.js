@@ -1029,19 +1029,29 @@
   const COMMONS = "https://commons.wikimedia.org";
   // Largeur de vignette standard de Wikimedia (paliers 120, 250, 330…) : une largeur hors palier peut être refusée.
   const BLASON_WIDTH = 250;
-  function commonsFile(file) {
+  const THUMBS = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+  // Encodage des noms de fichiers comme dans les adresses de Wikimedia (parenthèses et apostrophes comprises).
+  const encodeCommons = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  // image : vignette directe (réseau de cache) si le début du MD5 du nom est connu ; imageSecours : Special:FilePath,
+  // qui redirige vers la même vignette (ou vers l'original s'il est plus petit que 250 px).
+  function commonsFile(file, md5) {
     if (typeof file !== "string" || !/\.(svg|png|jpe?g|gif)$/i.test(file) || /[<>"\/]/.test(file)) return null;
-    const name = encodeURIComponent(file.replace(/ /g, "_"));
-    return { file, image: COMMONS + "/wiki/Special:FilePath/" + name + "?width=" + BLASON_WIDTH, page: COMMONS + "/wiki/File:" + name };
+    const name = file.replace(/ /g, "_");
+    const secours = COMMONS + "/wiki/Special:FilePath/" + encodeURIComponent(name) + "?width=" + BLASON_WIDTH;
+    const direct = /^[0-9a-f]{2}$/.test(md5 || "")
+      ? THUMBS + md5[0] + "/" + md5 + "/" + encodeCommons(name) + "/" + BLASON_WIDTH + "px-" + encodeCommons(name) + (/\.svg$/i.test(name) ? ".png" : "")
+      : null;
+    return { file, image: direct || secours, imageSecours: direct ? secours : null, page: COMMONS + "/wiki/File:" + encodeURIComponent(name) };
   }
-  // Lecture de l'index : { statut: "trouve", file, image, page } | { statut: "ambigu" | "absent" | "illisible" }.
+  // Lecture de l'index : { statut: "trouve", file, image, imageSecours, page } | { statut: "ambigu" | "absent" | "illisible" }.
   function blasonFromIndex(table, inseeCode) {
     const code = String(inseeCode || "").toUpperCase();
     if (!table || typeof table !== "object" || !table.blasons || typeof table.blasons !== "object") return { statut: "illisible" };
     if (Array.isArray(table.ambigus) && table.ambigus.includes(code)) return { statut: "ambigu", releve: table.releve_le || null };
-    const found = Object.prototype.hasOwnProperty.call(table.blasons, code) ? commonsFile(table.blasons[code]) : null;
-    if (table.blasons[code] && !found) return { statut: "illisible" };
-    return found ? Object.assign({ statut: "trouve", releve: table.releve_le || null }, found) : { statut: "absent", releve: table.releve_le || null };
+    if (!Object.prototype.hasOwnProperty.call(table.blasons, code)) return { statut: "absent", releve: table.releve_le || null };
+    const entry = table.blasons[code];
+    const found = Array.isArray(entry) ? commonsFile(entry[0], entry[1]) : commonsFile(entry);
+    return found ? Object.assign({ statut: "trouve", releve: table.releve_le || null }, found) : { statut: "illisible" };
   }
   function buildCommonsCreditUrl(file) {
     return COMMONS + "/w/api.php?" + new URLSearchParams({

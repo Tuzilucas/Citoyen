@@ -1,6 +1,7 @@
 // Règles de CLAUDE.md vérifiées automatiquement. Chaque test porte l'étiquette « regle:<identifiant> » lue par la
 // porte de qualité livraison-coordonnee (scripts/regles.mjs). Les règles de processus ou de jugement humain sont
 // classées en revue humaine dans .claude/livraison.json, sans test.
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -374,12 +375,18 @@ test("Blason : index local (Wikidata P94 par code INSEE), image Commons, repli d
   const fameck = lib.blasonFromIndex(moselle, "57206");
   assert.equal(fameck.statut, "trouve");
   assert.equal(fameck.file, "Blason de la ville de Fameck (Moselle).svg");
-  assert.equal(fameck.image, "https://commons.wikimedia.org/wiki/Special:FilePath/Blason_de_la_ville_de_Fameck_(Moselle).svg?width=250");
+  // Chemin direct par le réseau de cache (MD5 du nom : 33…), Special:FilePath en secours.
+  assert.equal(fameck.image, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Blason_de_la_ville_de_Fameck_%28Moselle%29.svg/250px-Blason_de_la_ville_de_Fameck_%28Moselle%29.svg.png");
+  assert.equal(fameck.imageSecours, "https://commons.wikimedia.org/wiki/Special:FilePath/Blason_de_la_ville_de_Fameck_(Moselle).svg?width=250");
   assert.equal(lib.BLASON_WIDTH, 250, "largeur de vignette standard de Wikimedia");
   for (const dep of index.departements) {
     const t = json(`data/blasons/communes/${dep}.json`);
     assert.equal(t.releve_le, index.releve_le, dep);
-    for (const [code, fichier] of Object.entries(t.blasons)) assert.ok(lib.commonsFile(fichier) && lib.isInseeCode(code), dep + " " + code);
+    for (const [code, [fichier, md5]] of Object.entries(t.blasons)) {
+      assert.ok(lib.isInseeCode(code) && /^[0-9a-f]{2}$/.test(md5), dep + " " + code);
+      assert.equal(md5, createHash("md5").update(fichier.replace(/ /g, "_"), "utf8").digest("hex").slice(0, 2), dep + " " + code + " : MD5");
+      assert.ok(lib.blasonFromIndex(t, code).image.startsWith("https://thumb.wikimedia.org/"), dep + " " + code);
+    }
     for (const code of t.ambigus) assert.ok(!(code in t.blasons), "ambigu jamais choisi : " + code);
   }
   assert.equal(lib.blasonFromIndex(moselle, "57999").statut, "absent");

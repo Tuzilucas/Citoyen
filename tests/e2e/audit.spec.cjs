@@ -222,7 +222,7 @@ async function newPage(browser, viewport, { geo = "fameck", ofgl = "ods_limit_er
     }
     if (url.startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/") || url.startsWith("https://upload.wikimedia.org/") || url.startsWith("https://thumb.wikimedia.org/")) {
       log.blasons.push(url);
-      if (blasonImage === "error") return route.fulfill({ status: 429, contentType: "text/plain", body: "trop de requêtes" });
+      if (blasonImage === "error" || (blasonImage === "direct-ko" && url.startsWith("https://thumb.wikimedia.org/"))) return route.fulfill({ status: 429, contentType: "text/plain", body: "trop de requêtes" });
       return route.fulfill({ status: 200, contentType: "image/webp", body: BLASON_SIMULE });
     }
     // GoatCounter : script remplacé par un script vide (aucun comptage pendant les tests) ; un envoi de visite
@@ -722,6 +722,21 @@ async function overflow(page) {
     await context.close();
   }
 
+  // 6 ter. Vignette directe (thumb.wikimedia.org) refusée : le blason passe par Special:FilePath, sans repli.
+  {
+    const { context, page, log } = await newPage(browser, { width: 1280, height: 900 }, { geo: "fameck", ofgl: "fields_euros_par_habitant", blasonImage: "direct-ko" });
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.fill("#commune-query", "Fameck");
+    await page.click("#commune-form button[type=submit]");
+    await page.waitForFunction(() => /Special:FilePath/.test((document.querySelector("#commune-identite .shield img") || {}).src || ""), null, { timeout: 5000 }).catch(() => null);
+    await page.waitForTimeout(500);
+    const etat = await page.$eval("#commune-identite", (c) => ({ img: (c.querySelector(".shield img") || {}).src || "", credit: c.querySelector(".commune-identite-credit").textContent }));
+    const essais = log.blasons.map((u) => u.split("/")[2]);
+    record("BLASON-SECOURS", "Vignette directe refusée : blason chargé par Special:FilePath, pas de repli", "1280",
+      /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Blason_de_la_ville_de_Fameck/.test(etat.img) && essais[0] === "thumb.wikimedia.org" && !/n’a pas pu être chargée/.test(etat.credit) ? "VALIDÉ" : "ÉCHOUÉ", JSON.stringify({ etat, essais }));
+    await context.close();
+  }
+
   // 6. Fameck : bandeau de chiffres clés (accueil), analyse, tableau, période (« Ma commune »).
   {
     const { context, page, log } = await newPage(browser, { width: 375, height: 740 }, { geo: "fameck", ofgl: "fields_euros_par_habitant" });
@@ -737,7 +752,7 @@ async function overflow(page) {
     const identite = await page.$eval("#commune-identite", (c) => ({ vide: c.classList.contains("commune-identite-vide"), nom: c.querySelector(".commune-identite-nom").textContent, lieu: c.querySelector(".commune-identite-lieu").textContent, img: (c.querySelector(".shield img") || {}).src || "", credit: c.querySelector(".commune-identite-credit").textContent }));
     const photo = await page.$eval("#hero-photo", (i) => i.getAttribute("src"));
     record("ACCUEIL-IDENTITE", "Carte d'identité : nom, département, région, blason Commons crédité, photo de la région", "375",
-      !identite.vide && identite.nom === "Fameck" && /Moselle \(57\)/.test(identite.lieu) && /Grand Est/.test(identite.lieu) && /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Blason_de_la_ville_de_Fameck/.test(identite.img) && /Auteur simulé, CC BY-SA 3\.0/.test(identite.credit) && photo === "assets/img/regions/region-44.webp" ? "VALIDÉ" : "ÉCHOUÉ",
+      !identite.vide && identite.nom === "Fameck" && /Moselle \(57\)/.test(identite.lieu) && /Grand Est/.test(identite.lieu) && /^https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/3\/33\/Blason_de_la_ville_de_Fameck/.test(identite.img) && /Auteur simulé, CC BY-SA 3\.0/.test(identite.credit) && photo === "assets/img/regions/region-44.webp" ? "VALIDÉ" : "ÉCHOUÉ",
       JSON.stringify(identite) + " ; photo=" + photo);
     const barre = await page.$eval("#commune-bar", (b) => b.textContent);
     record("BANDEAU-COMMUNE", "Bandeau « Votre commune » sous l'en-tête après le choix (changer, oublier)", "375",
@@ -1329,7 +1344,7 @@ async function overflow(page) {
     const status = await page.textContent("#commune-fiche .fiche-status");
     const hosts = [...new Set(log.external.map((u) => new URL(u).host))];
     // Services déjà appelés par la page (recherche, comptes, blason de la commune) : l'image n'en ajoute aucun.
-    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "commons.wikimedia.org", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
+    const tiers = hosts.filter((h) => !["geo.api.gouv.fr", "data.ofgl.fr", "data.economie.gouv.fr", "commons.wikimedia.org", "thumb.wikimedia.org", "gc.zgo.at", "citoyen-info.goatcounter.com"].includes(h));
     record("DEMANDE-FICHE-IMAGE", "« Télécharger l’image » : PNG 1080 × 1080 dessiné dans le navigateur, nommé d’après la commune, aucun service tiers", "390",
       png.name === "fameck-57206-en-5-chiffres.png" && png.signature === "PNG" && png.width === 1080 && png.height === 1080 && png.size > 20000 && /Image téléchargée/.test(status) && !tiers.length && !log.pageErrors.length && !log.console.length ? "VALIDÉ" : "ÉCHOUÉ",
       JSON.stringify(png) + " ; statut=" + status + " ; hôtes=" + hosts.join(",") + " ; capture=fiche-fameck-57206.png");

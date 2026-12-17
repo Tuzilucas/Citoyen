@@ -2040,7 +2040,7 @@
         const dep = commune.codeDepartement || lib.socleDepartment(code);
         const lu = lib.blasonFromIndex(await loadBlasonIndex(dep), code);
         if (lu.statut !== "trouve") return blasonRepli(dep, lu.statut, commune, lu.releve);
-        return { kind: "commune", code, nom: commune.nom, dep, image: lu.image, page: lu.page, file: lu.file, auteur: "", licence: "", licenceUrl: "", releve: lu.releve };
+        return { kind: "commune", code, nom: commune.nom, dep, image: lu.image, imageSecours: lu.imageSecours, page: lu.page, file: lu.file, auteur: "", licence: "", licenceUrl: "", releve: lu.releve };
       })());
     }
     return blasonCache.get(code);
@@ -2076,6 +2076,8 @@
       img.height = 140;
       img.addEventListener("error", () => {
         if (b.kind !== "commune") { neutral(); return; }
+        // Vignette directe refusée : nouvel essai par Special:FilePath avant le repli.
+        if (b.imageSecours) { show(Object.assign({}, b, { image: b.imageSecours, imageSecours: null })); return; }
         blasonRepli(b.dep, "image", { nom: b.nom }, b.releve).then((r) => { show(r); if (onRepli) onRepli(r); }).catch(neutral);
       }, { once: true });
       img.src = b.image;

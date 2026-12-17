@@ -1,5 +1,5 @@
 {
-  "description": "Blasons des communes (fichiers Wikimedia Commons) relevés sur Wikidata : P94 de l'élément portant le code INSEE (P374), hors commune dissoute (P576). Un fichier par département : « blasons » (code INSEE → fichier) et « ambigus » (plusieurs fichiers ou éléments pour un même code : aucun n'est choisi). Une commune absente des deux n'a pas de blason référencé à la date du relevé.",
+  "description": "Blasons des communes (fichiers Wikimedia Commons) relevés sur Wikidata : P94 de l'élément portant le code INSEE (P374), hors commune dissoute (P576). Un fichier par département : « blasons » (code INSEE → [fichier, début du MD5 du nom]) et « ambigus » (plusieurs fichiers ou éléments pour un même code : aucun n'est choisi). Une commune absente des deux n'a pas de blason référencé à la date du relevé.",
   "releve_le": "2026-12-17",
   "source": "https://query.wikidata.org/ (CC0)",
   "communes_avec_blason": 19726,

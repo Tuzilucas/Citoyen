@@ -2,10 +2,13 @@
 // Index local des blasons des communes : nom du fichier Wikimedia Commons de chaque commune qui en a un sur Wikidata
 // (propriété P94 de l'élément portant le code INSEE, P374, hors commune dissoute, P576), limité aux communes du
 // socle (data/entities/communes/). Écrit data/blasons/communes/<code département>.json :
-// { "blasons": { "<code INSEE>": "<fichier>" }, "ambigus": ["<code INSEE>"…] }.
+// { "blasons": { "<code INSEE>": ["<fichier>", "<2 premiers caractères du MD5 du nom>"] }, "ambigus": [...] }.
+// Le MD5 donne le chemin direct de la vignette sur thumb.wikimedia.org (réseau de cache de Wikimedia), sans passer
+// par les deux redirections de Special:FilePath (serveurs applicatifs, plus lents et limités en débit).
 // Pourquoi un index publié avec le site : une requête Wikidata en direct a pris 15 s à froid le 17/12/2026, et le site
 // affichait alors à tort « pas de blason ». L'index est lu en quelques millisecondes ; le site n'interroge plus Wikidata.
 // Usage : node scripts/blasons-communes.mjs   (à relancer de temps en temps ; date dans data/blasons/communes/index.json)
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,7 +46,8 @@ for (const [code, fichiers] of [...parCode].sort(([a], [b]) => (a < b ? -1 : 1))
   const dep = socle.get(code);
   const table = (parDep[dep] = parDep[dep] || { releve_le: new Date().toISOString().slice(0, 10), blasons: {}, ambigus: [] });
   if (fichiers.size !== 1) { ambigus += 1; table.ambigus.push(code); continue; }
-  table.blasons[code] = [...fichiers][0];
+  const fichier = [...fichiers][0];
+  table.blasons[code] = [fichier, createHash("md5").update(fichier.replace(/ /g, "_"), "utf8").digest("hex").slice(0, 2)];
 }
 const total = Object.values(parDep).reduce((n, t) => n + Object.keys(t.blasons).length, 0);
 // Relevé tronqué (Wikidata surchargé) : l'index existant est gardé plutôt que remplacé par un index partiel.
@@ -55,7 +59,7 @@ for (const [dep, table] of Object.entries(parDep)) {
   writeFileSync(join(dossier, dep + ".json"), JSON.stringify(table) + "\n");
 }
 const index = {
-  description: "Blasons des communes (fichiers Wikimedia Commons) relevés sur Wikidata : P94 de l'élément portant le code INSEE (P374), hors commune dissoute (P576). Un fichier par département : « blasons » (code INSEE → fichier) et « ambigus » (plusieurs fichiers ou éléments pour un même code : aucun n'est choisi). Une commune absente des deux n'a pas de blason référencé à la date du relevé.",
+  description: "Blasons des communes (fichiers Wikimedia Commons) relevés sur Wikidata : P94 de l'élément portant le code INSEE (P374), hors commune dissoute (P576). Un fichier par département : « blasons » (code INSEE → [fichier, début du MD5 du nom]) et « ambigus » (plusieurs fichiers ou éléments pour un même code : aucun n'est choisi). Une commune absente des deux n'a pas de blason référencé à la date du relevé.",
   releve_le: new Date().toISOString().slice(0, 10),
   source: "https://query.wikidata.org/ (CC0)",
   communes_avec_blason: total,
