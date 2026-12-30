@@ -1,6 +1,14 @@
-# POCKY.md — résumé rapide (24 décembre 2026)
+# POCKY — Citoyen (30/12/2026)
 
-- **Quoi** : Information citoyenne, site public https://tuzilucas.github.io/Citoyen/ — finances publiques sourcées : dette, comptes des communes, taxe foncière, TVA.
-- **Stack** : site statique HTML/JS, données dans `data/`, scripts dans `scripts/`, tests dans `tests/`. Pages clés : `index.html`, `commune.html`, `dette.html`, `depenses-publiques.html`, `taxe-fonciere.html`, `verifier.html`.
-- **Règles** : chaque chiffre sourcé et daté, vérifier le jour même avant publication. Ne pas toucher à `CLAUDE.md`, `.claude/` ni aux .md existants sans accord de Lucas.
-- **État** : meilleur dépôt de Lucas, vivant. Audit 22 décembre 2026 : description et .gitignore (.env*) ajoutés.
+- **Quoi** : Information citoyenne, site public sur l'argent public : https://tuzilucas.github.io/Citoyen/
+- **État** : en ligne, à jour avec `main`. Dernière évolution du site le 17/12/2026. Aucune demande de fusion ouverte.
+- **Fabrication** : HTML, CSS, JavaScript simples, sans construction. Chiffres dans `data/`, calculs dans
+  `assets/js/citoyen-lib.js`.
+- **Regarder en premier** : `docs/ETAT.md`, `PLAN_ACTION_90_JOURS.md`, puis `docs/ARCHITECTURE.md`.
+- **Pièges** :
+  - Tout ce qui est fusionné dans `main` est en ligne aussitôt. Toujours une branche, puis une demande de fusion.
+  - Les comptes des communes sont lus en direct : ils ne sont pas dans le dépôt.
+  - Chaque chiffre a une source et une date ; jamais de chiffre de mémoire.
+  - `AUDIT*`, `CHANTIER-FINALISATION` et `PLAN_EXECUTION` sont de l'histoire, pas l'état actuel.
+  - Le comparateur a des données mais aucune page.
+  - Dépôt **public** : ne rien y écrire de privé.

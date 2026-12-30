@@ -2,7 +2,7 @@
 
 ## Rôle
 
-Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, jeux de données affichés, scripts de construction du socle des communes et tests. Dep…<!--a-->
+**C'est quoi.** Un site gratuit qui explique l'argent public avec des chiffres officiels : comptes de chaque commune, taxe foncière, dépenses publiques, TVA, d…<!--a-->
 
 ## Sous-dossiers
 
@@ -26,13 +26,15 @@ Ce dépôt contient l’Observatoire citoyen : interface HTML/CSS/JavaScript, je
 | `AGENTS.md` | Consignes pour les assistants (ChatGPT, Codex, Claude…)<!--a--> |
 | `AUDIT-TECHNIQUE.md` | Audit technique et fonctionnel — Information citoyenne<!--a--> |
 | `AUDIT_FINALISATION.md` | Audit de finalisation (phase A, 08/12/2026) : état de l’existant, écarts, priorités P0 à P2 et efforts. |
+| `CHANGELOG.md` | Évolutions du site<!--a--> |
 | `CHANTIER-FINALISATION.md` | Chantier de finalisation (lancé le 09/12/2026) : plan du propriétaire, état connu et contraintes de lancement. |
 | `CLAUDE.md` | Consignes de développement : mission, règles non négociables, contrôles avant publication, UX, direction visuelle, socle commun. |
 | `ERROR_LOG.md` | Journal des incidents (une ligne par incident, skill `incident-triage`) ; aucune donnée personnelle. |
 | `LICENSE` | Licence<!--a--> |
 | `PLAN_ACTION_90_JOURS.md` | Pilotage commun des deux plateformes sur 90 jours (10/12/2026 au 09/03/2027) : feuille de route, indicateurs, règles, journal ; Pièces à l'appui y renvoie |
 | `PLAN_EXECUTION.md` | Plan d’exécution de la finalisation : revue contradictoire, phases proposées, pré-requis et coûts. |
-| `README.md` | Information citoyenne — site public<!--a--> |
+| `POCKY.md` | POCKY — Citoyen (30/12/2026)<!--a--> |
+| `README.md` | Information citoyenne<!--a--> |
 | `RUNBOOK_MAINTENANCE.md` | Procédures de maintenance : retour à la dernière version saine, mise à jour de chaque jeu de données, changement de millésime du socle. |
 | `a-propos.html` | Page « À propos » : projet, méthode en bref, contact et presse, signaler une erreur (courriel, issues GitHub), mentions légales et données personnelles. |
 | `carte.json` | Données JSON<!--a--> |
@@ -89,6 +91,7 @@ Ces dossiers n'ont pas de carte à eux (fichier en trop interdit ou dépôt gén
   - [captures/](audit/captures/CARTE.md) — Captures d'écran (preuves visuelles).
 - [data/](data/CARTE.md) — Données publiées avec le site : socle commun des communes, indicateurs nationaux, fiches de référence, registre des sources et journal de leurs versions.
 - [docs/](docs/CARTE.md) — Documents de travail : déclaration data.gouv.fr, études de faisabilité (pas des pages du site).
+  - [archive/](docs/archive/CARTE.md) — Anciennes versions des documents remplacés, avec leur date.
   - [comparateur/](docs/comparateur/CARTE.md) — Conception et préparation du comparateur « Ce qui se dit, ce que disent les chiffres » : livrables de la mission 0 (10/12/2026) et liste des descripteurs à val…
 - [scripts/](scripts/CARTE.md) — Scripts d'outillage : vérification, construction, publication, maintenance.
   - [socle/](scripts/socle/CARTE.md) — Construction du socle de données : fiches communes (fiche-commune.cjs) et assemblage (construire-socle.py).
